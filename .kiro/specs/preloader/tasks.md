@@ -36,12 +36,12 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - Take timeouts and durations from `preloaderConfig`
     - _Requirements: REQ-1.3, REQ-2.1, REQ-2.2, REQ-2.3, REQ-3.3, REQ-4.1, REQ-6.1, REQ-6.2_
 
-  - [ ]* 2.2 Write property test for progress computation
+  - [x] 2.2 Write property test for progress computation
     - Own file: `lib/__tests__/computeProgress.property.test.ts`
     - **Property 1: Progress is always a valid, correctly computed percentage**
     - **Validates: Requirements REQ-2.1, REQ-2.2**
 
-  - [ ]* 2.3 Write property test for CTA visibility
+  - [x] 2.3 Write property test for CTA visibility
     - Own file: `lib/__tests__/ctaVisibility.property.test.ts`
     - **Property 3: CTA visibility is exactly the timeout-or-complete decision**
     - **Validates: Requirements REQ-1.3, REQ-4.1, REQ-6.1**
@@ -88,7 +88,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - The `dashboard` mount route starts in the beige end state with the timer stopped
     - _Requirements: REQ-4.2, REQ-4.6, REQ-3.7, REQ-34.4_
 
-  - [ ]* 2.11 Write property test that the timer never starts before CTA activation
+  - [x] 2.11 Write property test that the timer never starts before CTA activation
     - Own file: `lib/__tests__/timerNotStarted.property.test.ts`
     - **Property 7: Opening_Timer never starts before CTA activation**
     - **Validates: Requirements REQ-4.2, REQ-4.6**
@@ -148,7 +148,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - Crossfades use gain ramps over 2-4 s with no clicks
     - _Requirements: REQ-5.1, REQ-5.2, REQ-5.3, REQ-5.4, REQ-5.5, REQ-5.6, REQ-5.7, REQ-5.8, REQ-6.3, REQ-6.4, REQ-7.5_
 
-  - [ ]* 4.2 Write property test for one-shot gain clamp
+  - [x] 4.2 Write property test for one-shot gain clamp
     - Own file: `lib/__tests__/clampOneShotGain.property.test.ts`
     - **Property 9: One-shot gain never exceeds the configured headroom**
     - **Validates: Requirements REQ-5.7**

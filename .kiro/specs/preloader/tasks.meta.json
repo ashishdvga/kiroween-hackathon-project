@@ -1,5 +1,18 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "2.2 Write property test for progress computation": {
+      "status": "passed",
+      "lastRunTimestamp": 1795962034846
+    },
+    "2.3 Write property test for CTA visibility": {
+      "status": "passed",
+      "lastRunTimestamp": 1795962140580
+    },
+    "2.11 Write property test that the timer never starts before CTA activation": {
+      "status": "passed",
+      "lastRunTimestamp": 1795962219194
+    }
+  },
   "executionHistory": {
     "1. Set up tooling, config and shared tokens": [
       {
@@ -176,6 +189,54 @@
         "executionId": "68e059fe-69f1-44d6-9178-c03365d03ed2",
         "chatSessionId": "sess_d262d1e9-e11e-4b2a-af84-31c286254049",
         "timestamp": 1795961858193
+      }
+    ],
+    "2.2 Write property test for progress computation": [
+      {
+        "executionId": "fa58a32a-7dcb-4466-986e-579f509d9ca7",
+        "chatSessionId": "sess_c43230e5-b509-4ee3-8942-9f52726df445",
+        "timestamp": 1795961995555
+      },
+      {
+        "executionId": "fa58a32a-7dcb-4466-986e-579f509d9ca7",
+        "chatSessionId": "sess_c43230e5-b509-4ee3-8942-9f52726df445",
+        "timestamp": 1795962042795
+      }
+    ],
+    "2.3 Write property test for CTA visibility": [
+      {
+        "executionId": "a9268481-e30f-4a1e-b010-145179f37fe8",
+        "chatSessionId": "sess_5fc24071-3c69-4eba-97db-6aa13d70be99",
+        "timestamp": 1795962101146
+      },
+      {
+        "executionId": "a9268481-e30f-4a1e-b010-145179f37fe8",
+        "chatSessionId": "sess_5fc24071-3c69-4eba-97db-6aa13d70be99",
+        "timestamp": 1795962147765
+      }
+    ],
+    "2.11 Write property test that the timer never starts before CTA activation": [
+      {
+        "executionId": "44f1ef32-85f0-4c10-8e33-b2b1fd8fecc5",
+        "chatSessionId": "sess_350b0684-de4a-4e38-a8cc-56563af1a59c",
+        "timestamp": 1795962168898
+      },
+      {
+        "executionId": "44f1ef32-85f0-4c10-8e33-b2b1fd8fecc5",
+        "chatSessionId": "sess_350b0684-de4a-4e38-a8cc-56563af1a59c",
+        "timestamp": 1795962227996
+      }
+    ],
+    "4.2 Write property test for one-shot gain clamp": [
+      {
+        "executionId": "60d0259d-2452-4f27-88b0-fea6d4fbdeae",
+        "chatSessionId": "sess_b9c85f70-91cd-4e0c-97e0-16a0d7d89f72",
+        "timestamp": 1795962261045
+      },
+      {
+        "executionId": "60d0259d-2452-4f27-88b0-fea6d4fbdeae",
+        "chatSessionId": "sess_b9c85f70-91cd-4e0c-97e0-16a0d7d89f72",
+        "timestamp": 1795962308656
       }
     ]
   }
