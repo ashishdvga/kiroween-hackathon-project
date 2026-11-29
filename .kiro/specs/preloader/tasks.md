@@ -6,7 +6,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
 
 ## Tasks
 
-- [ ] 1. Set up tooling, config and shared tokens
+- [x] 1. Set up tooling, config and shared tokens
   - [ ] 1.1 Install and configure test tooling
     - Add Vitest, React Testing Library, jsdom and `fast-check` as dev dependencies, plus a `test` script that runs once (`vitest --run`)
     - Add `vitest.config.ts` and a setup file with `matchMedia`, `sessionStorage` and `AudioContext` stubs

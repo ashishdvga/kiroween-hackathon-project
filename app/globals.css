@@ -1,8 +1,75 @@
 @import "tailwindcss";
 
+/*
+ * Palettes (REQ-34.4): colours are CSS custom properties. A phase change is
+ * one class change on the root element (phase-*), which swaps the whole set.
+ * Contrast of --fg on --bg is >= 4.5:1 in every palette (checked in
+ * components/preloader/__tests__/contrast.test.ts).
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm palette: beige / warm white / ink */
+  --warm-bg: #efe6d2;
+  --warm-surface: #f8f3e8;
+  --warm-fg: #2b2620;
+  --warm-muted: #5a5044;
+  --warm-focus: #1d3557;
+
+  /* Dark palette: near-black with dim red points */
+  --dark-bg: #0c0a0a;
+  --dark-surface: #161212;
+  --dark-fg: #d9d0c5;
+  --dark-muted: #a89c90;
+  --dark-accent: #8a2b2b;
+  --dark-focus: #f0d9a8;
+
+  /* Preloader: steady, non-saturated red. Never animated. */
+  --preloader-bg: #5c1f1f;
+  --preloader-fg: #f4ebdd;
+  --preloader-focus: #ffffff;
+
+  /* Active palette (default: warm) */
+  --bg: var(--warm-bg);
+  --surface: var(--warm-surface);
+  --fg: var(--warm-fg);
+  --muted: var(--warm-muted);
+  --accent: var(--warm-fg);
+  --focus-ring: var(--warm-focus);
+
+  /* Tailwind theme bridge */
+  --background: var(--bg);
+  --foreground: var(--fg);
+}
+
+/* Phase classes: one class on the root switches the palette. */
+.phase-preloader {
+  --bg: var(--preloader-bg);
+  --surface: var(--preloader-bg);
+  --fg: var(--preloader-fg);
+  --muted: var(--preloader-fg);
+  --accent: var(--preloader-fg);
+  --focus-ring: var(--preloader-focus);
+}
+
+.phase-warm,
+.phase-recovery,
+.phase-beige {
+  --bg: var(--warm-bg);
+  --surface: var(--warm-surface);
+  --fg: var(--warm-fg);
+  --muted: var(--warm-muted);
+  --accent: var(--warm-fg);
+  --focus-ring: var(--warm-focus);
+}
+
+.phase-dark,
+.phase-glitch {
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --fg: var(--dark-fg);
+  --muted: var(--dark-muted);
+  --accent: var(--dark-accent);
+  --focus-ring: var(--dark-focus);
 }
 
 @theme inline {
@@ -12,15 +79,37 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-mono), ui-monospace, "Courier New", monospace;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Visible focus in every palette (REQ-4.5) */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Tabular figures for meter and progress numbers (REQ-2.4) */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Preloader surface: steady background, no animation on it (REQ-2.5) */
+.preloader {
+  background: var(--preloader-bg);
+  color: var(--preloader-fg);
+}
+
+/* Reduced motion: no keyframe animation or transitions in the preloader (REQ-35.3) */
+@media (prefers-reduced-motion: reduce) {
+  .preloader,
+  .preloader *,
+  .preloader *::before,
+  .preloader *::after,
+  [class*="preloader-"] {
+    animation: none !important;
+    transition: none !important;
+  }
 }
