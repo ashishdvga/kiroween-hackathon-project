@@ -7,18 +7,18 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
 ## Tasks
 
 - [x] 1. Set up tooling, config and shared tokens
-  - [ ] 1.1 Install and configure test tooling
+  - [x] 1.1 Install and configure test tooling
     - Add Vitest, React Testing Library, jsdom and `fast-check` as dev dependencies, plus a `test` script that runs once (`vitest --run`)
     - Add `vitest.config.ts` and a setup file with `matchMedia`, `sessionStorage` and `AudioContext` stubs
     - _Requirements: REQ-1.5, REQ-35_
 
-  - [ ] 1.2 Create opening config and settings file
+  - [x] 1.2 Create opening config and settings file
     - Create `config/opening.config.ts` exporting `preloaderConfig` with `minTurnOnDurationMs` (2500), `timeoutMs` (15000), `messageRotationIntervalMs`, `rotatingMessages`, `fixedWarningMessage`, `maxFlashesPerSecond` (3), `oneShotMaxDbAboveAmbient` (6) and the turn-on stage durations
     - Create `content/settings.json` with `cta.label` set to "Open Monitor"
     - Do not hardcode any of these values in components or lib code
     - _Requirements: REQ-3.2, REQ-4.3, REQ-5.7, REQ-6.1, REQ-L.3, REQ-34.5_
 
-  - [ ] 1.3 Define preloader CSS custom properties and global styles
+  - [x] 1.3 Define preloader CSS custom properties and global styles
     - In `app/globals.css` add `--preloader-bg` (steady, non-saturated red), `--preloader-fg`, warm and dark palette variables, and a phase-class mechanism so a phase change is one class change
     - Add a global `:focus-visible` outline that is visible in both palettes
     - Add a `.tabular` utility using `font-variant-numeric: tabular-nums`
@@ -99,7 +99,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - **Validates: Requirements REQ-4.6**
 
 - [ ] 3. Implement the asset loader
-  - [ ] 3.1 Implement `lib/assetLoader.ts`
+  - [x] 3.1 Implement `lib/assetLoader.ts`
     - Export `buildManifest()`, which includes fonts, screen-texture overlays, globe textures, globe geometry, `places.json` and every opening audio file, and excludes post-opening assets
     - Export `loadAssets(manifest, onSettle)`. Each fetch resolves to `{ url, ok }` and never rejects
     - `onSettle` fires once per file with a strictly increasing settled count
@@ -123,7 +123,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - An asset resolving after the timeout is stored in the cache without a Preloader remount (REQ-6.5)
     - _Requirements: REQ-1.2, REQ-1.4, REQ-6.5_
 
-  - [ ] 3.5 Create placeholder opening assets and credits file
+  - [x] 3.5 Create placeholder opening assets and credits file
     - This task must be done before 3.1, 3.3 and 3.4, because the loader and the budget check need real files to load and measure. The dependency graph schedules it first
     - Fonts: add a small open-licence monospace font to `public/fonts/`, or record a system-font fallback in the credits file and leave the manifest font list empty
     - Screen-texture overlays: add one or more small original or CC0 images (grain, scanlines) to `public/textures/`

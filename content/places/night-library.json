@@ -1,0 +1,10 @@
+{
+  "id": "night-library",
+  "name": "Night Library",
+  "country": "Japan",
+  "lat": 35.6762,
+  "lon": 139.6503,
+  "summary": "A reading room in a former ministry building. Visitors report quiet page-turning after closing.",
+  "legend": "Said to be occupied by a patron with an overdue book. Staff note that the fine has not been paid, and that the book is not on the shelf.",
+  "placeholder": true
+}

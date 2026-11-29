@@ -37,3 +37,32 @@ export const preloaderConfig = {
 } as const;
 
 export type PreloaderConfig = typeof preloaderConfig;
+
+/**
+ * REQ-1.1, REQ-1.2, REQ-5.8: opening asset paths read by buildManifest().
+ * Components must not hardcode these. Audio entries list the Opus/OGG file
+ * and the AAC fallback for Safari. Fonts are empty: the app uses the system
+ * monospace stack (see public/CREDITS.md). Globe geometry is generated in code.
+ */
+export const openingAssets = {
+  fonts: [] as readonly string[],
+  textures: {
+    overlays: ["/textures/grain.png", "/textures/scanlines.png"],
+    globe: "/textures/globe.png",
+  },
+  geometry: [] as readonly string[],
+  data: ["/places.json"],
+  audio: {
+    staticHiss: { ogg: "/audio/static-hiss.ogg", aac: "/audio/static-hiss.m4a" },
+    crtClick: { ogg: "/audio/crt-click.ogg", aac: "/audio/crt-click.m4a" },
+    warmHum: { ogg: "/audio/warm-hum.ogg", aac: "/audio/warm-hum.m4a" },
+  },
+} as const;
+
+export type OpeningAssets = typeof openingAssets;
+
+/**
+ * REQ-5.8: MIME probe used to pick the Opus/OGG file. Browsers that cannot
+ * play it (Safari) get the AAC file instead.
+ */
+export const audioFormatProbe = 'audio/ogg; codecs="opus"';

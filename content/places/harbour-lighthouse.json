@@ -1,0 +1,10 @@
+{
+  "id": "harbour-lighthouse",
+  "name": "Harbour Lighthouse",
+  "country": "Canada",
+  "lat": 44.6488,
+  "lon": -63.5752,
+  "summary": "A decommissioned lighthouse. Visitors report a second lamp lit in the lantern room on foggy nights.",
+  "legend": "Said to belong to a keeper who missed a shift in 1923 and has been making up the hours since. The logbook is reported to have entries in two handwritings.",
+  "placeholder": true
+}
