@@ -72,6 +72,61 @@
         "chatSessionId": "sess_20614e3b-8ffe-42f3-911f-637ca595a4fd",
         "timestamp": 1795961114360
       }
+    ],
+    "2.1 Implement `lib/preloaderMachine.ts`": [
+      {
+        "executionId": "a3529966-7186-4e80-a0cb-b969ee77172f",
+        "chatSessionId": "sess_897ac405-9715-4302-a143-fd21e1d0e7d7",
+        "timestamp": 1795961224592
+      },
+      {
+        "executionId": "a3529966-7186-4e80-a0cb-b969ee77172f",
+        "chatSessionId": "sess_897ac405-9715-4302-a143-fd21e1d0e7d7",
+        "timestamp": 1795961268862
+      }
+    ],
+    "2.6 Implement `lib/visitStorage.ts` and mount routing": [
+      {
+        "executionId": "c47a9b3d-56b1-4a63-9934-8b2437fc15f9",
+        "chatSessionId": "sess_fabaa9af-628b-4777-9aab-c56a2e252f22",
+        "timestamp": 1795961292339
+      },
+      {
+        "executionId": "c47a9b3d-56b1-4a63-9934-8b2437fc15f9",
+        "chatSessionId": "sess_fabaa9af-628b-4777-9aab-c56a2e252f22",
+        "timestamp": 1795961325009
+      }
+    ],
+    "2.8 Implement `lib/messageRotation.ts`": [
+      {
+        "executionId": "240828a8-a5dd-41be-b4db-54ace019dfb9",
+        "chatSessionId": "sess_90756090-248a-4c0c-8c58-17e187cb7bc2",
+        "timestamp": 1795961347025
+      },
+      {
+        "executionId": "240828a8-a5dd-41be-b4db-54ace019dfb9",
+        "chatSessionId": "sess_90756090-248a-4c0c-8c58-17e187cb7bc2",
+        "timestamp": 1795961366656
+      }
+    ],
+    "2.10 Implement the phase handoff in `lib/phaseMachine.ts`": [
+      {
+        "executionId": "5ddbe5b6-f4bc-4bd8-bb90-f115b65d4146",
+        "chatSessionId": "sess_9751e3f3-4a80-43ad-afcb-35d4c05664ed",
+        "timestamp": 1795961384347
+      },
+      {
+        "executionId": "5ddbe5b6-f4bc-4bd8-bb90-f115b65d4146",
+        "chatSessionId": "sess_9751e3f3-4a80-43ad-afcb-35d4c05664ed",
+        "timestamp": 1795961447674
+      }
+    ],
+    "2. Implement core logic and state machines": [
+      {
+        "executionId": "5ddbe5b6-f4bc-4bd8-bb90-f115b65d4146",
+        "chatSessionId": "sess_9751e3f3-4a80-43ad-afcb-35d4c05664ed",
+        "timestamp": 1795961447777
+      }
     ]
   }
 }

@@ -26,8 +26,8 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - Add no keyframe that pulses `--preloader-bg`
     - _Requirements: REQ-2.4, REQ-2.5, REQ-2.6, REQ-4.5, REQ-34.4, REQ-35.3_
 
-- [ ] 2. Implement core logic and state machines
-  - [ ] 2.1 Implement `lib/preloaderMachine.ts`
+- [x] 2. Implement core logic and state machines
+  - [x] 2.1 Implement `lib/preloaderMachine.ts`
     - Define `PreloaderPhase`, `PreloaderState`, `PreloaderEvent`, `initialPreloaderState(skipTurnOn)`, `preloaderReducer`, `computeProgress` and `isCtaVisible`
     - `computeProgress` rounds and clamps to 0-100, and returns 100 when `total === 0`
     - `MIN_DURATION_ELAPSED` goes `turnOn` to `ctaReady` when progress is 100, otherwise to `loading`
@@ -56,7 +56,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - **Property 11: Orientation/resize events never mutate phase or progress**
     - **Validates: Requirements REQ-7.4**
 
-  - [ ] 2.6 Implement `lib/visitStorage.ts` and mount routing
+  - [x] 2.6 Implement `lib/visitStorage.ts` and mount routing
     - Export `hasPlayedTurnOn`, `markTurnOnPlayed`, `hasActivatedCta`, `markCtaActivated`, backed by `sessionStorage` keys `preloader:turnOnPlayed` and `preloader:ctaActivated`
     - Wrap every storage call in try/catch with an in-memory fallback
     - Export a pure `resolveMountRoute(flags)` returning `"turnOn" | "loading" | "dashboard"`
@@ -68,7 +68,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - **Property 5: Turn-on plays at most once per Visit**
     - **Validates: Requirements REQ-3.4**
 
-  - [ ] 2.8 Implement `lib/messageRotation.ts`
+  - [x] 2.8 Implement `lib/messageRotation.ts`
     - Export pure `currentMessageIndex(elapsedMs, intervalMs, messageCount)` returning `floor(elapsedMs / intervalMs) % messageCount`
     - Guard against a non-positive interval or zero messages
     - _Requirements: REQ-L.1, REQ-L.3_
@@ -78,7 +78,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - **Property 12: Rotating message index is a pure function of elapsed time**
     - **Validates: Requirements REQ-L.1, REQ-L.3**
 
-  - [ ] 2.10 Implement the phase handoff in `lib/phaseMachine.ts`
+  - [x] 2.10 Implement the phase handoff in `lib/phaseMachine.ts`
     - Keep this reducer explicitly minimal. It only handles the `preloader` to `warm` transition on `ACTIVATE_CTA` and starts the Opening_Timer
     - Define only the phases `preloader` and `warm`, plus the `beige` end state used by the `dashboard` mount route, and a timer state
     - `ACTIVATE_CTA` moves `preloader` to `warm` and starts the Opening_Timer exactly once
