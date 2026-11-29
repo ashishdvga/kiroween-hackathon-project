@@ -8,8 +8,8 @@ inclusion: always
 content/places/   one JSON per place
 content/settings.json
 public/audio/  public/textures/
-src/app/          routes
-src/components/   preloader/ dashboard/ globe/ meter/ controls/
-src/config/opening.config.ts   all timings, percentages, labels
-src/lib/          audio engine, loader, state machine
+app/          routes
+components/   preloader/ dashboard/ globe/ meter/ controls/
+config/opening.config.ts   all timings, percentages, labels
+lib/          audio engine, loader, state machine
 ```
