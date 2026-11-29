@@ -21,6 +21,8 @@ export const preloaderConfig = {
     "Contains flickering lights, flashing images and sudden sounds.",
   /** REQ-3.5, REQ-35.3: length of the plain fade used in place of animations in Reduced_Motion_Mode. */
   reducedMotionFadeMs: 400,
+  /** REQ-4.4: length of the CTA entrance (fade plus small rise) in full motion. */
+  ctaEntranceMs: 500,
   /** REQ-35.3: localStorage key for the explicit Calm mode toggle. */
   calmModeStorageKey: "calmMode",
   /** REQ-34.1 / REQ-3.6 */
@@ -64,6 +66,13 @@ export const openingAssets = {
 } as const;
 
 export type OpeningAssets = typeof openingAssets;
+
+/** REQ-1.5: opening asset budgets in bytes, enforced by scripts/check-asset-budget.ts. */
+export const assetBudget = {
+  totalBytes: 8 * 1024 * 1024,
+  audioBytes: 3 * 1024 * 1024,
+  globeTextureBytes: 1 * 1024 * 1024,
+} as const;
 
 /**
  * REQ-5, REQ-6.3: Audio_Engine settings. Layer ids match the keys of

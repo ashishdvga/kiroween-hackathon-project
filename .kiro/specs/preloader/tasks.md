@@ -98,7 +98,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - **Property 8: CTA activation transitions phase and starts the timer exactly once**
     - **Validates: Requirements REQ-4.6**
 
-- [ ] 3. Implement the asset loader
+- [x] 3. Implement the asset loader
   - [x] 3.1 Implement `lib/assetLoader.ts`
     - Export `buildManifest()`, which includes fonts, screen-texture overlays, globe textures, globe geometry, `places.json` and every opening audio file, and excludes post-opening assets
     - Export `loadAssets(manifest, onSettle)`. Each fetch resolves to `{ url, ok }` and never rejects
@@ -112,7 +112,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - **Property 2: Failed assets still settle and loading continues**
     - **Validates: Requirements REQ-1.6**
 
-  - [ ] 3.3 Add a build-time asset budget check
+  - [x] 3.3 Add a build-time asset budget check
     - Create `scripts/check-asset-budget.ts` and an npm script
     - It sums the manifest files and fails if the total exceeds 8 MB, audio exceeds 3 MB or the globe texture exceeds 1 MB
     - _Requirements: REQ-1.5_
@@ -193,15 +193,15 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
 - [ ] 6. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 7. Build preloader components
-  - [ ] 7.1 Implement `components/preloader/TurnOnSequence.tsx`
+- [x] 7. Build preloader components
+  - [x] 7.1 Implement `components/preloader/TurnOnSequence.tsx`
     - Play black, thin centre line, vertical expand, static noise, then stabilise into the Loading_Screen, with durations from `preloaderConfig`
     - Start the Static_Hiss when static first appears, through the audio engine, with the visual independent of audio success
     - Call `markTurnOnPlayed()` once it has played
     - Under reduced motion, render a fade from black to the Loading_Screen background instead
     - _Requirements: REQ-3.1, REQ-3.2, REQ-3.5, REQ-3.6, REQ-5.1, REQ-5.2, REQ-7.1, REQ-35.3_
 
-  - [ ] 7.2 Implement `components/preloader/LoadingScreen.tsx`
+  - [x] 7.2 Implement `components/preloader/LoadingScreen.tsx`
     - Show Progress_Value with `.tabular`, derived only from loader progress
     - Use the steady `--preloader-bg` background with no animation
     - Show one rotating message via `currentMessageIndex` and the fixed content-warning line without rotation, all text from `preloaderConfig`
@@ -209,7 +209,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - Keep the progress value at the value reached when the timeout fires
     - _Requirements: REQ-2.1, REQ-2.3, REQ-2.4, REQ-2.5, REQ-2.6, REQ-6.2, REQ-L.1, REQ-L.2, REQ-L.3, REQ-L.4_
 
-  - [ ] 7.3 Implement `components/preloader/Cta.tsx`
+  - [x] 7.3 Implement `components/preloader/Cta.tsx`
     - Use a native `<button>` with its label from `content/settings.json`
     - Move focus to it on mount
     - Use a visible `:focus-visible` outline and a hit target of at least 44 by 44 CSS px
@@ -218,7 +218,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - Use the reduced-motion variant for its entrance
     - _Requirements: REQ-4.3, REQ-4.4, REQ-4.5, REQ-4.7, REQ-5.3, REQ-7.2, REQ-7.5_
 
-  - [ ] 7.4 Implement `components/preloader/Preloader.tsx`
+  - [x] 7.4 Implement `components/preloader/Preloader.tsx`
     - Read `visitStorage` in a `useState` initializer using `resolveMountRoute`, to avoid a wrong-phase flash
     - Own `useReducer(preloaderReducer)`
     - Start `loadAssets` and the timeout timer on mount, using durations from config
@@ -246,8 +246,8 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - Assert that no keyframe animates `--preloader-bg`
     - _Requirements: REQ-2.5, REQ-2.6_
 
-- [ ] 8. Wire into the app
-  - [ ] 8.3 Implement `components/dashboard/DashboardShell.tsx`
+- [x] 8. Wire into the app
+  - [x] 8.3 Implement `components/dashboard/DashboardShell.tsx`
     - This task must be done before 8.1, which imports the shell. The dependency graph schedules it first
     - Build a minimal shell that the CTA click cuts to
     - Apply the phase class on the root element: `warm` after CTA activation, and the beige end state for the same-Visit reload route
@@ -257,7 +257,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - Add no globe, no atmosphere phases and no meter logic
     - _Requirements: REQ-4.6, REQ-5.6, REQ-3.7_
 
-  - [ ] 8.1 Wire the Preloader into `app/page.tsx` and `app/layout.tsx`
+  - [x] 8.1 Wire the Preloader into `app/page.tsx` and `app/layout.tsx`
     - Render `<Preloader>` as the first screen and hand off to `DashboardShell` (from `components/dashboard/DashboardShell.tsx`) on `ACTIVATE_CTA`
     - Apply the phase class on the root element so a phase change is one class change
     - Keep post-opening assets out of the preload manifest

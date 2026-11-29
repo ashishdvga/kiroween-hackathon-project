@@ -238,6 +238,111 @@
         "chatSessionId": "sess_b9c85f70-91cd-4e0c-97e0-16a0d7d89f72",
         "timestamp": 1795962308656
       }
+    ],
+    "8.3 Implement `components/dashboard/DashboardShell.tsx`": [
+      {
+        "executionId": "0481b4a0-4cdf-4d3f-8afa-496bcf1424a5",
+        "chatSessionId": "sess_82793285-df13-46ae-a3cf-fab9c85c1cad",
+        "timestamp": 1795962405622
+      },
+      {
+        "executionId": "0481b4a0-4cdf-4d3f-8afa-496bcf1424a5",
+        "chatSessionId": "sess_82793285-df13-46ae-a3cf-fab9c85c1cad",
+        "timestamp": 1795962440762
+      }
+    ],
+    "7.1 Implement `components/preloader/TurnOnSequence.tsx`": [
+      {
+        "executionId": "3cb448d6-f3ea-4d83-a377-f845451a7225",
+        "chatSessionId": "sess_87a9616d-0ea2-4ff8-94c1-6cf711901892",
+        "timestamp": 1795962479951
+      },
+      {
+        "executionId": "3cb448d6-f3ea-4d83-a377-f845451a7225",
+        "chatSessionId": "sess_87a9616d-0ea2-4ff8-94c1-6cf711901892",
+        "timestamp": 1795962545347
+      }
+    ],
+    "7.2 Implement `components/preloader/LoadingScreen.tsx`": [
+      {
+        "executionId": "a1bbea76-2ef5-4178-8993-03df5fd6475b",
+        "chatSessionId": "sess_d3edb6d3-8fb1-4c26-abbd-8a979702ed0b",
+        "timestamp": 1795962563963
+      },
+      {
+        "executionId": "a1bbea76-2ef5-4178-8993-03df5fd6475b",
+        "chatSessionId": "sess_d3edb6d3-8fb1-4c26-abbd-8a979702ed0b",
+        "timestamp": 1795962604467
+      }
+    ],
+    "7.3 Implement `components/preloader/Cta.tsx`": [
+      {
+        "executionId": "6edaad60-9624-46c1-88fb-0c5d6c6fbb3b",
+        "chatSessionId": "sess_3c5d2d93-a175-4640-8684-f4c2436aee0b",
+        "timestamp": 1795962627842
+      },
+      {
+        "executionId": "6edaad60-9624-46c1-88fb-0c5d6c6fbb3b",
+        "chatSessionId": "sess_3c5d2d93-a175-4640-8684-f4c2436aee0b",
+        "timestamp": 1795962692037
+      }
+    ],
+    "7.4 Implement `components/preloader/Preloader.tsx`": [
+      {
+        "executionId": "8fe48d50-7294-4ec5-9197-438741d06930",
+        "chatSessionId": "sess_c523ee6c-a6b0-4d4f-b73b-0f26f021085c",
+        "timestamp": 1795962717689
+      },
+      {
+        "executionId": "8fe48d50-7294-4ec5-9197-438741d06930",
+        "chatSessionId": "sess_c523ee6c-a6b0-4d4f-b73b-0f26f021085c",
+        "timestamp": 1795962786282
+      }
+    ],
+    "7. Build preloader components": [
+      {
+        "executionId": "8fe48d50-7294-4ec5-9197-438741d06930",
+        "chatSessionId": "sess_c523ee6c-a6b0-4d4f-b73b-0f26f021085c",
+        "timestamp": 1795962786390
+      }
+    ],
+    "8.1 Wire the Preloader into `app/page.tsx` and `app/layout.tsx`": [
+      {
+        "executionId": "4c919850-cdf5-47c1-8f84-3d99ee84e512",
+        "chatSessionId": "sess_8f2bb965-b053-48a4-bd2b-ec1585efc925",
+        "timestamp": 1795962799308
+      },
+      {
+        "executionId": "4c919850-cdf5-47c1-8f84-3d99ee84e512",
+        "chatSessionId": "sess_8f2bb965-b053-48a4-bd2b-ec1585efc925",
+        "timestamp": 1795962865798
+      }
+    ],
+    "8. Wire into the app": [
+      {
+        "executionId": "4c919850-cdf5-47c1-8f84-3d99ee84e512",
+        "chatSessionId": "sess_8f2bb965-b053-48a4-bd2b-ec1585efc925",
+        "timestamp": 1795962865901
+      }
+    ],
+    "3.3 Add a build-time asset budget check": [
+      {
+        "executionId": "0c7314b9-39bf-4545-a4f0-8e102483740b",
+        "chatSessionId": "sess_2505c33b-9293-4087-99a0-1ce504d2e443",
+        "timestamp": 1795968856502
+      },
+      {
+        "executionId": "0c7314b9-39bf-4545-a4f0-8e102483740b",
+        "chatSessionId": "sess_2505c33b-9293-4087-99a0-1ce504d2e443",
+        "timestamp": 1795969453786
+      }
+    ],
+    "3. Implement the asset loader": [
+      {
+        "executionId": "0c7314b9-39bf-4545-a4f0-8e102483740b",
+        "chatSessionId": "sess_2505c33b-9293-4087-99a0-1ce504d2e443",
+        "timestamp": 1795969454040
+      }
     ]
   }
 }

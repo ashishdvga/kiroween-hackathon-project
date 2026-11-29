@@ -80,6 +80,7 @@
 }
 
 body {
+  min-width: 320px; /* REQ-7.1 */
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-geist-mono), ui-monospace, "Courier New", monospace;
@@ -100,6 +101,69 @@ body {
 .preloader {
   background: var(--preloader-bg);
   color: var(--preloader-fg);
+}
+
+/*
+ * CRT turn-on (REQ-3.1). Class names avoid the "preloader-" prefix so the
+ * reduced-motion reset below does not remove the plain fade (REQ-3.5).
+ * Durations are set inline from preloaderConfig. Colours are neutral, never red.
+ */
+:root {
+  --turnon-black: #000000;
+  --turnon-beam: #e3e3e3;
+  --turnon-noise-opacity: 0.35;
+}
+
+.turnon {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  min-width: 320px;
+  background: var(--turnon-black);
+  z-index: 50;
+}
+
+.turnon-screen,
+.turnon-black,
+.turnon-noise {
+  position: absolute;
+  inset: 0;
+}
+
+.turnon-screen {
+  background: var(--preloader-bg);
+}
+
+.turnon-black {
+  background: var(--turnon-black);
+}
+
+.turnon-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--turnon-beam);
+  transform-origin: center;
+}
+
+/* Grain image, softly drifting. Low contrast, one fade-in, no strobing. */
+.turnon-noise {
+  background: var(--turnon-black) url("/textures/grain.png") repeat;
+  background-size: 256px 256px;
+  mix-blend-mode: normal;
+  filter: opacity(var(--turnon-noise-opacity));
+  animation: turnon-drift 1.2s linear infinite;
+}
+
+@keyframes turnon-drift {
+  from { background-position: 0 0; }
+  to { background-position: 256px 128px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turnon-noise { animation: none; }
 }
 
 /* Reduced motion: no keyframe animation or transitions in the preloader (REQ-35.3) */
