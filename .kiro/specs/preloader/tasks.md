@@ -136,8 +136,8 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - All opening assets together must total 8 MB or less
     - _Requirements: REQ-1.1, REQ-1.2, REQ-1.5, REQ-5.8_
 
-- [ ] 4. Implement the audio engine
-  - [ ] 4.1 Implement `lib/audioEngine.ts`
+- [x] 4. Implement the audio engine
+  - [x] 4.1 Implement `lib/audioEngine.ts`
     - `AudioEngine` with one GainNode per layer, `startStaticHiss`, `unlock`, `playLayer`, `stopLayer`, `crossfade`, `setAmbientGain` and `playOneShot`
     - Export pure `clampOneShotGain(ambientGain, requestedGain, maxDb)` and use it in `playOneShot` with `oneShotMaxDbAboveAmbient` from config
     - The pre-click hiss uses a looping `HTMLAudioElement`. A rejected `play()` is swallowed with no UI error
@@ -166,8 +166,8 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - A touch event on the CTA calls `unlock` in the same handler (REQ-7.5)
     - _Requirements: REQ-5.2, REQ-5.3, REQ-5.4, REQ-5.5, REQ-5.6, REQ-6.4, REQ-7.5_
 
-- [ ] 5. Implement flash safety and reduced-motion helpers
-  - [ ] 5.1 Implement `lib/flashSafety.ts`
+- [x] 5. Implement flash safety and reduced-motion helpers
+  - [x] 5.1 Implement `lib/flashSafety.ts`
     - Export a function that builds the luminance-flash timeline from the turn-on stage durations in `preloaderConfig`
     - Export `maxFlashesInAnyWindow(timeline, windowMs)`
     - Export a dev and build assertion that the result is at most `maxFlashesPerSecond`
@@ -179,7 +179,7 @@ The plan is TypeScript (strict) in Next.js App Router, matching the design. Pure
     - **Property 6: No animation timeline exceeds the flash-safety budget**
     - **Validates: Requirements REQ-3.6, REQ-34.1**
 
-  - [ ] 5.3 Implement `lib/reducedMotion.ts`
+  - [x] 5.3 Implement `lib/reducedMotion.ts`
     - Export `useReducedMotionMode()`. It is true when `prefers-reduced-motion: reduce` matches or Calm mode is on
     - Treat a missing `matchMedia` as false
     - Export `getMotionVariant(phase, reduced)` mapping `turnOn`, message rotation and `ctaReady` entrance to a defined non-animated or fade variant

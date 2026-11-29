@@ -19,6 +19,10 @@ export const preloaderConfig = {
   /** REQ-L.2 */
   fixedWarningMessage:
     "Contains flickering lights, flashing images and sudden sounds.",
+  /** REQ-3.5, REQ-35.3: length of the plain fade used in place of animations in Reduced_Motion_Mode. */
+  reducedMotionFadeMs: 400,
+  /** REQ-35.3: localStorage key for the explicit Calm mode toggle. */
+  calmModeStorageKey: "calmMode",
   /** REQ-34.1 / REQ-3.6 */
   maxFlashesPerSecond: 3,
   /** REQ-5.7: one-shot sounds peak at most this many dB above the ambient layer. */
@@ -60,6 +64,31 @@ export const openingAssets = {
 } as const;
 
 export type OpeningAssets = typeof openingAssets;
+
+/**
+ * REQ-5, REQ-6.3: Audio_Engine settings. Layer ids match the keys of
+ * openingAssets.audio. Gains are linear (0-1).
+ */
+export const audioConfig = {
+  /** Crossfade length is clamped to this range (2-4 s, no clicks). */
+  crossfadeMinMs: 2000,
+  crossfadeMaxMs: 4000,
+  /** Default crossfade length between ambient layers. */
+  crossfadeMs: 3000,
+  /** Short fade used when a layer stops, to avoid a click. */
+  stopFadeMs: 60,
+  /** Volume of the pre-click static hiss (HTMLAudioElement, 0-1). */
+  staticHissVolume: 0.3,
+  /** Default ambient gain used until setAmbientGain is called. */
+  defaultAmbientGain: 0.3,
+  layers: {
+    staticHiss: { loop: true, gain: 0.3 },
+    crtClick: { loop: false, gain: 0.3 },
+    warmHum: { loop: true, gain: 0.3 },
+  },
+} as const;
+
+export type AudioLayerId = keyof typeof audioConfig.layers;
 
 /**
  * REQ-5.8: MIME probe used to pick the Opus/OGG file. Browsers that cannot
