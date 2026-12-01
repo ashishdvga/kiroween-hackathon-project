@@ -1,8 +1,10 @@
 "use client";
 
 /**
- * Client entry for the opening. Preloader reads sessionStorage in its state
- * initializers, so it is loaded with ssr: false.
+ * Client entry for the opening. It is only rendered by LandingGate, which is
+ * itself client-only (ssr: false), so Preloader can read sessionStorage in its
+ * state initializers. Preloader is imported statically, so the cut from the
+ * landing page to the Loading_Screen has no loading gap.
  *
  * The phase class lives on <html>, so a phase change is one class change
  * (REQ-34.4) and the page background follows the palette. The Preloader owns
@@ -11,11 +13,10 @@
  * REQ-1.4, 3.7, 4.6, 7.1, 34.4.
  */
 
-import dynamic from "next/dynamic";
 import { useCallback } from "react";
 import { phaseClassName, type Phase } from "@/lib/phaseMachine";
 
-const Preloader = dynamic(() => import("./Preloader"), { ssr: false });
+import Preloader from "./Preloader";
 
 const PHASE_CLASS_PREFIX = "phase-";
 

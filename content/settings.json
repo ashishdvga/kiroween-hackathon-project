@@ -1,5 +1,7 @@
 {
-  "cta": {
-    "label": "Open Monitor"
+  "landing": {
+    "promptLabel": "TURN SYSTEM ON",
+    "promptAriaLabel": "Turn system on. Starts sound.",
+    "imageSrc": "/images/landing.gif"
   }
 }

@@ -14,7 +14,9 @@ All opening assets below are placeholders generated from scratch by scripts in t
 
 ## Fonts
 
-No font file is shipped. The app uses the system monospace stack (`ui-monospace, "Cascadia Mono", Consolas, monospace`), so the manifest font list is empty. Nothing to license.
+`fonts/vcr-osd-mono.ttf` (VCR OSD Mono 1.001, by Riciery Leal): used for the anomaly meter reading. Licence: to be confirmed by the project owner. Sources disagree on whether commercial use is free, so confirm it with the author before release. It is not in the opening preload manifest.
+
+Otherwise no font file is shipped. The app uses the system monospace stack (`ui-monospace, "Cascadia Mono", Consolas, monospace`), so the manifest font list is empty. Nothing to license.
 
 ## Globe geometry
 

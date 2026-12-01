@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The Preloader is a CRT television turn-on that preloads every opening asset, shows real progress, and ends with one click on a call-to-action (CTA). That click unlocks audio and starts the 120 s opening timer on the dashboard. This spec covers REQ-1 to REQ-7. REQ-34 (flash safety) and REQ-35 (reduced motion) apply across it. All timings, thresholds, percentages and labels live in `config/opening.config.ts` or `content/settings.json`, never in components.
+The Preloader is a CRT television turn-on that preloads every opening asset, shows real progress, and ends with one click on a call-to-action (CTA). That click unlocks audio and starts the 120 s opening timer on the dashboard. This spec covers REQ-1 to REQ-7. REQ-34 (flash safety) and REQ-35 (reduced motion) apply across it. The Preloader is entered from the landing page (REQ-49 to REQ-55), which is specified separately. This spec defines only the hand-off from the landing page: the mount route, the shared Audio_Engine, the Jingle and the start of asset loading. All timings, thresholds, percentages and labels live in `config/opening.config.ts` or `content/settings.json`, never in components.
 
 ## Glossary
 
@@ -12,9 +12,14 @@ The Preloader is a CRT television turn-on that preloads every opening asset, sho
 - **Progress_Value**: Integer percentage computed as files loaded divided by total files, multiplied by 100.
 - **Loading_Screen**: The steady red screen that shows the Progress_Value and the loading messages.
 - **Turn_On_Sequence**: The CRT animation: black screen, thin bright horizontal line at centre, line expands vertically, static noise, stabilisation into the Loading_Screen.
-- **Static_Hiss**: The looping white-noise audio played while static is visible.
+- **Landing_Page**: The TV room page shown before the Preloader (REQ-49 to REQ-55), specified in a separate landing spec. Its prompt click is the Landing_Click.
+- **Landing_Click**: The visitor's activation of the Landing_Page prompt (REQ-52). It creates and unlocks the Audio_Engine and cuts to the Preloader.
+- **Mount_Route**: Which of three views the app mounts on page load: Landing_Page, Preloader or the restored beige dashboard.
+- **Preloader_Appearance**: The moment the Preloader is first rendered after the Landing_Click.
+- **Jingle**: The 5 to 10 s track that plays once from Preloader_Appearance (REQ-53).
+- **Static_Hiss**: The looping white-noise audio that plays after the Jingle ends, until the CTA is activated.
 - **CTA**: The button that starts the experience. Its label comes from `content/settings.json`.
-- **Audio_Engine**: The Web Audio API module in `lib/` with one GainNode per layer.
+- **Audio_Engine**: The Web Audio API module in `lib/` with one GainNode per layer. One instance is created and unlocked in the Landing_Click and shared with the Preloader and the dashboard.
 - **State_Machine**: The reducer or XState machine in `lib/` that owns phase and timer state.
 - **Opening_Timer**: The 120 s timer that runs on the dashboard.
 - **Opening_Config**: `config/opening.config.ts`.
@@ -30,7 +35,7 @@ The Preloader is a CRT television turn-on that preloads every opening asset, sho
 
 #### Acceptance Criteria
 
-1. WHEN the site loads, THE Asset_Loader SHALL begin fetching all Opening_Assets.
+1. WHEN the Landing_Page mounts, THE Asset_Loader SHALL begin fetching all Opening_Assets in the background (REQ-54).
 2. THE Asset_Loader SHALL fetch fonts, screen-texture overlays, globe textures, globe geometry, `places.json` and every opening audio file.
 3. WHILE Opening_Assets are still loading and the REQ-6 timeout has not elapsed, THE Preloader SHALL keep the CTA hidden.
 4. THE Asset_Loader SHALL exclude post-opening assets from the preload set.
@@ -84,14 +89,15 @@ The Preloader is a CRT television turn-on that preloads every opening asset, sho
 
 #### Acceptance Criteria
 
-1. WHEN static first appears, THE Audio_Engine SHALL attempt to play the Static_Hiss in a loop.
-2. IF the browser blocks the Static_Hiss, THEN THE Audio_Engine SHALL leave the static visual running and record no user-visible error.
-3. WHEN the visitor activates the CTA, THE Audio_Engine SHALL resume or create the AudioContext within that click handler.
-4. WHEN the visitor activates the CTA, THE Audio_Engine SHALL stop the Static_Hiss.
+1. WHEN the Preloader_Appearance occurs, THE Audio_Engine SHALL play the Jingle once (REQ-53), using the AudioContext already unlocked by the Landing_Click (REQ-52).
+2. WHEN the Jingle ends, THE Audio_Engine SHALL start the Static_Hiss in a loop and continue it until the visitor activates the CTA, including when loading is still running (REQ-53).
+3. WHEN the visitor activates the CTA, THE Audio_Engine SHALL start the audio engine layers for the dashboard.
+4. WHEN the visitor activates the CTA, THE Audio_Engine SHALL stop the Jingle if still playing and stop the Static_Hiss.
 5. WHEN the visitor activates the CTA, THE Audio_Engine SHALL play the CRT click sound.
 6. WHEN the visitor activates the CTA, THE Preloader SHALL cut to the dashboard and THE Audio_Engine SHALL start the warm-phase layer.
 7. THE Audio_Engine SHALL keep the CRT click sound at no more than 6 dB above the ambient layer.
-8. THE Audio_Engine SHALL load each audio file in Opus/OGG with an AAC fallback for Safari.
+8. THE Audio_Engine SHALL load each audio file, including the Jingle, in Opus/OGG with an AAC fallback for Safari.
+9. IF the Jingle or the Static_Hiss file has failed to load, THEN THE Audio_Engine SHALL skip that sound, leave the visuals running and record no user-visible error.
 
 ### REQ-6 Timeout
 
@@ -99,10 +105,10 @@ The Preloader is a CRT television turn-on that preloads every opening asset, sho
 
 #### Acceptance Criteria
 
-1. IF loading has not finished when the timeout set in the Opening_Config elapses, which is 15 s, THEN THE Preloader SHALL show the CTA and continue with the assets that loaded.
+1. IF loading has not finished when the timeout set in the Opening_Config elapses, which is 15 s counted from the Preloader_Appearance and not from the Landing_Page mount, THEN THE Preloader SHALL show the CTA and continue with the assets that loaded.
 2. WHEN the timeout elapses, THE Loading_Screen SHALL show the Progress_Value reached at that moment.
 3. IF any audio file failed to load, THEN THE Audio_Engine SHALL skip the missing layer and continue the experience without that sound.
-4. IF the Audio_Engine cannot create an AudioContext, THEN THE Preloader SHALL continue the experience with no sound and no visible error.
+4. IF the Audio_Engine could not create or unlock an AudioContext in the Landing_Click, THEN THE Preloader SHALL continue the experience with no sound and no visible error.
 5. IF an asset arrives after the timeout, THEN THE Asset_Loader SHALL make it available to the dashboard without restarting the Preloader.
 
 ### REQ-7 Mobile
@@ -115,7 +121,20 @@ The Preloader is a CRT television turn-on that preloads every opening asset, sho
 2. THE CTA SHALL have a touch target of at least 44 by 44 CSS px.
 3. THE Preloader SHALL sustain at least 30 fps on a mid-range phone and 60 fps on a recent laptop.
 4. THE Preloader SHALL respond to orientation changes without restarting the Turn_On_Sequence or resetting the Progress_Value.
-5. WHEN the visitor taps the CTA on a touch device, THE Audio_Engine SHALL unlock audio within that tap.
+5. WHEN the visitor taps the Landing_Page prompt on a touch device, THE Audio_Engine SHALL create and unlock the AudioContext within that tap (REQ-52).
+
+### Mount routes
+
+**User Story:** As a visitor, I want the site to open on the right screen for my situation, so that sound works and I never replay the opening.
+
+#### Acceptance Criteria
+
+1. WHEN the page loads on a first Visit, THE State_Machine SHALL mount the Landing_Page (REQ-49).
+2. WHEN the Landing_Click occurs, THE State_Machine SHALL create the Audio_Engine, unlock its AudioContext and mount the Preloader within the cut time set in REQ-52, passing the same Audio_Engine instance to the Preloader.
+3. WHEN the page is reloaded in the same Visit after the CTA was activated, THE State_Machine SHALL mount the restored beige dashboard directly, as set out in REQ-3 criterion 7.
+4. WHEN the page is reloaded in the same Visit before the CTA was activated, THE State_Machine SHALL mount the Landing_Page, because the browser requires a fresh click to unlock audio.
+5. WHEN the State_Machine mounts the restored beige dashboard, THE Asset_Loader SHALL load the Opening_Assets in the background.
+6. THE Opening_Timer SHALL remain stopped on every Mount_Route until the CTA is activated.
 
 ### Loading messages
 

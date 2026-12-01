@@ -340,3 +340,14 @@ export class AudioEngine {
     return unlocked;
   }
 }
+
+let sharedEngine: AudioEngine | null = null;
+
+/**
+ * One engine for the whole Visit. The landing click creates and unlocks it
+ * (REQ-52); the Preloader reuses the same instance (REQ-5).
+ */
+export function getSharedAudioEngine(): AudioEngine {
+  if (!sharedEngine) sharedEngine = new AudioEngine();
+  return sharedEngine;
+}

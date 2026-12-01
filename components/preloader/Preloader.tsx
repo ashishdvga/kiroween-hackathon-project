@@ -20,11 +20,11 @@
 
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { preloaderConfig } from "@/config/opening.config";
-import { AudioEngine } from "@/lib/audioEngine";
-import { buildManifest, loadAssets } from "@/lib/assetLoader";
+import { getSharedAudioEngine } from "@/lib/audioEngine";
+import { startDashboardLoad } from "@/lib/dashboardLoad";
+import { loadProgressAt } from "@/lib/loadProgress";
 import {
   initialPreloaderState,
-  isCtaVisible,
   preloaderReducer,
 } from "@/lib/preloaderMachine";
 import {
@@ -39,9 +39,7 @@ import {
   resolveMountRoute,
 } from "@/lib/visitStorage";
 import DashboardShell from "@/components/dashboard/DashboardShell";
-import Cta from "./Cta";
 import LoadingScreen from "./LoadingScreen";
-import TurnOnSequence from "./TurnOnSequence";
 
 export interface PreloaderProps {
   /** Called once when the view cuts to the dashboard. */
@@ -58,11 +56,11 @@ export default function Preloader({ onEnterDashboard, onPhaseChange }: Preloader
       ctaActivated: hasActivatedCta(),
     }),
   );
-  const [audio] = useState(() => new AudioEngine());
+  const [audio] = useState(() => getSharedAudioEngine());
   const [state, dispatch] = useReducer(
     preloaderReducer,
     route,
-    (r) => initialPreloaderState(r !== "turnOn"),
+    () => initialPreloaderState(true),
   );
   const [phaseState, phaseDispatch] = useReducer(
     phaseReducer,
@@ -70,51 +68,47 @@ export default function Preloader({ onEnterDashboard, onPhaseChange }: Preloader
     phaseMountState,
   );
 
-  // REQ-3.2/3.3: MIN_DURATION_ELAPSED needs both the turn-on animation to end
-  // and the configured minimum to pass (the reduced-motion fade is shorter).
-  const holdRef = useRef({ animationDone: false, timerDone: false });
-  const releaseHold = useCallback((key: "animationDone" | "timerDone") => {
-    holdRef.current[key] = true;
-    if (holdRef.current.animationDone && holdRef.current.timerDone) {
-      dispatch({ type: "MIN_DURATION_ELAPSED" });
-    }
-  }, []);
-  const handleTurnOnComplete = useCallback(
-    () => releaseHold("animationDone"),
-    [releaseHold],
-  );
-
-  // REQ-1.1: load assets on mount. REQ-6.5: loading continues after timeout.
-  useEffect(() => {
-    let active = true;
-    void loadAssets(buildManifest(), (settled, total) => {
-      if (active && route !== "dashboard") {
-        dispatch({ type: "LOADER_PROGRESS", settled, total });
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, [route]);
-
-  // Timers only exist for the preloader routes (dashboard route: timer stays stopped).
+  // Counter: 0 to holdPercent over loadingMinDurationMs, then waits for the
+  // dashboard to be ready, then goes to 100. The reducer receives the percent
+  // as settled/100, so computeProgress and the reducer stay unchanged.
   useEffect(() => {
     if (route === "dashboard") return;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    if (route === "turnOn") {
-      timers.push(
-        setTimeout(() => releaseHold("timerDone"), preloaderConfig.minTurnOnDurationMs),
+    const startedAt = performance.now();
+    let readyAt: number | null = null;
+    let last = -1;
+    let raf = 0;
+    let active = true;
+    void startDashboardLoad().then(() => {
+      if (active) readyAt = performance.now() - startedAt;
+    });
+    const tick = () => {
+      const percent = Math.floor(
+        loadProgressAt(performance.now() - startedAt, readyAt, {
+          minDurationMs: preloaderConfig.loadingMinDurationMs,
+          holdPercent: preloaderConfig.holdPercent,
+          finishDurationMs: preloaderConfig.finishDurationMs,
+        }),
       );
-    }
-    // REQ-6.1
-    timers.push(
-      setTimeout(() => dispatch({ type: "TIMEOUT_ELAPSED" }), preloaderConfig.timeoutMs),
+      if (percent !== last) {
+        last = percent;
+        dispatch({ type: "LOADER_PROGRESS", settled: percent, total: 100 });
+      }
+      if (percent < 100) raf = requestAnimationFrame(tick);
+    };
+    tick();
+    // Safety cap: enter the dashboard anyway if it is still not ready.
+    const cap = setTimeout(
+      () => dispatch({ type: "TIMEOUT_ELAPSED" }),
+      preloaderConfig.timeoutMs,
     );
-    return () => timers.forEach(clearTimeout);
-  }, [route, releaseHold]);
-
+    return () => {
+      active = false;
+      cancelAnimationFrame(raf);
+      clearTimeout(cap);
+    };
+  }, [route]);
   const handleActivate = useCallback(() => {
-    // Cta has already called audio.unlock() synchronously in the click.
+    // The audio engine was unlocked by the landing click.
     dispatch({ type: "CTA_ACTIVATED" });
     markCtaActivated();
     phaseDispatch({ type: "ACTIVATE_CTA", at: Date.now() });
@@ -124,6 +118,16 @@ export default function Preloader({ onEnterDashboard, onPhaseChange }: Preloader
       .catch(() => {})
       .finally(() => dispatch({ type: "AUDIO_UNLOCKED" }));
   }, [audio]);
+
+  // No button: the screen cuts to the dashboard as soon as the counter is done
+  // (or the safety cap fires). Replace this with navigation to /dashboard once
+  // that route exists and is configured.
+  const enteredRef = useRef(false);
+  useEffect(() => {
+    if (state.phase !== "ctaReady" || enteredRef.current) return;
+    enteredRef.current = true;
+    handleActivate();
+  }, [state.phase, handleActivate]);
 
   const inDashboard = phaseState.phase !== "preloader";
 
@@ -141,24 +145,6 @@ export default function Preloader({ onEnterDashboard, onPhaseChange }: Preloader
 
   if (inDashboard) return <DashboardShell state={phaseState} />;
 
-  if (state.phase === "turnOn") {
-    return (
-      <TurnOnSequence audioEngine={audio} onComplete={handleTurnOnComplete} />
-    );
-  }
 
-  const showCta =
-    isCtaVisible(state) &&
-    (state.phase === "ctaReady" || state.phase === "activating");
-
-  return (
-    <>
-      <LoadingScreen progress={state.progress} />
-      {showCta && (
-        <div className="fixed inset-x-0 bottom-12 flex justify-center">
-          <Cta audio={audio} onActivate={handleActivate} />
-        </div>
-      )}
-    </>
-  );
+  return <LoadingScreen progress={state.progress} />;
 }

@@ -21,9 +21,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} phase-preloader h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} phase-landing h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preload" href="/images/landing.gif" as="image" type="image/gif" />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

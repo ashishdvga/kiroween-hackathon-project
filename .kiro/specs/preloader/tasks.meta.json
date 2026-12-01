@@ -11,6 +11,14 @@
     "2.11 Write property test that the timer never starts before CTA activation": {
       "status": "passed",
       "lastRunTimestamp": 1795962219194
+    },
+    "2.4 Write property test for turn-on minimum duration hold": {
+      "status": "passed",
+      "lastRunTimestamp": 1796045696644
+    },
+    "2.7 Write property test for once-per-Visit turn-on": {
+      "status": "passed",
+      "lastRunTimestamp": 1796046072731
     }
   },
   "executionHistory": {
@@ -342,6 +350,69 @@
         "executionId": "0c7314b9-39bf-4545-a4f0-8e102483740b",
         "chatSessionId": "sess_2505c33b-9293-4087-99a0-1ce504d2e443",
         "timestamp": 1795969454040
+      }
+    ],
+    "2.4 Write property test for turn-on minimum duration hold": [
+      {
+        "executionId": "87c50897-f0bd-4bb4-bbc9-da08ae87f1c3",
+        "chatSessionId": "sess_0bd909f4-549f-4c87-aa7e-c1ffce1c804f",
+        "timestamp": 1796045649612
+      },
+      {
+        "executionId": "87c50897-f0bd-4bb4-bbc9-da08ae87f1c3",
+        "chatSessionId": "sess_0bd909f4-549f-4c87-aa7e-c1ffce1c804f",
+        "timestamp": 1796045704672
+      }
+    ],
+    "2.7 Write property test for once-per-Visit turn-on": [
+      {
+        "executionId": "c9773258-8677-40d8-88ce-0476abb771fc",
+        "chatSessionId": "sess_0bd909f4-549f-4c87-aa7e-c1ffce1c804f",
+        "timestamp": 1796046034815
+      },
+      {
+        "executionId": "c9773258-8677-40d8-88ce-0476abb771fc",
+        "chatSessionId": "sess_0bd909f4-549f-4c87-aa7e-c1ffce1c804f",
+        "timestamp": 1796046039922
+      },
+      {
+        "executionId": "c9773258-8677-40d8-88ce-0476abb771fc",
+        "chatSessionId": "sess_0bd909f4-549f-4c87-aa7e-c1ffce1c804f",
+        "timestamp": 1796046081035
+      }
+    ],
+    "6. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c9773258-8677-40d8-88ce-0476abb771fc",
+        "chatSessionId": "sess_0bd909f4-549f-4c87-aa7e-c1ffce1c804f",
+        "timestamp": 1796046034945
+      },
+      {
+        "executionId": "c9773258-8677-40d8-88ce-0476abb771fc",
+        "chatSessionId": "sess_0bd909f4-549f-4c87-aa7e-c1ffce1c804f",
+        "timestamp": 1796046083637
+      },
+      {
+        "executionId": "c9773258-8677-40d8-88ce-0476abb771fc",
+        "chatSessionId": "sess_0bd909f4-549f-4c87-aa7e-c1ffce1c804f",
+        "timestamp": 1796046119228
+      }
+    ],
+    "9. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c9773258-8677-40d8-88ce-0476abb771fc",
+        "chatSessionId": "sess_0bd909f4-549f-4c87-aa7e-c1ffce1c804f",
+        "timestamp": 1796046035020
+      },
+      {
+        "executionId": "c9773258-8677-40d8-88ce-0476abb771fc",
+        "chatSessionId": "sess_0bd909f4-549f-4c87-aa7e-c1ffce1c804f",
+        "timestamp": 1796046121725
+      },
+      {
+        "executionId": "c9773258-8677-40d8-88ce-0476abb771fc",
+        "chatSessionId": "sess_0bd909f4-549f-4c87-aa7e-c1ffce1c804f",
+        "timestamp": 1796046154692
       }
     ]
   }

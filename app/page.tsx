@@ -1,5 +1,5 @@
-import PreloaderRoot from "@/components/preloader/PreloaderRoot";
+import LandingRoot from "@/components/landing/LandingRoot";
 
 export default function Home() {
-  return <PreloaderRoot />;
+  return <LandingRoot />;
 }

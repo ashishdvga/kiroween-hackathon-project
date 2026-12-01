@@ -7,19 +7,26 @@
 export const preloaderConfig = {
   /** REQ-3.2: the turn-on lasts at least this long. */
   minTurnOnDurationMs: 2500,
-  /** REQ-6.1: the CTA appears after this long even if loading is unfinished. */
-  timeoutMs: 15000,
-  /** REQ-L.3: how often the rotating loading message changes. */
-  messageRotationIntervalMs: 4000,
-  /** REQ-L.1 */
+  /**
+   * Safety cap. The Loading_Screen normally ends when the dashboard is ready
+   * (after loadingMinDurationMs). If it is still not ready after this long,
+   * the CTA is shown anyway with the progress reached (REQ-6.1, REQ-6.2).
+   */
+  timeoutMs: 45000,
+  /** The Loading_Screen stays at least this long (Figma note: 15 seconds). */
+  loadingMinDurationMs: 15000,
+  /** The counter climbs from 0 to this value over loadingMinDurationMs, then waits for the dashboard. */
+  holdPercent: 95,
+  /** Once the dashboard is ready, the counter goes from holdPercent to 100 in this time. */
+  finishDurationMs: 500,
+  /** REQ-L.3: the subtitle changes this often (Figma note: every 3 seconds). */
+  messageRotationIntervalMs: 3000,
+  /** REQ-L.1: subtitles, in order. The last one is the content warning. */
   rotatingMessages: [
-    "Wear earphones for the best experience.",
-    "Turn your volume up.",
-  ],
-  /** REQ-L.2 */
-  fixedWarningMessage:
-    "Contains flickering lights, flashing images and sudden sounds.",
-  /** REQ-3.5, REQ-35.3: length of the plain fade used in place of animations in Reduced_Motion_Mode. */
+    "Wear earphones for the best experience",
+    "Turn your volume up",
+    "Contains flickering lights, flashing images and sudden sounds, PROCEED WITH CAUTION",
+  ],  /** REQ-3.5, REQ-35.3: length of the plain fade used in place of animations in Reduced_Motion_Mode. */
   reducedMotionFadeMs: 400,
   /** REQ-4.4: length of the CTA entrance (fade plus small rise) in full motion. */
   ctaEntranceMs: 500,
@@ -104,3 +111,22 @@ export type AudioLayerId = keyof typeof audioConfig.layers;
  * play it (Safari) get the AAC file instead.
  */
 export const audioFormatProbe = 'audio/ogg; codecs="opus"';
+
+/**
+ * Landing page anomaly meter (Figma "analog meter"). The needle and reading
+ * wander inside a quiet range while the visitor looks at the room.
+ */
+export const landingMeterConfig = {
+  /** The reading stays between these two percentages. */
+  minPercent: 0,
+  maxPercent: 3,
+  /** A new target value is picked after a random time in this range. */
+  retargetMinMs: 700,
+  retargetMaxMs: 2000,
+  /** Needle follows its target with this time constant (ms). */
+  followTimeMs: 450,
+  /** Small needle tremble, in percentage points. */
+  jitterPercent: 0.06,
+  /** Fixed reading when motion is reduced. */
+  reducedMotionPercent: 1.2,
+} as const;

@@ -1,24 +1,21 @@
 "use client";
-
 /**
- * Steady red Loading_Screen: Progress_Value, one rotating advice message and
- * the fixed content-warning line. Text and timings come from preloaderConfig.
- * The background is the --preloader-bg token and is never animated.
+ * Loading_Screen from the Figma "preloader" frames: a red CRT texture, the
+ * counter (VCR OSD Mono, 150 px, 90 px on mobile) and one subtitle that
+ * changes every messageRotationIntervalMs. The background is steady and is
+ * never animated. Text and timings come from preloaderConfig.
  *
- * REQ-2.1 / 2.3 (progress shown, 0-100), 2.4 (tabular figures),
- * 2.5 (steady background), 2.6 (contrast, via tokens), 6.2 (progress is
- * rendered as given, so it stays at the value reached when the timeout fires),
- * L.1 - L.4 (rotating message, fixed warning, swap without transition when
- * reduced).
+ * REQ-2.1, 2.3 (progress 0-100), 2.4 (tabular figures), 2.5 (steady
+ * background), 6.2 (progress shown as given), L.1, L.3, L.4 (subtitle swaps
+ * without a transition).
  */
-
 import { useEffect, useState } from "react";
 import { preloaderConfig } from "@/config/opening.config";
 import { currentMessageIndex } from "@/lib/messageRotation";
 import { useReducedMotionMode } from "@/lib/reducedMotion";
 
 export interface LoadingScreenProps {
-  /** Progress_Value from the loader, 0-100. Rendered as-is (clamped for display only). */
+  /** Progress_Value, 0-100. Clamped for display only. */
   progress: number;
 }
 
@@ -29,20 +26,17 @@ function displayProgress(progress: number): number {
 
 export default function LoadingScreen({ progress }: LoadingScreenProps) {
   const reduced = useReducedMotionMode();
-  const { rotatingMessages, messageRotationIntervalMs, fixedWarningMessage } =
-    preloaderConfig;
+  const { rotatingMessages, messageRotationIntervalMs } = preloaderConfig;
   const [elapsedMs, setElapsedMs] = useState(0);
 
-  // Advance elapsed time to each rotation boundary. Only the text changes, so
-  // the same schedule serves normal and reduced motion (REQ-L.4: no transition).
+  // Advance to each rotation boundary. Only the text changes.
   useEffect(() => {
     if (rotatingMessages.length < 2) return;
     const start = Date.now();
     let timer: ReturnType<typeof setTimeout>;
     const schedule = () => {
       const elapsed = Date.now() - start;
-      const wait =
-        messageRotationIntervalMs - (elapsed % messageRotationIntervalMs);
+      const wait = messageRotationIntervalMs - (elapsed % messageRotationIntervalMs);
       timer = setTimeout(() => {
         setElapsedMs(Date.now() - start);
         schedule();
@@ -61,16 +55,22 @@ export default function LoadingScreen({ progress }: LoadingScreenProps) {
 
   return (
     <div
-      className="preloader flex min-h-screen min-w-[320px] flex-col items-center justify-center gap-8 px-6 text-center"
+      className="preloader preloader-screen"
       data-reduced-motion={reduced ? "true" : "false"}
     >
-      <p className="tabular text-6xl" aria-label={`Loading ${value} percent`}>
-        <span aria-hidden="true">{value}%</span>
-      </p>
-      <p key={index} className="max-w-md text-lg">
-        {rotatingMessages[index]}
-      </p>
-      <p className="max-w-md text-sm">{fixedWarningMessage}</p>
+      <div className="preloader-column">
+        <p
+          className="preloader-counter tabular"
+          role="progressbar"
+          aria-label="Loading"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={value}
+        >
+          {value}%
+        </p>
+        <p className="preloader-subtitle">{rotatingMessages[index]}</p>
+      </div>
     </div>
   );
 }
