@@ -262,7 +262,7 @@ body {
  * Idle: a ring grows outward from the dot and fades (beacon, about 0.5 Hz).
  * Hover or keyboard focus: the ring stops, the pill appears and the pill and
  * dot both blink (Figma "Blink-all": pill 60% to 80% black, dot 20% to 60%).
- * On touch screens the pill is always visible and blinks the same way.
+ * On touch screens the pill is always visible and blinks, and the ring keeps growing outward.
  */
 .landing-dot::after {
   content: "";
@@ -344,7 +344,6 @@ body {
 /* Touch screens (no hover): the pill is always visible and blinks with the dot. */
 @media (hover: none) {
   .landing-dot { animation: landing-blink-dot 1.6s ease-in-out infinite alternate; }
-  .landing-dot::after { animation: none; opacity: 0; }
   .landing-pill { animation: landing-blink-pill 1.6s ease-in-out infinite alternate; }
 }
 

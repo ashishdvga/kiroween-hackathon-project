@@ -22,7 +22,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { preloaderConfig } from "@/config/opening.config";
 import { getSharedAudioEngine } from "@/lib/audioEngine";
 import { startDashboardLoad } from "@/lib/dashboardLoad";
-import { loadProgressAt } from "@/lib/loadProgress";
+import { createLoadKnots, loadProgressAt } from "@/lib/loadProgress";
 import {
   initialPreloaderState,
   preloaderReducer,
@@ -68,11 +68,18 @@ export default function Preloader({ onEnterDashboard, onPhaseChange }: Preloader
     phaseMountState,
   );
 
-  // Counter: 0 to holdPercent over loadingMinDurationMs, then waits for the
+  // Counter: 0 to holdPercent over loadingMinDurationMs (uneven pace), then waits for the
   // dashboard to be ready, then goes to 100. The reducer receives the percent
   // as settled/100, so computeProgress and the reducer stay unchanged.
   useEffect(() => {
     if (route === "dashboard") return;
+    // A different uneven pace on every visit, always ending at loadingMinDurationMs.
+    const knots = createLoadKnots(
+      Math.random,
+      preloaderConfig.loadingMinDurationMs,
+      preloaderConfig.holdPercent,
+      preloaderConfig.loadPacing,
+    );
     const startedAt = performance.now();
     let readyAt: number | null = null;
     let last = -1;
@@ -87,6 +94,7 @@ export default function Preloader({ onEnterDashboard, onPhaseChange }: Preloader
           minDurationMs: preloaderConfig.loadingMinDurationMs,
           holdPercent: preloaderConfig.holdPercent,
           finishDurationMs: preloaderConfig.finishDurationMs,
+          knots,
         }),
       );
       if (percent !== last) {

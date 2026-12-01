@@ -13,10 +13,17 @@ export const preloaderConfig = {
    * the CTA is shown anyway with the progress reached (REQ-6.1, REQ-6.2).
    */
   timeoutMs: 45000,
-  /** The Loading_Screen stays at least this long (Figma note: 15 seconds). */
-  loadingMinDurationMs: 15000,
+  /** The Loading_Screen stays at least this long (9 seconds). */
+  loadingMinDurationMs: 9000,
   /** The counter climbs from 0 to this value over loadingMinDurationMs, then waits for the dashboard. */
   holdPercent: 95,
+  /**
+   * The climb is split into random segments so the pace varies (fast, then
+   * slow, then fast) while the total stays loadingMinDurationMs. Each segment
+   * gets a random share of the time and of the percent, drawn from
+   * [minWeight, maxWeight].
+   */
+  loadPacing: { minSegments: 7, maxSegments: 11, minWeight: 0.25, maxWeight: 1.75 },
   /** Once the dashboard is ready, the counter goes from holdPercent to 100 in this time. */
   finishDurationMs: 500,
   /** REQ-L.3: the subtitle changes this often (Figma note: every 3 seconds). */
