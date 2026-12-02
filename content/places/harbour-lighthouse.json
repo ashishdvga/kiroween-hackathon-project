@@ -1,10 +1,67 @@
 {
-  "id": "harbour-lighthouse",
-  "name": "Harbour Lighthouse",
-  "country": "Canada",
-  "lat": 44.6488,
-  "lon": -63.5752,
-  "summary": "A decommissioned lighthouse. Visitors report a second lamp lit in the lantern room on foggy nights.",
-  "legend": "Said to belong to a keeper who missed a shift in 1923 and has been making up the hours since. The logbook is reported to have entries in two handwritings.",
-  "placeholder": true
+    "name":  "Harbour Lighthouse",
+    "slug":  "harbour-lighthouse",
+    "country":  "Canada",
+    "region":  "Nova Scotia",
+    "city":  "Halifax",
+    "lat":  44.6488,
+    "lng":  -63.5752,
+    "status":  "draft",
+    "legend":  "Said to belong to a keeper who missed a shift in 1923 and has been making up the hours since. Visitors report a second lamp lit in the lantern room on foggy nights, though the light was decommissioned decades ago. The logbook is reported to contain entries in two handwritings, the second in pencil. Staff at the harbour office say the entries stop each morning and resume at dusk. The keeper\u0027s cottage, now a storeroom, is said to smell of lamp oil. No explanation has been offered by the port authority.",
+    "images":  [
+                   {
+                       "src":  "/uploads/places/harbour-lighthouse/1.jpg",
+                       "alt":  "Generated sample image 1 of 4: a plain gradient with a text label, not a photograph of a real place",
+                       "credit":  "Erebos Archive",
+                       "licence":  "CC0",
+                       "sourceUrl":  "https://github.com/ashishdvga/kiroween-hackathon-project"
+                   },
+                   {
+                       "src":  "/uploads/places/harbour-lighthouse/2.jpg",
+                       "alt":  "Generated sample image 2 of 4: a plain gradient with a text label, not a photograph of a real place",
+                       "credit":  "Erebos Archive",
+                       "licence":  "CC0",
+                       "sourceUrl":  "https://github.com/ashishdvga/kiroween-hackathon-project"
+                   },
+                   {
+                       "src":  "/uploads/places/harbour-lighthouse/3.jpg",
+                       "alt":  "Generated sample image 3 of 4: a plain gradient with a text label, not a photograph of a real place",
+                       "credit":  "Erebos Archive",
+                       "licence":  "CC0",
+                       "sourceUrl":  "https://github.com/ashishdvga/kiroween-hackathon-project"
+                   },
+                   {
+                       "src":  "/uploads/places/harbour-lighthouse/4.jpg",
+                       "alt":  "Generated sample image 4 of 4: a plain gradient with a text label, not a photograph of a real place",
+                       "credit":  "Erebos Archive",
+                       "licence":  "CC0",
+                       "sourceUrl":  "https://github.com/ashishdvga/kiroween-hackathon-project"
+                   }
+               ],
+    "chips":  [
+                  "Apparition"
+              ],
+    "type":  "ship or lighthouse",
+    "era":  "1920s",
+    "phenomena":  [
+                      "lights",
+                      "apparition"
+                  ],
+    "openToVisitors":  "exterior-only",
+    "visiting":  "Exterior only. The lantern room is closed. Sample entry for a fictional place.",
+    "sources":  [
+                    {
+                        "title":  "Erebos Archive repository: sample entries are fictional",
+                        "url":  "https://github.com/ashishdvga/kiroween-hackathon-project"
+                    },
+                    {
+                        "title":  "Lighthouse: general background, not about this fictional place",
+                        "url":  "https://en.wikipedia.org/wiki/Lighthouse"
+                    }
+                ],
+    "namedFigure":  "The Second Keeper",
+    "tags":  [
+                 "sample",
+                 "fictional"
+             ]
 }
