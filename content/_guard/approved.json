@@ -1,0 +1,4 @@
+{
+  "_readme": "Human-only overrides. Add a place slug to recentDeathOk only after reading the entry and deciding a modern date near a death word is fine (e.g. 'closed in 1975; a guard is said to have died there in 1890'). This never overrides the blocklist or banned words. The agent is blocked from editing this file.",
+  "recentDeathOk": []
+}

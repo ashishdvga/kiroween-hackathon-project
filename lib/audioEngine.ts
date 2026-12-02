@@ -335,6 +335,7 @@ export class AudioEngine {
   activateFromCta(): Promise<void> {
     const unlocked = this.unlock();
     this.stopStaticHiss();
+    this.stopLayer("preloaderMusic");
     this.playOneShot("crtClick", preloaderConfig.oneShotMaxDbAboveAmbient);
     this.playLayer("warmHum");
     return unlocked;

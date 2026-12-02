@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest --run",
     "typecheck": "tsc --noEmit",
+    "validate:places": "node scripts/validate-places.mjs",
     "check:assets": "node --import ./scripts/register-ts-alias.mjs scripts/check-asset-budget.ts"
   },
   "dependencies": {

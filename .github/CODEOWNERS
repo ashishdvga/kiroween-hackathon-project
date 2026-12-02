@@ -1,0 +1,10 @@
+# Changes to the guardrails need the project owner's review.
+# Replace the placeholder with the owner's GitHub username, then turn on
+# "Require review from Code Owners" in branch protection for main.
+/content/_guard/                    @ashishdvga
+/scripts/validate-places.mjs        @ashishdvga
+/scripts/protect-guardrails.mjs     @ashishdvga
+/.kiro/hooks/                       @ashishdvga
+/.kiro/steering/place-data.md       @ashishdvga
+/.kiro/steering/research-places.md  @ashishdvga
+/.github/                           @ashishdvga

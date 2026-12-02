@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate place file",
+      "description": "After the agent saves a place JSON, check it against the Erebos Archive content rules (REQ-44 to REQ-48). Errors go back to the agent so it fixes the file.",
+      "trigger": "PostFileSave",
+      "matcher": "content[\\\\/]places[\\\\/][^\\\\/]+\\.json$",
+      "action": { "type": "command", "command": "node scripts/validate-places.mjs" },
+      "timeout": 30
+    }
+  ]
+}

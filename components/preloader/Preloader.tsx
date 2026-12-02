@@ -68,6 +68,15 @@ export default function Preloader({ onEnterDashboard, onPhaseChange }: Preloader
     phaseMountState,
   );
 
+  // Loading music: starts when the Loading_Screen appears (the landing click
+  // already unlocked audio) and stops when the dashboard is entered. A missing
+  // file or a blocked context is a silent no-op (REQ-6.3, REQ-6.4).
+  useEffect(() => {
+    if (route === "dashboard") return;
+    audio.playLayer("preloaderMusic");
+    return () => audio.stopLayer("preloaderMusic");
+  }, [route, audio]);
+
   // Counter: 0 to holdPercent over loadingMinDurationMs (uneven pace), then waits for the
   // dashboard to be ready, then goes to 100. The reducer receives the percent
   // as settled/100, so computeProgress and the reducer stay unchanged.

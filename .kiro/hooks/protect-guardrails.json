@@ -1,0 +1,21 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Protect guardrails (file writes)",
+      "description": "Blocks the agent from editing the blocklist, approvals, checker, hooks, place steering files or CI.",
+      "trigger": "PreToolUse",
+      "matcher": "write",
+      "action": { "type": "command", "command": "node scripts/protect-guardrails.mjs" },
+      "timeout": 10
+    },
+    {
+      "name": "Protect guardrails (shell)",
+      "description": "Blocks shell commands that would change the same files. Running the checker is still allowed.",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "action": { "type": "command", "command": "node scripts/protect-guardrails.mjs --shell" },
+      "timeout": 10
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+name: Validate places
+
+# Runs on every pull request (Decap's editorial workflow opens one per entry)
+# and on every push to main. Make this check "required" in branch protection
+# so nothing that breaks the rules or the guardrails can be merged or published.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check every place file against the content rules and guardrails
+        run: node scripts/validate-places.mjs

@@ -76,6 +76,8 @@ export const openingAssets = {
     staticHiss: { ogg: "/audio/static-hiss.ogg", aac: "/audio/static-hiss.m4a" },
     crtClick: { ogg: "/audio/crt-click.ogg", aac: "/audio/crt-click.m4a" },
     warmHum: { ogg: "/audio/warm-hum.ogg", aac: "/audio/warm-hum.m4a" },
+    /** Plays while the Loading_Screen runs. One MP3 plays in every browser, so both slots point to it. */
+    preloaderMusic: { ogg: "/audio/preloader-music.mp3", aac: "/audio/preloader-music.mp3" },
   },
 } as const;
 
@@ -108,6 +110,7 @@ export const audioConfig = {
     staticHiss: { loop: true, gain: 0.3 },
     crtClick: { loop: false, gain: 0.3 },
     warmHum: { loop: true, gain: 0.3 },
+    preloaderMusic: { loop: true, gain: 0.3 },
   },
 } as const;
 
