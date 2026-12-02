@@ -4,3 +4,102 @@ One place per line: `- [ ] Place name, City, Country`. Run `/research-places` in
 Marks: `[x] <slug>` done · `[-] (excluded: reason)` · `(needs images)` left open.
 
 - [ ] Glamis Castle, Glamis, Scotland
+- [ ] Tower of London, London, United Kingdom
+- [ ] Edinburgh Castle, Edinburgh, United Kingdom
+- [ ] Mary King's Close, Edinburgh, United Kingdom
+- [ ] Hampton Court Palace, London, United Kingdom
+- [ ] Chillingham Castle, Chillingham, United Kingdom
+- [ ] Pendle Hill, Barley, United Kingdom
+- [ ] Dover Castle, Dover, United Kingdom
+- [ ] Leap Castle, Coolderry, Ireland
+- [ ] Charleville Castle, Tullamore, Ireland
+- [ ] Ballygally Castle, Ballygally, United Kingdom
+- [ ] Dunluce Castle, Bushmills, United Kingdom
+- [ ] Raynham Hall, Fakenham, United Kingdom
+- [ ] Berry Pomeroy Castle, Totnes, United Kingdom
+- [ ] Warwick Castle, Warwick, United Kingdom
+- [ ] Ancient Ram Inn, Wotton-under-Edge, United Kingdom
+- [ ] Inveraray Castle, Inveraray, United Kingdom
+- [ ] Skirrid Mountain Inn, Llanvihangel Crucorney, United Kingdom
+- [ ] Jamaica Inn, Bolventor, United Kingdom
+- [ ] Castle Rushen, Castletown, Isle of Man
+- [ ] Chateau de Brissac, Brissac-Quince, France
+- [ ] Palace of Versailles, Versailles, France
+- [ ] Chateau de Puymartin, Sarlat-la-Caneda, France
+- [ ] Gravensteen, Ghent, Belgium
+- [ ] Muiderslot, Muiden, Netherlands
+- [ ] Burg Frankenstein, Muhltal, Germany
+- [ ] Wartburg Castle, Eisenach, Germany
+- [ ] Burg Lockenhaus, Lockenhaus, Austria
+- [ ] Castello di Montebello, Torriana, Italy
+- [ ] Castello di Fosdinovo, Fosdinovo, Italy
+- [ ] Castel Sant'Angelo, Rome, Italy
+- [ ] Duino Castle, Duino, Italy
+- [ ] Palacio de Linares, Madrid, Spain
+- [ ] Bran Castle, Bran, Romania
+- [ ] Hoia Baciu Forest, Cluj-Napoca, Romania
+- [ ] Houska Castle, Blatce, Czech Republic
+- [ ] Cachtice Castle, Nove Mesto nad Vahom, Slovakia
+- [ ] Czocha Castle, Lesna, Poland
+- [ ] Haapsalu Castle, Haapsalu, Estonia
+- [ ] Kronborg Castle, Helsingor, Denmark
+- [ ] Akershus Fortress, Oslo, Norway
+- [ ] Lacko Castle, Lidkoping, Sweden
+- [ ] Trakoscan Castle, Trakoscan, Croatia
+- [ ] Predjama Castle, Postojna, Slovenia
+- [ ] Buda Castle, Budapest, Hungary
+- [ ] Al Jazirah Al Hamra, Ras Al Khaimah, United Arab Emirates
+- [ ] Sumela Monastery, Trabzon, Turkey
+- [ ] Bahla Fort, Bahla, Oman
+- [ ] Topkapi Palace, Istanbul, Turkey
+- [ ] Bhangarh Fort, Alwar, India
+- [ ] Shaniwar Wada, Pune, India
+- [ ] Kuldhara, Jaisalmer, India
+- [ ] Dow Hill, Kurseong, India
+- [ ] Agrasen ki Baoli, New Delhi, India
+- [ ] Malcha Mahal, New Delhi, India
+- [ ] Himeji Castle, Himeji, Japan
+- [ ] Matsue Castle, Matsue, Japan
+- [ ] Kiyotaki Tunnel, Kyoto, Japan
+- [ ] Gyeongbokgung Palace, Seoul, South Korea
+- [ ] Changdeokgung Palace, Seoul, South Korea
+- [ ] Forbidden City, Beijing, China
+- [ ] Fengdu Ghost City, Chongqing, China
+- [ ] Murray House, Hong Kong, China
+- [ ] Fort San Domingo, Tamsui, Taiwan
+- [ ] Balete Drive, Quezon City, Philippines
+- [ ] Bokor Hill Station, Kampot, Cambodia
+- [ ] Haw Par Villa, Singapore, Singapore
+- [ ] Mae Nak Shrine, Bangkok, Thailand
+- [ ] Fort Cornwallis, George Town, Malaysia
+- [ ] Castle of Good Hope, Cape Town, South Africa
+- [ ] Cape Point (Flying Dutchman), Cape Town, South Africa
+- [ ] Fort Jesus, Mombasa, Kenya
+- [ ] Kolmanskop, Luderitz, Namibia
+- [ ] Chellah, Rabat, Morocco
+- [ ] Valley of the Kings, Luxor, Egypt
+- [ ] Old Melbourne Gaol, Melbourne, Australia
+- [ ] Monte Cristo Homestead, Junee, Australia
+- [ ] Fremantle Prison, Fremantle, Australia
+- [ ] Adelaide Gaol, Adelaide, Australia
+- [ ] Larnach Castle, Dunedin, New Zealand
+- [ ] Stanley Hotel, Estes Park, United States
+- [ ] Winchester Mystery House, San Jose, United States
+- [ ] Eastern State Penitentiary, Philadelphia, United States
+- [ ] Bell Witch Cave, Adams, United States
+- [ ] Queen Mary, Long Beach, United States
+- [ ] Whaley House, San Diego, United States
+- [ ] Hotel del Coronado, Coronado, United States
+- [ ] Sloss Furnaces, Birmingham, United States
+- [ ] Waverly Hills Sanatorium, Louisville, United States
+- [ ] Witch House, Salem, United States
+- [ ] Banff Springs Hotel, Banff, Canada
+- [ ] Fairmont Chateau Frontenac, Quebec City, Canada
+- [ ] Mackenzie House, Toronto, Canada
+- [ ] Casa Loma, Toronto, Canada
+- [ ] Island of the Dolls, Xochimilco, Mexico
+- [ ] Rose Hall Great House, Montego Bay, Jamaica
+- [ ] Chase Vault, Oistins, Barbados
+- [ ] Recoleta Cemetery, Buenos Aires, Argentina
+- [ ] Castillo San Felipe de Barajas, Cartagena, Colombia
+- [ ] Cementerio Presbitero Maestro, Lima, Peru

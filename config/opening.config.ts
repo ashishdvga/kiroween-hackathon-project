@@ -78,6 +78,8 @@ export const openingAssets = {
     warmHum: { ogg: "/audio/warm-hum.ogg", aac: "/audio/warm-hum.m4a" },
     /** Plays while the Loading_Screen runs. One MP3 plays in every browser, so both slots point to it. */
     preloaderMusic: { ogg: "/audio/preloader-music.mp3", aac: "/audio/preloader-music.mp3" },
+    /** Plays during the landing-to-preloader white noise transition. */
+    whiteNoise: { ogg: "/audio/white-noise.mp3", aac: "/audio/white-noise.mp3" },
   },
 } as const;
 
@@ -111,6 +113,7 @@ export const audioConfig = {
     crtClick: { loop: false, gain: 0.3 },
     warmHum: { loop: true, gain: 0.3 },
     preloaderMusic: { loop: true, gain: 0.3 },
+    whiteNoise: { loop: false, gain: 0.4 },
   },
 } as const;
 
@@ -139,4 +142,15 @@ export const landingMeterConfig = {
   jitterPercent: 0.06,
   /** Fixed reading when motion is reduced. */
   reducedMotionPercent: 1.2,
+} as const;
+
+/**
+ * Landing-to-preloader transition: a full-screen white noise GIF and the
+ * white noise sound play after the landing click, then the Loading_Screen
+ * appears. durationMs is 1650 ms; the sound is about 2.3 s, so it is cut off with a 60 ms fade. In reduced motion or
+ * Calm mode the transition is skipped and the cut is instant.
+ */
+export const landingTransitionConfig = {
+  imageSrc: "/images/white-noise.gif",
+  durationMs: 1650,
 } as const;

@@ -464,3 +464,18 @@ body {
     line-height: 15.4px;
   }
 }
+
+/* ===== Landing to preloader transition: white noise ===== */
+.landing-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #000;
+  overflow: hidden;
+}
+.landing-transition img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
