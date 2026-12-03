@@ -1,0 +1,527 @@
+[
+  {
+    "name": "Burg Frankenstein",
+    "slug": "burg-frankenstein",
+    "images": [
+      {
+        "src": "/uploads/places/burg-frankenstein/1.jpg",
+        "credit": "Jens Czarny",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_Frankenstein.jpg",
+        "file": "File:Castle Frankenstein.jpg"
+      },
+      {
+        "src": "/uploads/places/burg-frankenstein/2.jpg",
+        "credit": "Frank Vincentz",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%BChltal_-_Burg_Frankenstein_-_Kapelle_02_ies.jpg",
+        "file": "File:Mühltal - Burg Frankenstein - Kapelle 02 ies.jpg"
+      },
+      {
+        "src": "/uploads/places/burg-frankenstein/3.jpg",
+        "credit": "Twine333",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burg_Frankenstein.jpg",
+        "file": "File:Burg Frankenstein.jpg"
+      },
+      {
+        "src": "/uploads/places/burg-frankenstein/4.jpg",
+        "credit": "Polybert49",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruine_der_Burg_Frankenstein_im_Odenwald,_nahe_Darmstadt-1_(15387041536).jpg",
+        "file": "File:Ruine der Burg Frankenstein im Odenwald, nahe Darmstadt-1 (15387041536).jpg"
+      }
+    ],
+    "relevanceMatchCount": 20
+  },
+  {
+    "name": "Wartburg Castle",
+    "slug": "wartburg-castle",
+    "images": [
+      {
+        "src": "/uploads/places/wartburg-castle/1.jpg",
+        "credit": "FrDr",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wartburg_Eisenach_02.jpg",
+        "file": "File:Wartburg Eisenach 02.jpg"
+      },
+      {
+        "src": "/uploads/places/wartburg-castle/2.jpg",
+        "credit": "Johann Rudolf Rahn",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_-_Wartburg_-_991122041029705501.jpg",
+        "file": "File:Zentralbibliothek Zürich - Wartburg - 991122041029705501.jpg"
+      },
+      {
+        "src": "/uploads/places/wartburg-castle/3.jpg",
+        "credit": "Jaeger, Johannes, Stockholm",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flucht_von_der_Wartburg_-_Lebendes_Bild_mit_Kronprinzessin_Viktoria_von_Schweden_als_Heilige_Elisabeth_-_LABW_-_Generallandesarchiv_Karlsruhe_69_Baden,_Sammlung_1995_F_I_Nr._156,_5.jpg",
+        "file": "File:Flucht von der Wartburg - Lebendes Bild mit Kronprinzessin Viktoria von Schweden als Heilige Elisabeth - LABW - Generallandesarchiv Karlsruhe 69 Baden, Sammlung 1995 F I Nr. 156, 5.jpg"
+      },
+      {
+        "src": "/uploads/places/wartburg-castle/4.jpg",
+        "credit": "Künstler: F[riedrich] Fennel (1872-1926), Kassel.Verlag von Carl Vietor, Hofbuchhandlung, Kassel.",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Wartburg_von_S%C3%BCd-West%22_-_LABW_-_Generallandesarchiv_Karlsruhe_S_Thomas_Kellner_K_81,_24_(4).jpg",
+        "file": "File:\"Wartburg von Süd-West\" - LABW - Generallandesarchiv Karlsruhe S Thomas Kellner K 81, 24 (4).jpg"
+      }
+    ],
+    "relevanceMatchCount": 19
+  },
+  {
+    "name": "Burg Lockenhaus",
+    "slug": "burg-lockenhaus",
+    "images": [
+      {
+        "src": "/uploads/places/burg-lockenhaus/1.jpg",
+        "credit": "Nxr-at",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burg_Lockenhaus_01.jpg",
+        "file": "File:Burg Lockenhaus 01.jpg"
+      },
+      {
+        "src": "/uploads/places/burg-lockenhaus/2.jpg",
+        "credit": "Arths-at",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burg_Lockenhaus_05.jpg",
+        "file": "File:Burg Lockenhaus 05.jpg"
+      },
+      {
+        "src": "/uploads/places/burg-lockenhaus/3.jpg",
+        "credit": "Kiwi05",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steinmetzzeichen_im_Gew%C3%B6lbe,_Burg_Lockenhaus.jpg",
+        "file": "File:Steinmetzzeichen im Gewölbe, Burg Lockenhaus.jpg"
+      },
+      {
+        "src": "/uploads/places/burg-lockenhaus/4.jpg",
+        "credit": "C.Stadler/Bwag",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lockenhaus_-_Kirche_mit_ehem._Kloster.JPG",
+        "file": "File:Lockenhaus - Kirche mit ehem. Kloster.JPG"
+      }
+    ],
+    "relevanceMatchCount": 22
+  },
+  {
+    "name": "Castello di Fosdinovo",
+    "slug": "castello-di-fosdinovo",
+    "images": [
+      {
+        "src": "/uploads/places/castello-di-fosdinovo/1.jpg",
+        "credit": "LuiRossini",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_Malaspina_e_paese.jpg",
+        "file": "File:Castello Malaspina e paese.jpg"
+      },
+      {
+        "src": "/uploads/places/castello-di-fosdinovo/2.jpg",
+        "credit": "Jwslubbock",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fosdinovo_3.jpg",
+        "file": "File:Fosdinovo 3.jpg"
+      },
+      {
+        "src": "/uploads/places/castello-di-fosdinovo/3.jpg",
+        "credit": "Davide Papalini",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fosdinovo-castello_Malaspina3.JPG",
+        "file": "File:Fosdinovo-castello Malaspina3.JPG"
+      },
+      {
+        "src": "/uploads/places/castello-di-fosdinovo/4.jpg",
+        "credit": "Gebrüder Alinari",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gebr%C3%BCder_Alinari_-_Die_Burg_von_Fosdinovo_(Zeno_Fotografie).jpg",
+        "file": "File:Gebrüder Alinari - Die Burg von Fosdinovo (Zeno Fotografie).jpg"
+      }
+    ],
+    "relevanceMatchCount": 18
+  },
+  {
+    "name": "Castel Sant'Angelo",
+    "slug": "castel-sant-angelo",
+    "images": [
+      {
+        "src": "/uploads/places/castel-sant-angelo/1.jpg",
+        "credit": "Matteo Pappadopoli",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castel_sant%27angelo_al_tramonto.jpg",
+        "file": "File:Castel sant'angelo al tramonto.jpg"
+      },
+      {
+        "src": "/uploads/places/castel-sant-angelo/2.jpg",
+        "credit": "Américo Toledano",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_-_Ticket_de_entrada_-_001.jpg",
+        "file": "File:Castel Sant'Angelo - Ticket de entrada - 001.jpg"
+      },
+      {
+        "src": "/uploads/places/castel-sant-angelo/3.jpg",
+        "credit": "Burkhard Mücke",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_02.jpg",
+        "file": "File:Castel Sant'Angelo 02.jpg"
+      },
+      {
+        "src": "/uploads/places/castel-sant-angelo/4.jpg",
+        "credit": "Lysandre Galiano",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27_Angelo_Between_Leaves.jpg",
+        "file": "File:Castel Sant' Angelo Between Leaves.jpg"
+      }
+    ],
+    "relevanceMatchCount": 21
+  },
+  {
+    "name": "Duino Castle",
+    "slug": "duino-castle",
+    "images": [
+      {
+        "src": "/uploads/places/duino-castle/1.jpg",
+        "credit": "Giorgio Galeotti",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Duino_-_Duino,_Trieste,_Italia_-_17_Aprile_2022.jpg",
+        "file": "File:Castello di Duino - Duino, Trieste, Italia - 17 Aprile 2022.jpg"
+      },
+      {
+        "src": "/uploads/places/duino-castle/2.jpg",
+        "credit": "GiorgioGaleotti",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Duino_-_Duino_Aurisina,_Trieste_-_17_Aprile_2022.jpg",
+        "file": "File:Castello di Duino - Duino Aurisina, Trieste - 17 Aprile 2022.jpg"
+      },
+      {
+        "src": "/uploads/places/duino-castle/3.jpg",
+        "credit": "Maddy16869",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Duino_-_la_scala.jpg",
+        "file": "File:Castello di Duino - la scala.jpg"
+      },
+      {
+        "src": "/uploads/places/duino-castle/4.jpg",
+        "credit": "Emilie Mediz-Pelikan",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emilie_Mediz-Pelikan_Blick_von_Duino.jpg",
+        "file": "File:Emilie Mediz-Pelikan Blick von Duino.jpg"
+      }
+    ],
+    "relevanceMatchCount": 20
+  },
+  {
+    "name": "Palacio de Linares",
+    "slug": "palacio-de-linares",
+    "images": [
+      {
+        "src": "/uploads/places/palacio-de-linares/1.jpg",
+        "credit": "ECsonka",
+        "licence": "CC BY-SA 3.0 es",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_Linares.jpg",
+        "file": "File:Palacio de Linares.jpg"
+      },
+      {
+        "src": "/uploads/places/palacio-de-linares/2.jpg",
+        "credit": "Américo Toledano",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_Linares_-_Madrid_-_001.jpg",
+        "file": "File:Palacio de Linares - Madrid - 001.jpg"
+      },
+      {
+        "src": "/uploads/places/palacio-de-linares/3.jpg",
+        "credit": "Enric",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:294_Palacio_de_Linares,_c._Alcal%C3%A1_55_-_pl._Cibeles_(Madrid),_actual_Casa_de_Am%C3%A9rica.jpg",
+        "file": "File:294 Palacio de Linares, c. Alcalá 55 - pl. Cibeles (Madrid), actual Casa de América.jpg"
+      },
+      {
+        "src": "/uploads/places/palacio-de-linares/4.jpg",
+        "credit": "Carlos Delgado",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_Linares_-_06.jpg",
+        "file": "File:Palacio de Linares - 06.jpg"
+      }
+    ],
+    "relevanceMatchCount": 10
+  },
+  {
+    "name": "Bran Castle",
+    "slug": "bran-castle",
+    "images": [
+      {
+        "src": "/uploads/places/bran-castle/1.jpg",
+        "credit": "Vislupus",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle_002.jpg",
+        "file": "File:Bran Castle 002.jpg"
+      },
+      {
+        "src": "/uploads/places/bran-castle/2.jpg",
+        "credit": "Paul Colin Hennig firstdorsal.eu",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle,_Transylvania_(2023).jpg",
+        "file": "File:Bran Castle, Transylvania (2023).jpg"
+      },
+      {
+        "src": "/uploads/places/bran-castle/3.jpg",
+        "credit": "EverlastingStar",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle_-_cross.png",
+        "file": "File:Bran Castle - cross.png"
+      },
+      {
+        "src": "/uploads/places/bran-castle/4.jpg",
+        "credit": "VargaA",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle_2013_08.jpg",
+        "file": "File:Bran Castle 2013 08.jpg"
+      }
+    ],
+    "relevanceMatchCount": 24
+  },
+  {
+    "name": "Hoia Baciu Forest",
+    "slug": "hoia-baciu-forest",
+    "images": [
+      {
+        "src": "/uploads/places/hoia-baciu-forest/1.jpg",
+        "credit": "Cristian Bortes www.eyeem.com/bortescristian from Cluj-Napoca, Romania",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padurea_Hoia_(8155448428).jpg",
+        "file": "File:Padurea Hoia (8155448428).jpg"
+      },
+      {
+        "src": "/uploads/places/hoia-baciu-forest/2.jpg",
+        "credit": "Miclaus George",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hoia_toamna-Hoia_Forest_autumn_2012_-_panoramio.jpg",
+        "file": "File:Hoia toamna-Hoia Forest autumn 2012 - panoramio.jpg"
+      },
+      {
+        "src": "/uploads/places/hoia-baciu-forest/3.jpg",
+        "credit": "Roamata",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cluj-Napoca_-_Hoia_Forest_and_Grigorescu_district.jpg",
+        "file": "File:Cluj-Napoca - Hoia Forest and Grigorescu district.jpg"
+      },
+      {
+        "src": "/uploads/places/hoia-baciu-forest/4.jpg",
+        "credit": "Cristian Bortes www.eyeem.com/bortescristian from Cluj-Napoca, Romania",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padurea_Hoia_(8155407983).jpg",
+        "file": "File:Padurea Hoia (8155407983).jpg"
+      }
+    ],
+    "relevanceMatchCount": 18
+  },
+  {
+    "name": "Houska Castle",
+    "slug": "houska-castle",
+    "images": [
+      {
+        "src": "/uploads/places/houska-castle/1.jpg",
+        "credit": "Ben Skála, Benfoto",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houska-hrad2018.jpg",
+        "file": "File:Houska-hrad2018.jpg"
+      },
+      {
+        "src": "/uploads/places/houska-castle/2.jpg",
+        "credit": "MartinVeselka",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hrad_Houska_-_pohled_zdola_(1).jpg",
+        "file": "File:Hrad Houska - pohled zdola (1).jpg"
+      },
+      {
+        "src": "/uploads/places/houska-castle/3.jpg",
+        "credit": "Vlach Pavel",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hrad_Houska.jpg",
+        "file": "File:Hrad Houska.jpg"
+      },
+      {
+        "src": "/uploads/places/houska-castle/4.jpg",
+        "credit": "Palickap",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houska,_hrad_(1).jpg",
+        "file": "File:Houska, hrad (1).jpg"
+      }
+    ],
+    "relevanceMatchCount": 23
+  },
+  {
+    "name": "Cachtice Castle",
+    "slug": "cachtice-castle",
+    "images": [
+      {
+        "src": "/uploads/places/cachtice-castle/1.jpg",
+        "credit": "LMih",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C4%8Cachtice,_hrad,_Slovensko.jpg",
+        "file": "File:Čachtice, hrad, Slovensko.jpg"
+      },
+      {
+        "src": "/uploads/places/cachtice-castle/2.jpg",
+        "credit": "Lukáš Perný",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cachtice_castle.jpg",
+        "file": "File:Cachtice castle.jpg"
+      },
+      {
+        "src": "/uploads/places/cachtice-castle/3.jpg",
+        "credit": "Miro Svorc",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brana_opevnenia_cachtice.JPG",
+        "file": "File:Brana opevnenia cachtice.JPG"
+      },
+      {
+        "src": "/uploads/places/cachtice-castle/4.jpg",
+        "credit": "Radovan Bahna",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Slovakia_Cachtice_hrad_1.JPG",
+        "file": "File:Slovakia Cachtice hrad 1.JPG"
+      }
+    ],
+    "relevanceMatchCount": 15
+  },
+  {
+    "name": "Czocha Castle",
+    "slug": "czocha-castle",
+    "images": [
+      {
+        "src": "/uploads/places/czocha-castle/1.jpg",
+        "credit": "Beyerk92",
+        "licence": "CC BY-SA 3.0 pl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha_Castle_20140816.jpg",
+        "file": "File:Czocha Castle 20140816.jpg"
+      },
+      {
+        "src": "/uploads/places/czocha-castle/2.jpg",
+        "credit": "Scotch Mist",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha_Castle_01.jpg",
+        "file": "File:Czocha Castle 01.jpg"
+      },
+      {
+        "src": "/uploads/places/czocha-castle/3.jpg",
+        "credit": "Jerzy Strzelecki",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha(js)3.jpg",
+        "file": "File:Czocha(js)3.jpg"
+      },
+      {
+        "src": "/uploads/places/czocha-castle/4.jpg",
+        "credit": "Piotr Guttmeyer",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha2.jpg",
+        "file": "File:Czocha2.jpg"
+      }
+    ],
+    "relevanceMatchCount": 20
+  },
+  {
+    "name": "Haapsalu Castle",
+    "slug": "haapsalu-castle",
+    "images": [
+      {
+        "src": "/uploads/places/haapsalu-castle/1.jpg",
+        "credit": "Johannes Pääsuke",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haapsalu_lossi_kirik,_Fk214_132.jpg",
+        "file": "File:Haapsalu lossi kirik, Fk214 132.jpg"
+      },
+      {
+        "src": "/uploads/places/haapsalu-castle/2.jpg",
+        "credit": "Nileve",
+        "licence": "CC BY-SA 3.0 ee",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haapsalu_piiskopilinnuses.JPG",
+        "file": "File:Haapsalu piiskopilinnuses.JPG"
+      },
+      {
+        "src": "/uploads/places/haapsalu-castle/3.jpg",
+        "credit": "Ireen Trummer",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ameerika_autode_n%C3%A4itus_Haapsalu_piiskopilinnuses.jpg",
+        "file": "File:Ameerika autode näitus Haapsalu piiskopilinnuses.jpg"
+      },
+      {
+        "src": "/uploads/places/haapsalu-castle/4.jpg",
+        "credit": "Emil Eikner for the Southerly Clubs",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Demitz_at_Castle_Haapsalu_2024.jpg",
+        "file": "File:Demitz at Castle Haapsalu 2024.jpg"
+      }
+    ],
+    "relevanceMatchCount": 22
+  },
+  {
+    "name": "Kronborg Castle",
+    "slug": "kronborg-castle",
+    "images": [
+      {
+        "src": "/uploads/places/kronborg-castle/1.jpg",
+        "credit": "ArildV",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_April_2026_09.jpg",
+        "file": "File:Kronborg April 2026 09.jpg"
+      },
+      {
+        "src": "/uploads/places/kronborg-castle/2.jpg",
+        "credit": "kallerna",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_Castle_Helsing%C3%B8r_2.jpg",
+        "file": "File:Kronborg Castle Helsingør 2.jpg"
+      },
+      {
+        "src": "/uploads/places/kronborg-castle/3.jpg",
+        "credit": "ArildV",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_April_2026_03.jpg",
+        "file": "File:Kronborg April 2026 03.jpg"
+      },
+      {
+        "src": "/uploads/places/kronborg-castle/4.jpg",
+        "credit": "kallerna",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_Castle_Helsing%C3%B8r_1.jpg",
+        "file": "File:Kronborg Castle Helsingør 1.jpg"
+      }
+    ],
+    "relevanceMatchCount": 12
+  },
+  {
+    "name": "Akershus Fortress",
+    "slug": "akershus-fortress",
+    "images": [
+      {
+        "src": "/uploads/places/akershus-fortress/1.jpg",
+        "credit": "Leonhard Lenz",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akershus_festning_Oslo_2022-08-17_01.jpg",
+        "file": "File:Akershus festning Oslo 2022-08-17 01.jpg"
+      },
+      {
+        "src": "/uploads/places/akershus-fortress/2.jpg",
+        "credit": "Jorge Láscar from Melbourne, Australia",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akershus_Fortress_(Akershus_Festning)_(29765752982).jpg",
+        "file": "File:Akershus Fortress (Akershus Festning) (29765752982).jpg"
+      },
+      {
+        "src": "/uploads/places/akershus-fortress/3.jpg",
+        "credit": "Narve Skarpmoen",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akershus_f%C3%A6stning,_Vinterparti_-_no-nb_digifoto_20160118_00035_NB_NS_000143Q.jpg",
+        "file": "File:Akershus fæstning, Vinterparti - no-nb digifoto 20160118 00035 NB NS 000143Q.jpg"
+      },
+      {
+        "src": "/uploads/places/akershus-fortress/4.jpg",
+        "credit": "Holger Uwe Schmitt",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Am_Ufer_des_Oslofjords_liegt_die_Festung_Akershus%22_09.jpg",
+        "file": "File:\"Am Ufer des Oslofjords liegt die Festung Akershus\" 09.jpg"
+      }
+    ],
+    "relevanceMatchCount": 22
+  }
+]

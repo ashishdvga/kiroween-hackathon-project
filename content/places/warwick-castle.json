@@ -1,0 +1,64 @@
+{
+  "name": "Warwick Castle",
+  "slug": "warwick-castle",
+  "country": "United Kingdom",
+  "region": "Warwickshire",
+  "city": "Warwick",
+  "lat": 52.2796,
+  "lng": -1.5856,
+  "status": "draft",
+  "legend": "Warwick Castle has stood on the River Avon since 1068, rebuilt in stone through the medieval period and held by the Earls of Warwick. Tradition names Fulke Greville, murdered by his own servant in 1628, as one of its ghosts, said to be felt as a presence in the room where he died. Visitors and staff also report cold patches in the castle dungeon and the ghost tower, and the sound of a woman weeping, said locally to be Frances Fielding, Countess of Warwick, mourning a decision she made involving her children.",
+  "images": [
+    {
+      "src": "/uploads/places/warwick-castle/1.jpg",
+      "alt": "Warwick Castle exterior",
+      "credit": "paultomlinson78",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warwick_Castle_-_19640471468.jpg"
+    },
+    {
+      "src": "/uploads/places/warwick-castle/2.jpg",
+      "alt": "Former driveway entrance to Warwick Castle",
+      "credit": "Vauxford",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Former_driveway_entrance,_Warwick_Castle,_Warwick.jpg"
+    },
+    {
+      "src": "/uploads/places/warwick-castle/3.jpg",
+      "alt": "Warwick Castle viewed from the grounds",
+      "credit": "Stefan Oemisch (Germany)",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Warwick_Castle_(2).jpg"
+    },
+    {
+      "src": "/uploads/places/warwick-castle/4.jpg",
+      "alt": "Warwick Castle towers and walls",
+      "credit": "DeFacto",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warwick_Castle_May_2016.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "castle",
+  "era": "11th century",
+  "phenomena": [
+    "apparition",
+    "cold spots",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open year-round as a visitor attraction with scheduled tours and events.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Warwick_Castle",
+      "title": "Warwick Castle - Wikipedia"
+    },
+    {
+      "url": "https://www.historic-uk.com/HistoryUK/HistoryofEngland/Warwick-Castle-Ghosts/",
+      "title": "Ghosts of Warwick Castle - Historic UK"
+    }
+  ],
+  "namedFigure": "Fulke Greville"
+}

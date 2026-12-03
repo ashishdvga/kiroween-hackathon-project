@@ -1,0 +1,3350 @@
+[
+  {
+    "name": "Pendle Hill",
+    "slug": "pendle-hill",
+    "country": "United Kingdom",
+    "city": "Barley",
+    "lat": 53.869,
+    "lng": -2.3,
+    "wikipedia": "https://en.wikipedia.org/wiki/Pendle_Hill",
+    "description": "hill in Lancashire, England",
+    "images": [
+      {
+        "credit": "Bill Boaden",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Path_on_the_edge_of_Pendle_-_geograph.org.uk_-_7074205.jpg",
+        "file": "File:Path on the edge of Pendle - geograph.org.uk - 7074205.jpg"
+      },
+      {
+        "credit": "Andy Rothwell",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pendle_Hill_sunset.jpg",
+        "file": "File:Pendle Hill sunset.jpg"
+      },
+      {
+        "credit": "Dominic Nelson",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pendle_Hill_-_view_from_Weets_Hill_-_Feb_2025.jpg",
+        "file": "File:Pendle Hill - view from Weets Hill - Feb 2025.jpg"
+      },
+      {
+        "credit": "Steve Daniels",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Looking_across_a_field_towards_Pendle_Hill_-_geograph.org.uk_-_7292836.jpg",
+        "file": "File:Looking across a field towards Pendle Hill - geograph.org.uk - 7292836.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Dover Castle",
+    "slug": "dover-castle",
+    "country": "United Kingdom",
+    "city": "Dover",
+    "lat": 51.1283,
+    "lng": 1.3235,
+    "wikipedia": "https://en.wikipedia.org/wiki/Dover_Castle",
+    "description": "medieval castle in Dover, Kent, England, UK",
+    "images": [
+      {
+        "credit": "Chensiyuan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_dover_castle_aerial_panorama_2017.jpg",
+        "file": "File:1 dover castle aerial panorama 2017.jpg"
+      },
+      {
+        "credit": "mendhak",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colton%27s_Gate_at_Dover_Castle.jpg",
+        "file": "File:Colton's Gate at Dover Castle.jpg"
+      },
+      {
+        "credit": "Richard Nevell (WMUK) - October 2022",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Around_Dover_Castle.jpg",
+        "file": "File:Around Dover Castle.jpg"
+      },
+      {
+        "credit": "Balon Greyjoy",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dover_-_Dover_Castle_-_20200716130927.jpg",
+        "file": "File:Dover - Dover Castle - 20200716130927.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Leap Castle",
+    "slug": "leap-castle",
+    "country": "Ireland",
+    "city": "Coolderry",
+    "lat": 53.0281,
+    "lng": -7.8085,
+    "wikipedia": "https://en.wikipedia.org/wiki/Leap_Castle",
+    "description": "castle",
+    "images": [
+      {
+        "credit": "Dieglop",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roscrea_-_Leap_Castle_-_20200801121044.jpg"
+      },
+      {
+        "credit": "Trenchspike",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roscrea_-_Leap_Castle_-_20200827115555.jpg"
+      },
+      {
+        "credit": "D. Brands",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_Leap,_Birr,_Ireland.jpg"
+      },
+      {
+        "credit": "Mike Searle",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castles_of_Leinster-_Leap,_Offaly_(geograph_1952750).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Charleville Castle",
+    "slug": "charleville-castle",
+    "country": "Ireland",
+    "city": "Tullamore",
+    "lat": 53.2604,
+    "lng": -7.5279,
+    "wikipedia": "https://en.wikipedia.org/wiki/Charleville_Castle",
+    "description": "castle in County Offaly, Ireland",
+    "images": [
+      {
+        "credit": "Trenchspike",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tullamore_-_Charleville_Castle_-_20210916153026.jpg",
+        "file": "File:Tullamore - Charleville Castle - 20210916153026.jpg"
+      },
+      {
+        "credit": "Niall Kearney",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trees_in_Charleville_Forest_Charleville_Castle_forecourt.._13.jpg",
+        "file": "File:Trees in Charleville Forest Charleville Castle forecourt.. 13.jpg"
+      },
+      {
+        "credit": "User:Jgillett",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charleville_Castle_(cropped).png",
+        "file": "File:Charleville Castle (cropped).png"
+      },
+      {
+        "credit": "ingawh",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:House_on_the_Estate_of_Charleville_Castle,_Tullamore_-_panoramio.jpg",
+        "file": "File:House on the Estate of Charleville Castle, Tullamore - panoramio.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Ballygally Castle",
+    "slug": "ballygally-castle",
+    "country": "United Kingdom",
+    "city": "Ballygally",
+    "lat": 54.899,
+    "lng": -5.8617,
+    "wikipedia": "https://en.wikipedia.org/wiki/Ballygally_Castle",
+    "description": "castle in County Antrim, Northern Ireland",
+    "images": [
+      {
+        "credit": "Z thomas",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Northern_Ireland_-_Ballygally_Castle,_274_Coast_Road_Ballygalley_Larne_Co_Antrim_Bt40_2qz_-_20230525104329.jpg"
+      },
+      {
+        "credit": "Kenneth Allen",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ballygally_Castle_Turret_Room.jpg"
+      },
+      {
+        "credit": "Z thomas",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Northern_Ireland_-_Ballygally_Castle,_274_Coast_Road_Ballygalley_Larne_Co_Antrim_Bt40_2qz_-_20230525104239.jpg"
+      },
+      {
+        "credit": "Kenneth Allen",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ballygally_Castle_staircase.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Dunluce Castle",
+    "slug": "dunluce-castle",
+    "country": "United Kingdom",
+    "city": "Bushmills",
+    "lat": 55.2114,
+    "lng": -6.5792,
+    "wikipedia": "https://en.wikipedia.org/wiki/Dunluce_Castle",
+    "description": "on north Irish coast",
+    "images": [
+      {
+        "credit": "Giorgio Galeotti",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunluce_Castle_-_Bushmills,_Northern_Ireland,_UK_-_August_16,_2017_03.jpg",
+        "file": "File:Dunluce Castle - Bushmills, Northern Ireland, UK - August 16, 2017 03.jpg"
+      },
+      {
+        "credit": "Thomas Fuhrmann",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Causeway_Coast_with_Dunluce_Castle.jpg",
+        "file": "File:Causeway Coast with Dunluce Castle.jpg"
+      },
+      {
+        "credit": "Iain Irwin",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunluce_Castle_Northern_Ireland_1.jpg",
+        "file": "File:Dunluce Castle Northern Ireland 1.jpg"
+      },
+      {
+        "credit": "[1]",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunluce_Castle_Northern_Ireland_3.jpg",
+        "file": "File:Dunluce Castle Northern Ireland 3.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Raynham Hall",
+    "slug": "raynham-hall",
+    "country": "United Kingdom",
+    "city": "Fakenham",
+    "lat": 52.7965,
+    "lng": 0.7902,
+    "wikipedia": "https://en.wikipedia.org/wiki/Raynham_Hall",
+    "description": "Grade I listed English country house in North Norfolk, England, UK",
+    "images": [
+      {
+        "credit": "John Fielding from Norwich, UK",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Home_of_the_world%27s_most_famous_ghost._(19107195793).jpg"
+      },
+      {
+        "credit": "Charles Latham (1847-1912)",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_English_Homes_Vol_3_Rainham_Hall_Norfolk_eastern_facade_31295005735708_0137.jpg"
+      },
+      {
+        "credit": "Charles Latham (1847-1912)",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_English_Homes_Vol_3_Rainham_Hall_Norfolk_the_front_door_31295005735708_0136.jpg"
+      },
+      {
+        "credit": "Charles Latham (1847-1912)",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_English_Homes_Vol_3_Rainham_Hall_Norfolk_western_facade_31295005735708_0143.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Berry Pomeroy Castle",
+    "slug": "berry-pomeroy-castle",
+    "country": "United Kingdom",
+    "city": "Totnes",
+    "lat": 50.449,
+    "lng": -3.6366,
+    "wikipedia": "https://en.wikipedia.org/wiki/Berry_Pomeroy_Castle",
+    "description": "Grade I listed English country house in South Hams, United Kingdom",
+    "images": [
+      {
+        "credit": "hugh llewelyn",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle_-_33305840172.jpg",
+        "file": "File:Berry Pomeroy Castle - 33305840172.jpg"
+      },
+      {
+        "credit": "Unknown artist – Artist",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle,_Devon_-_Google_Art_Project.jpg",
+        "file": "File:Berry Pomeroy Castle, Devon - Google Art Project.jpg"
+      },
+      {
+        "credit": "Bockpeterteuto",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle_Seymour_Bauten_1.jpg",
+        "file": "File:Berry Pomeroy Castle Seymour Bauten 1.jpg"
+      },
+      {
+        "credit": "Partonez",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruins_of_Berry_Pomeroy_Castle.jpg",
+        "file": "File:Ruins of Berry Pomeroy Castle.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Warwick Castle",
+    "slug": "warwick-castle",
+    "country": "United Kingdom",
+    "city": "Warwick",
+    "lat": 52.2796,
+    "lng": -1.5856,
+    "wikipedia": "https://en.wikipedia.org/wiki/Warwick_Castle",
+    "description": "medieval castle in Warwickshire, England, UK",
+    "images": [
+      {
+        "credit": "paultomlinson78",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warwick_Castle_-_19640471468.jpg"
+      },
+      {
+        "credit": "Vauxford",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Former_driveway_entrance,_Warwick_Castle,_Warwick.jpg"
+      },
+      {
+        "credit": "Stefan Oemisch (Germany)",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Warwick_Castle_(2).jpg"
+      },
+      {
+        "credit": "DeFacto",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warwick_Castle_May_2016.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Ancient Ram Inn",
+    "slug": "ancient-ram-inn",
+    "country": "United Kingdom",
+    "city": "Wotton-under-Edge",
+    "lat": 51.638,
+    "lng": -2.3479,
+    "wikipedia": "https://en.wikipedia.org/wiki/Ancient_Ram_Inn",
+    "description": "grade II listed building in Wotton-under-Edge, Stroud, Gloucestershire, England, UK",
+    "images": [
+      {
+        "credit": "don cload",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ram_Inn_-_geograph.org.uk_-_5381924.jpg"
+      },
+      {
+        "credit": "Ray Bird",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ram_Inn_(closed),_Wotton_Under_Edge,_Gloucestershire_2015_-_geograph.org.uk_-_5793369.jpg"
+      },
+      {
+        "credit": "Ray Bird",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ram_Inn_(closed),_Wotton_Under_Edge,_Gloucestershire_2015_-_geograph.org.uk_-_5793361.jpg"
+      },
+      {
+        "credit": "Ray Bird",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ram_Inn_(closed),_Wotton_Under_Edge,_Gloucestershire_2015_-_geograph.org.uk_-_5793373.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Inveraray Castle",
+    "slug": "inveraray-castle",
+    "country": "United Kingdom",
+    "city": "Inveraray",
+    "lat": 56.2375,
+    "lng": -5.0736,
+    "wikipedia": "https://en.wikipedia.org/wiki/Inveraray_Castle",
+    "description": "country house near Inveraray in the county of Argyll, in western Scotland",
+    "images": [
+      {
+        "credit": "Rijksmuseum",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gezicht_op_Inveraray_Castle_Inveraray_Castle_(titel_op_object),_RP-F-2001-7-1092-21.jpg",
+        "file": "File:Gezicht op Inveraray Castle Inveraray Castle (titel op object), RP-F-2001-7-1092-21.jpg"
+      },
+      {
+        "credit": "Wandernder Weltreisender",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_Aussen_1.jpg",
+        "file": "File:Inveraray Castle Aussen 1.jpg"
+      },
+      {
+        "credit": "Michael Garlick",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_and_gardens_-_geograph.org.uk_-_4293324.jpg",
+        "file": "File:Inveraray Castle and gardens - geograph.org.uk - 4293324.jpg"
+      },
+      {
+        "credit": "Don Christie",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_1969.jpg",
+        "file": "File:Inveraray Castle 1969.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Skirrid Mountain Inn",
+    "slug": "skirrid-mountain-inn",
+    "country": "United Kingdom",
+    "city": "Llanvihangel Crucorney",
+    "lat": 51.8805,
+    "lng": -2.9807,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Skirrid_Inn",
+    "description": "Pub in Llanvihangel Crucorney, Monmouthshire, Wales",
+    "images": [
+      {
+        "credit": "John Lord",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Skirrid_Inn,_Llanvihangel_Crucorney_-_geograph.org.uk_-_6585256.jpg"
+      },
+      {
+        "credit": "Robert Powell",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skerrid_Mountain_Inn,_Llvihangel_Crucorney._-_panoramio.jpg"
+      },
+      {
+        "credit": "andy dolman",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skirrid_Inn_-_geograph.org.uk_-_2065201.jpg"
+      },
+      {
+        "credit": "Ian Capper",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Skirrid_Inn_-_geograph.org.uk_-_7129235.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Jamaica Inn",
+    "slug": "jamaica-inn",
+    "country": "United Kingdom",
+    "city": "Bolventor",
+    "lat": 50.5623,
+    "lng": -4.5667,
+    "wikipedia": "https://en.wikipedia.org/wiki/Jamaica_Inn",
+    "description": "pub in Bolventor, Cornwall, England, UK",
+    "images": [
+      {
+        "credit": "Roger A Smith",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_Bolventor,_Cornwall_-_geograph.org.uk_-_3857796.jpg",
+        "file": "File:Jamaica Inn, Bolventor, Cornwall - geograph.org.uk - 3857796.jpg"
+      },
+      {
+        "credit": "Robert Linsdell from St. Andrews, Canada",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_Bolventor_(461304)_(9456560157).jpg",
+        "file": "File:Jamaica Inn, Bolventor (461304) (9456560157).jpg"
+      },
+      {
+        "credit": "Forester2009",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_misty_morning_on_Bodmin_Moor_-_October_2014_-_panoramio.jpg",
+        "file": "File:Jamaica Inn, misty morning on Bodmin Moor - October 2014 - panoramio.jpg"
+      },
+      {
+        "credit": "John Sparshatt",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_Bolventor,_Bodmin_Moor_-_geograph.org.uk_-_3183145.jpg",
+        "file": "File:Jamaica Inn, Bolventor, Bodmin Moor - geograph.org.uk - 3183145.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Castle Rushen",
+    "slug": "castle-rushen",
+    "country": "Isle of Man",
+    "city": "Castletown",
+    "lat": 54.0736,
+    "lng": -4.6528,
+    "wikipedia": "https://en.wikipedia.org/wiki/Castle_Rushen",
+    "description": "medieval castle in Castletown in the south of the Isle of Man",
+    "images": [
+      {
+        "credit": "Photochrom Print Collection",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castletown,_Rushen_Castle,_Isle_of_Man-LCCN2002697024.jpg",
+        "file": "File:Castletown, Rushen Castle, Isle of Man-LCCN2002697024.jpg"
+      },
+      {
+        "credit": "Zairon",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castletown_Castle_Rushen_Exterior_North_Side_5.jpg",
+        "file": "File:Castletown Castle Rushen Exterior North Side 5.jpg"
+      },
+      {
+        "credit": "Keith Ruffles",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_Rushen_-_panoramio.jpg",
+        "file": "File:Castle Rushen - panoramio.jpg"
+      },
+      {
+        "credit": "Malost",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:IOM_Castle_Rushen_by_Malost.JPG",
+        "file": "File:IOM Castle Rushen by Malost.JPG"
+      }
+    ]
+  },
+  {
+    "name": "Chateau de Brissac",
+    "slug": "chateau-de-brissac",
+    "country": "France",
+    "city": "Brissac-Quince",
+    "lat": 47.3531,
+    "lng": -0.4497,
+    "wikipedia": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Brissac",
+    "description": "castle in Brissac Loire Aubance, Maine-et-Loire, France",
+    "images": [
+      {
+        "credit": "JackyM59",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Brissac_-_Sud_Est.jpg",
+        "file": "File:Château de Brissac - Sud Est.jpg"
+      },
+      {
+        "credit": "Selbymay",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BrissacChateau_05.jpg",
+        "file": "File:BrissacChateau 05.jpg"
+      },
+      {
+        "credit": "GO69",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brissac_(49)_Ch%C3%A2teau_-_Parc_-_03.jpg",
+        "file": "File:Brissac (49) Château - Parc - 03.jpg"
+      },
+      {
+        "credit": "Bo35bo35",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brissac_(49)_Ch%C3%A2teau_-_Parc_-_07.jpg",
+        "file": "File:Brissac (49) Château - Parc - 07.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Palace of Versailles",
+    "slug": "palace-of-versailles",
+    "country": "France",
+    "city": "Versailles",
+    "lat": 48.8047,
+    "lng": 2.1203,
+    "wikipedia": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
+    "description": "palace in Versailles, France and location of the Museum of the History of France",
+    "images": [
+      {
+        "credit": "Jorge Láscar from Melbourne, Australia",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_Versailles_(24277036086).jpg",
+        "file": "File:Façade of Versailles (24277036086).jpg"
+      },
+      {
+        "credit": "Martin Pettitt from Bury St Edmunds, UK",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Palace_Of_Versailles_(50030227822).jpg",
+        "file": "File:The Palace Of Versailles (50030227822).jpg"
+      },
+      {
+        "credit": "Victor Grigas",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Versailles_25.jpg",
+        "file": "File:Palace of Versailles 25.jpg"
+      },
+      {
+        "credit": "Gary Todd from Xinzheng, China",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Versailles_%26_Gardens_(28331194236).jpg",
+        "file": "File:Palace of Versailles & Gardens (28331194236).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Chateau de Puymartin",
+    "slug": "chateau-de-puymartin",
+    "country": "France",
+    "city": "Sarlat-la-Caneda",
+    "lat": 44.9106,
+    "lng": 1.1425,
+    "wikipedia": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Puymartin",
+    "description": "castle in Marquay in the Dordogne département of France",
+    "images": [
+      {
+        "credit": "Benjamin Smith",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Puymartin_-_01.jpg",
+        "file": "File:Château de Puymartin - 01.jpg"
+      },
+      {
+        "credit": "Juliofsanguino",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puymartin1.jpg",
+        "file": "File:Puymartin1.jpg"
+      },
+      {
+        "credit": "Jebulon",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Puymartin_Tour_3.jpg",
+        "file": "File:Château de Puymartin Tour 3.jpg"
+      },
+      {
+        "credit": "Ambroise1415",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_de_Puymartin-7.jpg",
+        "file": "File:Chateau de Puymartin-7.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Gravensteen",
+    "slug": "gravensteen",
+    "country": "Belgium",
+    "city": "Ghent",
+    "lat": 51.0572,
+    "lng": 3.7206,
+    "wikipedia": "https://en.wikipedia.org/wiki/Gravensteen",
+    "description": "museum",
+    "images": [
+      {
+        "credit": "Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens. Example: © Ad ",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gent_Gravensteen_08.jpg",
+        "file": "File:Gent Gravensteen 08.jpg"
+      },
+      {
+        "credit": "Davidh820",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:25890_Gravensteen_bij_zonsondergang_vanuit_de_Sint-Widostraat,_Gent.jpg",
+        "file": "File:25890 Gravensteen bij zonsondergang vanuit de Sint-Widostraat, Gent.jpg"
+      },
+      {
+        "credit": "Michielverbeek",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gent,_de_Korenlei_(met_oeg25132-38),_een_toren_van_Het_Gravensteen_oeg25890_en_de_Grasbrug_IMG_0599_2021-08-15_09.19.jpg",
+        "file": "File:Gent, de Korenlei (met oeg25132-38), een toren van Het Gravensteen oeg25890 en de Grasbrug IMG 0599 2021-08-15 09.19.jpg"
+      },
+      {
+        "credit": "Tom Parnell from Scottish Borders, Scotland",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gravensteen_(31773752077).jpg",
+        "file": "File:Gravensteen (31773752077).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Muiderslot",
+    "slug": "muiderslot",
+    "country": "Netherlands",
+    "city": "Muiden",
+    "lat": 52.3342,
+    "lng": 5.0718,
+    "wikipedia": "https://en.wikipedia.org/wiki/Muiden_Castle",
+    "description": "castle in Muiden, the Netherlands",
+    "images": [
+      {
+        "credit": "Ludovic Hirlimann from 's-Gravenhage, The Netherlands",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Muiderslot.jpg",
+        "file": "File:The Muiderslot.jpg"
+      },
+      {
+        "credit": "Defence Line Amsterdam from Different city's, Netherlands",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muiderslot_IMG_4605_(14598146748).jpg",
+        "file": "File:Muiderslot IMG 4605 (14598146748).jpg"
+      },
+      {
+        "credit": "MrsBrown",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muiderslot_01.jpg",
+        "file": "File:Muiderslot 01.jpg"
+      },
+      {
+        "credit": "Agnes Monkelbaan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muiden,_Muiderslot._Poortgebouw._09-05-2022._(actm.)_01.jpg",
+        "file": "File:Muiden, Muiderslot. Poortgebouw. 09-05-2022. (actm.) 01.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Burg Frankenstein",
+    "slug": "burg-frankenstein",
+    "country": "Germany",
+    "city": "Muhltal",
+    "lat": 49.7933,
+    "lng": 8.6683,
+    "wikipedia": "https://en.wikipedia.org/wiki/Frankenstein_Castle",
+    "description": "castle ruin in Mühltal, Hesse, Germany",
+    "images": [
+      {
+        "credit": "Jens Czarny",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_Frankenstein.jpg",
+        "file": "File:Castle Frankenstein.jpg"
+      },
+      {
+        "credit": "Frank Vincentz",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%BChltal_-_Burg_Frankenstein_-_Kapelle_02_ies.jpg",
+        "file": "File:Mühltal - Burg Frankenstein - Kapelle 02 ies.jpg"
+      },
+      {
+        "credit": "Twine333",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burg_Frankenstein.jpg",
+        "file": "File:Burg Frankenstein.jpg"
+      },
+      {
+        "credit": "Polybert49",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruine_der_Burg_Frankenstein_im_Odenwald,_nahe_Darmstadt-1_(15387041536).jpg",
+        "file": "File:Ruine der Burg Frankenstein im Odenwald, nahe Darmstadt-1 (15387041536).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Wartburg Castle",
+    "slug": "wartburg-castle",
+    "country": "Germany",
+    "city": "Eisenach",
+    "lat": 50.9661,
+    "lng": 10.3064,
+    "wikipedia": "https://en.wikipedia.org/wiki/Wartburg",
+    "description": "castle in Eisenach, Germany",
+    "images": [
+      {
+        "credit": "FrDr",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wartburg_Eisenach_02.jpg",
+        "file": "File:Wartburg Eisenach 02.jpg"
+      },
+      {
+        "credit": "Johann Rudolf Rahn",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_-_Wartburg_-_991122041029705501.jpg",
+        "file": "File:Zentralbibliothek Zürich - Wartburg - 991122041029705501.jpg"
+      },
+      {
+        "credit": "Jaeger, Johannes, Stockholm",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flucht_von_der_Wartburg_-_Lebendes_Bild_mit_Kronprinzessin_Viktoria_von_Schweden_als_Heilige_Elisabeth_-_LABW_-_Generallandesarchiv_Karlsruhe_69_Baden,_Sammlung_1995_F_I_Nr._156,_5.jpg",
+        "file": "File:Flucht von der Wartburg - Lebendes Bild mit Kronprinzessin Viktoria von Schweden als Heilige Elisabeth - LABW - Generallandesarchiv Karlsruhe 69 Baden, Sammlung 1995 F I Nr. 156, 5.jpg"
+      },
+      {
+        "credit": "Künstler: F[riedrich] Fennel (1872-1926), Kassel.Verlag von Carl Vietor, Hofbuchhandlung, Kassel.",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Wartburg_von_S%C3%BCd-West%22_-_LABW_-_Generallandesarchiv_Karlsruhe_S_Thomas_Kellner_K_81,_24_(4).jpg",
+        "file": "File:\"Wartburg von Süd-West\" - LABW - Generallandesarchiv Karlsruhe S Thomas Kellner K 81, 24 (4).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Burg Lockenhaus",
+    "slug": "burg-lockenhaus",
+    "country": "Austria",
+    "city": "Lockenhaus",
+    "lat": 47.4038,
+    "lng": 16.4244,
+    "wikipedia": "https://en.wikipedia.org/wiki/Burg_Lockenhaus",
+    "description": "Castle in Austria",
+    "images": [
+      {
+        "credit": "Nxr-at",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burg_Lockenhaus_01.jpg",
+        "file": "File:Burg Lockenhaus 01.jpg"
+      },
+      {
+        "credit": "Arths-at",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burg_Lockenhaus_05.jpg",
+        "file": "File:Burg Lockenhaus 05.jpg"
+      },
+      {
+        "credit": "Kiwi05",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steinmetzzeichen_im_Gew%C3%B6lbe,_Burg_Lockenhaus.jpg",
+        "file": "File:Steinmetzzeichen im Gewölbe, Burg Lockenhaus.jpg"
+      },
+      {
+        "credit": "C.Stadler/Bwag",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lockenhaus_-_Kirche_mit_ehem._Kloster.JPG",
+        "file": "File:Lockenhaus - Kirche mit ehem. Kloster.JPG"
+      }
+    ]
+  },
+  {
+    "name": "Castello di Montebello",
+    "slug": "castello-di-montebello",
+    "country": "Italy",
+    "city": "Torriana",
+    "lat": 43.9704,
+    "lng": 12.3677,
+    "wikipedia": null,
+    "description": "castle in Poggio Torriana, Italy",
+    "images": [
+      {
+        "credit": "Carlo Pelagalli",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Montebello_-_panoramio.jpg"
+      },
+      {
+        "credit": "Lorenzo Gaudenzi",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poggio_Torriana_-_Castello_di_Montebello_di_Torriana_-_2024-09-10_20-17-27_001.jpg"
+      },
+      {
+        "credit": "Lamberto Zannotti",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Montebello,Torriana_(Rimini)_Maggio_2006_-_panoramio.jpg"
+      },
+      {
+        "credit": "Utente:RobertoReggi",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corridoio_Azzurrina.JPG"
+      }
+    ]
+  },
+  {
+    "name": "Castello di Fosdinovo",
+    "slug": "castello-di-fosdinovo",
+    "country": "Italy",
+    "city": "Fosdinovo",
+    "lat": 44.1355,
+    "lng": 10.0211,
+    "wikipedia": null,
+    "description": "castle in Fosdinovo, Italy",
+    "images": [
+      {
+        "credit": "LuiRossini",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_Malaspina_e_paese.jpg",
+        "file": "File:Castello Malaspina e paese.jpg"
+      },
+      {
+        "credit": "Jwslubbock",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fosdinovo_3.jpg",
+        "file": "File:Fosdinovo 3.jpg"
+      },
+      {
+        "credit": "Davide Papalini",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fosdinovo-castello_Malaspina3.JPG",
+        "file": "File:Fosdinovo-castello Malaspina3.JPG"
+      },
+      {
+        "credit": "Gebrüder Alinari",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gebr%C3%BCder_Alinari_-_Die_Burg_von_Fosdinovo_(Zeno_Fotografie).jpg",
+        "file": "File:Gebrüder Alinari - Die Burg von Fosdinovo (Zeno Fotografie).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Castel Sant'Angelo",
+    "slug": "castel-sant-angelo",
+    "country": "Italy",
+    "city": "Rome",
+    "lat": 41.903,
+    "lng": 12.4663,
+    "wikipedia": "https://en.wikipedia.org/wiki/Castel_Sant'Angelo",
+    "description": "castle and museum in Rome, formerly the imperial mausoleum of the emperor Hadrian and subsequent Roman emperors",
+    "images": [
+      {
+        "credit": "Matteo Pappadopoli",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castel_sant%27angelo_al_tramonto.jpg",
+        "file": "File:Castel sant'angelo al tramonto.jpg"
+      },
+      {
+        "credit": "Américo Toledano",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_-_Ticket_de_entrada_-_001.jpg",
+        "file": "File:Castel Sant'Angelo - Ticket de entrada - 001.jpg"
+      },
+      {
+        "credit": "Burkhard Mücke",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_02.jpg",
+        "file": "File:Castel Sant'Angelo 02.jpg"
+      },
+      {
+        "credit": "Lysandre Galiano",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27_Angelo_Between_Leaves.jpg",
+        "file": "File:Castel Sant' Angelo Between Leaves.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Duino Castle",
+    "slug": "duino-castle",
+    "country": "Italy",
+    "city": "Duino",
+    "lat": 45.7718,
+    "lng": 13.6039,
+    "wikipedia": "https://en.wikipedia.org/wiki/Duino_Castle",
+    "description": "building in Duino-Aurisina, Italy",
+    "images": [
+      {
+        "credit": "Giorgio Galeotti",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Duino_-_Duino,_Trieste,_Italia_-_17_Aprile_2022.jpg",
+        "file": "File:Castello di Duino - Duino, Trieste, Italia - 17 Aprile 2022.jpg"
+      },
+      {
+        "credit": "GiorgioGaleotti",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Duino_-_Duino_Aurisina,_Trieste_-_17_Aprile_2022.jpg",
+        "file": "File:Castello di Duino - Duino Aurisina, Trieste - 17 Aprile 2022.jpg"
+      },
+      {
+        "credit": "Maddy16869",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Duino_-_la_scala.jpg",
+        "file": "File:Castello di Duino - la scala.jpg"
+      },
+      {
+        "credit": "Emilie Mediz-Pelikan",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emilie_Mediz-Pelikan_Blick_von_Duino.jpg",
+        "file": "File:Emilie Mediz-Pelikan Blick von Duino.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Palacio de Linares",
+    "slug": "palacio-de-linares",
+    "country": "Spain",
+    "city": "Madrid",
+    "lat": 40.4199,
+    "lng": -3.6921,
+    "wikipedia": "https://en.wikipedia.org/wiki/Palace_of_Linares",
+    "description": "cultural property in Madrid, Spain",
+    "images": [
+      {
+        "credit": "ECsonka",
+        "licence": "CC BY-SA 3.0 es",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_Linares.jpg",
+        "file": "File:Palacio de Linares.jpg"
+      },
+      {
+        "credit": "Américo Toledano",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_Linares_-_Madrid_-_001.jpg",
+        "file": "File:Palacio de Linares - Madrid - 001.jpg"
+      },
+      {
+        "credit": "Enric",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:294_Palacio_de_Linares,_c._Alcal%C3%A1_55_-_pl._Cibeles_(Madrid),_actual_Casa_de_Am%C3%A9rica.jpg",
+        "file": "File:294 Palacio de Linares, c. Alcalá 55 - pl. Cibeles (Madrid), actual Casa de América.jpg"
+      },
+      {
+        "credit": "Carlos Delgado",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_Linares_-_06.jpg",
+        "file": "File:Palacio de Linares - 06.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Bran Castle",
+    "slug": "bran-castle",
+    "country": "Romania",
+    "city": "Bran",
+    "lat": 45.515,
+    "lng": 25.3671,
+    "wikipedia": "https://en.wikipedia.org/wiki/Bran_Castle",
+    "description": "Medieval castle in Braşov county, Romania",
+    "images": [
+      {
+        "credit": "Vislupus",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle_002.jpg",
+        "file": "File:Bran Castle 002.jpg"
+      },
+      {
+        "credit": "Paul Colin Hennig firstdorsal.eu",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle,_Transylvania_(2023).jpg",
+        "file": "File:Bran Castle, Transylvania (2023).jpg"
+      },
+      {
+        "credit": "EverlastingStar",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle_-_cross.png",
+        "file": "File:Bran Castle - cross.png"
+      },
+      {
+        "credit": "VargaA",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle_2013_08.jpg",
+        "file": "File:Bran Castle 2013 08.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Hoia Baciu Forest",
+    "slug": "hoia-baciu-forest",
+    "country": "Romania",
+    "city": "Cluj-Napoca",
+    "lat": 46.774,
+    "lng": 23.522,
+    "wikipedia": "https://en.wikipedia.org/wiki/Hoia-Baciu_Forest",
+    "description": "a forest near Cluj-Napoca (Romania)",
+    "images": [
+      {
+        "credit": "Cristian Bortes www.eyeem.com/bortescristian from Cluj-Napoca, Romania",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padurea_Hoia_(8155448428).jpg",
+        "file": "File:Padurea Hoia (8155448428).jpg"
+      },
+      {
+        "credit": "Miclaus George",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hoia_toamna-Hoia_Forest_autumn_2012_-_panoramio.jpg",
+        "file": "File:Hoia toamna-Hoia Forest autumn 2012 - panoramio.jpg"
+      },
+      {
+        "credit": "Roamata",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cluj-Napoca_-_Hoia_Forest_and_Grigorescu_district.jpg",
+        "file": "File:Cluj-Napoca - Hoia Forest and Grigorescu district.jpg"
+      },
+      {
+        "credit": "Cristian Bortes www.eyeem.com/bortescristian from Cluj-Napoca, Romania",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padurea_Hoia_(8155407983).jpg",
+        "file": "File:Padurea Hoia (8155407983).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Houska Castle",
+    "slug": "houska-castle",
+    "country": "Czech Republic",
+    "city": "Blatce",
+    "lat": 50.491,
+    "lng": 14.6242,
+    "wikipedia": "https://en.wikipedia.org/wiki/Houska_Castle",
+    "description": "castle",
+    "images": [
+      {
+        "credit": "Ben Skála, Benfoto",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houska-hrad2018.jpg",
+        "file": "File:Houska-hrad2018.jpg"
+      },
+      {
+        "credit": "MartinVeselka",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hrad_Houska_-_pohled_zdola_(1).jpg",
+        "file": "File:Hrad Houska - pohled zdola (1).jpg"
+      },
+      {
+        "credit": "Vlach Pavel",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hrad_Houska.jpg",
+        "file": "File:Hrad Houska.jpg"
+      },
+      {
+        "credit": "Palickap",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houska,_hrad_(1).jpg",
+        "file": "File:Houska, hrad (1).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Cachtice Castle",
+    "slug": "cachtice-castle",
+    "country": "Slovakia",
+    "city": "Nove Mesto nad Vahom",
+    "lat": 48.7247,
+    "lng": 17.7608,
+    "wikipedia": "https://en.wikipedia.org/wiki/%C4%8Cachtice_Castle",
+    "description": "castle",
+    "images": [
+      {
+        "credit": "LMih",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C4%8Cachtice,_hrad,_Slovensko.jpg",
+        "file": "File:Čachtice, hrad, Slovensko.jpg"
+      },
+      {
+        "credit": "Lukáš Perný",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cachtice_castle.jpg",
+        "file": "File:Cachtice castle.jpg"
+      },
+      {
+        "credit": "Miro Svorc",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brana_opevnenia_cachtice.JPG",
+        "file": "File:Brana opevnenia cachtice.JPG"
+      },
+      {
+        "credit": "Radovan Bahna",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Slovakia_Cachtice_hrad_1.JPG",
+        "file": "File:Slovakia Cachtice hrad 1.JPG"
+      }
+    ]
+  },
+  {
+    "name": "Czocha Castle",
+    "slug": "czocha-castle",
+    "country": "Poland",
+    "city": "Lesna",
+    "lat": 51.0306,
+    "lng": 15.3036,
+    "wikipedia": "https://en.wikipedia.org/wiki/Czocha_Castle",
+    "description": "castle",
+    "images": [
+      {
+        "credit": "Beyerk92",
+        "licence": "CC BY-SA 3.0 pl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha_Castle_20140816.jpg",
+        "file": "File:Czocha Castle 20140816.jpg"
+      },
+      {
+        "credit": "Scotch Mist",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha_Castle_01.jpg",
+        "file": "File:Czocha Castle 01.jpg"
+      },
+      {
+        "credit": "Jerzy Strzelecki",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha(js)3.jpg",
+        "file": "File:Czocha(js)3.jpg"
+      },
+      {
+        "credit": "Piotr Guttmeyer",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha2.jpg",
+        "file": "File:Czocha2.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Haapsalu Castle",
+    "slug": "haapsalu-castle",
+    "country": "Estonia",
+    "city": "Haapsalu",
+    "lat": 58.9472,
+    "lng": 23.5386,
+    "wikipedia": "https://en.wikipedia.org/wiki/Haapsalu_Castle",
+    "description": "castle with cathedral in Haapsalu, Estonia",
+    "images": [
+      {
+        "credit": "Johannes Pääsuke",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haapsalu_lossi_kirik,_Fk214_132.jpg",
+        "file": "File:Haapsalu lossi kirik, Fk214 132.jpg"
+      },
+      {
+        "credit": "Nileve",
+        "licence": "CC BY-SA 3.0 ee",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haapsalu_piiskopilinnuses.JPG",
+        "file": "File:Haapsalu piiskopilinnuses.JPG"
+      },
+      {
+        "credit": "Ireen Trummer",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ameerika_autode_n%C3%A4itus_Haapsalu_piiskopilinnuses.jpg",
+        "file": "File:Ameerika autode näitus Haapsalu piiskopilinnuses.jpg"
+      },
+      {
+        "credit": "Emil Eikner for the Southerly Clubs",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Demitz_at_Castle_Haapsalu_2024.jpg",
+        "file": "File:Demitz at Castle Haapsalu 2024.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Kronborg Castle",
+    "slug": "kronborg-castle",
+    "country": "Denmark",
+    "city": "Helsingor",
+    "lat": 56.0386,
+    "lng": 12.6219,
+    "wikipedia": "https://en.wikipedia.org/wiki/Kronborg",
+    "description": "castle in Helsingør, Denmark",
+    "images": [
+      {
+        "credit": "ArildV",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_April_2026_09.jpg",
+        "file": "File:Kronborg April 2026 09.jpg"
+      },
+      {
+        "credit": "kallerna",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_Castle_Helsing%C3%B8r_2.jpg",
+        "file": "File:Kronborg Castle Helsingør 2.jpg"
+      },
+      {
+        "credit": "ArildV",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_April_2026_03.jpg",
+        "file": "File:Kronborg April 2026 03.jpg"
+      },
+      {
+        "credit": "kallerna",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_Castle_Helsing%C3%B8r_1.jpg",
+        "file": "File:Kronborg Castle Helsingør 1.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Akershus Fortress",
+    "slug": "akershus-fortress",
+    "country": "Norway",
+    "city": "Oslo",
+    "lat": 59.9066,
+    "lng": 10.7362,
+    "wikipedia": "https://en.wikipedia.org/wiki/Akershus_Fortress",
+    "description": "former medieval castle in Oslo, Norway",
+    "images": [
+      {
+        "credit": "Leonhard Lenz",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akershus_festning_Oslo_2022-08-17_01.jpg",
+        "file": "File:Akershus festning Oslo 2022-08-17 01.jpg"
+      },
+      {
+        "credit": "Jorge Láscar from Melbourne, Australia",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akershus_Fortress_(Akershus_Festning)_(29765752982).jpg",
+        "file": "File:Akershus Fortress (Akershus Festning) (29765752982).jpg"
+      },
+      {
+        "credit": "Narve Skarpmoen",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akershus_f%C3%A6stning,_Vinterparti_-_no-nb_digifoto_20160118_00035_NB_NS_000143Q.jpg",
+        "file": "File:Akershus fæstning, Vinterparti - no-nb digifoto 20160118 00035 NB NS 000143Q.jpg"
+      },
+      {
+        "credit": "Holger Uwe Schmitt",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Am_Ufer_des_Oslofjords_liegt_die_Festung_Akershus%22_09.jpg",
+        "file": "File:\"Am Ufer des Oslofjords liegt die Festung Akershus\" 09.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Lacko Castle",
+    "slug": "lacko-castle",
+    "country": "Sweden",
+    "city": "Lidkoping",
+    "lat": 58.675,
+    "lng": 13.22,
+    "wikipedia": "https://en.wikipedia.org/wiki/L%C3%A4ck%C3%B6_Castle",
+    "description": "medieval castle in Sweden",
+    "images": [
+      {
+        "credit": "Bjoertvedt",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%C3%A4ck%C3%B6_slott_-_IMG_0730.jpg",
+        "file": "File:Läckö slott - IMG 0730.jpg"
+      },
+      {
+        "credit": "Cederskjold",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garden_of_L%C3%A4ck%C3%B6_Castle.jpg",
+        "file": "File:Garden of Läckö Castle.jpg"
+      },
+      {
+        "credit": "L.G.foto",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:0269L%C3%A4ck%C3%B6_slott.jpg",
+        "file": "File:0269Läckö slott.jpg"
+      },
+      {
+        "credit": "Henny stokseth",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%C3%A4ck%C3%B6_slott_august_2014.jpg",
+        "file": "File:Läckö slott august 2014.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Trakoscan Castle",
+    "slug": "trakoscan-castle",
+    "country": "Croatia",
+    "city": "Trakoscan",
+    "lat": 46.2592,
+    "lng": 15.95,
+    "wikipedia": "https://en.wikipedia.org/wiki/Trako%C5%A1%C4%87an_Castle",
+    "description": "Castle in northern Croatia",
+    "images": [
+      {
+        "credit": "DaliaPhoto",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dvorac_Trako%C5%A1%C4%87an_u_prolje%C4%87e.jpg",
+        "file": "File:Dvorac Trakošćan u proljeće.jpg"
+      },
+      {
+        "credit": "Miroslav.vajdic",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dvorac_Trako%C5%A1%C4%87an.jpg",
+        "file": "File:Dvorac Trakošćan.jpg"
+      },
+      {
+        "credit": "Miroslav Vajdic from Zagreb, Croatia",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trakoscan_Castle_(18590961095).jpg",
+        "file": "File:Trakoscan Castle (18590961095).jpg"
+      },
+      {
+        "credit": "Wykradt",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schloss_Trako%C5%A1%C4%87an,_Seeseite.jpg",
+        "file": "File:Schloss Trakošćan, Seeseite.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Predjama Castle",
+    "slug": "predjama-castle",
+    "country": "Slovenia",
+    "city": "Postojna",
+    "lat": 45.8152,
+    "lng": 14.1276,
+    "wikipedia": "https://en.wikipedia.org/wiki/Predjama_Castle",
+    "description": "castle",
+    "images": [
+      {
+        "credit": "Marco Almbauer",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toilette_auf_der_H%C3%B6hlenburg_Predjama.jpg",
+        "file": "File:Toilette auf der Höhlenburg Predjama.jpg"
+      },
+      {
+        "credit": "Ramón from Llanera, España",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_de_Predjama_007_(6862199421).jpg",
+        "file": "File:Castillo de Predjama 007 (6862199421).jpg"
+      },
+      {
+        "credit": "biosynthesis24",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Predjama_(35424700750).jpg",
+        "file": "File:Predjama (35424700750).jpg"
+      },
+      {
+        "credit": "Shesmax",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Predjama_Castle._Eastern_Tower._Entrance._2012-07-26_16-32-17.jpg",
+        "file": "File:Predjama Castle. Eastern Tower. Entrance. 2012-07-26 16-32-17.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Buda Castle",
+    "slug": "buda-castle",
+    "country": "Hungary",
+    "city": "Budapest",
+    "lat": 47.4961,
+    "lng": 19.0397,
+    "wikipedia": "https://en.wikipedia.org/wiki/Buda_Castle",
+    "description": "castle and palace complex of the Hungarian kings in Budapest",
+    "images": [
+      {
+        "credit": "Aktron",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Budape%C5%A1%C5%A5,_dostavba_Bud%C3%ADnsk%C3%A9ho_hradu_02.jpg",
+        "file": "File:Budapešť, dostavba Budínského hradu 02.jpg"
+      },
+      {
+        "credit": "Paul Colin Hennig firstdorsal.eu",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buda_Castle_(Royal_Palace)_from_across_the_Danube,_Budapest_(2025).jpg",
+        "file": "File:Buda Castle (Royal Palace) from across the Danube, Budapest (2025).jpg"
+      },
+      {
+        "credit": "Jorge Franganillo",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Budapest_Buda_Castle_(54176122200).jpg",
+        "file": "File:Budapest Buda Castle (54176122200).jpg"
+      },
+      {
+        "credit": "VargaA",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buda_Castle_rising_sun_2021.jpg",
+        "file": "File:Buda Castle rising sun 2021.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Al Jazirah Al Hamra",
+    "slug": "al-jazirah-al-hamra",
+    "country": "United Arab Emirates",
+    "city": "Ras Al Khaimah",
+    "lat": 25.7089,
+    "lng": 55.7972,
+    "wikipedia": "https://en.wikipedia.org/wiki/Al_Jazirah_Al_Hamra",
+    "description": "human settlement in United Arab Emirates",
+    "images": [
+      {
+        "credit": "Karachun",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_Jazirah_Al_Hamra_2026-01.jpg",
+        "file": "File:Al Jazirah Al Hamra 2026-01.jpg"
+      },
+      {
+        "credit": "Sanjana Biju",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_crumbled_down_wall_from_an_ancient_house_in_Jazirat_Al_Hamra.jpg",
+        "file": "File:A crumbled down wall from an ancient house in Jazirat Al Hamra.jpg"
+      },
+      {
+        "credit": "Slywire",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jazirat_al_Hamra_building.jpg",
+        "file": "File:Jazirat al Hamra building.jpg"
+      },
+      {
+        "credit": "Saminathan Suresh",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_Jazirah_Al_Hamra_-_Ras_al_Khaimah_-_United_Arab_Emirates_-_panoramio.jpg",
+        "file": "File:Al Jazirah Al Hamra - Ras al Khaimah - United Arab Emirates - panoramio.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Sumela Monastery",
+    "slug": "sumela-monastery",
+    "country": "Turkey",
+    "city": "Trabzon",
+    "lat": 40.69,
+    "lng": 39.6583,
+    "wikipedia": "https://en.wikipedia.org/wiki/Sumela_Monastery",
+    "description": "Greek Orthodox monastery and Tentative UNESCO World Heritage Site in Turkey",
+    "images": [
+      {
+        "credit": "Francesco Bini",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monastero_di_sumela,_antico_forno_03.jpg",
+        "file": "File:Monastero di sumela, antico forno 03.jpg"
+      },
+      {
+        "credit": "Rotadefterim",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:S%C3%BCmela_kanyon.jpg",
+        "file": "File:Sümela kanyon.jpg"
+      },
+      {
+        "credit": "Martin Cígler",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kl%C3%A1%C5%A1ter_Sumela_-_panoramio.jpg",
+        "file": "File:Klášter Sumela - panoramio.jpg"
+      },
+      {
+        "credit": "Jaba1977",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sumela_Monastery_(1)_02.jpg",
+        "file": "File:Sumela Monastery (1) 02.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Bahla Fort",
+    "slug": "bahla-fort",
+    "country": "Oman",
+    "city": "Bahla",
+    "lat": 22.9644,
+    "lng": 57.3007,
+    "wikipedia": "https://en.wikipedia.org/wiki/Bahla_Fort",
+    "description": "medieval Islamic fort in Oman",
+    "images": [
+      {
+        "credit": "Richard Mortel",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahla_Fort,_Oman,_12th-15th_centuries_(10).jpg",
+        "file": "File:Bahla Fort, Oman, 12th-15th centuries (10).jpg"
+      },
+      {
+        "credit": "Christoph Strässler",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Bahla.jpg",
+        "file": "File:View of Bahla.jpg"
+      },
+      {
+        "credit": "Francesco Bini",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahla,_forte_02.jpg",
+        "file": "File:Bahla, forte 02.jpg"
+      },
+      {
+        "credit": "Davide Mauro",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahla_Fort_10.jpg",
+        "file": "File:Bahla Fort 10.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Topkapi Palace",
+    "slug": "topkapi-palace",
+    "country": "Turkey",
+    "city": "Istanbul",
+    "lat": 41.013,
+    "lng": 28.984,
+    "wikipedia": "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace",
+    "description": "palace museum in Istanbul, Turkey",
+    "images": [
+      {
+        "credit": "JuliaDB",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace,_Istanbul_2.jpg",
+        "file": "File:Topkapi Palace, Istanbul 2.jpg"
+      },
+      {
+        "credit": "Bjørn Christian Tørrissen",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace_Seen_From_Harem.JPG",
+        "file": "File:Topkapi Palace Seen From Harem.JPG"
+      },
+      {
+        "credit": "Slyronit",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace_3.jpg",
+        "file": "File:Topkapi Palace 3.jpg"
+      },
+      {
+        "credit": "Lewis Vulliamy",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lewis_Vulliamy_-_Topkapi_Palace,_Istanbul_-_B1975.2.739_-_Yale_Center_for_British_Art.jpg",
+        "file": "File:Lewis Vulliamy - Topkapi Palace, Istanbul - B1975.2.739 - Yale Center for British Art.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Bhangarh Fort",
+    "slug": "bhangarh-fort",
+    "country": "India",
+    "city": "Alwar",
+    "lat": 27.0958,
+    "lng": 76.2875,
+    "wikipedia": "https://en.wikipedia.org/wiki/Bhangarh_Fort",
+    "description": "historical fort in Rajasthan, India",
+    "images": [
+      {
+        "credit": "IVinaySrivastava",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhangarh_-_Raw_and_Unfiltered.jpg",
+        "file": "File:Bhangarh - Raw and Unfiltered.jpg"
+      },
+      {
+        "credit": "Chinky sharma",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruins_at_bhangarh.jpg",
+        "file": "File:Ruins at bhangarh.jpg"
+      },
+      {
+        "credit": "Nidhish 98",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shadows_at_bhangarh.jpg",
+        "file": "File:Shadows at bhangarh.jpg"
+      },
+      {
+        "credit": "Vikramdeep Sidhu from Jhajjar, India",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Landscape_near_Bhangarh,_Rajasthan_(9240373168).jpg",
+        "file": "File:Landscape near Bhangarh, Rajasthan (9240373168).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Shaniwar Wada",
+    "slug": "shaniwar-wada",
+    "country": "India",
+    "city": "Pune",
+    "lat": 18.5192,
+    "lng": 73.8553,
+    "wikipedia": "https://en.wikipedia.org/wiki/Shaniwar_Wada",
+    "description": "Royal Palace of Peshwas",
+    "images": [
+      {
+        "credit": "Chawla.nishant",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shaniwar_Wada_1.JPG",
+        "file": "File:Shaniwar Wada 1.JPG"
+      },
+      {
+        "credit": "DATTATRAY GAVHANE",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SHANIWAR_WADA_PUNE_MAHARASTRA_INDIA_07.jpg",
+        "file": "File:SHANIWAR WADA PUNE MAHARASTRA INDIA 07.jpg"
+      },
+      {
+        "credit": "Pragya Sharan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shaniwar_Wada,_Poone_10.jpg",
+        "file": "File:Shaniwar Wada, Poone 10.jpg"
+      },
+      {
+        "credit": "Aakash.gautam",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_entrance_of_Shaniwar_Wada..JPG",
+        "file": "File:The entrance of Shaniwar Wada..JPG"
+      }
+    ]
+  },
+  {
+    "name": "Kuldhara",
+    "slug": "kuldhara",
+    "country": "India",
+    "city": "Jaisalmer",
+    "lat": 26.81,
+    "lng": 70.8,
+    "wikipedia": "https://en.wikipedia.org/wiki/Kuldhara",
+    "description": "abandoned village in Jaisalmer district, Rajasthan, India",
+    "images": [
+      {
+        "credit": "Mohd. Ghanim Khan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Evening_at_Kuldhara,_Rajasthan.jpg",
+        "file": "File:Evening at Kuldhara, Rajasthan.jpg"
+      },
+      {
+        "credit": "कृष्ण कान्त शर्मा",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuldhara_2.jpg",
+        "file": "File:Kuldhara 2.jpg"
+      },
+      {
+        "credit": "Archan dave",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuldhara.JPG",
+        "file": "File:Kuldhara.JPG"
+      },
+      {
+        "credit": "Dinesh Valke from Thane, India",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuldhara,_an_abandoned_village_(44765041495).jpg",
+        "file": "File:Kuldhara, an abandoned village (44765041495).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Mehrangarh Fort",
+    "slug": "mehrangarh-fort",
+    "country": "India",
+    "city": "Jodhpur",
+    "lat": 26.2981,
+    "lng": 73.0189,
+    "wikipedia": "https://en.wikipedia.org/wiki/Mehrangarh",
+    "description": "fort in Jodhpur, Rajasthan, India",
+    "images": [
+      {
+        "credit": "কুমুদ ঘোষ",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_part_of_Mehrangarh_Fort,_Jodhpur_IMG_9952.jpg",
+        "file": "File:A part of Mehrangarh Fort, Jodhpur IMG 9952.jpg"
+      },
+      {
+        "credit": "Kronnied",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_view_of_the_Mehrangarh_Fort,_Jodhpur,_Rajasthan.jpg",
+        "file": "File:A view of the Mehrangarh Fort, Jodhpur, Rajasthan.jpg"
+      },
+      {
+        "credit": "Janos Vasko",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_the_walls_of_Mehrangarh.jpg",
+        "file": "File:Inside the walls of Mehrangarh.jpg"
+      },
+      {
+        "credit": "Daniel VILLAFRUELA",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jodhpur-Mehrangarh_Fort-03-Advanced_wall-20131011.jpg",
+        "file": "File:Jodhpur-Mehrangarh Fort-03-Advanced wall-20131011.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Agrasen ki Baoli",
+    "slug": "agrasen-ki-baoli",
+    "country": "India",
+    "city": "New Delhi",
+    "lat": 28.6261,
+    "lng": 77.225,
+    "wikipedia": "https://en.wikipedia.org/wiki/Agrasen_Ki_Baoli",
+    "description": "One of the Ancient baolis of India",
+    "images": [
+      {
+        "credit": "Framesinfinite",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli-_Nostalgia_in_the_air.jpg",
+        "file": "File:Agrasen ki Baoli- Nostalgia in the air.jpg"
+      },
+      {
+        "credit": "Slyronit",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli,_Delhi_2.jpg",
+        "file": "File:Agrasen ki Baoli, Delhi 2.jpg"
+      },
+      {
+        "credit": "Charles J. Sharp",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli_step_well,_New_Delhi,_India.jpg",
+        "file": "File:Agrasen ki Baoli step well, New Delhi, India.jpg"
+      },
+      {
+        "credit": "Shikhers",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Balconies_of_Agrasen_Ki_Baoli.jpg",
+        "file": "File:Balconies of Agrasen Ki Baoli.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Jamali Kamali Mosque and Tomb",
+    "slug": "jamali-kamali-mosque-and-tomb",
+    "country": "India",
+    "city": "New Delhi",
+    "lat": 28.5196,
+    "lng": 77.1871,
+    "wikipedia": "https://en.wikipedia.org/wiki/Jamali_Kamali_Mosque_and_Tomb",
+    "description": "medieval mosque in Delhi associated with the myth of Jamali Kamali and djinns",
+    "images": [
+      {
+        "credit": "Pawan.kamrani",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_Mosque_and_Tomb_(Q4292384)-_Mehrauli_-_Delhi_-N-DL-95_4.jpg",
+        "file": "File:Jamali Kamali Mosque and Tomb (Q4292384)- Mehrauli - Delhi -N-DL-95 4.jpg"
+      },
+      {
+        "credit": "Anupamg",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_Mosque_181.jpg",
+        "file": "File:Jamali Kamali Mosque 181.jpg"
+      },
+      {
+        "credit": "Mahi zahidi",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ceiling_of_jamali_kamali_mosque.jpg",
+        "file": "File:Ceiling of jamali kamali mosque.jpg"
+      },
+      {
+        "credit": "Harvinder Chandigarh",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Back_side_ofJamali_Kamali_Mosque_and_Tomb,_New_Delhi,_India.jpg",
+        "file": "File:Back side ofJamali Kamali Mosque and Tomb, New Delhi, India.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Himeji Castle",
+    "slug": "himeji-castle",
+    "country": "Japan",
+    "city": "Himeji",
+    "lat": 34.8394,
+    "lng": 134.6936,
+    "wikipedia": "https://en.wikipedia.org/wiki/Himeji_Castle",
+    "description": "Japanese castle complex",
+    "images": [
+      {
+        "credit": "Anagoria",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260429_Burg_Himeji_03,_Hy%C5%8Dgo,_Japan_anagoria.jpg",
+        "file": "File:20260429 Burg Himeji 03, Hyōgo, Japan anagoria.jpg"
+      },
+      {
+        "credit": "lumoplank",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Himeji_-_Himeji364.jpg",
+        "file": "File:Himeji - Himeji364.jpg"
+      },
+      {
+        "credit": "_steffen",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Himeji_Castle,_Hy%C5%8Dgo_Prefecture;_August_2018_(04).jpg",
+        "file": "File:Himeji Castle, Hyōgo Prefecture; August 2018 (04).jpg"
+      },
+      {
+        "credit": "Anagoria",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260429_Burg_Himeji_04,_Hy%C5%8Dgo,_Japan_anagoria.jpg",
+        "file": "File:20260429 Burg Himeji 04, Hyōgo, Japan anagoria.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Matsue Castle",
+    "slug": "matsue-castle",
+    "country": "Japan",
+    "city": "Matsue",
+    "lat": 35.475,
+    "lng": 133.0506,
+    "wikipedia": "https://en.wikipedia.org/wiki/Matsue_Castle",
+    "description": "castle in japan",
+    "images": [
+      {
+        "credit": "663highland",
+        "licence": "CC BY 2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matsue_castle01bs4592.jpg",
+        "file": "File:Matsue castle01bs4592.jpg"
+      },
+      {
+        "credit": "G41rn8",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matsue_Castle_IMG_20161021_104643.jpg",
+        "file": "File:Matsue Castle IMG 20161021 104643.jpg"
+      },
+      {
+        "credit": "Spiegel",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Finish_point_of_the_Matsue_Ladies_Half_Marathon_-_Mar_14,_2026.jpg",
+        "file": "File:Finish point of the Matsue Ladies Half Marathon - Mar 14, 2026.jpg"
+      },
+      {
+        "credit": "kajikawa",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Uchinakabaracho,_Matsue,_Shimane_Prefecture_690-0873,_Japan_-_panoramio_(4).jpg",
+        "file": "File:Uchinakabaracho, Matsue, Shimane Prefecture 690-0873, Japan - panoramio (4).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Osorezan",
+    "slug": "osorezan",
+    "country": "Japan",
+    "city": "Mutsu",
+    "lat": 41.279,
+    "lng": 141.12,
+    "wikipedia": "https://en.wikipedia.org/wiki/Mount_Osore",
+    "description": "mountain in Aomori Prefecture, Japan",
+    "images": [
+      {
+        "credit": "Olegushka",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1008_ShimokitaKotsu_Osorezan_20200827.jpg",
+        "file": "File:1008 ShimokitaKotsu Osorezan 20200827.jpg"
+      },
+      {
+        "credit": "あおもりくま",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osorezan_Juzaijigoku_20190915_P9151232_stitch_x16.jpg",
+        "file": "File:Osorezan Juzaijigoku 20190915 P9151232 stitch x16.jpg"
+      },
+      {
+        "credit": "lumoplank",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osorezan_-_Osorezan6979.jpg",
+        "file": "File:Osorezan - Osorezan6979.jpg"
+      },
+      {
+        "credit": "ウィキ太郎(Wiki Taro)",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arbor_by_the_lake_of_Mount_Osore_Osorezan.jpg",
+        "file": "File:Arbor by the lake of Mount Osore Osorezan.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Gyeongbokgung Palace",
+    "slug": "gyeongbokgung-palace",
+    "country": "South Korea",
+    "city": "Seoul",
+    "lat": 37.5799,
+    "lng": 126.9768,
+    "wikipedia": "https://en.wikipedia.org/wiki/Gyeongbokgung",
+    "description": "palace in Seoul, South Korea",
+    "images": [
+      {
+        "credit": "chsyang",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EB%B3%B5%EA%B6%81%EF%BC%8F%E6%99%AF%E7%A6%8F%E5%AE%AE_Gyeongbokgung%EF%BC%8CSeoul_(53657745557).jpg",
+        "file": "File:경복궁／景福宮 Gyeongbokgung，Seoul (53657745557).jpg"
+      },
+      {
+        "credit": "bryan...",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%99%AF%E7%A6%8F%E5%AE%AE,_%E9%A6%96%E7%88%BE,_%E6%BC%A2%E5%9F%8E,_%E9%9F%93%E5%9C%8B,_%E5%8D%97%E9%9F%93,_%E5%A4%A7%E9%9F%93%E6%B0%91%E5%9C%8B,_Gyeongbokgung,_Gyeongbokgung_Palace,_Gyeongbok_Palace,_Seoul,_South_Korea,_Republic_of_Korea,_ROK,_Daehan_Minguk,_%EA%B2%BD%EB%B3%B5%EA%B6%81,_%EC%84%9C%EC%9A%B8,_%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_(44835514485).jpg",
+        "file": "File:景福宮, 首爾, 漢城, 韓國, 南韓, 大韓民國, Gyeongbokgung, Gyeongbokgung Palace, Gyeongbok Palace, Seoul, South Korea, Republic of Korea, ROK, Daehan Minguk, 경복궁, 서울, 대한민국 (44835514485).jpg"
+      },
+      {
+        "credit": "Richard Mortel from Riyadh, Saudi Arabia",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gyeongbokgung_Palace,_Seoul,_1395_(51)_(40418968684).jpg",
+        "file": "File:Gyeongbokgung Palace, Seoul, 1395 (51) (40418968684).jpg"
+      },
+      {
+        "credit": "HeungSoon",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wall_in_Gyeongbokgung.jpg",
+        "file": "File:Wall in Gyeongbokgung.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Changdeokgung Palace",
+    "slug": "changdeokgung-palace",
+    "country": "South Korea",
+    "city": "Seoul",
+    "lat": 37.5794,
+    "lng": 126.9917,
+    "wikipedia": "https://en.wikipedia.org/wiki/Changdeokgung",
+    "description": "palace in Seoul, South Korea",
+    "images": [
+      {
+        "credit": "Richard Mortel from Riyadh, Saudi Arabia",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace,_Seoul,_constructd_in_1405_(112)_(41071243292).jpg",
+        "file": "File:Changdeokgung Palace, Seoul, constructd in 1405 (112) (41071243292).jpg"
+      },
+      {
+        "credit": "Republic of Korea from Seoul, Republic of Korea",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace_Snow_14_(15455275124).jpg",
+        "file": "File:Changdeokgung Palace Snow 14 (15455275124).jpg"
+      },
+      {
+        "credit": "lumoplank",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Changdeokgung,_Seoul_-_Changdeokgung3136.jpg",
+        "file": "File:Changdeokgung, Seoul - Changdeokgung3136.jpg"
+      },
+      {
+        "credit": "Alexey Komarov",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Changdeokgung_-_panoramio_(3).jpg",
+        "file": "File:Changdeokgung - panoramio (3).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Forbidden City",
+    "slug": "forbidden-city",
+    "country": "China",
+    "city": "Beijing",
+    "lat": 39.9158,
+    "lng": 116.3908,
+    "wikipedia": "https://en.wikipedia.org/wiki/Forbidden_City",
+    "description": "Chinese imperial palace in Beijing",
+    "images": [
+      {
+        "credit": "Kyla Duhamel from Saskatoon, Canada",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiananmen_Square_%26_Forbidden_City-_Beijing,_China,_Sept_28_2017_(38089895276).jpg",
+        "file": "File:Tiananmen Square & Forbidden City- Beijing, China, Sept 28 2017 (38089895276).jpg"
+      },
+      {
+        "credit": "Karl-Heinz Wellmann",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:China_1976-106_Forbidden_City.jpg",
+        "file": "File:China 1976-106 Forbidden City.jpg"
+      },
+      {
+        "credit": "Gary Todd from Xinzheng, China",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Five_Dynasties_Green-glazed_Lidded_Box,_Yue_Kiln,_Forbidden_City_Palace_Museum_(9862347243).jpg",
+        "file": "File:Five Dynasties Green-glazed Lidded Box, Yue Kiln, Forbidden City Palace Museum (9862347243).jpg"
+      },
+      {
+        "credit": "DestinationFearFan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Forbidden_City_model.jpg",
+        "file": "File:Forbidden City model.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Fengdu Ghost City",
+    "slug": "fengdu-ghost-city",
+    "country": "China",
+    "city": "Chongqing",
+    "lat": 29.8895,
+    "lng": 107.722,
+    "wikipedia": "https://en.wikipedia.org/wiki/Fengdu_Ghost_City",
+    "description": "large complex of shrines, temples and monasteries dedicated to the afterlife located on the Ming mountain",
+    "images": [
+      {
+        "credit": "Hugh Llewelyn from Keynsham, UK",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_of_Ghosts,_Fengdu_(50629020662).jpg",
+        "file": "File:City of Ghosts, Fengdu (50629020662).jpg"
+      },
+      {
+        "credit": "Gwydion M. Williams from Coventry, Great Britain",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fengdu_2016_04_16_399_(27469616216).jpg",
+        "file": "File:Fengdu 2016 04 16 399 (27469616216).jpg"
+      },
+      {
+        "credit": "Jpbowen",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gates_of_Hell_at_Fengdu_Ghost_City.JPG",
+        "file": "File:Gates of Hell at Fengdu Ghost City.JPG"
+      },
+      {
+        "credit": "Georg Denda",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tempel,_Fengdu_-_panoramio.jpg",
+        "file": "File:Tempel, Fengdu - panoramio.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Murray House",
+    "slug": "murray-house",
+    "country": "China",
+    "city": "Hong Kong",
+    "lat": 22.2182,
+    "lng": 114.21,
+    "wikipedia": "https://en.wikipedia.org/wiki/Murray_House",
+    "description": "building in Stanley, Hong Kong",
+    "images": [
+      {
+        "credit": "LN9267",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murray_House_27-12-2025.jpg",
+        "file": "File:Murray House 27-12-2025.jpg"
+      },
+      {
+        "credit": "Nick-D",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blake_Pier_and_Murray_House_in_Stanley_January_2026.jpg",
+        "file": "File:Blake Pier and Murray House in Stanley January 2026.jpg"
+      },
+      {
+        "credit": "Asatsuyu2022",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Exterior_of_Murray_House.jpg",
+        "file": "File:Exterior of Murray House.jpg"
+      },
+      {
+        "credit": "Lord Jaraxxus",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%B5%A4%E6%9F%B1%E5%BB%A3%E5%A0%B4_Stanley_Plaza_%E7%BE%8E%E5%88%A9%E6%A8%93_Murray_House_%E5%90%8C%E6%98%8C%E5%A4%A7%E6%8A%BC_Tung_Cheung_Pawn_Shop,_2018.jpg",
+        "file": "File:赤柱廣場 Stanley Plaza 美利樓 Murray House 同昌大押 Tung Cheung Pawn Shop, 2018.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Poenari Castle",
+    "slug": "poenari-castle",
+    "country": "Romania",
+    "city": "Curtea de Arges",
+    "lat": 45.3539,
+    "lng": 24.6352,
+    "wikipedia": "https://en.wikipedia.org/wiki/Poenari_Castle",
+    "description": "castle",
+    "images": [
+      {
+        "credit": "Kvmgz",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cetatea_Poenari_din_distanta.jpg",
+        "file": "File:Cetatea Poenari din distanta.jpg"
+      },
+      {
+        "credit": "Levente Nuber",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cetatea_Poenari_7.jpg",
+        "file": "File:Cetatea Poenari 7.jpg"
+      },
+      {
+        "credit": "Bejan Neculai",
+        "licence": "CC BY-SA 3.0 ro",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cetatea_Poenari_-_vedere_principala.JPG",
+        "file": "File:Cetatea Poenari - vedere principala.JPG"
+      },
+      {
+        "credit": "Tomasz Chralowicz",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poenari_Citadel_on_the_ridge_above_the_Arge%C8%99_valley_(IMG_4120).jpg",
+        "file": "File:Poenari Citadel on the ridge above the Argeș valley (IMG 4120).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Balete Drive",
+    "slug": "balete-drive",
+    "country": "Philippines",
+    "city": "Quezon City",
+    "lat": 14.6203,
+    "lng": 121.0375,
+    "wikipedia": "https://en.wikipedia.org/wiki/Balete_Drive",
+    "description": "road in the Philippines",
+    "images": [
+      {
+        "credit": "Judgefloro",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:0367jfAurora_Boulevard_Immaaculate_Mariana_Kaunlaran_Balete_Drive_Quezon_Cityfvf_03.jpg",
+        "file": "File:0367jfAurora Boulevard Immaaculate Mariana Kaunlaran Balete Drive Quezon Cityfvf 03.jpg"
+      },
+      {
+        "credit": "Judgefloro",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:0367jfAurora_Boulevard_Immaaculate_Mariana_Kaunlaran_Balete_Drive_Quezon_Cityfvf_02.jpg",
+        "file": "File:0367jfAurora Boulevard Immaaculate Mariana Kaunlaran Balete Drive Quezon Cityfvf 02.jpg"
+      },
+      {
+        "credit": "Judgefloro",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:0367jfAurora_Boulevard_Immaaculate_Mariana_Kaunlaran_Balete_Drive_Quezon_Cityfvf_04.jpg",
+        "file": "File:0367jfAurora Boulevard Immaaculate Mariana Kaunlaran Balete Drive Quezon Cityfvf 04.jpg"
+      },
+      {
+        "credit": "Judgefloro",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:0367jfAurora_Boulevard_Immaaculate_Mariana_Kaunlaran_Balete_Drive_Quezon_Cityfvf_05.jpg",
+        "file": "File:0367jfAurora Boulevard Immaaculate Mariana Kaunlaran Balete Drive Quezon Cityfvf 05.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Bokor Hill Station",
+    "slug": "bokor-hill-station",
+    "country": "Cambodia",
+    "city": "Kampot",
+    "lat": 10.6304,
+    "lng": 104.0173,
+    "wikipedia": "https://en.wikipedia.org/wiki/Bokor_Hill_Station",
+    "description": "former French hill station in Cambodia",
+    "images": [
+      {
+        "credit": "Adam Jones from Kelowna, BC, Canada",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sculpture_of_Buddhist_Goddess_Lok_Yeay_Mao_-_Bokor_Hill_Station_-_Near_Kampot_-_Cambodia_(48528860671).jpg",
+        "file": "File:Sculpture of Buddhist Goddess Lok Yeay Mao - Bokor Hill Station - Near Kampot - Cambodia (48528860671).jpg"
+      },
+      {
+        "credit": "Oobmak",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mairie_du_Bokor.jpg",
+        "file": "File:Mairie du Bokor.jpg"
+      },
+      {
+        "credit": "Petr Ruzicka from Prague, CZ",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bokor_view.jpg",
+        "file": "File:Bokor view.jpg"
+      },
+      {
+        "credit": "Trendy64",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bokor_Baustelle.jpg",
+        "file": "File:Bokor Baustelle.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Haw Par Villa",
+    "slug": "haw-par-villa",
+    "country": "Singapore",
+    "city": "Singapore",
+    "lat": 1.2842,
+    "lng": 103.7822,
+    "wikipedia": "https://en.wikipedia.org/wiki/Haw_Par_Villa",
+    "description": "theme park in Singapore",
+    "images": [
+      {
+        "credit": "Chainwit.",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_walk_in_Haw_Par_Villa_Singapore_(2025)_-_img_02.jpg",
+        "file": "File:A walk in Haw Par Villa Singapore (2025) - img 02.jpg"
+      },
+      {
+        "credit": "Jnzl's Photos",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antlers,_Haw_Par_Villa_(14607171800).jpg",
+        "file": "File:Antlers, Haw Par Villa (14607171800).jpg"
+      },
+      {
+        "credit": "Dionisius Purba from Singapore, Singapore",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:7000_kg_Gorilla_@_Haw_Par_Villa_(3143834147).jpg",
+        "file": "File:7000 kg Gorilla @ Haw Par Villa (3143834147).jpg"
+      },
+      {
+        "credit": "Chainwit.",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_walk_in_Haw_Par_Villa_Singapore_(2025)_-_img_01.jpg",
+        "file": "File:A walk in Haw Par Villa Singapore (2025) - img 01.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Malbork Castle",
+    "slug": "malbork-castle",
+    "country": "Poland",
+    "city": "Malbork",
+    "lat": 54.0397,
+    "lng": 19.0278,
+    "wikipedia": "https://en.wikipedia.org/wiki/Malbork_Castle",
+    "description": "castle built in Prussia (now Poland) by the Teutonic Knights",
+    "images": [
+      {
+        "credit": "Krzysztof Kordowski",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zamek_w_Malborku_(Q71279).jpg",
+        "file": "File:Zamek w Malborku (Q71279).jpg"
+      },
+      {
+        "credit": "Jakub T. Jankiewicz",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Obl%C4%99%C5%BCenie_Malborka_2020_46.jpg",
+        "file": "File:Oblężenie Malborka 2020 46.jpg"
+      },
+      {
+        "credit": "Lukaszmt",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zamek_w_Malborku_(16).jpg",
+        "file": "File:Zamek w Malborku (16).jpg"
+      },
+      {
+        "credit": "Agata.p14",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malbork_castle_005.jpg",
+        "file": "File:Malbork castle 005.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Fort Cornwallis",
+    "slug": "fort-cornwallis",
+    "country": "Malaysia",
+    "city": "George Town",
+    "lat": 5.4206,
+    "lng": 100.3435,
+    "wikipedia": "https://en.wikipedia.org/wiki/Fort_Cornwallis",
+    "description": "bastion fort in George Town, Penang, Malaysia",
+    "images": [
+      {
+        "credit": "LEE 003",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_Cornwallis_(Renovated)_26.jpg",
+        "file": "File:Fort Cornwallis (Renovated) 26.jpg"
+      },
+      {
+        "credit": "This Photo was taken by Supanut Arunoprayote. Feel free to use any of my images, but please mention me as the author and",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_Cornwallis,_Penang_(I).jpg",
+        "file": "File:Fort Cornwallis, Penang (I).jpg"
+      },
+      {
+        "credit": "Graystravels",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_Cornwallis_-_Penang.jpg",
+        "file": "File:Fort Cornwallis - Penang.jpg"
+      },
+      {
+        "credit": "Pangalau",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_Cornwallis,_Penang_2023_13.jpg",
+        "file": "File:Fort Cornwallis, Penang 2023 13.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Castle of Good Hope",
+    "slug": "castle-of-good-hope",
+    "country": "South Africa",
+    "city": "Cape Town",
+    "lat": -33.9259,
+    "lng": 18.4277,
+    "wikipedia": "https://en.wikipedia.org/wiki/Castle_of_Good_Hope",
+    "description": "17th-century bastion fort in Cape Town, South African",
+    "images": [
+      {
+        "credit": "Nkansahrexford",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_of_good_hope_cape_town_14.jpg",
+        "file": "File:Castle of good hope cape town 14.jpg"
+      },
+      {
+        "credit": "lumoplank",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_of_Good_Hope,_Cape_Town_-_CastleGoodHope4174.jpg",
+        "file": "File:Castle of Good Hope, Cape Town - CastleGoodHope4174.jpg"
+      },
+      {
+        "credit": "Armineaghayan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_of_Good_Hope_(3).jpg",
+        "file": "File:Castle of Good Hope (3).jpg"
+      },
+      {
+        "credit": "Martinvl",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_of_Good_Hope_key_ceremony.jpg",
+        "file": "File:Castle of Good Hope key ceremony.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Cape Point (Flying Dutchman)",
+    "slug": "cape-point-flying-dutchman",
+    "country": "South Africa",
+    "city": "Cape Town",
+    "lat": -34.3572,
+    "lng": 18.4975,
+    "wikipedia": "https://en.wikipedia.org/wiki/Cape_Point",
+    "description": "headland in the Western Cape, South Africa",
+    "images": [
+      {
+        "credit": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cape_Point,_Sud%C3%A1frica,_2018-07-23,_DD_108.jpg",
+        "file": "File:Cape Point, Sudáfrica, 2018-07-23, DD 108.jpg"
+      },
+      {
+        "credit": "kallerna",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cape_Point_panorama_2019.jpg",
+        "file": "File:Cape Point panorama 2019.jpg"
+      },
+      {
+        "credit": "dconvertini",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atlantic_Ocean,_Cape_Point,_South_Africa.jpg",
+        "file": "File:Atlantic Ocean, Cape Point, South Africa.jpg"
+      },
+      {
+        "credit": "Raita Futo from Tokyo, Japan",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meeting_point_of_Atlantic_and_Indian_oceans_(33514447948).jpg",
+        "file": "File:Meeting point of Atlantic and Indian oceans (33514447948).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Fort Jesus",
+    "slug": "fort-jesus",
+    "country": "Kenya",
+    "city": "Mombasa",
+    "lat": -4.0712,
+    "lng": 39.6821,
+    "wikipedia": "https://en.wikipedia.org/wiki/Fort_Jesus",
+    "description": "fort in Mombasa, Kenya",
+    "images": [
+      {
+        "credit": "Bahnfrend",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_Jesus,_2025_(18).jpg",
+        "file": "File:Fort Jesus, 2025 (18).jpg"
+      },
+      {
+        "credit": "Allamiro",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portuguese_Wall_Paintings_of_Fort_Jesus_Mombasa_Kenya.jpg",
+        "file": "File:Portuguese Wall Paintings of Fort Jesus Mombasa Kenya.jpg"
+      },
+      {
+        "credit": "Corneliusgathungu",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_Jesus,_Mombasa,_Overlooking_the_Indian_Ocean._01.jpg",
+        "file": "File:Fort Jesus, Mombasa, Overlooking the Indian Ocean. 01.jpg"
+      },
+      {
+        "credit": "Alex Wafula",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_jesus_mombasa.JPG",
+        "file": "File:Fort jesus mombasa.JPG"
+      }
+    ]
+  },
+  {
+    "name": "Kolmanskop",
+    "slug": "kolmanskop",
+    "country": "Namibia",
+    "city": "Luderitz",
+    "lat": -26.7042,
+    "lng": 15.2317,
+    "wikipedia": "https://en.wikipedia.org/wiki/Kolmanskop",
+    "description": "city",
+    "images": [
+      {
+        "credit": "Martin Cígler",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kolmanskop,_m%C4%9Bsto_duch%C5%AF_-_panoramio_(1).jpg",
+        "file": "File:Kolmanskop, město duchů - panoramio (1).jpg"
+      },
+      {
+        "credit": "Johan Jönsson (Julle)",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kolmanskop_2018-07-28_11.jpg",
+        "file": "File:Kolmanskop 2018-07-28 11.jpg"
+      },
+      {
+        "credit": "Olga Ernst & Hp.Baumeler",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kolmanskop_near_L%C3%BCderitz,_Namibia_(2017).jpg",
+        "file": "File:Kolmanskop near Lüderitz, Namibia (2017).jpg"
+      },
+      {
+        "credit": "SkyPixels",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kolmanskop_Ghost_Town.jpg",
+        "file": "File:Kolmanskop Ghost Town.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Chellah",
+    "slug": "chellah",
+    "country": "Morocco",
+    "city": "Rabat",
+    "lat": 34.0067,
+    "lng": -6.8203,
+    "wikipedia": "https://en.wikipedia.org/wiki/Chellah",
+    "description": "medieval fortified necropolis located in the metro area of Rabat",
+    "images": [
+      {
+        "credit": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would m",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roman_Ruins_Zawiya_Chellah_Rabat_Nov25_A7CR_08989.jpg",
+        "file": "File:Roman Ruins Zawiya Chellah Rabat Nov25 A7CR 08989.jpg"
+      },
+      {
+        "credit": "JopkeB",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chellah_Rabat_view_with_gates_1989.jpg",
+        "file": "File:Chellah Rabat view with gates 1989.jpg"
+      },
+      {
+        "credit": "JasmineartGallery",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chellah_Mosque.jpg",
+        "file": "File:Chellah Mosque.jpg"
+      },
+      {
+        "credit": "Rob Dozier",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chellah_(20819811164).jpg",
+        "file": "File:Chellah (20819811164).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Valley of the Kings",
+    "slug": "valley-of-the-kings",
+    "country": "Egypt",
+    "city": "Luxor",
+    "lat": 25.7403,
+    "lng": 32.6024,
+    "wikipedia": "https://en.wikipedia.org/wiki/Valley_of_the_Kings",
+    "description": "necropolis in ancient Egypt",
+    "images": [
+      {
+        "credit": "Mustang Joe",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valley_of_the_Kings,_Egypt_(55049316557).jpg",
+        "file": "File:Valley of the Kings, Egypt (55049316557).jpg"
+      },
+      {
+        "credit": "Marc Ryckaert",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxor_Valley_of_the_Kings_R01.jpg",
+        "file": "File:Luxor Valley of the Kings R01.jpg"
+      },
+      {
+        "credit": "Wouter Hagens",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxor_Valley_of_the_Kings_C.jpg",
+        "file": "File:Luxor Valley of the Kings C.jpg"
+      },
+      {
+        "credit": "Dmitri tissot",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:King_valley.jpg",
+        "file": "File:King valley.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Old Melbourne Gaol",
+    "slug": "old-melbourne-gaol",
+    "country": "Australia",
+    "city": "Melbourne",
+    "lat": -37.8081,
+    "lng": 144.9653,
+    "wikipedia": "https://en.wikipedia.org/wiki/Old_Melbourne_Gaol",
+    "description": "former jail in Melbourne, Victoria, Australia and now a tourist attraction",
+    "images": [
+      {
+        "credit": "Joyofmuseums",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Melbourne_Gaol_by_Joy_of_Museum.jpg",
+        "file": "File:Old Melbourne Gaol by Joy of Museum.jpg"
+      },
+      {
+        "credit": "Kelisi",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:GallowsAtOldMelbourneGaol.jpg",
+        "file": "File:GallowsAtOldMelbourneGaol.jpg"
+      },
+      {
+        "credit": "Hideki Saito from Bellevue, WA, USA",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Melbourne_Gaol_(214923673).jpg",
+        "file": "File:Old Melbourne Gaol (214923673).jpg"
+      },
+      {
+        "credit": "User: (WT-shared) Onyo at wts wikivoyage",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Melbourne_Gaol_2.jpg",
+        "file": "File:Old Melbourne Gaol 2.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Port Arthur",
+    "slug": "port-arthur",
+    "country": "Australia",
+    "city": "Port Arthur",
+    "lat": -43.1564,
+    "lng": 147.8472,
+    "wikipedia": "https://en.wikipedia.org/wiki/Port_Arthur%2C_Tasmania",
+    "description": "small town and former convict settlement on the Tasman Peninsula, in Tasmania, Australia",
+    "images": [
+      {
+        "credit": "United Kingdom Hydrographic Office",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_1475_Tasmania_-_South_Coast._Port_Arthur,_Published_1893.jpg",
+        "file": "File:Admiralty Chart No 1475 Tasmania - South Coast. Port Arthur, Published 1893.jpg"
+      },
+      {
+        "credit": "Copperflopper",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_Rosella_at_Port_Arthur.jpg",
+        "file": "File:Green Rosella at Port Arthur.jpg"
+      },
+      {
+        "credit": "Jami430",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_historic_site,_May_2018_2.jpg",
+        "file": "File:Port Arthur historic site, May 2018 2.jpg"
+      },
+      {
+        "credit": "Anson Brothers",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hall_and_Cell_Corridors,_Penitentiary_Port_Arthur_Anson_Brothers.jpg",
+        "file": "File:Hall and Cell Corridors, Penitentiary Port Arthur Anson Brothers.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Fremantle Prison",
+    "slug": "fremantle-prison",
+    "country": "Australia",
+    "city": "Fremantle",
+    "lat": -32.055,
+    "lng": 115.7536,
+    "wikipedia": "https://en.wikipedia.org/wiki/Fremantle_Prison",
+    "description": "former prison in Fremantle, Western Australia",
+    "images": [
+      {
+        "credit": "GordonMakryllos",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fremantle_Prison_-_Joy_of_Museums_-_External.jpg",
+        "file": "File:Fremantle Prison - Joy of Museums - External.jpg"
+      },
+      {
+        "credit": "RitaCraveiro",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Former_Fremantle_Prison.jpg",
+        "file": "File:Former Fremantle Prison.jpg"
+      },
+      {
+        "credit": "Stuart Gore (1905–1984)",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fremantle_Prison_(aerial_photograph,_1935).png",
+        "file": "File:Fremantle Prison (aerial photograph, 1935).png"
+      },
+      {
+        "credit": "Calistemon",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fremantle_Prison_Gatehouse,_July_2023_01.jpg",
+        "file": "File:Fremantle Prison Gatehouse, July 2023 01.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Pluckley",
+    "slug": "pluckley",
+    "country": "United Kingdom",
+    "city": "Ashford",
+    "lat": 51.1761,
+    "lng": 0.7578,
+    "wikipedia": "https://en.wikipedia.org/wiki/Pluckley",
+    "description": "village in Kent, England",
+    "images": [
+      {
+        "credit": "Tim Sheerman-Chase",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cupola_and_weather_vane,_Sheerland_farm,_Pluckley.jpg",
+        "file": "File:Cupola and weather vane, Sheerland farm, Pluckley.jpg"
+      },
+      {
+        "credit": "David Hillas",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22The_History_of_Pluckley_Station%22_Noticeboard_-_geograph.org.uk_-_4875438.jpg",
+        "file": "File:\"The History of Pluckley Station\" Noticeboard - geograph.org.uk - 4875438.jpg"
+      },
+      {
+        "credit": "David M Clark",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Horse_at_Pluckley_-_geograph.org.uk_-_7288035.jpg",
+        "file": "File:Black Horse at Pluckley - geograph.org.uk - 7288035.jpg"
+      },
+      {
+        "credit": "David Hillas",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22The_Countryside_Around_Pluckley%22_Noticeboard_-_geograph.org.uk_-_4878185.jpg",
+        "file": "File:\"The Countryside Around Pluckley\" Noticeboard - geograph.org.uk - 4878185.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Larnach Castle",
+    "slug": "larnach-castle",
+    "country": "New Zealand",
+    "city": "Dunedin",
+    "lat": -45.8617,
+    "lng": 170.6272,
+    "wikipedia": "https://en.wikipedia.org/wiki/Larnach_Castle",
+    "description": "New Zealand mansion",
+    "images": [
+      {
+        "credit": "lumoplank",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Larnach_Castle_-_LarnachCastle8792.jpg",
+        "file": "File:Larnach Castle - LarnachCastle8792.jpg"
+      },
+      {
+        "credit": "Christoph Strässler",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Larnach_Castle,_Dunedin.jpg",
+        "file": "File:Larnach Castle, Dunedin.jpg"
+      },
+      {
+        "credit": "August Dominus",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ispred_Larnachovog_dvorca.jpg",
+        "file": "File:Ispred Larnachovog dvorca.jpg"
+      },
+      {
+        "credit": "Pseudopanax at English Wikipedia",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Larnach_Castle_and_fountain.jpg",
+        "file": "File:Larnach Castle and fountain.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Stanley Hotel",
+    "slug": "stanley-hotel",
+    "country": "United States",
+    "city": "Estes Park",
+    "lat": 40.3829,
+    "lng": -105.5192,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Stanley_Hotel",
+    "description": "historic hotel in Estes Park, Colorado",
+    "images": [
+      {
+        "credit": "Carol M. Highsmith",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Stanley_Hotel_in_Estes_Park,_a_town_on_the_eastern_edge_of_Rocky_Mountain_National_Park_in_north-central_Colorado_LCCN2015633407.jpg",
+        "file": "File:The Stanley Hotel in Estes Park, a town on the eastern edge of Rocky Mountain National Park in north-central Colorado LCCN2015633407.jpg"
+      },
+      {
+        "credit": "Jscheele",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanley_Hotel1.jpg",
+        "file": "File:Stanley Hotel1.jpg"
+      },
+      {
+        "credit": "Ontherocks108",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanley_Hotel_front.jpg",
+        "file": "File:Stanley Hotel front.jpg"
+      },
+      {
+        "credit": "Terryrustin",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanley_sculpture.jpg",
+        "file": "File:Stanley sculpture.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Winchester Mystery House",
+    "slug": "winchester-mystery-house",
+    "country": "United States",
+    "city": "San Jose",
+    "lat": 37.3184,
+    "lng": -121.9508,
+    "wikipedia": "https://en.wikipedia.org/wiki/Winchester_Mystery_House",
+    "description": "Mansion in San Jose, California.",
+    "images": [
+      {
+        "credit": "Lyla0724",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017.07.30-Winchester_Mystery_House_Detail_NRHP_Reference_No_74000559.jpg",
+        "file": "File:2017.07.30-Winchester Mystery House Detail NRHP Reference No 74000559.jpg"
+      },
+      {
+        "credit": "https://www.loc.gov/pictures/item/ca0959.photos.018662p",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SOUTH_END_OF_EAST_FRONT_-_Winchester_House,_525_South_Winchester_Boulevard,_San_Jose,_Santa_Clara_County,_CA_HABS_CAL,43-SANJOS,9-3.jpg",
+        "file": "File:SOUTH END OF EAST FRONT - Winchester House, 525 South Winchester Boulevard, San Jose, Santa Clara County, CA HABS CAL,43-SANJOS,9-3.jpg"
+      },
+      {
+        "credit": "The wub",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winchester_Mystery_House_2023-07-17_04.jpg",
+        "file": "File:Winchester Mystery House 2023-07-17 04.jpg"
+      },
+      {
+        "credit": "TilTul",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winchester_House.jpg",
+        "file": "File:Winchester House.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Eastern State Penitentiary",
+    "slug": "eastern-state-penitentiary",
+    "country": "United States",
+    "city": "Philadelphia",
+    "lat": 39.9683,
+    "lng": -75.1725,
+    "wikipedia": "https://en.wikipedia.org/wiki/Eastern_State_Penitentiary",
+    "description": "historic American prison",
+    "images": [
+      {
+        "credit": "ajay_suresh",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastern_State_Penitentiary_(53574639765).jpg",
+        "file": "File:Eastern State Penitentiary (53574639765).jpg"
+      },
+      {
+        "credit": "David",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastern_state_peniteniary,_3_(14271483886).jpg",
+        "file": "File:Eastern state peniteniary, 3 (14271483886).jpg"
+      },
+      {
+        "credit": "Dudva",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastern_State_Penitentiary_-_Cell_blocks_2..jpg",
+        "file": "File:Eastern State Penitentiary - Cell blocks 2..jpg"
+      },
+      {
+        "credit": "Themurph2",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastern_State_Penitentiary,_Philadelphia_Pa.jpg",
+        "file": "File:Eastern State Penitentiary, Philadelphia Pa.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Old Dutch Church of Sleepy Hollow",
+    "slug": "old-dutch-church-of-sleepy-hollow",
+    "country": "United States",
+    "city": "Sleepy Hollow",
+    "lat": 41.0904,
+    "lng": -73.8619,
+    "wikipedia": "https://en.wikipedia.org/wiki/Old_Dutch_Church_of_Sleepy_Hollow",
+    "description": "church in Sleepy Hollow, New York",
+    "images": [
+      {
+        "credit": "Popular Graphic Arts",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Sleepy_Hollow%22_Church-_near_Tarrytown,_N.Y_LCCN2001706205.jpg",
+        "file": "File:\"Sleepy Hollow\" Church- near Tarrytown, N.Y LCCN2001706205.jpg"
+      },
+      {
+        "credit": "Gryffindor",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dutch_Church_Sleepy_Hollow_11.JPG",
+        "file": "File:Dutch Church Sleepy Hollow 11.JPG"
+      },
+      {
+        "credit": "Irina S.B.",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Broadway_at_Old_Dutch_Church_of_Sleepy_Hollow.jpg",
+        "file": "File:Broadway at Old Dutch Church of Sleepy Hollow.jpg"
+      },
+      {
+        "credit": "Patrick Ashley",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sleepy_Hollow_Church_Rear_HDR.jpg",
+        "file": "File:Sleepy Hollow Church Rear HDR.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Alcatraz Island",
+    "slug": "alcatraz-island",
+    "country": "United States",
+    "city": "San Francisco",
+    "lat": 37.8267,
+    "lng": -122.4228,
+    "wikipedia": "https://en.wikipedia.org/wiki/Alcatraz_Island",
+    "description": "island in San Francisco, California, United States of America",
+    "images": [
+      {
+        "credit": "Unknown authorUnknown author or not provided",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alcatraz_Island,_California_-_NARA_-_103396518_(page_1).jpg",
+        "file": "File:Alcatraz Island, California - NARA - 103396518 (page 1).jpg"
+      },
+      {
+        "credit": "Benson Kua",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alcatraz_Island_Panorama_01.jpg",
+        "file": "File:Alcatraz Island Panorama 01.jpg"
+      },
+      {
+        "credit": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Alcatraz,_Zaun_--_2022_--_3107.jpg",
+        "file": "File:San Francisco (CA, USA), Alcatraz, Zaun -- 2022 -- 3107.jpg"
+      },
+      {
+        "credit": "Yelderberry (talk)",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alcatraz_Island_2025-07-12_2.jpg",
+        "file": "File:Alcatraz Island 2025-07-12 2.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Whaley House",
+    "slug": "whaley-house",
+    "country": "United States",
+    "city": "San Diego",
+    "lat": 32.7528,
+    "lng": -117.194,
+    "wikipedia": "https://en.wikipedia.org/wiki/Whaley_House_(San_Diego%2C_California)",
+    "description": "museum",
+    "images": [
+      {
+        "credit": "Racemanryan",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Whaley_House_in_Old_Town_San_Diego.JPG",
+        "file": "File:Whaley House in Old Town San Diego.JPG"
+      },
+      {
+        "credit": "Andrek02",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Town_San_Diego_024_-_Whaley_House.jpg",
+        "file": "File:Old Town San Diego 024 - Whaley House.jpg"
+      },
+      {
+        "credit": "Joe Mabel",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Diego_-_Whaley_House_01.jpg",
+        "file": "File:San Diego - Whaley House 01.jpg"
+      },
+      {
+        "credit": "Andrek02",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Town_San_Diego_025_-_Whaley_House.jpg",
+        "file": "File:Old Town San Diego 025 - Whaley House.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Hotel del Coronado",
+    "slug": "hotel-del-coronado",
+    "country": "United States",
+    "city": "Coronado",
+    "lat": 32.681,
+    "lng": -117.1784,
+    "wikipedia": "https://en.wikipedia.org/wiki/Hotel_del_Coronado",
+    "description": "hotel in Coronado, California",
+    "images": [
+      {
+        "credit": "Unknown authorUnknown author or not provided",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Commissions_-_Japan_-_The_banquet_given_in_honor_of_Vice_Admiral_Kantaro_Suzuki_of_the_Imperial_Japanese_Navy_by_Rear_Admiral_and_Mrs._Wm._F._Fullam_at_Hotel_Del_Coronado_-_NARA_-_26432317_(page_1).jpg",
+        "file": "File:Commissions - Japan - The banquet given in honor of Vice Admiral Kantaro Suzuki of the Imperial Japanese Navy by Rear Admiral and Mrs. Wm. F. Fullam at Hotel Del Coronado - NARA - 26432317 (page 1).jpg"
+      },
+      {
+        "credit": "Beyond My Ken",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Hotel_del_Coronado_tower_at_dusk.jpg",
+        "file": "File:2019 Hotel del Coronado tower at dusk.jpg"
+      },
+      {
+        "credit": "Antony-22",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coronado_Beach_2018.jpg",
+        "file": "File:Coronado Beach 2018.jpg"
+      },
+      {
+        "credit": "Roman Eugeniusz",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coronado,_CA,_USA_-_panoramio_(80).jpg",
+        "file": "File:Coronado, CA, USA - panoramio (80).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Sloss Furnaces",
+    "slug": "sloss-furnaces",
+    "country": "United States",
+    "city": "Birmingham",
+    "lat": 33.5207,
+    "lng": -86.7913,
+    "wikipedia": "https://en.wikipedia.org/wiki/Sloss_Furnaces",
+    "description": "museum and national historic landmark in Birmingham, Alabama",
+    "images": [
+      {
+        "credit": "DXR",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sloss_Furnaces,_Birmingham_AL,_Southwest_view_20160714_1.jpg",
+        "file": "File:Sloss Furnaces, Birmingham AL, Southwest view 20160714 1.jpg"
+      },
+      {
+        "credit": "Bjoertvedt",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birmingham_AL_IMG_2580_Sloss_Furnaces_National_Historic_Landmark.jpg",
+        "file": "File:Birmingham AL IMG 2580 Sloss Furnaces National Historic Landmark.jpg"
+      },
+      {
+        "credit": "MiltonPoint",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gridiron_supports_atop_a_catwalk_at_Sloss_Furnaces,_image_by_Marjorie_Kaufman.jpg",
+        "file": "File:Gridiron supports atop a catwalk at Sloss Furnaces, image by Marjorie Kaufman.jpg"
+      },
+      {
+        "credit": "Cullen Steber",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sloss_Furnace_Tower.jpg",
+        "file": "File:Sloss Furnace Tower.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Ohio State Reformatory",
+    "slug": "ohio-state-reformatory",
+    "country": "United States",
+    "city": "Mansfield",
+    "lat": 40.7853,
+    "lng": -82.505,
+    "wikipedia": "https://en.wikipedia.org/wiki/Ohio_State_Reformatory",
+    "description": "historic prison located in Mansfield, Ohio",
+    "images": [
+      {
+        "credit": "CreepyCatherine",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ohio_State_Reformatory_2018.jpg",
+        "file": "File:Ohio State Reformatory 2018.jpg"
+      },
+      {
+        "credit": "Riis2602",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mansfield_-_Ohio_State_Reformatory_-_20220422112544.jpg",
+        "file": "File:Mansfield - Ohio State Reformatory - 20220422112544.jpg"
+      },
+      {
+        "credit": "Brenda Gottsabend",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ohio_State_Reformatory_-_Interior,_Single_Cell.jpg",
+        "file": "File:Ohio State Reformatory - Interior, Single Cell.jpg"
+      },
+      {
+        "credit": "Llekocevic",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lekocevic_-_Ohio_State_Reformatory_1.jpg",
+        "file": "File:Lekocevic - Ohio State Reformatory 1.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Citadel Hill",
+    "slug": "citadel-hill",
+    "country": "Canada",
+    "city": "Halifax",
+    "lat": 44.6475,
+    "lng": -63.5803,
+    "wikipedia": "https://en.wikipedia.org/wiki/Citadel_Hill_(Fort_George)",
+    "description": "fort and military museum in Halifax, Canada",
+    "images": [
+      {
+        "credit": "Dionysos1970",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halifax_Citadel_3453-Pano-2.jpg",
+        "file": "File:Halifax Citadel 3453-Pano-2.jpg"
+      },
+      {
+        "credit": "Tony Webster from San Francisco, California",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halifax_Citadel_(21901582395).jpg",
+        "file": "File:Halifax Citadel (21901582395).jpg"
+      },
+      {
+        "credit": "Tony Webster from Minneapolis, Minnesota, United States",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halifax_Citadel_Interior_(25453252291).jpg",
+        "file": "File:Halifax Citadel Interior (25453252291).jpg"
+      },
+      {
+        "credit": "Markus Gregory",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citadel_Hill_Halifax_Signal_Mast.jpg",
+        "file": "File:Citadel Hill Halifax Signal Mast.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Banff Springs Hotel",
+    "slug": "banff-springs-hotel",
+    "country": "Canada",
+    "city": "Banff",
+    "lat": 51.1642,
+    "lng": -115.5617,
+    "wikipedia": "https://en.wikipedia.org/wiki/Banff_Springs_Hotel",
+    "description": "hotel in Banff, Alberta, Canada",
+    "images": [
+      {
+        "credit": "Agence Rol. Agence photographique (commanditaire)",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%27aile_nord_du_Banff_Springs_Hotel,_propri%C3%A9t%C3%A9_de_la_Canadian_Pacific_Railway,_qui_co%C3%BBta_1000000_livres_et_qui_vient_de_br%C3%BBler_(CNews)_-_btv1b53160972j.jpg",
+        "file": "File:L'aile nord du Banff Springs Hotel, propriété de la Canadian Pacific Railway, qui coûta 1000000 livres et qui vient de brûler (CNews) - btv1b53160972j.jpg"
+      },
+      {
+        "credit": "DXR",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fairmont_Banff_Springs_Hotel,_north_view_20240821_1.jpg",
+        "file": "File:Fairmont Banff Springs Hotel, north view 20240821 1.jpg"
+      },
+      {
+        "credit": "James Levy",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banff_Springs_Hotel_-_Fall_2013-2.jpg",
+        "file": "File:Banff Springs Hotel - Fall 2013-2.jpg"
+      },
+      {
+        "credit": "Ron Cogswell from Arlington, Virginia, USA",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bow_River_Rapids_and_the_Banff_Springs_Fairmont_at_the_Surprise_Corner_Viewpoint_--_Banff,_Alberta_September_2019_(49396667192).jpg",
+        "file": "File:Bow River Rapids and the Banff Springs Fairmont at the Surprise Corner Viewpoint -- Banff, Alberta September 2019 (49396667192).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Blair Castle",
+    "slug": "blair-castle",
+    "country": "Scotland",
+    "city": "Blair Atholl",
+    "lat": 56.7734,
+    "lng": -3.8575,
+    "wikipedia": "https://en.wikipedia.org/wiki/Blair_Castle",
+    "description": "country house in Blair Atholl, Perth and Kinross, Scotland, UK",
+    "images": [
+      {
+        "credit": "Eric Kilby from Somerville, MA, USA",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blair_Castle_Clock_Tower_(55093921015).jpg",
+        "file": "File:Blair Castle Clock Tower (55093921015).jpg"
+      },
+      {
+        "credit": "HARTLEPOOLMARINA2014",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BLAIR_ATHOLL_CASTLE_The_picnic_area_next_to_the_main_car_park.JPG",
+        "file": "File:BLAIR ATHOLL CASTLE The picnic area next to the main car park.JPG"
+      },
+      {
+        "credit": "August Schwerdfeger",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blair_Castle_entrance_avenue_2017-05-27.jpg",
+        "file": "File:Blair Castle entrance avenue 2017-05-27.jpg"
+      },
+      {
+        "credit": "Balon Greyjoy",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20210820_Blair_Castle-9743.jpg",
+        "file": "File:20210820 Blair Castle-9743.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Mackenzie House",
+    "slug": "mackenzie-house",
+    "country": "Canada",
+    "city": "Toronto",
+    "lat": 43.6557,
+    "lng": -79.3783,
+    "wikipedia": "https://en.wikipedia.org/wiki/Mackenzie_House",
+    "description": "municipal museum in Toronto, Ontario Canada",
+    "images": [
+      {
+        "credit": "Ziko",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:201708_Mackenzie_House_02.jpg",
+        "file": "File:201708 Mackenzie House 02.jpg"
+      },
+      {
+        "credit": "Can Pac Swire from Toronto, Canada",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mackenzie_House,_Toronto,_Canada_(3227235338).jpg",
+        "file": "File:Mackenzie House, Toronto, Canada (3227235338).jpg"
+      },
+      {
+        "credit": "Ziko",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:201708_Mackenzie_House_01.jpg",
+        "file": "File:201708 Mackenzie House 01.jpg"
+      },
+      {
+        "credit": "Ziko",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:201708_Mackenzie_House_03.jpg",
+        "file": "File:201708 Mackenzie House 03.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Casa Loma",
+    "slug": "casa-loma",
+    "country": "Canada",
+    "city": "Toronto",
+    "lat": 43.6781,
+    "lng": -79.4093,
+    "wikipedia": "https://en.wikipedia.org/wiki/Casa_Loma",
+    "description": "mansion in Toronto, Canada.",
+    "images": [
+      {
+        "credit": "Xander Ashburn",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_Loma_2016_(65_of_122)_(27655967032).jpg"
+      },
+      {
+        "credit": "Richie Diesterheft from Santa Barbara, CA, USA",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seated_Centaur_(9159950999).jpg"
+      },
+      {
+        "credit": "Kanuk82",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centennial_Cannon.jpg"
+      },
+      {
+        "credit": "Ken Lund from Reno, Nevada, USA",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Henry_Mill_Pellatt_Marker,_Casa_Loma,_Toronto,_Ontario_(29889772502).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Castillo de San Marcos",
+    "slug": "castillo-de-san-marcos",
+    "country": "United States",
+    "city": "St. Augustine",
+    "lat": 29.8978,
+    "lng": -81.3114,
+    "wikipedia": "https://en.wikipedia.org/wiki/Castillo_de_San_Marcos",
+    "description": "historic fort in St. Augustine, Florida, USA",
+    "images": [
+      {
+        "credit": "Kiran891",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tower_at_Castillo_de_San_Marcos_National_Monument_(2023)_zoom.jpg",
+        "file": "File:Tower at Castillo de San Marcos National Monument (2023) zoom.jpg"
+      },
+      {
+        "credit": "conboslice101",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Marcos_-_54030843043.jpg",
+        "file": "File:Castillo de San Marcos - 54030843043.jpg"
+      },
+      {
+        "credit": "clembore",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Todd_and_Dad_Visit_St._Augustine_-_Castillo_San_Marcos_Corner.jpg",
+        "file": "File:Todd and Dad Visit St. Augustine - Castillo San Marcos Corner.jpg"
+      },
+      {
+        "credit": "Juliancolton",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Pablo_Bastion,_Castillo_de_San_Marcos.jpg",
+        "file": "File:San Pablo Bastion, Castillo de San Marcos.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Rose Hall Great House",
+    "slug": "rose-hall-great-house",
+    "country": "Jamaica",
+    "city": "Montego Bay",
+    "lat": 18.5167,
+    "lng": -77.8193,
+    "wikipedia": "https://en.wikipedia.org/wiki/Rose_Hall%2C_Montego_Bay",
+    "description": "Georgian mansion in Montego Bay, Jamaica",
+    "images": [
+      {
+        "credit": "Don Ramey Logan",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rose_Hall_Jamaica_Photo_Don_Ramey_Logan.jpg"
+      },
+      {
+        "credit": "Urban Walnut",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Annie_Palmer_-_Tomb_at_Rose_Hall.jpg"
+      },
+      {
+        "credit": "Don Ramey Logan",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rose_Hall_view_Jamaica_Photo_Don_Ramey_Logan.jpg"
+      },
+      {
+        "credit": "Urban Walnut",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rose_Hall_(Jamaica).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Castillo San Cristobal",
+    "slug": "castillo-san-cristobal",
+    "country": "Puerto Rico",
+    "city": "San Juan",
+    "lat": 18.4672,
+    "lng": -66.1111,
+    "wikipedia": "https://en.wikipedia.org/wiki/Castillo_San_Crist%C3%B3bal_(San_Juan)",
+    "description": "fortress in San Juan, Puerto Rico",
+    "images": [
+      {
+        "credit": "Андрей Бобровский",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Crist%C3%B3bal,_San_Juan,_00916,_Puerto_Rico_-_panoramio_(3).jpg",
+        "file": "File:San Cristóbal, San Juan, 00916, Puerto Rico - panoramio (3).jpg"
+      },
+      {
+        "credit": "P. Hughes",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Juan_-_View_of_San_Cristobal_ramparts.jpg",
+        "file": "File:San Juan - View of San Cristobal ramparts.jpg"
+      },
+      {
+        "credit": "Thank You (23 Millions+) views",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Cristobal.jpg",
+        "file": "File:Castillo de San Cristobal.jpg"
+      },
+      {
+        "credit": "Christopher David Heinmiller",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_San_Cristobal_-_Courtyard.jpg",
+        "file": "File:Castillo San Cristobal - Courtyard.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Recoleta Cemetery",
+    "slug": "recoleta-cemetery",
+    "country": "Argentina",
+    "city": "Buenos Aires",
+    "lat": -34.5881,
+    "lng": -58.3931,
+    "wikipedia": "https://en.wikipedia.org/wiki/La_Recoleta_Cemetery",
+    "description": "cemetery in Buenos Aires, Argentina",
+    "images": [
+      {
+        "credit": "DerHexer",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018-10-19_Cementerio_de_la_Recoleta,_Buenos_Aires,_Argentina_(Martin_Rulsch)_05.jpg",
+        "file": "File:2018-10-19 Cementerio de la Recoleta, Buenos Aires, Argentina (Martin Rulsch) 05.jpg"
+      },
+      {
+        "credit": "Stéphanie Santos",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cemit%C3%A9rio_da_Recoleta_Buenos_Aires_Argentina.jpg",
+        "file": "File:Cemitério da Recoleta Buenos Aires Argentina.jpg"
+      },
+      {
+        "credit": "bullit",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cementerio_de_La_Recoleta_-_panoramio.jpg",
+        "file": "File:Cementerio de La Recoleta - panoramio.jpg"
+      },
+      {
+        "credit": "Sergio Moises Panei Pitrau",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cementerio_de_la_Recoleta_detalles_03.jpg",
+        "file": "File:Cementerio de la Recoleta detalles 03.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Castillo San Felipe de Barajas",
+    "slug": "castillo-san-felipe-de-barajas",
+    "country": "Colombia",
+    "city": "Cartagena",
+    "lat": 10.4222,
+    "lng": -75.5381,
+    "wikipedia": "https://en.wikipedia.org/wiki/Castillo_San_Felipe_de_Barajas",
+    "description": "castle in Colombia",
+    "images": [
+      {
+        "credit": "Burkhard Mücke",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Felipe_de_Barajas_10.jpg",
+        "file": "File:Castillo de San Felipe de Barajas 10.jpg"
+      },
+      {
+        "credit": "Bernard Gagnon",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_San_Felipe_de_Barajas,_Cartagena_20.jpg",
+        "file": "File:Castillo San Felipe de Barajas, Cartagena 20.jpg"
+      },
+      {
+        "credit": "Samael Alejandro Zapata Ibarra",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_San_Felipe_de_Barajas_2014-08-19_3.JPG",
+        "file": "File:Castillo San Felipe de Barajas 2014-08-19 3.JPG"
+      },
+      {
+        "credit": "Mariordo (Mario Roberto Durán Ortiz)",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_Castillo_San_Felipe_de_Barajas_CTG_11_2019_2864.jpg",
+        "file": "File:Panorama Castillo San Felipe de Barajas CTG 11 2019 2864.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Cementerio Presbitero Maestro",
+    "slug": "cementerio-presbitero-maestro",
+    "country": "Peru",
+    "city": "Lima",
+    "lat": -12.041,
+    "lng": -77.008,
+    "wikipedia": "https://en.wikipedia.org/wiki/Cementerio_Presb%C3%ADtero_Mat%C3%ADas_Maestro",
+    "description": "cemetery in Lima, Peru",
+    "images": [
+      {
+        "credit": "FotosATP-Pe",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Presb%C3%ADtero_Maestro_2_-_(LIM_%E2%80%93_247)_-_2503207.jpg",
+        "file": "File:Presbítero Maestro 2 - (LIM – 247) - 2503207.jpg"
+      },
+      {
+        "credit": "Alberto Valderrama",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tumba_en_Presbitero_Maestro.jpg",
+        "file": "File:Tumba en Presbitero Maestro.jpg"
+      },
+      {
+        "credit": "FotosATP-Pe",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Presb%C3%ADtero_Maestro_4_-_(LIM_%E2%80%93_247)_-_2503207.jpg",
+        "file": "File:Presbítero Maestro 4 - (LIM – 247) - 2503207.jpg"
+      },
+      {
+        "credit": "FotosATP-Pe",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Presb%C3%ADtero_Maestro_3_-_(LIM_%E2%80%93_247)_-_2503207.jpg",
+        "file": "File:Presbítero Maestro 3 - (LIM – 247) - 2503207.jpg"
+      }
+    ]
+  }
+]

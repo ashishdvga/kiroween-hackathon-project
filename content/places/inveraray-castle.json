@@ -1,0 +1,63 @@
+{
+  "name": "Inveraray Castle",
+  "slug": "inveraray-castle",
+  "country": "United Kingdom",
+  "region": "Argyll",
+  "city": "Inveraray",
+  "lat": 56.2375,
+  "lng": -5.0736,
+  "status": "draft",
+  "legend": "Inveraray Castle has been the seat of Clan Campbell since the early 15th century. Tradition holds that during the Marquess of Montrose's attack on the castle in 1644, the Duke of Argyll fled and left behind a young Irish harpist in his employment, who was killed in the fighting. Visitors and former residents report harp music heard in empty corridors, along with sightings of a Grey Lady said to have been seen by the Duke's own daughters. A spectral galley is said locally to be seen leaving the loch when a duke of Argyll dies.",
+  "images": [
+    {
+      "src": "/uploads/places/inveraray-castle/1.jpg",
+      "alt": "Inveraray Castle historic photograph",
+      "credit": "Rijksmuseum",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gezicht_op_Inveraray_Castle_Inveraray_Castle_(titel_op_object),_RP-F-2001-7-1092-21.jpg"
+    },
+    {
+      "src": "/uploads/places/inveraray-castle/2.jpg",
+      "alt": "Inveraray Castle exterior",
+      "credit": "Wandernder Weltreisender",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_Aussen_1.jpg"
+    },
+    {
+      "src": "/uploads/places/inveraray-castle/3.jpg",
+      "alt": "12th Duke of Argyll",
+      "credit": "Michael Garlick",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_and_gardens_-_geograph.org.uk_-_4293324.jpg"
+    },
+    {
+      "src": "/uploads/places/inveraray-castle/4.jpg",
+      "alt": "Inveraray Castle exterior view",
+      "credit": "Don Christie",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_1969.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "castle",
+  "era": "15th century",
+  "phenomena": [
+    "music",
+    "apparition"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors seasonally, typically April through October.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Inveraray_Castle",
+      "title": "Inveraray Castle - Wikipedia"
+    },
+    {
+      "url": "https://www.spookyisles.com/2013/10/the-spooky-harpist-of-inveraray-castle/",
+      "title": "The Spooky Harpist Of Inveraray Castle - Spooky Isles"
+    }
+  ],
+  "namedFigure": "The Harpist"
+}

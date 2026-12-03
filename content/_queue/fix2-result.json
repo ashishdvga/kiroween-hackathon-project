@@ -1,0 +1,107 @@
+[
+  {
+    "name": "Chateau de Puymartin",
+    "slug": "chateau-de-puymartin",
+    "images": [
+      {
+        "src": "/uploads/places/chateau-de-puymartin/1.jpg",
+        "credit": "Benjamin Smith",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Puymartin_-_01.jpg",
+        "file": "File:Château de Puymartin - 01.jpg"
+      },
+      {
+        "src": "/uploads/places/chateau-de-puymartin/2.jpg",
+        "credit": "Juliofsanguino",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puymartin1.jpg",
+        "file": "File:Puymartin1.jpg"
+      },
+      {
+        "src": "/uploads/places/chateau-de-puymartin/3.jpg",
+        "credit": "Jebulon",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Puymartin_Tour_3.jpg",
+        "file": "File:Château de Puymartin Tour 3.jpg"
+      },
+      {
+        "src": "/uploads/places/chateau-de-puymartin/4.jpg",
+        "credit": "Ambroise1415",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_de_Puymartin-7.jpg",
+        "file": "File:Chateau de Puymartin-7.jpg"
+      }
+    ],
+    "relevanceMatchCount": 24
+  },
+  {
+    "name": "Gravensteen",
+    "slug": "gravensteen",
+    "images": [
+      {
+        "src": "/uploads/places/gravensteen/1.jpg",
+        "credit": "Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens. Example: © Ad ",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gent_Gravensteen_08.jpg",
+        "file": "File:Gent Gravensteen 08.jpg"
+      },
+      {
+        "src": "/uploads/places/gravensteen/2.jpg",
+        "credit": "Davidh820",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:25890_Gravensteen_bij_zonsondergang_vanuit_de_Sint-Widostraat,_Gent.jpg",
+        "file": "File:25890 Gravensteen bij zonsondergang vanuit de Sint-Widostraat, Gent.jpg"
+      },
+      {
+        "src": "/uploads/places/gravensteen/3.jpg",
+        "credit": "Michielverbeek",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gent,_de_Korenlei_(met_oeg25132-38),_een_toren_van_Het_Gravensteen_oeg25890_en_de_Grasbrug_IMG_0599_2021-08-15_09.19.jpg",
+        "file": "File:Gent, de Korenlei (met oeg25132-38), een toren van Het Gravensteen oeg25890 en de Grasbrug IMG 0599 2021-08-15 09.19.jpg"
+      },
+      {
+        "src": "/uploads/places/gravensteen/4.jpg",
+        "credit": "Tom Parnell from Scottish Borders, Scotland",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gravensteen_(31773752077).jpg",
+        "file": "File:Gravensteen (31773752077).jpg"
+      }
+    ],
+    "relevanceMatchCount": 10
+  },
+  {
+    "name": "Muiderslot",
+    "slug": "muiderslot",
+    "images": [
+      {
+        "src": "/uploads/places/muiderslot/1.jpg",
+        "credit": "Ludovic Hirlimann from 's-Gravenhage, The Netherlands",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Muiderslot.jpg",
+        "file": "File:The Muiderslot.jpg"
+      },
+      {
+        "src": "/uploads/places/muiderslot/2.jpg",
+        "credit": "Defence Line Amsterdam from Different city's, Netherlands",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muiderslot_IMG_4605_(14598146748).jpg",
+        "file": "File:Muiderslot IMG 4605 (14598146748).jpg"
+      },
+      {
+        "src": "/uploads/places/muiderslot/3.jpg",
+        "credit": "Oleg Muravskiy",
+        "licence": "CC BY-SA 3.0 nl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kasteel_Muiderslot_en_slotgracht.jpg",
+        "file": "File:Kasteel Muiderslot en slotgracht.jpg"
+      },
+      {
+        "src": "/uploads/places/muiderslot/4.jpg",
+        "credit": "Agnes Monkelbaan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muiden,_Muiderslot._Poortgebouw._09-05-2022._(actm.)_01.jpg",
+        "file": "File:Muiden, Muiderslot. Poortgebouw. 09-05-2022. (actm.) 01.jpg"
+      }
+    ],
+    "relevanceMatchCount": 18
+  }
+]

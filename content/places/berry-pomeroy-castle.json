@@ -1,0 +1,64 @@
+{
+  "name": "Berry Pomeroy Castle",
+  "slug": "berry-pomeroy-castle",
+  "country": "United Kingdom",
+  "region": "Devon",
+  "city": "Totnes",
+  "lat": 50.449,
+  "lng": -3.6366,
+  "status": "draft",
+  "legend": "Berry Pomeroy Castle was built in the late 15th century by the Pomeroy family and passed to the Seymours in 1547, who built a Tudor mansion within its walls before it fell into ruin. Local tradition describes two ghosts: a White Lady, said to be Margaret Pomeroy, reportedly starved in the dungeons by a jealous sister, and a Blue Lady, said to wander the gatehouse grieving a child born of an unwanted pregnancy and said to have died there. English Heritage, which now manages the site, notes both stories as folklore without a documented historical source.",
+  "images": [
+    {
+      "src": "/uploads/places/berry-pomeroy-castle/1.jpg",
+      "alt": "Berry Pomeroy Castle exterior view",
+      "credit": "hugh llewelyn",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle_-_33305840172.jpg"
+    },
+    {
+      "src": "/uploads/places/berry-pomeroy-castle/2.jpg",
+      "alt": "Historical depiction of Berry Pomeroy Castle, Devon",
+      "credit": "Unknown artist – Artist",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle,_Devon_-_Google_Art_Project.jpg"
+    },
+    {
+      "src": "/uploads/places/berry-pomeroy-castle/3.jpg",
+      "alt": "Berry Pomeroy Castle's Seymour-era buildings",
+      "credit": "Bockpeterteuto",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle_Seymour_Bauten_1.jpg"
+    },
+    {
+      "src": "/uploads/places/berry-pomeroy-castle/4.jpg",
+      "alt": "Ruins of Berry Pomeroy Castle",
+      "credit": "Partonez",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruins_of_Berry_Pomeroy_Castle.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Curse"
+  ],
+  "type": "castle",
+  "era": "15th century",
+  "phenomena": [
+    "apparition",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Managed by English Heritage; open seasonally, closed in winter months.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Berry_Pomeroy_Castle",
+      "title": "Berry Pomeroy Castle - Wikipedia"
+    },
+    {
+      "url": "https://www.mysteriousbritain.co.uk/featured-sites/berry-pomeroy-castle/",
+      "title": "Berry Pomeroy Castle - Mysterious Britain"
+    }
+  ],
+  "namedFigure": "The White Lady"
+}

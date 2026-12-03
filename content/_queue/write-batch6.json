@@ -1,0 +1,498 @@
+[
+  {
+    "name": "Hotel del Coronado",
+    "slug": "hotel-del-coronado",
+    "country": "United States",
+    "city": "Coronado",
+    "lat": 32.681,
+    "lng": -117.1784,
+    "wikipedia": "https://en.wikipedia.org/wiki/Hotel_del_Coronado",
+    "description": "hotel in Coronado, California",
+    "images": [
+      {
+        "credit": "Unknown authorUnknown author or not provided",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Commissions_-_Japan_-_The_banquet_given_in_honor_of_Vice_Admiral_Kantaro_Suzuki_of_the_Imperial_Japanese_Navy_by_Rear_Admiral_and_Mrs._Wm._F._Fullam_at_Hotel_Del_Coronado_-_NARA_-_26432317_(page_1).jpg",
+        "file": "File:Commissions - Japan - The banquet given in honor of Vice Admiral Kantaro Suzuki of the Imperial Japanese Navy by Rear Admiral and Mrs. Wm. F. Fullam at Hotel Del Coronado - NARA - 26432317 (page 1).jpg"
+      },
+      {
+        "credit": "Beyond My Ken",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Hotel_del_Coronado_tower_at_dusk.jpg",
+        "file": "File:2019 Hotel del Coronado tower at dusk.jpg"
+      },
+      {
+        "credit": "Antony-22",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coronado_Beach_2018.jpg",
+        "file": "File:Coronado Beach 2018.jpg"
+      },
+      {
+        "credit": "Roman Eugeniusz",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coronado,_CA,_USA_-_panoramio_(80).jpg",
+        "file": "File:Coronado, CA, USA - panoramio (80).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Sloss Furnaces",
+    "slug": "sloss-furnaces",
+    "country": "United States",
+    "city": "Birmingham",
+    "lat": 33.5207,
+    "lng": -86.7913,
+    "wikipedia": "https://en.wikipedia.org/wiki/Sloss_Furnaces",
+    "description": "museum and national historic landmark in Birmingham, Alabama",
+    "images": [
+      {
+        "credit": "DXR",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sloss_Furnaces,_Birmingham_AL,_Southwest_view_20160714_1.jpg",
+        "file": "File:Sloss Furnaces, Birmingham AL, Southwest view 20160714 1.jpg"
+      },
+      {
+        "credit": "Bjoertvedt",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birmingham_AL_IMG_2580_Sloss_Furnaces_National_Historic_Landmark.jpg",
+        "file": "File:Birmingham AL IMG 2580 Sloss Furnaces National Historic Landmark.jpg"
+      },
+      {
+        "credit": "MiltonPoint",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gridiron_supports_atop_a_catwalk_at_Sloss_Furnaces,_image_by_Marjorie_Kaufman.jpg",
+        "file": "File:Gridiron supports atop a catwalk at Sloss Furnaces, image by Marjorie Kaufman.jpg"
+      },
+      {
+        "credit": "Cullen Steber",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sloss_Furnace_Tower.jpg",
+        "file": "File:Sloss Furnace Tower.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Ohio State Reformatory",
+    "slug": "ohio-state-reformatory",
+    "country": "United States",
+    "city": "Mansfield",
+    "lat": 40.7853,
+    "lng": -82.505,
+    "wikipedia": "https://en.wikipedia.org/wiki/Ohio_State_Reformatory",
+    "description": "historic prison located in Mansfield, Ohio",
+    "images": [
+      {
+        "credit": "CreepyCatherine",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ohio_State_Reformatory_2018.jpg",
+        "file": "File:Ohio State Reformatory 2018.jpg"
+      },
+      {
+        "credit": "Riis2602",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mansfield_-_Ohio_State_Reformatory_-_20220422112544.jpg",
+        "file": "File:Mansfield - Ohio State Reformatory - 20220422112544.jpg"
+      },
+      {
+        "credit": "Brenda Gottsabend",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ohio_State_Reformatory_-_Interior,_Single_Cell.jpg",
+        "file": "File:Ohio State Reformatory - Interior, Single Cell.jpg"
+      },
+      {
+        "credit": "Llekocevic",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lekocevic_-_Ohio_State_Reformatory_1.jpg",
+        "file": "File:Lekocevic - Ohio State Reformatory 1.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Citadel Hill",
+    "slug": "citadel-hill",
+    "country": "Canada",
+    "city": "Halifax",
+    "lat": 44.6475,
+    "lng": -63.5803,
+    "wikipedia": "https://en.wikipedia.org/wiki/Citadel_Hill_(Fort_George)",
+    "description": "fort and military museum in Halifax, Canada",
+    "images": [
+      {
+        "credit": "Dionysos1970",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halifax_Citadel_3453-Pano-2.jpg",
+        "file": "File:Halifax Citadel 3453-Pano-2.jpg"
+      },
+      {
+        "credit": "Tony Webster from San Francisco, California",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halifax_Citadel_(21901582395).jpg",
+        "file": "File:Halifax Citadel (21901582395).jpg"
+      },
+      {
+        "credit": "Tony Webster from Minneapolis, Minnesota, United States",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halifax_Citadel_Interior_(25453252291).jpg",
+        "file": "File:Halifax Citadel Interior (25453252291).jpg"
+      },
+      {
+        "credit": "Markus Gregory",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citadel_Hill_Halifax_Signal_Mast.jpg",
+        "file": "File:Citadel Hill Halifax Signal Mast.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Banff Springs Hotel",
+    "slug": "banff-springs-hotel",
+    "country": "Canada",
+    "city": "Banff",
+    "lat": 51.1642,
+    "lng": -115.5617,
+    "wikipedia": "https://en.wikipedia.org/wiki/Banff_Springs_Hotel",
+    "description": "hotel in Banff, Alberta, Canada",
+    "images": [
+      {
+        "credit": "Agence Rol. Agence photographique (commanditaire)",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%27aile_nord_du_Banff_Springs_Hotel,_propri%C3%A9t%C3%A9_de_la_Canadian_Pacific_Railway,_qui_co%C3%BBta_1000000_livres_et_qui_vient_de_br%C3%BBler_(CNews)_-_btv1b53160972j.jpg",
+        "file": "File:L'aile nord du Banff Springs Hotel, propriété de la Canadian Pacific Railway, qui coûta 1000000 livres et qui vient de brûler (CNews) - btv1b53160972j.jpg"
+      },
+      {
+        "credit": "DXR",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fairmont_Banff_Springs_Hotel,_north_view_20240821_1.jpg",
+        "file": "File:Fairmont Banff Springs Hotel, north view 20240821 1.jpg"
+      },
+      {
+        "credit": "James Levy",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banff_Springs_Hotel_-_Fall_2013-2.jpg",
+        "file": "File:Banff Springs Hotel - Fall 2013-2.jpg"
+      },
+      {
+        "credit": "Ron Cogswell from Arlington, Virginia, USA",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bow_River_Rapids_and_the_Banff_Springs_Fairmont_at_the_Surprise_Corner_Viewpoint_--_Banff,_Alberta_September_2019_(49396667192).jpg",
+        "file": "File:Bow River Rapids and the Banff Springs Fairmont at the Surprise Corner Viewpoint -- Banff, Alberta September 2019 (49396667192).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Blair Castle",
+    "slug": "blair-castle",
+    "country": "Scotland",
+    "city": "Blair Atholl",
+    "lat": 56.7734,
+    "lng": -3.8575,
+    "wikipedia": "https://en.wikipedia.org/wiki/Blair_Castle",
+    "description": "country house in Blair Atholl, Perth and Kinross, Scotland, UK",
+    "images": [
+      {
+        "credit": "Eric Kilby from Somerville, MA, USA",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blair_Castle_Clock_Tower_(55093921015).jpg",
+        "file": "File:Blair Castle Clock Tower (55093921015).jpg"
+      },
+      {
+        "credit": "HARTLEPOOLMARINA2014",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BLAIR_ATHOLL_CASTLE_The_picnic_area_next_to_the_main_car_park.JPG",
+        "file": "File:BLAIR ATHOLL CASTLE The picnic area next to the main car park.JPG"
+      },
+      {
+        "credit": "August Schwerdfeger",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blair_Castle_entrance_avenue_2017-05-27.jpg",
+        "file": "File:Blair Castle entrance avenue 2017-05-27.jpg"
+      },
+      {
+        "credit": "Balon Greyjoy",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20210820_Blair_Castle-9743.jpg",
+        "file": "File:20210820 Blair Castle-9743.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Mackenzie House",
+    "slug": "mackenzie-house",
+    "country": "Canada",
+    "city": "Toronto",
+    "lat": 43.6557,
+    "lng": -79.3783,
+    "wikipedia": "https://en.wikipedia.org/wiki/Mackenzie_House",
+    "description": "municipal museum in Toronto, Ontario Canada",
+    "images": [
+      {
+        "credit": "Ziko",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:201708_Mackenzie_House_02.jpg",
+        "file": "File:201708 Mackenzie House 02.jpg"
+      },
+      {
+        "credit": "Can Pac Swire from Toronto, Canada",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mackenzie_House,_Toronto,_Canada_(3227235338).jpg",
+        "file": "File:Mackenzie House, Toronto, Canada (3227235338).jpg"
+      },
+      {
+        "credit": "Ziko",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:201708_Mackenzie_House_01.jpg",
+        "file": "File:201708 Mackenzie House 01.jpg"
+      },
+      {
+        "credit": "Ziko",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:201708_Mackenzie_House_03.jpg",
+        "file": "File:201708 Mackenzie House 03.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Casa Loma",
+    "slug": "casa-loma",
+    "country": "Canada",
+    "city": "Toronto",
+    "lat": 43.6781,
+    "lng": -79.4093,
+    "wikipedia": "https://en.wikipedia.org/wiki/Casa_Loma",
+    "description": "mansion in Toronto, Canada.",
+    "images": [
+      {
+        "credit": "Xander Ashburn",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_Loma_2016_(65_of_122)_(27655967032).jpg"
+      },
+      {
+        "credit": "Richie Diesterheft from Santa Barbara, CA, USA",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seated_Centaur_(9159950999).jpg"
+      },
+      {
+        "credit": "Kanuk82",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centennial_Cannon.jpg"
+      },
+      {
+        "credit": "Ken Lund from Reno, Nevada, USA",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Henry_Mill_Pellatt_Marker,_Casa_Loma,_Toronto,_Ontario_(29889772502).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Castillo de San Marcos",
+    "slug": "castillo-de-san-marcos",
+    "country": "United States",
+    "city": "St. Augustine",
+    "lat": 29.8978,
+    "lng": -81.3114,
+    "wikipedia": "https://en.wikipedia.org/wiki/Castillo_de_San_Marcos",
+    "description": "historic fort in St. Augustine, Florida, USA",
+    "images": [
+      {
+        "credit": "Kiran891",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tower_at_Castillo_de_San_Marcos_National_Monument_(2023)_zoom.jpg",
+        "file": "File:Tower at Castillo de San Marcos National Monument (2023) zoom.jpg"
+      },
+      {
+        "credit": "conboslice101",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Marcos_-_54030843043.jpg",
+        "file": "File:Castillo de San Marcos - 54030843043.jpg"
+      },
+      {
+        "credit": "clembore",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Todd_and_Dad_Visit_St._Augustine_-_Castillo_San_Marcos_Corner.jpg",
+        "file": "File:Todd and Dad Visit St. Augustine - Castillo San Marcos Corner.jpg"
+      },
+      {
+        "credit": "Juliancolton",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Pablo_Bastion,_Castillo_de_San_Marcos.jpg",
+        "file": "File:San Pablo Bastion, Castillo de San Marcos.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Rose Hall Great House",
+    "slug": "rose-hall-great-house",
+    "country": "Jamaica",
+    "city": "Montego Bay",
+    "lat": 18.5167,
+    "lng": -77.8193,
+    "wikipedia": "https://en.wikipedia.org/wiki/Rose_Hall%2C_Montego_Bay",
+    "description": "Georgian mansion in Montego Bay, Jamaica",
+    "images": [
+      {
+        "credit": "Don Ramey Logan",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rose_Hall_Jamaica_Photo_Don_Ramey_Logan.jpg"
+      },
+      {
+        "credit": "Urban Walnut",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Annie_Palmer_-_Tomb_at_Rose_Hall.jpg"
+      },
+      {
+        "credit": "Don Ramey Logan",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rose_Hall_view_Jamaica_Photo_Don_Ramey_Logan.jpg"
+      },
+      {
+        "credit": "Urban Walnut",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rose_Hall_(Jamaica).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Castillo San Cristobal",
+    "slug": "castillo-san-cristobal",
+    "country": "Puerto Rico",
+    "city": "San Juan",
+    "lat": 18.4672,
+    "lng": -66.1111,
+    "wikipedia": "https://en.wikipedia.org/wiki/Castillo_San_Crist%C3%B3bal_(San_Juan)",
+    "description": "fortress in San Juan, Puerto Rico",
+    "images": [
+      {
+        "credit": "Андрей Бобровский",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Crist%C3%B3bal,_San_Juan,_00916,_Puerto_Rico_-_panoramio_(3).jpg",
+        "file": "File:San Cristóbal, San Juan, 00916, Puerto Rico - panoramio (3).jpg"
+      },
+      {
+        "credit": "P. Hughes",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Juan_-_View_of_San_Cristobal_ramparts.jpg",
+        "file": "File:San Juan - View of San Cristobal ramparts.jpg"
+      },
+      {
+        "credit": "Thank You (23 Millions+) views",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Cristobal.jpg",
+        "file": "File:Castillo de San Cristobal.jpg"
+      },
+      {
+        "credit": "Christopher David Heinmiller",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_San_Cristobal_-_Courtyard.jpg",
+        "file": "File:Castillo San Cristobal - Courtyard.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Recoleta Cemetery",
+    "slug": "recoleta-cemetery",
+    "country": "Argentina",
+    "city": "Buenos Aires",
+    "lat": -34.5881,
+    "lng": -58.3931,
+    "wikipedia": "https://en.wikipedia.org/wiki/La_Recoleta_Cemetery",
+    "description": "cemetery in Buenos Aires, Argentina",
+    "images": [
+      {
+        "credit": "DerHexer",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018-10-19_Cementerio_de_la_Recoleta,_Buenos_Aires,_Argentina_(Martin_Rulsch)_05.jpg",
+        "file": "File:2018-10-19 Cementerio de la Recoleta, Buenos Aires, Argentina (Martin Rulsch) 05.jpg"
+      },
+      {
+        "credit": "Stéphanie Santos",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cemit%C3%A9rio_da_Recoleta_Buenos_Aires_Argentina.jpg",
+        "file": "File:Cemitério da Recoleta Buenos Aires Argentina.jpg"
+      },
+      {
+        "credit": "bullit",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cementerio_de_La_Recoleta_-_panoramio.jpg",
+        "file": "File:Cementerio de La Recoleta - panoramio.jpg"
+      },
+      {
+        "credit": "Sergio Moises Panei Pitrau",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cementerio_de_la_Recoleta_detalles_03.jpg",
+        "file": "File:Cementerio de la Recoleta detalles 03.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Castillo San Felipe de Barajas",
+    "slug": "castillo-san-felipe-de-barajas",
+    "country": "Colombia",
+    "city": "Cartagena",
+    "lat": 10.4222,
+    "lng": -75.5381,
+    "wikipedia": "https://en.wikipedia.org/wiki/Castillo_San_Felipe_de_Barajas",
+    "description": "castle in Colombia",
+    "images": [
+      {
+        "credit": "Burkhard Mücke",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Felipe_de_Barajas_10.jpg",
+        "file": "File:Castillo de San Felipe de Barajas 10.jpg"
+      },
+      {
+        "credit": "Bernard Gagnon",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_San_Felipe_de_Barajas,_Cartagena_20.jpg",
+        "file": "File:Castillo San Felipe de Barajas, Cartagena 20.jpg"
+      },
+      {
+        "credit": "Samael Alejandro Zapata Ibarra",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_San_Felipe_de_Barajas_2014-08-19_3.JPG",
+        "file": "File:Castillo San Felipe de Barajas 2014-08-19 3.JPG"
+      },
+      {
+        "credit": "Mariordo (Mario Roberto Durán Ortiz)",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_Castillo_San_Felipe_de_Barajas_CTG_11_2019_2864.jpg",
+        "file": "File:Panorama Castillo San Felipe de Barajas CTG 11 2019 2864.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Cementerio Presbitero Maestro",
+    "slug": "cementerio-presbitero-maestro",
+    "country": "Peru",
+    "city": "Lima",
+    "lat": -12.041,
+    "lng": -77.008,
+    "wikipedia": "https://en.wikipedia.org/wiki/Cementerio_Presb%C3%ADtero_Mat%C3%ADas_Maestro",
+    "description": "cemetery in Lima, Peru",
+    "images": [
+      {
+        "credit": "FotosATP-Pe",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Presb%C3%ADtero_Maestro_2_-_(LIM_%E2%80%93_247)_-_2503207.jpg",
+        "file": "File:Presbítero Maestro 2 - (LIM – 247) - 2503207.jpg"
+      },
+      {
+        "credit": "Alberto Valderrama",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tumba_en_Presbitero_Maestro.jpg",
+        "file": "File:Tumba en Presbitero Maestro.jpg"
+      },
+      {
+        "credit": "FotosATP-Pe",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Presb%C3%ADtero_Maestro_4_-_(LIM_%E2%80%93_247)_-_2503207.jpg",
+        "file": "File:Presbítero Maestro 4 - (LIM – 247) - 2503207.jpg"
+      },
+      {
+        "credit": "FotosATP-Pe",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Presb%C3%ADtero_Maestro_3_-_(LIM_%E2%80%93_247)_-_2503207.jpg",
+        "file": "File:Presbítero Maestro 3 - (LIM – 247) - 2503207.jpg"
+      }
+    ]
+  }
+]

@@ -1,0 +1,574 @@
+[
+  {
+    "name": "Chateau de Puymartin",
+    "slug": "chateau-de-puymartin",
+    "country": "France",
+    "city": "Sarlat-la-Caneda",
+    "lat": 44.9106,
+    "lng": 1.1425,
+    "wikipedia": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Puymartin",
+    "description": "castle in Marquay in the Dordogne département of France",
+    "images": [
+      {
+        "credit": "Benjamin Smith",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Puymartin_-_01.jpg",
+        "file": "File:Château de Puymartin - 01.jpg"
+      },
+      {
+        "credit": "Juliofsanguino",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puymartin1.jpg",
+        "file": "File:Puymartin1.jpg"
+      },
+      {
+        "credit": "Jebulon",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Puymartin_Tour_3.jpg",
+        "file": "File:Château de Puymartin Tour 3.jpg"
+      },
+      {
+        "credit": "Ambroise1415",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_de_Puymartin-7.jpg",
+        "file": "File:Chateau de Puymartin-7.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Gravensteen",
+    "slug": "gravensteen",
+    "country": "Belgium",
+    "city": "Ghent",
+    "lat": 51.0572,
+    "lng": 3.7206,
+    "wikipedia": "https://en.wikipedia.org/wiki/Gravensteen",
+    "description": "museum",
+    "images": [
+      {
+        "credit": "Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens. Example: © Ad ",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gent_Gravensteen_08.jpg",
+        "file": "File:Gent Gravensteen 08.jpg"
+      },
+      {
+        "credit": "Davidh820",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:25890_Gravensteen_bij_zonsondergang_vanuit_de_Sint-Widostraat,_Gent.jpg",
+        "file": "File:25890 Gravensteen bij zonsondergang vanuit de Sint-Widostraat, Gent.jpg"
+      },
+      {
+        "credit": "Michielverbeek",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gent,_de_Korenlei_(met_oeg25132-38),_een_toren_van_Het_Gravensteen_oeg25890_en_de_Grasbrug_IMG_0599_2021-08-15_09.19.jpg",
+        "file": "File:Gent, de Korenlei (met oeg25132-38), een toren van Het Gravensteen oeg25890 en de Grasbrug IMG 0599 2021-08-15 09.19.jpg"
+      },
+      {
+        "credit": "Tom Parnell from Scottish Borders, Scotland",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gravensteen_(31773752077).jpg",
+        "file": "File:Gravensteen (31773752077).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Muiderslot",
+    "slug": "muiderslot",
+    "country": "Netherlands",
+    "city": "Muiden",
+    "lat": 52.3342,
+    "lng": 5.0718,
+    "wikipedia": "https://en.wikipedia.org/wiki/Muiden_Castle",
+    "description": "castle in Muiden, the Netherlands",
+    "images": [
+      {
+        "credit": "Ludovic Hirlimann from 's-Gravenhage, The Netherlands",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Muiderslot.jpg",
+        "file": "File:The Muiderslot.jpg"
+      },
+      {
+        "credit": "Defence Line Amsterdam from Different city's, Netherlands",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muiderslot_IMG_4605_(14598146748).jpg",
+        "file": "File:Muiderslot IMG 4605 (14598146748).jpg"
+      },
+      {
+        "credit": "Oleg Muravskiy",
+        "licence": "CC BY-SA 3.0 nl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kasteel_Muiderslot_en_slotgracht.jpg",
+        "file": "File:Kasteel Muiderslot en slotgracht.jpg"
+      },
+      {
+        "credit": "Agnes Monkelbaan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muiden,_Muiderslot._Poortgebouw._09-05-2022._(actm.)_01.jpg",
+        "file": "File:Muiden, Muiderslot. Poortgebouw. 09-05-2022. (actm.) 01.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Burg Frankenstein",
+    "slug": "burg-frankenstein",
+    "country": "Germany",
+    "city": "Muhltal",
+    "lat": 49.7933,
+    "lng": 8.6683,
+    "wikipedia": "https://en.wikipedia.org/wiki/Frankenstein_Castle",
+    "description": "castle ruin in Mühltal, Hesse, Germany",
+    "images": [
+      {
+        "credit": "Jens Czarny",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_Frankenstein.jpg",
+        "file": "File:Castle Frankenstein.jpg"
+      },
+      {
+        "credit": "Frank Vincentz",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%BChltal_-_Burg_Frankenstein_-_Kapelle_02_ies.jpg",
+        "file": "File:Mühltal - Burg Frankenstein - Kapelle 02 ies.jpg"
+      },
+      {
+        "credit": "Twine333",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burg_Frankenstein.jpg",
+        "file": "File:Burg Frankenstein.jpg"
+      },
+      {
+        "credit": "Polybert49",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruine_der_Burg_Frankenstein_im_Odenwald,_nahe_Darmstadt-1_(15387041536).jpg",
+        "file": "File:Ruine der Burg Frankenstein im Odenwald, nahe Darmstadt-1 (15387041536).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Wartburg Castle",
+    "slug": "wartburg-castle",
+    "country": "Germany",
+    "city": "Eisenach",
+    "lat": 50.9661,
+    "lng": 10.3064,
+    "wikipedia": "https://en.wikipedia.org/wiki/Wartburg",
+    "description": "castle in Eisenach, Germany",
+    "images": [
+      {
+        "credit": "FrDr",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wartburg_Eisenach_02.jpg",
+        "file": "File:Wartburg Eisenach 02.jpg"
+      },
+      {
+        "credit": "Johann Rudolf Rahn",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_-_Wartburg_-_991122041029705501.jpg",
+        "file": "File:Zentralbibliothek Zürich - Wartburg - 991122041029705501.jpg"
+      },
+      {
+        "credit": "Jaeger, Johannes, Stockholm",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flucht_von_der_Wartburg_-_Lebendes_Bild_mit_Kronprinzessin_Viktoria_von_Schweden_als_Heilige_Elisabeth_-_LABW_-_Generallandesarchiv_Karlsruhe_69_Baden,_Sammlung_1995_F_I_Nr._156,_5.jpg",
+        "file": "File:Flucht von der Wartburg - Lebendes Bild mit Kronprinzessin Viktoria von Schweden als Heilige Elisabeth - LABW - Generallandesarchiv Karlsruhe 69 Baden, Sammlung 1995 F I Nr. 156, 5.jpg"
+      },
+      {
+        "credit": "Künstler: F[riedrich] Fennel (1872-1926), Kassel.Verlag von Carl Vietor, Hofbuchhandlung, Kassel.",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Wartburg_von_S%C3%BCd-West%22_-_LABW_-_Generallandesarchiv_Karlsruhe_S_Thomas_Kellner_K_81,_24_(4).jpg",
+        "file": "File:\"Wartburg von Süd-West\" - LABW - Generallandesarchiv Karlsruhe S Thomas Kellner K 81, 24 (4).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Burg Lockenhaus",
+    "slug": "burg-lockenhaus",
+    "country": "Austria",
+    "city": "Lockenhaus",
+    "lat": 47.4038,
+    "lng": 16.4244,
+    "wikipedia": "https://en.wikipedia.org/wiki/Burg_Lockenhaus",
+    "description": "Castle in Austria",
+    "images": [
+      {
+        "credit": "Nxr-at",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burg_Lockenhaus_01.jpg",
+        "file": "File:Burg Lockenhaus 01.jpg"
+      },
+      {
+        "credit": "Arths-at",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burg_Lockenhaus_05.jpg",
+        "file": "File:Burg Lockenhaus 05.jpg"
+      },
+      {
+        "credit": "Kiwi05",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steinmetzzeichen_im_Gew%C3%B6lbe,_Burg_Lockenhaus.jpg",
+        "file": "File:Steinmetzzeichen im Gewölbe, Burg Lockenhaus.jpg"
+      },
+      {
+        "credit": "C.Stadler/Bwag",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lockenhaus_-_Kirche_mit_ehem._Kloster.JPG",
+        "file": "File:Lockenhaus - Kirche mit ehem. Kloster.JPG"
+      }
+    ]
+  },
+  {
+    "name": "Castello di Montebello",
+    "slug": "castello-di-montebello",
+    "country": "Italy",
+    "city": "Torriana",
+    "lat": 43.9704,
+    "lng": 12.3677,
+    "wikipedia": null,
+    "description": "castle in Poggio Torriana, Italy",
+    "images": [
+      {
+        "credit": "Carlo Pelagalli",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Montebello_-_panoramio.jpg"
+      },
+      {
+        "credit": "Lorenzo Gaudenzi",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poggio_Torriana_-_Castello_di_Montebello_di_Torriana_-_2024-09-10_20-17-27_001.jpg"
+      },
+      {
+        "credit": "Lamberto Zannotti",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Montebello,Torriana_(Rimini)_Maggio_2006_-_panoramio.jpg"
+      },
+      {
+        "credit": "Utente:RobertoReggi",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corridoio_Azzurrina.JPG"
+      }
+    ]
+  },
+  {
+    "name": "Castello di Fosdinovo",
+    "slug": "castello-di-fosdinovo",
+    "country": "Italy",
+    "city": "Fosdinovo",
+    "lat": 44.1355,
+    "lng": 10.0211,
+    "wikipedia": null,
+    "description": "castle in Fosdinovo, Italy",
+    "images": [
+      {
+        "credit": "LuiRossini",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_Malaspina_e_paese.jpg",
+        "file": "File:Castello Malaspina e paese.jpg"
+      },
+      {
+        "credit": "Jwslubbock",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fosdinovo_3.jpg",
+        "file": "File:Fosdinovo 3.jpg"
+      },
+      {
+        "credit": "Davide Papalini",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fosdinovo-castello_Malaspina3.JPG",
+        "file": "File:Fosdinovo-castello Malaspina3.JPG"
+      },
+      {
+        "credit": "Gebrüder Alinari",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gebr%C3%BCder_Alinari_-_Die_Burg_von_Fosdinovo_(Zeno_Fotografie).jpg",
+        "file": "File:Gebrüder Alinari - Die Burg von Fosdinovo (Zeno Fotografie).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Castel Sant'Angelo",
+    "slug": "castel-sant-angelo",
+    "country": "Italy",
+    "city": "Rome",
+    "lat": 41.903,
+    "lng": 12.4663,
+    "wikipedia": "https://en.wikipedia.org/wiki/Castel_Sant'Angelo",
+    "description": "castle and museum in Rome, formerly the imperial mausoleum of the emperor Hadrian and subsequent Roman emperors",
+    "images": [
+      {
+        "credit": "Matteo Pappadopoli",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castel_sant%27angelo_al_tramonto.jpg",
+        "file": "File:Castel sant'angelo al tramonto.jpg"
+      },
+      {
+        "credit": "Américo Toledano",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_-_Ticket_de_entrada_-_001.jpg",
+        "file": "File:Castel Sant'Angelo - Ticket de entrada - 001.jpg"
+      },
+      {
+        "credit": "Burkhard Mücke",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_02.jpg",
+        "file": "File:Castel Sant'Angelo 02.jpg"
+      },
+      {
+        "credit": "Lysandre Galiano",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27_Angelo_Between_Leaves.jpg",
+        "file": "File:Castel Sant' Angelo Between Leaves.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Duino Castle",
+    "slug": "duino-castle",
+    "country": "Italy",
+    "city": "Duino",
+    "lat": 45.7718,
+    "lng": 13.6039,
+    "wikipedia": "https://en.wikipedia.org/wiki/Duino_Castle",
+    "description": "building in Duino-Aurisina, Italy",
+    "images": [
+      {
+        "credit": "Giorgio Galeotti",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Duino_-_Duino,_Trieste,_Italia_-_17_Aprile_2022.jpg",
+        "file": "File:Castello di Duino - Duino, Trieste, Italia - 17 Aprile 2022.jpg"
+      },
+      {
+        "credit": "GiorgioGaleotti",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Duino_-_Duino_Aurisina,_Trieste_-_17_Aprile_2022.jpg",
+        "file": "File:Castello di Duino - Duino Aurisina, Trieste - 17 Aprile 2022.jpg"
+      },
+      {
+        "credit": "Maddy16869",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Duino_-_la_scala.jpg",
+        "file": "File:Castello di Duino - la scala.jpg"
+      },
+      {
+        "credit": "Emilie Mediz-Pelikan",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emilie_Mediz-Pelikan_Blick_von_Duino.jpg",
+        "file": "File:Emilie Mediz-Pelikan Blick von Duino.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Palacio de Linares",
+    "slug": "palacio-de-linares",
+    "country": "Spain",
+    "city": "Madrid",
+    "lat": 40.4199,
+    "lng": -3.6921,
+    "wikipedia": "https://en.wikipedia.org/wiki/Palace_of_Linares",
+    "description": "cultural property in Madrid, Spain",
+    "images": [
+      {
+        "credit": "ECsonka",
+        "licence": "CC BY-SA 3.0 es",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_Linares.jpg",
+        "file": "File:Palacio de Linares.jpg"
+      },
+      {
+        "credit": "Américo Toledano",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_Linares_-_Madrid_-_001.jpg",
+        "file": "File:Palacio de Linares - Madrid - 001.jpg"
+      },
+      {
+        "credit": "Enric",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:294_Palacio_de_Linares,_c._Alcal%C3%A1_55_-_pl._Cibeles_(Madrid),_actual_Casa_de_Am%C3%A9rica.jpg",
+        "file": "File:294 Palacio de Linares, c. Alcalá 55 - pl. Cibeles (Madrid), actual Casa de América.jpg"
+      },
+      {
+        "credit": "Carlos Delgado",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_Linares_-_06.jpg",
+        "file": "File:Palacio de Linares - 06.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Bran Castle",
+    "slug": "bran-castle",
+    "country": "Romania",
+    "city": "Bran",
+    "lat": 45.515,
+    "lng": 25.3671,
+    "wikipedia": "https://en.wikipedia.org/wiki/Bran_Castle",
+    "description": "Medieval castle in Braşov county, Romania",
+    "images": [
+      {
+        "credit": "Vislupus",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle_002.jpg",
+        "file": "File:Bran Castle 002.jpg"
+      },
+      {
+        "credit": "Paul Colin Hennig firstdorsal.eu",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle,_Transylvania_(2023).jpg",
+        "file": "File:Bran Castle, Transylvania (2023).jpg"
+      },
+      {
+        "credit": "EverlastingStar",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle_-_cross.png",
+        "file": "File:Bran Castle - cross.png"
+      },
+      {
+        "credit": "VargaA",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle_2013_08.jpg",
+        "file": "File:Bran Castle 2013 08.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Hoia Baciu Forest",
+    "slug": "hoia-baciu-forest",
+    "country": "Romania",
+    "city": "Cluj-Napoca",
+    "lat": 46.774,
+    "lng": 23.522,
+    "wikipedia": "https://en.wikipedia.org/wiki/Hoia-Baciu_Forest",
+    "description": "a forest near Cluj-Napoca (Romania)",
+    "images": [
+      {
+        "credit": "Cristian Bortes www.eyeem.com/bortescristian from Cluj-Napoca, Romania",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padurea_Hoia_(8155448428).jpg",
+        "file": "File:Padurea Hoia (8155448428).jpg"
+      },
+      {
+        "credit": "Miclaus George",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hoia_toamna-Hoia_Forest_autumn_2012_-_panoramio.jpg",
+        "file": "File:Hoia toamna-Hoia Forest autumn 2012 - panoramio.jpg"
+      },
+      {
+        "credit": "Roamata",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cluj-Napoca_-_Hoia_Forest_and_Grigorescu_district.jpg",
+        "file": "File:Cluj-Napoca - Hoia Forest and Grigorescu district.jpg"
+      },
+      {
+        "credit": "Cristian Bortes www.eyeem.com/bortescristian from Cluj-Napoca, Romania",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padurea_Hoia_(8155407983).jpg",
+        "file": "File:Padurea Hoia (8155407983).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Houska Castle",
+    "slug": "houska-castle",
+    "country": "Czech Republic",
+    "city": "Blatce",
+    "lat": 50.491,
+    "lng": 14.6242,
+    "wikipedia": "https://en.wikipedia.org/wiki/Houska_Castle",
+    "description": "castle",
+    "images": [
+      {
+        "credit": "Ben Skála, Benfoto",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houska-hrad2018.jpg",
+        "file": "File:Houska-hrad2018.jpg"
+      },
+      {
+        "credit": "MartinVeselka",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hrad_Houska_-_pohled_zdola_(1).jpg",
+        "file": "File:Hrad Houska - pohled zdola (1).jpg"
+      },
+      {
+        "credit": "Vlach Pavel",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hrad_Houska.jpg",
+        "file": "File:Hrad Houska.jpg"
+      },
+      {
+        "credit": "Palickap",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houska,_hrad_(1).jpg",
+        "file": "File:Houska, hrad (1).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Cachtice Castle",
+    "slug": "cachtice-castle",
+    "country": "Slovakia",
+    "city": "Nove Mesto nad Vahom",
+    "lat": 48.7247,
+    "lng": 17.7608,
+    "wikipedia": "https://en.wikipedia.org/wiki/%C4%8Cachtice_Castle",
+    "description": "castle",
+    "images": [
+      {
+        "credit": "LMih",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C4%8Cachtice,_hrad,_Slovensko.jpg",
+        "file": "File:Čachtice, hrad, Slovensko.jpg"
+      },
+      {
+        "credit": "Lukáš Perný",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cachtice_castle.jpg",
+        "file": "File:Cachtice castle.jpg"
+      },
+      {
+        "credit": "Miro Svorc",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brana_opevnenia_cachtice.JPG",
+        "file": "File:Brana opevnenia cachtice.JPG"
+      },
+      {
+        "credit": "Radovan Bahna",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Slovakia_Cachtice_hrad_1.JPG",
+        "file": "File:Slovakia Cachtice hrad 1.JPG"
+      }
+    ]
+  },
+  {
+    "name": "Czocha Castle",
+    "slug": "czocha-castle",
+    "country": "Poland",
+    "city": "Lesna",
+    "lat": 51.0306,
+    "lng": 15.3036,
+    "wikipedia": "https://en.wikipedia.org/wiki/Czocha_Castle",
+    "description": "castle",
+    "images": [
+      {
+        "credit": "Beyerk92",
+        "licence": "CC BY-SA 3.0 pl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha_Castle_20140816.jpg",
+        "file": "File:Czocha Castle 20140816.jpg"
+      },
+      {
+        "credit": "Scotch Mist",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha_Castle_01.jpg",
+        "file": "File:Czocha Castle 01.jpg"
+      },
+      {
+        "credit": "Jerzy Strzelecki",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha(js)3.jpg",
+        "file": "File:Czocha(js)3.jpg"
+      },
+      {
+        "credit": "Piotr Guttmeyer",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha2.jpg",
+        "file": "File:Czocha2.jpg"
+      }
+    ]
+  }
+]

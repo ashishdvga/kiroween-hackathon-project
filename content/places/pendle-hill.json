@@ -1,0 +1,64 @@
+{
+  "name": "Pendle Hill",
+  "slug": "pendle-hill",
+  "country": "United Kingdom",
+  "region": "Lancashire",
+  "city": "Barley",
+  "lat": 53.869,
+  "lng": -2.3,
+  "status": "draft",
+  "legend": "In the spring of 1612, two families living near Pendle Hill accused each other of witchcraft before the magistrate Roger Nowell. Twelve people stood trial at Lancaster; ten were hanged, among them an eighty-year-old woman and the nine-year-old girl whose testimony convicted her own mother and siblings. Locals say the last patch of snow to melt on the hillside each spring takes the shape of a witch. Walkers on the moor report sudden breathlessness and a sense of being watched, and some tell of a ghostly procession climbing toward the summit on autumn nights.",
+  "images": [
+    {
+      "src": "/uploads/places/pendle-hill/1.jpg",
+      "alt": "Footpath along the edge of Pendle Hill",
+      "credit": "Bill Boaden",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Path_on_the_edge_of_Pendle_-_geograph.org.uk_-_7074205.jpg"
+    },
+    {
+      "src": "/uploads/places/pendle-hill/2.jpg",
+      "alt": "Pendle Hill at sunset",
+      "credit": "Andy Rothwell",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pendle_Hill_sunset.jpg"
+    },
+    {
+      "src": "/uploads/places/pendle-hill/3.jpg",
+      "alt": "View of Pendle Hill from Weets Hill",
+      "credit": "Dominic Nelson",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pendle_Hill_-_view_from_Weets_Hill_-_Feb_2025.jpg"
+    },
+    {
+      "src": "/uploads/places/pendle-hill/4.jpg",
+      "alt": "Field leading toward Pendle Hill",
+      "credit": "Steve Daniels",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Looking_across_a_field_towards_Pendle_Hill_-_geograph.org.uk_-_7292836.jpg"
+    }
+  ],
+  "chips": [
+    "Black Magic",
+    "Apparition"
+  ],
+  "type": "forest or lake",
+  "era": "17th century",
+  "phenomena": [
+    "apparition",
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open moorland with public footpaths; no entry restrictions, but the summit path is exposed in bad weather.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Pendle_witches",
+      "title": "Pendle witches - Wikipedia"
+    },
+    {
+      "url": "https://www.lancastercastle.com/history-heritage/further-articles/the-pendle-witches/",
+      "title": "The Pendle Witches - Lancaster Castle"
+    }
+  ],
+  "namedFigure": "The Pendle Witches"
+}

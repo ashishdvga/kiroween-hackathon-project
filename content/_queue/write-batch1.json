@@ -1,0 +1,562 @@
+[
+  {
+    "name": "Pendle Hill",
+    "slug": "pendle-hill",
+    "country": "United Kingdom",
+    "city": "Barley",
+    "lat": 53.869,
+    "lng": -2.3,
+    "wikipedia": "https://en.wikipedia.org/wiki/Pendle_Hill",
+    "description": "hill in Lancashire, England",
+    "images": [
+      {
+        "credit": "Bill Boaden",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Path_on_the_edge_of_Pendle_-_geograph.org.uk_-_7074205.jpg",
+        "file": "File:Path on the edge of Pendle - geograph.org.uk - 7074205.jpg"
+      },
+      {
+        "credit": "Andy Rothwell",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pendle_Hill_sunset.jpg",
+        "file": "File:Pendle Hill sunset.jpg"
+      },
+      {
+        "credit": "Dominic Nelson",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pendle_Hill_-_view_from_Weets_Hill_-_Feb_2025.jpg",
+        "file": "File:Pendle Hill - view from Weets Hill - Feb 2025.jpg"
+      },
+      {
+        "credit": "Steve Daniels",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Looking_across_a_field_towards_Pendle_Hill_-_geograph.org.uk_-_7292836.jpg",
+        "file": "File:Looking across a field towards Pendle Hill - geograph.org.uk - 7292836.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Dover Castle",
+    "slug": "dover-castle",
+    "country": "United Kingdom",
+    "city": "Dover",
+    "lat": 51.1283,
+    "lng": 1.3235,
+    "wikipedia": "https://en.wikipedia.org/wiki/Dover_Castle",
+    "description": "medieval castle in Dover, Kent, England, UK",
+    "images": [
+      {
+        "credit": "Chensiyuan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_dover_castle_aerial_panorama_2017.jpg",
+        "file": "File:1 dover castle aerial panorama 2017.jpg"
+      },
+      {
+        "credit": "mendhak",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colton%27s_Gate_at_Dover_Castle.jpg",
+        "file": "File:Colton's Gate at Dover Castle.jpg"
+      },
+      {
+        "credit": "Richard Nevell (WMUK) - October 2022",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Around_Dover_Castle.jpg",
+        "file": "File:Around Dover Castle.jpg"
+      },
+      {
+        "credit": "Balon Greyjoy",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dover_-_Dover_Castle_-_20200716130927.jpg",
+        "file": "File:Dover - Dover Castle - 20200716130927.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Leap Castle",
+    "slug": "leap-castle",
+    "country": "Ireland",
+    "city": "Coolderry",
+    "lat": 53.0281,
+    "lng": -7.8085,
+    "wikipedia": "https://en.wikipedia.org/wiki/Leap_Castle",
+    "description": "castle",
+    "images": [
+      {
+        "credit": "Dieglop",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roscrea_-_Leap_Castle_-_20200801121044.jpg"
+      },
+      {
+        "credit": "Trenchspike",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roscrea_-_Leap_Castle_-_20200827115555.jpg"
+      },
+      {
+        "credit": "D. Brands",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_Leap,_Birr,_Ireland.jpg"
+      },
+      {
+        "credit": "Mike Searle",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castles_of_Leinster-_Leap,_Offaly_(geograph_1952750).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Charleville Castle",
+    "slug": "charleville-castle",
+    "country": "Ireland",
+    "city": "Tullamore",
+    "lat": 53.2604,
+    "lng": -7.5279,
+    "wikipedia": "https://en.wikipedia.org/wiki/Charleville_Castle",
+    "description": "castle in County Offaly, Ireland",
+    "images": [
+      {
+        "credit": "Trenchspike",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tullamore_-_Charleville_Castle_-_20210916153026.jpg",
+        "file": "File:Tullamore - Charleville Castle - 20210916153026.jpg"
+      },
+      {
+        "credit": "Niall Kearney",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trees_in_Charleville_Forest_Charleville_Castle_forecourt.._13.jpg",
+        "file": "File:Trees in Charleville Forest Charleville Castle forecourt.. 13.jpg"
+      },
+      {
+        "credit": "User:Jgillett",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charleville_Castle_(cropped).png",
+        "file": "File:Charleville Castle (cropped).png"
+      },
+      {
+        "credit": "ingawh",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:House_on_the_Estate_of_Charleville_Castle,_Tullamore_-_panoramio.jpg",
+        "file": "File:House on the Estate of Charleville Castle, Tullamore - panoramio.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Ballygally Castle",
+    "slug": "ballygally-castle",
+    "country": "United Kingdom",
+    "city": "Ballygally",
+    "lat": 54.899,
+    "lng": -5.8617,
+    "wikipedia": "https://en.wikipedia.org/wiki/Ballygally_Castle",
+    "description": "castle in County Antrim, Northern Ireland",
+    "images": [
+      {
+        "credit": "Z thomas",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Northern_Ireland_-_Ballygally_Castle,_274_Coast_Road_Ballygalley_Larne_Co_Antrim_Bt40_2qz_-_20230525104329.jpg"
+      },
+      {
+        "credit": "Kenneth Allen",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ballygally_Castle_Turret_Room.jpg"
+      },
+      {
+        "credit": "Z thomas",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Northern_Ireland_-_Ballygally_Castle,_274_Coast_Road_Ballygalley_Larne_Co_Antrim_Bt40_2qz_-_20230525104239.jpg"
+      },
+      {
+        "credit": "Kenneth Allen",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ballygally_Castle_staircase.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Dunluce Castle",
+    "slug": "dunluce-castle",
+    "country": "United Kingdom",
+    "city": "Bushmills",
+    "lat": 55.2114,
+    "lng": -6.5792,
+    "wikipedia": "https://en.wikipedia.org/wiki/Dunluce_Castle",
+    "description": "on north Irish coast",
+    "images": [
+      {
+        "credit": "Giorgio Galeotti",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunluce_Castle_-_Bushmills,_Northern_Ireland,_UK_-_August_16,_2017_03.jpg",
+        "file": "File:Dunluce Castle - Bushmills, Northern Ireland, UK - August 16, 2017 03.jpg"
+      },
+      {
+        "credit": "Thomas Fuhrmann",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Causeway_Coast_with_Dunluce_Castle.jpg",
+        "file": "File:Causeway Coast with Dunluce Castle.jpg"
+      },
+      {
+        "credit": "Iain Irwin",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunluce_Castle_Northern_Ireland_1.jpg",
+        "file": "File:Dunluce Castle Northern Ireland 1.jpg"
+      },
+      {
+        "credit": "[1]",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunluce_Castle_Northern_Ireland_3.jpg",
+        "file": "File:Dunluce Castle Northern Ireland 3.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Raynham Hall",
+    "slug": "raynham-hall",
+    "country": "United Kingdom",
+    "city": "Fakenham",
+    "lat": 52.7965,
+    "lng": 0.7902,
+    "wikipedia": "https://en.wikipedia.org/wiki/Raynham_Hall",
+    "description": "Grade I listed English country house in North Norfolk, England, UK",
+    "images": [
+      {
+        "credit": "attributed to William Beechey",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lord_Charles_Vere_Ferrers_Townshend_(1785%E2%80%931853).jpg",
+        "file": "File:Lord Charles Vere Ferrers Townshend (1785–1853).jpg"
+      },
+      {
+        "credit": "Godfrey Kneller (1646-1723)",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horatio_Townshend_(c.1683%E2%80%931751).jpg",
+        "file": "File:Horatio Townshend (c.1683–1751).jpg"
+      },
+      {
+        "credit": "John Sell Cotman",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Sell_Cotman_-_Raynham_Hall,_Norfolk_-_Google_Art_Project.jpg",
+        "file": "File:John Sell Cotman - Raynham Hall, Norfolk - Google Art Project.jpg"
+      },
+      {
+        "credit": "attributed to Henry William Pickersgill (1782-1875)",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rear-Admiral_John_4th_Marquess_Townshend_(1798%E2%80%931863).jpg",
+        "file": "File:Rear-Admiral John 4th Marquess Townshend (1798–1863).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Berry Pomeroy Castle",
+    "slug": "berry-pomeroy-castle",
+    "country": "United Kingdom",
+    "city": "Totnes",
+    "lat": 50.449,
+    "lng": -3.6366,
+    "wikipedia": "https://en.wikipedia.org/wiki/Berry_Pomeroy_Castle",
+    "description": "Grade I listed English country house in South Hams, United Kingdom",
+    "images": [
+      {
+        "credit": "hugh llewelyn",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle_-_33305840172.jpg",
+        "file": "File:Berry Pomeroy Castle - 33305840172.jpg"
+      },
+      {
+        "credit": "Unknown artist – Artist",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle,_Devon_-_Google_Art_Project.jpg",
+        "file": "File:Berry Pomeroy Castle, Devon - Google Art Project.jpg"
+      },
+      {
+        "credit": "Bockpeterteuto",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle_Seymour_Bauten_1.jpg",
+        "file": "File:Berry Pomeroy Castle Seymour Bauten 1.jpg"
+      },
+      {
+        "credit": "Partonez",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruins_of_Berry_Pomeroy_Castle.jpg",
+        "file": "File:Ruins of Berry Pomeroy Castle.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Warwick Castle",
+    "slug": "warwick-castle",
+    "country": "United Kingdom",
+    "city": "Warwick",
+    "lat": 52.2796,
+    "lng": -1.5856,
+    "wikipedia": "https://en.wikipedia.org/wiki/Warwick_Castle",
+    "description": "medieval castle in Warwickshire, England, UK",
+    "images": [
+      {
+        "credit": "paultomlinson78",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warwick_Castle_-_19640471468.jpg",
+        "file": "File:Warwick Castle - 19640471468.jpg"
+      },
+      {
+        "credit": "Vauxford",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Former_driveway_entrance,_Warwick_Castle,_Warwick.jpg",
+        "file": "File:Former driveway entrance, Warwick Castle, Warwick.jpg"
+      },
+      {
+        "credit": "Rijksmuseum",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gezicht_op_Warwick_Castle,_RP-P-2018-852.jpg",
+        "file": "File:Gezicht op Warwick Castle, RP-P-2018-852.jpg"
+      },
+      {
+        "credit": "Chris' Buet",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warwick_Castle_(16)_-_geograph.org.uk_-_3707529.jpg",
+        "file": "File:Warwick Castle (16) - geograph.org.uk - 3707529.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Ancient Ram Inn",
+    "slug": "ancient-ram-inn",
+    "country": "United Kingdom",
+    "city": "Wotton-under-Edge",
+    "lat": 51.638,
+    "lng": -2.3479,
+    "wikipedia": "https://en.wikipedia.org/wiki/Ancient_Ram_Inn",
+    "description": "grade II listed building in Wotton-under-Edge, Stroud, Gloucestershire, England, UK",
+    "images": [
+      {
+        "credit": "don cload",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ram_Inn_-_geograph.org.uk_-_5381924.jpg"
+      },
+      {
+        "credit": "Ray Bird",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ram_Inn_(closed),_Wotton_Under_Edge,_Gloucestershire_2015_-_geograph.org.uk_-_5793369.jpg"
+      },
+      {
+        "credit": "Ray Bird",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ram_Inn_(closed),_Wotton_Under_Edge,_Gloucestershire_2015_-_geograph.org.uk_-_5793361.jpg"
+      },
+      {
+        "credit": "Ray Bird",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ram_Inn_(closed),_Wotton_Under_Edge,_Gloucestershire_2015_-_geograph.org.uk_-_5793373.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Inveraray Castle",
+    "slug": "inveraray-castle",
+    "country": "United Kingdom",
+    "city": "Inveraray",
+    "lat": 56.2375,
+    "lng": -5.0736,
+    "wikipedia": "https://en.wikipedia.org/wiki/Inveraray_Castle",
+    "description": "country house near Inveraray in the county of Argyll, in western Scotland",
+    "images": [
+      {
+        "credit": "Rijksmuseum",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gezicht_op_Inveraray_Castle_Inveraray_Castle_(titel_op_object),_RP-F-2001-7-1092-21.jpg",
+        "file": "File:Gezicht op Inveraray Castle Inveraray Castle (titel op object), RP-F-2001-7-1092-21.jpg"
+      },
+      {
+        "credit": "Wandernder Weltreisender",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_Aussen_1.jpg",
+        "file": "File:Inveraray Castle Aussen 1.jpg"
+      },
+      {
+        "credit": "Michael Garlick",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_and_gardens_-_geograph.org.uk_-_4293324.jpg",
+        "file": "File:Inveraray Castle and gardens - geograph.org.uk - 4293324.jpg"
+      },
+      {
+        "credit": "Don Christie",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_1969.jpg",
+        "file": "File:Inveraray Castle 1969.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Skirrid Mountain Inn",
+    "slug": "skirrid-mountain-inn",
+    "country": "United Kingdom",
+    "city": "Llanvihangel Crucorney",
+    "lat": 51.8805,
+    "lng": -2.9807,
+    "wikipedia": "https://en.wikipedia.org/wiki/The_Skirrid_Inn",
+    "description": "Pub in Llanvihangel Crucorney, Monmouthshire, Wales",
+    "images": [
+      {
+        "credit": "John Lord",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Skirrid_Inn,_Llanvihangel_Crucorney_-_geograph.org.uk_-_6585256.jpg"
+      },
+      {
+        "credit": "Robert Powell",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skerrid_Mountain_Inn,_Llvihangel_Crucorney._-_panoramio.jpg"
+      },
+      {
+        "credit": "andy dolman",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skirrid_Inn_-_geograph.org.uk_-_2065201.jpg"
+      },
+      {
+        "credit": "Ian Capper",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Skirrid_Inn_-_geograph.org.uk_-_7129235.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Jamaica Inn",
+    "slug": "jamaica-inn",
+    "country": "United Kingdom",
+    "city": "Bolventor",
+    "lat": 50.5623,
+    "lng": -4.5667,
+    "wikipedia": "https://en.wikipedia.org/wiki/Jamaica_Inn",
+    "description": "pub in Bolventor, Cornwall, England, UK",
+    "images": [
+      {
+        "credit": "Roger A Smith",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_Bolventor,_Cornwall_-_geograph.org.uk_-_3857796.jpg",
+        "file": "File:Jamaica Inn, Bolventor, Cornwall - geograph.org.uk - 3857796.jpg"
+      },
+      {
+        "credit": "Robert Linsdell from St. Andrews, Canada",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_Bolventor_(461304)_(9456560157).jpg",
+        "file": "File:Jamaica Inn, Bolventor (461304) (9456560157).jpg"
+      },
+      {
+        "credit": "Forester2009",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_misty_morning_on_Bodmin_Moor_-_October_2014_-_panoramio.jpg",
+        "file": "File:Jamaica Inn, misty morning on Bodmin Moor - October 2014 - panoramio.jpg"
+      },
+      {
+        "credit": "John Sparshatt",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_Bolventor,_Bodmin_Moor_-_geograph.org.uk_-_3183145.jpg",
+        "file": "File:Jamaica Inn, Bolventor, Bodmin Moor - geograph.org.uk - 3183145.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Castle Rushen",
+    "slug": "castle-rushen",
+    "country": "Isle of Man",
+    "city": "Castletown",
+    "lat": 54.0736,
+    "lng": -4.6528,
+    "wikipedia": "https://en.wikipedia.org/wiki/Castle_Rushen",
+    "description": "medieval castle in Castletown in the south of the Isle of Man",
+    "images": [
+      {
+        "credit": "Photochrom Print Collection",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castletown,_Rushen_Castle,_Isle_of_Man-LCCN2002697024.jpg",
+        "file": "File:Castletown, Rushen Castle, Isle of Man-LCCN2002697024.jpg"
+      },
+      {
+        "credit": "Zairon",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castletown_Castle_Rushen_Exterior_North_Side_5.jpg",
+        "file": "File:Castletown Castle Rushen Exterior North Side 5.jpg"
+      },
+      {
+        "credit": "Keith Ruffles",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_Rushen_-_panoramio.jpg",
+        "file": "File:Castle Rushen - panoramio.jpg"
+      },
+      {
+        "credit": "Malost",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:IOM_Castle_Rushen_by_Malost.JPG",
+        "file": "File:IOM Castle Rushen by Malost.JPG"
+      }
+    ]
+  },
+  {
+    "name": "Chateau de Brissac",
+    "slug": "chateau-de-brissac",
+    "country": "France",
+    "city": "Brissac-Quince",
+    "lat": 47.3531,
+    "lng": -0.4497,
+    "wikipedia": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Brissac",
+    "description": "castle in Brissac Loire Aubance, Maine-et-Loire, France",
+    "images": [
+      {
+        "credit": "JackyM59",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Brissac_-_Sud_Est.jpg",
+        "file": "File:Château de Brissac - Sud Est.jpg"
+      },
+      {
+        "credit": "Selbymay",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BrissacChateau_05.jpg",
+        "file": "File:BrissacChateau 05.jpg"
+      },
+      {
+        "credit": "GO69",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brissac_(49)_Ch%C3%A2teau_-_Parc_-_03.jpg",
+        "file": "File:Brissac (49) Château - Parc - 03.jpg"
+      },
+      {
+        "credit": "Bo35bo35",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brissac_(49)_Ch%C3%A2teau_-_Parc_-_07.jpg",
+        "file": "File:Brissac (49) Château - Parc - 07.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Palace of Versailles",
+    "slug": "palace-of-versailles",
+    "country": "France",
+    "city": "Versailles",
+    "lat": 48.8047,
+    "lng": 2.1203,
+    "wikipedia": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
+    "description": "palace in Versailles, France and location of the Museum of the History of France",
+    "images": [
+      {
+        "credit": "Jorge Láscar from Melbourne, Australia",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_Versailles_(24277036086).jpg",
+        "file": "File:Façade of Versailles (24277036086).jpg"
+      },
+      {
+        "credit": "Martin Pettitt from Bury St Edmunds, UK",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Palace_Of_Versailles_(50030227822).jpg",
+        "file": "File:The Palace Of Versailles (50030227822).jpg"
+      },
+      {
+        "credit": "Victor Grigas",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Versailles_25.jpg",
+        "file": "File:Palace of Versailles 25.jpg"
+      },
+      {
+        "credit": "Gary Todd from Xinzheng, China",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Versailles_%26_Gardens_(28331194236).jpg",
+        "file": "File:Palace of Versailles & Gardens (28331194236).jpg"
+      }
+    ]
+  }
+]

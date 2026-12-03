@@ -1,0 +1,33 @@
+{
+    "visiting":  "Open for guided tours seasonally; overnight stays are available in parts of the castle.",
+    "type":  "castle",
+    "alts":  [
+                 "Chateau de Brissac exterior, south-east facade",
+                 "Chateau de Brissac gardens",
+                 "Chateau de Brissac park view",
+                 "Chateau de Brissac park, second view"
+             ],
+    "region":  "Maine-et-Loire",
+    "phenomena":  [
+                      "apparition",
+                      "voices"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "15th century",
+    "chips":  [
+                  "Apparition",
+                  "Curse"
+              ],
+    "legend":  "Chateau de Brissac rises seven storeys over the Aubance valley and has belonged to the same family since 1502. Local tradition names its ghost the Green Lady, said to be Charlotte de Breze, an illegitimate daughter of King Charles VII, reportedly killed along with her lover by her jealous husband inside the castle in 1477, a case recorded in the Brissac family\u0027s own archives. Guests and staff describe moans heard near the chapel at night and a faceless woman in a green dress glimpsed in the corridors, most often reported in the room nearest the old chapel.",
+    "namedFigure":  "The Green Lady",
+    "sources":  [
+                    {
+                        "url":  "https://www.ancient-origins.net/history-famous-people/ch-teau-de-brissac-and-ghost-green-lady-006045",
+                        "title":  "Chateau de Brissac and the Ghost of the Green Lady - Ancient Origins"
+                    },
+                    {
+                        "url":  "https://www.en-vols.com/en/styles-en/architecture-en/france-brissac-chateau-loire/",
+                        "title":  "This is the highest castle in Europe - En Vols"
+                    }
+                ]
+}

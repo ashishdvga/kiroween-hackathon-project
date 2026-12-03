@@ -1,0 +1,34 @@
+{
+    "visiting":  "Grounds and selected rooms open for tours and events; check ahead as parts of the castle are under restoration.",
+    "type":  "castle",
+    "alts":  [
+                 "Charleville Castle exterior at Tullamore",
+                 "Trees in Charleville Forest near the castle forecourt",
+                 "Charleville Castle cropped exterior view",
+                 "A house on the Charleville Castle estate"
+             ],
+    "region":  "County Offaly",
+    "phenomena":  [
+                      "apparition",
+                      "footsteps",
+                      "voices"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "19th century",
+    "chips":  [
+                  "Apparition",
+                  "Curse"
+              ],
+    "legend":  "Charleville Castle was built between 1798 and 1812 for Charles William Bury, first Earl of Charleville, in the neo-Gothic style. Local tradition holds that Harriet, a young daughter of the third Earl, died in 1861 after sliding down the grand staircase banister and falling to the floor below. Visitors and staff report small footsteps and a child\u0027s laughter on the stairs, along with indistinct figures glimpsed in doorways that vanish when looked at directly. A beech tree on the grounds is said to mark a family member\u0027s death each time one of its branches falls.",
+    "namedFigure":  "Harriet",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Charleville_Castle",
+                        "title":  "Charleville Castle - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.ireland.com/magazine/built-heritage/ghoulish-tales-at-charleville-castle/",
+                        "title":  "Ghoulish Tales at Charleville Castle - Ireland.com"
+                    }
+                ]
+}

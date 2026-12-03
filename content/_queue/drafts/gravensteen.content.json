@@ -1,0 +1,31 @@
+{
+    "visiting":  "Open to visitors year-round as a museum with an audio guide tour.",
+    "type":  "fort",
+    "alts":  [
+                 "Gravensteen castle in Ghent",
+                 "Gravensteen\u0027s donjon and walls",
+                 "Gravensteen exterior view",
+                 "Gravensteen seen across the canal"
+             ],
+    "region":  "Ghent",
+    "phenomena":  [
+                      "cold spots",
+                      "shadow figures"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "12th century",
+    "chips":  [
+                  "Abandoned"
+              ],
+    "legend":  "The Gravensteen, or Castle of the Counts, was built in 1180 by Philip of Alsace to project the authority of the Counts of Flanders over the restive city of Ghent. It later served as a courthouse and prison, and its collection of historic judicial and restraint equipment is still displayed in the former pantry. Visitors and guides report a heaviness in the old cell rooms and a sense of being watched in the lower chambers, attributed locally to the building\u0027s long use for interrogation and imprisonment rather than to any single named figure.",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Gravensteen",
+                        "title":  "Gravensteen - Wikipedia"
+                    },
+                    {
+                        "url":  "https://visit.gent.be/en/see-do/castle-counts",
+                        "title":  "The Castle of the Counts - Visit Gent"
+                    }
+                ]
+}

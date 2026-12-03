@@ -1,0 +1,65 @@
+{
+  "name": "Palace of Versailles",
+  "slug": "palace-of-versailles",
+  "country": "France",
+  "region": "Yvelines",
+  "city": "Versailles",
+  "lat": 48.8047,
+  "lng": 2.1203,
+  "status": "draft",
+  "legend": "The Palace of Versailles was the seat of the French royal court until the Revolution of 1789. In August 1901, two English academics, Charlotte Moberly and Eleanor Jourdain, said they lost their way near the Petit Trianon and encountered figures and surroundings they later described as belonging to the 18th century, including a woman they believed to be Marie Antoinette. Their account, published as An Adventure, became one of the most discussed reported hauntings on record. Staff and visitors since have described the scent of roses in empty rooms and the rustle of silk in the corridors.",
+  "images": [
+    {
+      "src": "/uploads/places/palace-of-versailles/1.jpg",
+      "alt": "Facade of the Palace of Versailles",
+      "credit": "Jorge Láscar from Melbourne, Australia",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_Versailles_(24277036086).jpg"
+    },
+    {
+      "src": "/uploads/places/palace-of-versailles/2.jpg",
+      "alt": "The Palace of Versailles exterior",
+      "credit": "Martin Pettitt from Bury St Edmunds, UK",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Palace_Of_Versailles_(50030227822).jpg"
+    },
+    {
+      "src": "/uploads/places/palace-of-versailles/3.jpg",
+      "alt": "Palace of Versailles grounds",
+      "credit": "Victor Grigas",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Versailles_25.jpg"
+    },
+    {
+      "src": "/uploads/places/palace-of-versailles/4.jpg",
+      "alt": "Palace of Versailles and gardens",
+      "credit": "Gary Todd from Xinzheng, China",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Versailles_%26_Gardens_(28331194236).jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Vanishing"
+  ],
+  "type": "palace",
+  "era": "17th century",
+  "phenomena": [
+    "apparition",
+    "smells",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open year-round with timed entry; the Petit Trianon and gardens have separate opening hours.",
+  "sources": [
+    {
+      "title": "Palace of Versailles - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palace_of_Versailles"
+    },
+    {
+      "title": "The Versailles Time Slip - Historic Mysteries",
+      "url": "https://www.historicmysteries.com/unexplained-mysteries/versailles-time-slip-moberly-jourdain-1901/40144/"
+    }
+  ],
+  "namedFigure": "Marie Antoinette"
+}

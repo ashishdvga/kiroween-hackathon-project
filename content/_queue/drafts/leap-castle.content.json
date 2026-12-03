@@ -1,0 +1,34 @@
+{
+    "visiting":  "Privately owned; tours run on a limited, pre-booked basis through the current owners.",
+    "type":  "castle",
+    "alts":  [
+                 "Leap Castle exterior with ivy on the walls",
+                 "Leap Castle viewed across the grounds",
+                 "Leap Castle\u0027s ruined tower",
+                 "Leap Castle seen from the road"
+             ],
+    "region":  "County Offaly",
+    "phenomena":  [
+                      "apparition",
+                      "smells",
+                      "shadow figures"
+                  ],
+    "openToVisitors":  "limited",
+    "era":  "15th century",
+    "chips":  [
+                  "Curse",
+                  "Unknown Entity"
+              ],
+    "legend":  "Leap Castle was built by the O\u0027Bannon clan and later held by the O\u0027Carroll family, whose internal feuds are said to have included a chieftain killing his own brother in the castle chapel. A small, foul-smelling room above the chapel became known as the Bloody Chapel, where human remains were reportedly found during a 20th-century renovation. Visitors describe an elongated, shadowy figure known locally as the Elemental, said to be felt as a wave of cold and a smell of decay, along with a woman in white seen near the upper floors.",
+    "namedFigure":  "The Elemental",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Leap_Castle",
+                        "title":  "Leap Castle - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.mysteriousbritain.co.uk/featured-sites/leap-castle/",
+                        "title":  "Ghosts of Leap Castle - Mysterious Britain"
+                    }
+                ]
+}

@@ -1,0 +1,527 @@
+[
+  {
+    "name": "Pendle Hill",
+    "slug": "pendle-hill",
+    "images": [
+      {
+        "src": "/uploads/places/pendle-hill/1.jpg",
+        "credit": "Bill Boaden",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Path_on_the_edge_of_Pendle_-_geograph.org.uk_-_7074205.jpg",
+        "file": "File:Path on the edge of Pendle - geograph.org.uk - 7074205.jpg"
+      },
+      {
+        "src": "/uploads/places/pendle-hill/2.jpg",
+        "credit": "Andy Rothwell",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pendle_Hill_sunset.jpg",
+        "file": "File:Pendle Hill sunset.jpg"
+      },
+      {
+        "src": "/uploads/places/pendle-hill/3.jpg",
+        "credit": "Dominic Nelson",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pendle_Hill_-_view_from_Weets_Hill_-_Feb_2025.jpg",
+        "file": "File:Pendle Hill - view from Weets Hill - Feb 2025.jpg"
+      },
+      {
+        "src": "/uploads/places/pendle-hill/4.jpg",
+        "credit": "Steve Daniels",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Looking_across_a_field_towards_Pendle_Hill_-_geograph.org.uk_-_7292836.jpg",
+        "file": "File:Looking across a field towards Pendle Hill - geograph.org.uk - 7292836.jpg"
+      }
+    ],
+    "relevanceMatchCount": 18
+  },
+  {
+    "name": "Dover Castle",
+    "slug": "dover-castle",
+    "images": [
+      {
+        "src": "/uploads/places/dover-castle/1.jpg",
+        "credit": "Chensiyuan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_dover_castle_aerial_panorama_2017.jpg",
+        "file": "File:1 dover castle aerial panorama 2017.jpg"
+      },
+      {
+        "src": "/uploads/places/dover-castle/2.jpg",
+        "credit": "mendhak",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colton%27s_Gate_at_Dover_Castle.jpg",
+        "file": "File:Colton's Gate at Dover Castle.jpg"
+      },
+      {
+        "src": "/uploads/places/dover-castle/3.jpg",
+        "credit": "Richard Nevell (WMUK) - October 2022",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Around_Dover_Castle.jpg",
+        "file": "File:Around Dover Castle.jpg"
+      },
+      {
+        "src": "/uploads/places/dover-castle/4.jpg",
+        "credit": "Balon Greyjoy",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dover_-_Dover_Castle_-_20200716130927.jpg",
+        "file": "File:Dover - Dover Castle - 20200716130927.jpg"
+      }
+    ],
+    "relevanceMatchCount": 17
+  },
+  {
+    "name": "Charleville Castle",
+    "slug": "charleville-castle",
+    "images": [
+      {
+        "src": "/uploads/places/charleville-castle/1.jpg",
+        "credit": "Trenchspike",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tullamore_-_Charleville_Castle_-_20210916153026.jpg",
+        "file": "File:Tullamore - Charleville Castle - 20210916153026.jpg"
+      },
+      {
+        "src": "/uploads/places/charleville-castle/2.jpg",
+        "credit": "Niall Kearney",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trees_in_Charleville_Forest_Charleville_Castle_forecourt.._13.jpg",
+        "file": "File:Trees in Charleville Forest Charleville Castle forecourt.. 13.jpg"
+      },
+      {
+        "src": "/uploads/places/charleville-castle/3.jpg",
+        "credit": "User:Jgillett",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charleville_Castle_(cropped).png",
+        "file": "File:Charleville Castle (cropped).png"
+      },
+      {
+        "src": "/uploads/places/charleville-castle/4.jpg",
+        "credit": "ingawh",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:House_on_the_Estate_of_Charleville_Castle,_Tullamore_-_panoramio.jpg",
+        "file": "File:House on the Estate of Charleville Castle, Tullamore - panoramio.jpg"
+      }
+    ],
+    "relevanceMatchCount": 8
+  },
+  {
+    "name": "Dunluce Castle",
+    "slug": "dunluce-castle",
+    "images": [
+      {
+        "src": "/uploads/places/dunluce-castle/1.jpg",
+        "credit": "Giorgio Galeotti",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunluce_Castle_-_Bushmills,_Northern_Ireland,_UK_-_August_16,_2017_03.jpg",
+        "file": "File:Dunluce Castle - Bushmills, Northern Ireland, UK - August 16, 2017 03.jpg"
+      },
+      {
+        "src": "/uploads/places/dunluce-castle/2.jpg",
+        "credit": "Thomas Fuhrmann",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Causeway_Coast_with_Dunluce_Castle.jpg",
+        "file": "File:Causeway Coast with Dunluce Castle.jpg"
+      },
+      {
+        "src": "/uploads/places/dunluce-castle/3.jpg",
+        "credit": "Iain Irwin",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunluce_Castle_Northern_Ireland_1.jpg",
+        "file": "File:Dunluce Castle Northern Ireland 1.jpg"
+      },
+      {
+        "src": "/uploads/places/dunluce-castle/4.jpg",
+        "credit": "[1]",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunluce_Castle_Northern_Ireland_3.jpg",
+        "file": "File:Dunluce Castle Northern Ireland 3.jpg"
+      }
+    ],
+    "relevanceMatchCount": 24
+  },
+  {
+    "name": "Raynham Hall",
+    "slug": "raynham-hall",
+    "images": [
+      {
+        "src": "/uploads/places/raynham-hall/1.jpg",
+        "credit": "attributed to William Beechey",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lord_Charles_Vere_Ferrers_Townshend_(1785%E2%80%931853).jpg",
+        "file": "File:Lord Charles Vere Ferrers Townshend (1785–1853).jpg"
+      },
+      {
+        "src": "/uploads/places/raynham-hall/2.jpg",
+        "credit": "Godfrey Kneller (1646-1723)",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horatio_Townshend_(c.1683%E2%80%931751).jpg",
+        "file": "File:Horatio Townshend (c.1683–1751).jpg"
+      },
+      {
+        "src": "/uploads/places/raynham-hall/3.jpg",
+        "credit": "John Sell Cotman",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Sell_Cotman_-_Raynham_Hall,_Norfolk_-_Google_Art_Project.jpg",
+        "file": "File:John Sell Cotman - Raynham Hall, Norfolk - Google Art Project.jpg"
+      },
+      {
+        "src": "/uploads/places/raynham-hall/4.jpg",
+        "credit": "attributed to Henry William Pickersgill (1782-1875)",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rear-Admiral_John_4th_Marquess_Townshend_(1798%E2%80%931863).jpg",
+        "file": "File:Rear-Admiral John 4th Marquess Townshend (1798–1863).jpg"
+      }
+    ],
+    "relevanceMatchCount": 15
+  },
+  {
+    "name": "Berry Pomeroy Castle",
+    "slug": "berry-pomeroy-castle",
+    "images": [
+      {
+        "src": "/uploads/places/berry-pomeroy-castle/1.jpg",
+        "credit": "hugh llewelyn",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle_-_33305840172.jpg",
+        "file": "File:Berry Pomeroy Castle - 33305840172.jpg"
+      },
+      {
+        "src": "/uploads/places/berry-pomeroy-castle/2.jpg",
+        "credit": "Unknown artist – Artist",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle,_Devon_-_Google_Art_Project.jpg",
+        "file": "File:Berry Pomeroy Castle, Devon - Google Art Project.jpg"
+      },
+      {
+        "src": "/uploads/places/berry-pomeroy-castle/3.jpg",
+        "credit": "Bockpeterteuto",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berry_Pomeroy_Castle_Seymour_Bauten_1.jpg",
+        "file": "File:Berry Pomeroy Castle Seymour Bauten 1.jpg"
+      },
+      {
+        "src": "/uploads/places/berry-pomeroy-castle/4.jpg",
+        "credit": "Partonez",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruins_of_Berry_Pomeroy_Castle.jpg",
+        "file": "File:Ruins of Berry Pomeroy Castle.jpg"
+      }
+    ],
+    "relevanceMatchCount": 21
+  },
+  {
+    "name": "Warwick Castle",
+    "slug": "warwick-castle",
+    "images": [
+      {
+        "src": "/uploads/places/warwick-castle/1.jpg",
+        "credit": "paultomlinson78",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warwick_Castle_-_19640471468.jpg",
+        "file": "File:Warwick Castle - 19640471468.jpg"
+      },
+      {
+        "src": "/uploads/places/warwick-castle/2.jpg",
+        "credit": "Vauxford",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Former_driveway_entrance,_Warwick_Castle,_Warwick.jpg",
+        "file": "File:Former driveway entrance, Warwick Castle, Warwick.jpg"
+      },
+      {
+        "src": "/uploads/places/warwick-castle/3.jpg",
+        "credit": "Rijksmuseum",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gezicht_op_Warwick_Castle,_RP-P-2018-852.jpg",
+        "file": "File:Gezicht op Warwick Castle, RP-P-2018-852.jpg"
+      },
+      {
+        "src": "/uploads/places/warwick-castle/4.jpg",
+        "credit": "Chris' Buet",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warwick_Castle_(16)_-_geograph.org.uk_-_3707529.jpg",
+        "file": "File:Warwick Castle (16) - geograph.org.uk - 3707529.jpg"
+      }
+    ],
+    "relevanceMatchCount": 20
+  },
+  {
+    "name": "Inveraray Castle",
+    "slug": "inveraray-castle",
+    "images": [
+      {
+        "src": "/uploads/places/inveraray-castle/1.jpg",
+        "credit": "Rijksmuseum",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gezicht_op_Inveraray_Castle_Inveraray_Castle_(titel_op_object),_RP-F-2001-7-1092-21.jpg",
+        "file": "File:Gezicht op Inveraray Castle Inveraray Castle (titel op object), RP-F-2001-7-1092-21.jpg"
+      },
+      {
+        "src": "/uploads/places/inveraray-castle/2.jpg",
+        "credit": "Wandernder Weltreisender",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_Aussen_1.jpg",
+        "file": "File:Inveraray Castle Aussen 1.jpg"
+      },
+      {
+        "src": "/uploads/places/inveraray-castle/3.jpg",
+        "credit": "Michael Garlick",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_and_gardens_-_geograph.org.uk_-_4293324.jpg",
+        "file": "File:Inveraray Castle and gardens - geograph.org.uk - 4293324.jpg"
+      },
+      {
+        "src": "/uploads/places/inveraray-castle/4.jpg",
+        "credit": "Don Christie",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle_1969.jpg",
+        "file": "File:Inveraray Castle 1969.jpg"
+      }
+    ],
+    "relevanceMatchCount": 18
+  },
+  {
+    "name": "Jamaica Inn",
+    "slug": "jamaica-inn",
+    "images": [
+      {
+        "src": "/uploads/places/jamaica-inn/1.jpg",
+        "credit": "Roger A Smith",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_Bolventor,_Cornwall_-_geograph.org.uk_-_3857796.jpg",
+        "file": "File:Jamaica Inn, Bolventor, Cornwall - geograph.org.uk - 3857796.jpg"
+      },
+      {
+        "src": "/uploads/places/jamaica-inn/2.jpg",
+        "credit": "Partonez",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banknotes_at_the_Jamaica_Inn.jpg",
+        "file": "File:Banknotes at the Jamaica Inn.jpg"
+      },
+      {
+        "src": "/uploads/places/jamaica-inn/3.jpg",
+        "credit": "Robert Linsdell from St. Andrews, Canada",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_Bolventor_(461304)_(9456560157).jpg",
+        "file": "File:Jamaica Inn, Bolventor (461304) (9456560157).jpg"
+      },
+      {
+        "src": "/uploads/places/jamaica-inn/4.jpg",
+        "credit": "Forester2009",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_misty_morning_on_Bodmin_Moor_-_October_2014_-_panoramio.jpg",
+        "file": "File:Jamaica Inn, misty morning on Bodmin Moor - October 2014 - panoramio.jpg"
+      }
+    ],
+    "relevanceMatchCount": 23
+  },
+  {
+    "name": "Castle Rushen",
+    "slug": "castle-rushen",
+    "images": [
+      {
+        "src": "/uploads/places/castle-rushen/1.jpg",
+        "credit": "Photochrom Print Collection",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castletown,_Rushen_Castle,_Isle_of_Man-LCCN2002697024.jpg",
+        "file": "File:Castletown, Rushen Castle, Isle of Man-LCCN2002697024.jpg"
+      },
+      {
+        "src": "/uploads/places/castle-rushen/2.jpg",
+        "credit": "Zairon",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castletown_Castle_Rushen_Exterior_North_Side_5.jpg",
+        "file": "File:Castletown Castle Rushen Exterior North Side 5.jpg"
+      },
+      {
+        "src": "/uploads/places/castle-rushen/3.jpg",
+        "credit": "Keith Ruffles",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_Rushen_-_panoramio.jpg",
+        "file": "File:Castle Rushen - panoramio.jpg"
+      },
+      {
+        "src": "/uploads/places/castle-rushen/4.jpg",
+        "credit": "Malost",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:IOM_Castle_Rushen_by_Malost.JPG",
+        "file": "File:IOM Castle Rushen by Malost.JPG"
+      }
+    ],
+    "relevanceMatchCount": 19
+  },
+  {
+    "name": "Chateau de Brissac",
+    "slug": "chateau-de-brissac",
+    "images": [
+      {
+        "src": "/uploads/places/chateau-de-brissac/1.jpg",
+        "credit": "JackyM59",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Brissac_-_Sud_Est.jpg",
+        "file": "File:Château de Brissac - Sud Est.jpg"
+      },
+      {
+        "src": "/uploads/places/chateau-de-brissac/2.jpg",
+        "credit": "Selbymay",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BrissacChateau_05.jpg",
+        "file": "File:BrissacChateau 05.jpg"
+      },
+      {
+        "src": "/uploads/places/chateau-de-brissac/3.jpg",
+        "credit": "GO69",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brissac_(49)_Ch%C3%A2teau_-_Parc_-_03.jpg",
+        "file": "File:Brissac (49) Château - Parc - 03.jpg"
+      },
+      {
+        "src": "/uploads/places/chateau-de-brissac/4.jpg",
+        "credit": "Bo35bo35",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brissac_(49)_Ch%C3%A2teau_-_Parc_-_07.jpg",
+        "file": "File:Brissac (49) Château - Parc - 07.jpg"
+      }
+    ],
+    "relevanceMatchCount": 12
+  },
+  {
+    "name": "Palace of Versailles",
+    "slug": "palace-of-versailles",
+    "images": [
+      {
+        "src": "/uploads/places/palace-of-versailles/1.jpg",
+        "credit": "Jorge Láscar from Melbourne, Australia",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_Versailles_(24277036086).jpg",
+        "file": "File:Façade of Versailles (24277036086).jpg"
+      },
+      {
+        "src": "/uploads/places/palace-of-versailles/2.jpg",
+        "credit": "Martin Pettitt from Bury St Edmunds, UK",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Palace_Of_Versailles_(50030227822).jpg",
+        "file": "File:The Palace Of Versailles (50030227822).jpg"
+      },
+      {
+        "src": "/uploads/places/palace-of-versailles/3.jpg",
+        "credit": "Victor Grigas",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Versailles_25.jpg",
+        "file": "File:Palace of Versailles 25.jpg"
+      },
+      {
+        "src": "/uploads/places/palace-of-versailles/4.jpg",
+        "credit": "Gary Todd from Xinzheng, China",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Versailles_%26_Gardens_(28331194236).jpg",
+        "file": "File:Palace of Versailles & Gardens (28331194236).jpg"
+      }
+    ],
+    "relevanceMatchCount": 17
+  },
+  {
+    "name": "Chateau de Puymartin",
+    "slug": "chateau-de-puymartin",
+    "images": [
+      {
+        "src": "/uploads/places/chateau-de-puymartin/1.jpg",
+        "credit": "Benjamin Smith",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Puymartin_-_01.jpg",
+        "file": "File:Château de Puymartin - 01.jpg"
+      },
+      {
+        "src": "/uploads/places/chateau-de-puymartin/2.jpg",
+        "credit": "Juliofsanguino",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puymartin1.jpg",
+        "file": "File:Puymartin1.jpg"
+      },
+      {
+        "src": "/uploads/places/chateau-de-puymartin/3.jpg",
+        "credit": "Jebulon",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Puymartin_Tour_3.jpg",
+        "file": "File:Château de Puymartin Tour 3.jpg"
+      },
+      {
+        "src": "/uploads/places/chateau-de-puymartin/4.jpg",
+        "credit": "Ambroise1415",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_de_Puymartin-7.jpg",
+        "file": "File:Chateau de Puymartin-7.jpg"
+      }
+    ],
+    "relevanceMatchCount": 24
+  },
+  {
+    "name": "Gravensteen",
+    "slug": "gravensteen",
+    "images": [
+      {
+        "src": "/uploads/places/gravensteen/1.jpg",
+        "credit": "Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens. Example: © Ad ",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gent_Gravensteen_08.jpg",
+        "file": "File:Gent Gravensteen 08.jpg"
+      },
+      {
+        "src": "/uploads/places/gravensteen/2.jpg",
+        "credit": "Davidh820",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:25890_Gravensteen_bij_zonsondergang_vanuit_de_Sint-Widostraat,_Gent.jpg",
+        "file": "File:25890 Gravensteen bij zonsondergang vanuit de Sint-Widostraat, Gent.jpg"
+      },
+      {
+        "src": "/uploads/places/gravensteen/3.jpg",
+        "credit": "Michielverbeek",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gent,_de_Korenlei_(met_oeg25132-38),_een_toren_van_Het_Gravensteen_oeg25890_en_de_Grasbrug_IMG_0599_2021-08-15_09.19.jpg",
+        "file": "File:Gent, de Korenlei (met oeg25132-38), een toren van Het Gravensteen oeg25890 en de Grasbrug IMG 0599 2021-08-15 09.19.jpg"
+      },
+      {
+        "src": "/uploads/places/gravensteen/4.jpg",
+        "credit": "Tom Parnell from Scottish Borders, Scotland",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gravensteen_(31773752077).jpg",
+        "file": "File:Gravensteen (31773752077).jpg"
+      }
+    ],
+    "relevanceMatchCount": 10
+  },
+  {
+    "name": "Muiderslot",
+    "slug": "muiderslot",
+    "images": [
+      {
+        "src": "/uploads/places/muiderslot/1.jpg",
+        "credit": "Ludovic Hirlimann from 's-Gravenhage, The Netherlands",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Muiderslot.jpg",
+        "file": "File:The Muiderslot.jpg"
+      },
+      {
+        "src": "/uploads/places/muiderslot/2.jpg",
+        "credit": "Defence Line Amsterdam from Different city's, Netherlands",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muiderslot_IMG_4605_(14598146748).jpg",
+        "file": "File:Muiderslot IMG 4605 (14598146748).jpg"
+      },
+      {
+        "src": "/uploads/places/muiderslot/3.jpg",
+        "credit": "Oleg Muravskiy",
+        "licence": "CC BY-SA 3.0 nl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kasteel_Muiderslot_en_slotgracht.jpg",
+        "file": "File:Kasteel Muiderslot en slotgracht.jpg"
+      },
+      {
+        "src": "/uploads/places/muiderslot/4.jpg",
+        "credit": "Agnes Monkelbaan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muiden,_Muiderslot._Poortgebouw._09-05-2022._(actm.)_01.jpg",
+        "file": "File:Muiden, Muiderslot. Poortgebouw. 09-05-2022. (actm.) 01.jpg"
+      }
+    ],
+    "relevanceMatchCount": 18
+  }
+]

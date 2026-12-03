@@ -1,0 +1,33 @@
+{
+    "visiting":  "Managed by English Heritage; open seasonally, closed in winter months.",
+    "type":  "castle",
+    "alts":  [
+                 "Berry Pomeroy Castle exterior view",
+                 "Historical depiction of Berry Pomeroy Castle, Devon",
+                 "Berry Pomeroy Castle\u0027s Seymour-era buildings",
+                 "Ruins of Berry Pomeroy Castle"
+             ],
+    "region":  "Devon",
+    "phenomena":  [
+                      "apparition",
+                      "voices"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "15th century",
+    "chips":  [
+                  "Apparition",
+                  "Curse"
+              ],
+    "legend":  "Berry Pomeroy Castle was built in the late 15th century by the Pomeroy family and passed to the Seymours in 1547, who built a Tudor mansion within its walls before it fell into ruin. Local tradition describes two ghosts: a White Lady, said to be Margaret Pomeroy, reportedly starved in the dungeons by a jealous sister, and a Blue Lady, said to wander the gatehouse grieving a child born of an unwanted pregnancy and said to have died there. English Heritage, which now manages the site, notes both stories as folklore without a documented historical source.",
+    "namedFigure":  "The White Lady",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Berry_Pomeroy_Castle",
+                        "title":  "Berry Pomeroy Castle - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.mysteriousbritain.co.uk/featured-sites/berry-pomeroy-castle/",
+                        "title":  "Berry Pomeroy Castle - Mysterious Britain"
+                    }
+                ]
+}

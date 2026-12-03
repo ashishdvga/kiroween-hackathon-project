@@ -1,0 +1,64 @@
+{
+  "name": "Dunluce Castle",
+  "slug": "dunluce-castle",
+  "country": "United Kingdom",
+  "region": "County Antrim",
+  "city": "Bushmills",
+  "lat": 55.2114,
+  "lng": -6.5792,
+  "status": "draft",
+  "legend": "Dunluce Castle stands on a basalt headland on the north Antrim coast, held by the MacQuillan and later MacDonnell clans. Tradition holds that part of the kitchen collapsed into the sea during a storm, taking the cooking staff with it, though excavation has since found the kitchen largely intact and the story may have grown over time. A separate local legend tells of Maeve Roe, said to have been locked in the castle's north tower by her father after refusing an arranged match, and to be heard still on stormy nights as a banshee's cry from the cliffs below.",
+  "images": [
+    {
+      "src": "/uploads/places/dunluce-castle/1.jpg",
+      "alt": "Dunluce Castle ruins on the Antrim coast",
+      "credit": "Giorgio Galeotti",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunluce_Castle_-_Bushmills,_Northern_Ireland,_UK_-_August_16,_2017_03.jpg"
+    },
+    {
+      "src": "/uploads/places/dunluce-castle/2.jpg",
+      "alt": "Causeway Coast with Dunluce Castle in view",
+      "credit": "Thomas Fuhrmann",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Causeway_Coast_with_Dunluce_Castle.jpg"
+    },
+    {
+      "src": "/uploads/places/dunluce-castle/3.jpg",
+      "alt": "Dunluce Castle seen from the approach path",
+      "credit": "Iain Irwin",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunluce_Castle_Northern_Ireland_1.jpg"
+    },
+    {
+      "src": "/uploads/places/dunluce-castle/4.jpg",
+      "alt": "Dunluce Castle's cliffside ruins",
+      "credit": "[1]",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunluce_Castle_Northern_Ireland_3.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Curse"
+  ],
+  "type": "castle",
+  "era": "16th century",
+  "phenomena": [
+    "voices",
+    "apparition"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors year-round; the site is a roofless ruin on an exposed clifftop.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Dunluce_Castle",
+      "title": "Dunluce Castle - Wikipedia"
+    },
+    {
+      "url": "https://www.historyhit.com/locations/dunluce-castle/",
+      "title": "Dunluce Castle - History Hit"
+    }
+  ],
+  "namedFigure": "Maeve Roe"
+}

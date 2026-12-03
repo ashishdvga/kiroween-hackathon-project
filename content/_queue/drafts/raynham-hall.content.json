@@ -1,0 +1,31 @@
+{
+  "visiting": "A private family home; open to the public only on specific pre-arranged open days.",
+  "type": "house",
+  "alts": [
+    "Raynham Hall, described as the home of a famous reported ghost",
+    "Raynham Hall’s eastern facade",
+    "Raynham Hall’s front door",
+    "Raynham Hall’s western facade"
+  ],
+  "region": "Norfolk",
+  "phenomena": [
+    "apparition"
+  ],
+  "openToVisitors": "limited",
+  "era": "18th century",
+  "chips": [
+    "Apparition"
+  ],
+  "legend": "Raynham Hall has been the seat of the Townshend family for nearly 400 years. Local tradition names its ghost as Dorothy Walpole, sister of Britain's first prime minister Robert Walpole, who married Charles Townshend in 1713 and is said to have died at the hall in 1726 under disputed circumstances. In 1936, two photographers working for Country Life magazine captured an image of a cloaked figure on the staircase that one of them had not seen in person; it became one of the most reproduced ghost photographs on record, though its authenticity has been disputed ever since.",
+  "namedFigure": "The Brown Lady",
+  "sources": [
+    {
+      "title": "Raynham Hall - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Raynham_Hall"
+    },
+    {
+      "title": "The day a Country Life photographer captured an image of a ghost - Country Life",
+      "url": "https://www.countrylife.co.uk/nature/the-day-a-country-life-photographer-captured-an-image-of-a-ghost-234642"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+    "visiting":  "Open for guided tours seasonally, typically spring through autumn.",
+    "type":  "castle",
+    "alts":  [
+                 "Chateau de Puymartin exterior",
+                 "Chateau de Puymartin towers",
+                 "Chateau de Puymartin grounds",
+                 "Chateau de Puymartin facade detail"
+             ],
+    "region":  "Dordogne",
+    "phenomena":  [
+                      "apparition",
+                      "cold spots"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "13th century",
+    "chips":  [
+                  "Apparition",
+                  "Curse"
+              ],
+    "legend":  "Chateau de Puymartin was built in the 13th century above the Beune valley in the Perigord region and has belonged to one family for five centuries. Local tradition names its ghost the White Lady, said to be Therese de Saint-Clar, reportedly locked in a small room in the north tower for fifteen years after her husband found her with another man, who was executed for the affair. Tradition holds her body remained in that room after her death. Visitors report a cold presence in the tower\u0027s upper floor and a white-clad figure glimpsed at the same window each evening.",
+    "namedFigure":  "Therese de Saint-Clar",
+    "sources":  [
+                    {
+                        "url":  "https://www.detoursenfrance.fr/patrimoine/chateaux-et-monuments/le-chateau-de-puymartin-lombre-de-la-dame-blanche-1043376",
+                        "title":  "Le chateau de Puymartin - Detours en France"
+                    },
+                    {
+                        "url":  "https://www.francethisway.com/places/chateaupuymartin.php",
+                        "title":  "Chateau de Puymartin visitor guide - France This Way"
+                    }
+                ]
+}
