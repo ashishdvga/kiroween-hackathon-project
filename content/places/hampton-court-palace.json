@@ -1,0 +1,28 @@
+{
+  "name": "Hampton Court Palace",
+  "slug": "hampton-court-palace",
+  "country": "United Kingdom",
+  "region": "Greater London",
+  "city": "Richmond upon Thames",
+  "lat": 51.4034,
+  "lng": -0.3375,
+  "status": "draft",
+  "legend": "Hampton Court was built for Cardinal Wolsey and later taken over by Henry VIII. In November 1541 the king's fifth wife, Catherine Howard, learned she was about to be accused of infidelity. Tradition holds she broke from her guards and ran down a gallery toward the chapel, screaming for Henry, before being caught and dragged back. She was executed three months later. That corridor is now called the Haunted Gallery, and visitors and staff report a running figure and sudden screaming there, along with cold spots that have caused some to faint during tours.",
+  "images": [
+    { "src": "/uploads/places/hampton-court-palace/1.jpg", "alt": "Hampton Court Palace's red-brick Tudor gatehouse with heraldic beasts on the approach", "credit": "Kent Wang from Barcelona, Spain", "licence": "CC BY-SA 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_Palace_(35775193031).jpg" },
+    { "src": "/uploads/places/hampton-court-palace/2.jpg", "alt": "Hampton Court Palace seen across the River Thames from Ditton Field", "credit": "AndyScott", "licence": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_from_Ditton_Field.jpg" },
+    { "src": "/uploads/places/hampton-court-palace/3.jpg", "alt": "Front facade of Hampton Court Palace viewed down a tree-lined avenue", "credit": "DiscoA340", "licence": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Front_View_of_Hampton_Court_Palace.jpg" },
+    { "src": "/uploads/places/hampton-court-palace/4.jpg", "alt": "Black and white view down a long palace gallery corridor lined with statues", "credit": "y.naomi from Sao Paulo, Brazil", "licence": "CC BY-SA 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_Palace_(14806987717).jpg" }
+  ],
+  "chips": ["Apparition"],
+  "type": "palace",
+  "era": "16th century",
+  "phenomena": ["apparition", "screams", "cold spots"],
+  "openToVisitors": "yes",
+  "visiting": "Open year-round with timed entry; the Haunted Gallery is included on the standard visitor route.",
+  "sources": [
+    { "title": "Hampton Court Palace - Wikipedia", "url": "https://en.wikipedia.org/wiki/Hampton_Court_Palace" },
+    { "title": "Haunted Gallery and Processional Route - Historic Royal Palaces", "url": "https://www.hrp.org.uk/hampton-court-palace/whats-on/haunted-gallery-and-processional-route/" }
+  ],
+  "namedFigure": "Catherine Howard"
+}
