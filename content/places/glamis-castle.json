@@ -6,23 +6,59 @@
   "city": "Glamis",
   "lat": 56.6203,
   "lng": -3.0024,
-  "status": "draft",
+  "status": "published",
   "legend": "Glamis Castle has been the seat of the Earls of Strathmore since the 15th century and is the childhood home of the late Queen Mother. A chapel seat is said to be kept empty for a Grey Lady, identified by local tradition as Janet Douglas, Lady Glamis, burned at Edinburgh in 1537 on a charge of plotting against the king. Visitors report a figure kneeling near the family pews. A sealed room is said to hide the castle's oldest secret, and one 15th-century earl is said to still be playing cards with the Devil behind a locked door.",
   "images": [
-    { "src": "/uploads/places/glamis-castle/1.jpg", "alt": "Wide view of Glamis Castle's pink-stone towers under a blue sky, seen from the front lawn", "credit": "LeCardinal", "licence": "CC BY-SA 3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Panoramic.jpg" },
-    { "src": "/uploads/places/glamis-castle/2.jpg", "alt": "Glamis Castle's turreted facade and driveway on a clear day", "credit": "rboed*", "licence": "CC BY 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Castle,_Scotland.jpg" },
-    { "src": "/uploads/places/glamis-castle/3.jpg", "alt": "Glamis Castle viewed across its grounds with cloudy sky", "credit": "Worldfootage", "licence": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angus_-_Glamis_Castle_-_2025-09-26_01-18-20_001.JPG" },
-    { "src": "/uploads/places/glamis-castle/4.jpg", "alt": "Rows of stepped chimneys along Glamis Castle's roofline, seen from the garden", "credit": "Ian Murfitt", "licence": "CC BY-SA 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chimney_sweeps_heaven_or_hell_-_geograph.org.uk_-_2566683.jpg" }
+    {
+      "src": "/uploads/places/glamis-castle/1.jpg",
+      "alt": "Wide view of Glamis Castle's pink-stone towers under a blue sky, seen from the front lawn",
+      "credit": "LeCardinal",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Panoramic.jpg"
+    },
+    {
+      "src": "/uploads/places/glamis-castle/2.jpg",
+      "alt": "Glamis Castle's turreted facade and driveway on a clear day",
+      "credit": "rboed*",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Castle,_Scotland.jpg"
+    },
+    {
+      "src": "/uploads/places/glamis-castle/3.jpg",
+      "alt": "Glamis Castle viewed across its grounds with cloudy sky",
+      "credit": "Worldfootage",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angus_-_Glamis_Castle_-_2025-09-26_01-18-20_001.JPG"
+    },
+    {
+      "src": "/uploads/places/glamis-castle/4.jpg",
+      "alt": "Rows of stepped chimneys along Glamis Castle's roofline, seen from the garden",
+      "credit": "Ian Murfitt",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chimney_sweeps_heaven_or_hell_-_geograph.org.uk_-_2566683.jpg"
+    }
   ],
-  "chips": ["Apparition", "Curse"],
+  "chips": [
+    "Apparition",
+    "Curse"
+  ],
   "type": "castle",
   "era": "15th century",
-  "phenomena": ["apparition", "cold spots"],
+  "phenomena": [
+    "apparition",
+    "cold spots"
+  ],
   "openToVisitors": "yes",
   "visiting": "Open seasonally for guided tours of the castle and grounds; some rooms are closed to visitors.",
   "sources": [
-    { "title": "Glamis Castle - Wikipedia", "url": "https://en.wikipedia.org/wiki/Glamis_Castle" },
-    { "title": "Mysterious Britain & Ireland: Glamis Castle", "url": "https://www.mysteriousbritain.co.uk/featured-sites/glamis-castle/" }
+    {
+      "title": "Glamis Castle - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Glamis_Castle"
+    },
+    {
+      "title": "Mysterious Britain & Ireland: Glamis Castle",
+      "url": "https://www.mysteriousbritain.co.uk/featured-sites/glamis-castle/"
+    }
   ],
   "namedFigure": "The Grey Lady"
 }

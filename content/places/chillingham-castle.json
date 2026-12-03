@@ -6,23 +6,60 @@
   "city": "Chillingham",
   "lat": 55.5258,
   "lng": -1.9041,
-  "status": "draft",
+  "status": "published",
   "legend": "Chillingham Castle began as a monastery before 1246 and was fortified soon after to guard the border with Scotland. It has its own dungeon and a torture chamber from the border wars. Visitors and staff describe a blue-tinted boy seen or felt in the Pink Room, said by local tradition to be a child who died within the walls, and crying heard there around midnight. A white lady and a former torturer are also said to appear in the grounds and corridors, and the castle is often called the most haunted in England.",
   "images": [
-    { "src": "/uploads/places/chillingham-castle/1.jpg", "alt": "Chillingham Castle's south front and lawn under a clear sky", "credit": "TSP", "licence": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_south_front.jpg" },
-    { "src": "/uploads/places/chillingham-castle/2.jpg", "alt": "Chillingham Castle and its formal garden with a stone fountain", "credit": "Hadrianus1959", "licence": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_and_garden.jpg" },
-    { "src": "/uploads/places/chillingham-castle/3.jpg", "alt": "Chillingham Castle's south range lit by late afternoon sun", "credit": "Kevin Waterhouse", "licence": "CC BY-SA 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle,_South_Range_-_geograph.org.uk_-_7199056.jpg" },
-    { "src": "/uploads/places/chillingham-castle/4.jpg", "alt": "Wide view of Chillingham Castle's towers and walls from the approach road", "credit": "Chris Morgan", "licence": "CC BY-SA 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_-_geograph.org.uk_-_7913537.jpg" }
+    {
+      "src": "/uploads/places/chillingham-castle/1.jpg",
+      "alt": "Chillingham Castle's south front and lawn under a clear sky",
+      "credit": "TSP",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_south_front.jpg"
+    },
+    {
+      "src": "/uploads/places/chillingham-castle/2.jpg",
+      "alt": "Chillingham Castle and its formal garden with a stone fountain",
+      "credit": "Hadrianus1959",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_and_garden.jpg"
+    },
+    {
+      "src": "/uploads/places/chillingham-castle/3.jpg",
+      "alt": "Chillingham Castle's south range lit by late afternoon sun",
+      "credit": "Kevin Waterhouse",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle,_South_Range_-_geograph.org.uk_-_7199056.jpg"
+    },
+    {
+      "src": "/uploads/places/chillingham-castle/4.jpg",
+      "alt": "Wide view of Chillingham Castle's towers and walls from the approach road",
+      "credit": "Chris Morgan",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_-_geograph.org.uk_-_7913537.jpg"
+    }
   ],
-  "chips": ["Apparition", "Abandoned"],
+  "chips": [
+    "Apparition",
+    "Abandoned"
+  ],
   "type": "castle",
   "era": "13th century",
-  "phenomena": ["apparition", "voices", "shadow figures"],
+  "phenomena": [
+    "apparition",
+    "voices",
+    "shadow figures"
+  ],
   "openToVisitors": "yes",
   "visiting": "Open seasonally for self-guided tours of the castle, dungeon and grounds.",
   "sources": [
-    { "title": "Chillingham Castle - Wikipedia", "url": "https://en.wikipedia.org/wiki/Chillingham_Castle" },
-    { "title": "Why Chillingham Is Known as Britain's Most Haunted Castle - History Hit", "url": "https://www.historyhit.com/chillingham-most-haunted-castle/" }
+    {
+      "title": "Chillingham Castle - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chillingham_Castle"
+    },
+    {
+      "title": "Why Chillingham Is Known as Britain's Most Haunted Castle - History Hit",
+      "url": "https://www.historyhit.com/chillingham-most-haunted-castle/"
+    }
   ],
   "namedFigure": "The Blue Boy"
 }
