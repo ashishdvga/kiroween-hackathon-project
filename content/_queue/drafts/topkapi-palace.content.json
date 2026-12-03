@@ -1,0 +1,30 @@
+{
+    "visiting":  "Open to visitors most days as a museum; the Harem section requires a separate timed ticket.",
+    "type":  "palace",
+    "alts":  [
+                 "Topkapi Palace view",
+                 "Topkapi Palace seen from the harem",
+                 "Topkapi Palace courtyard",
+                 "Historical print of Topkapi Palace"
+             ],
+    "region":  "Istanbul",
+    "phenomena":  [
+                      "shadow figures"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "15th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Topkapi Palace served as the residence and seat of government for Ottoman sultans from the 1460s until 1856, housing as many as 4,000 people including the sultan\u0027s household and the women of the imperial harem. The harem operated as a strict, hierarchical institution rather than the idle luxury often imagined in later Orientalist paintings, and its highest-ranking women held real political influence over imperial succession. Visitors and guides report a heavy stillness in the harem\u0027s inner courtyards, and some describe a sense of being watched in the narrow corridors once used to move unseen between the women\u0027s quarters.",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace",
+                        "title":  "Topkapi Palace - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.topkapipalace-tickets.com/topkapi-palace-history/",
+                        "title":  "Topkapi Palace History"
+                    }
+                ]
+}

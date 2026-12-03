@@ -1,0 +1,33 @@
+{
+    "visiting":  "Open year-round with timed entry to the wartime tunnels; some tunnel sections require a guided tour.",
+    "type":  "fort",
+    "alts":  [
+                 "Aerial panorama of Dover Castle",
+                 "Colton\u0027s Gate at Dover Castle",
+                 "View around Dover Castle\u0027s grounds",
+                 "Dover Castle keep"
+             ],
+    "region":  "Kent",
+    "phenomena":  [
+                      "apparition",
+                      "footsteps",
+                      "music"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "12th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Dover Castle has guarded the English coast since the 12th century and held a secret wartime tunnel network used to plan the 1940 evacuation of Dunkirk. The best-known story tells of a drummer boy, said to have been carrying a payroll when he was robbed and killed on the battlements; his drumbeat is reported echoing there still. Staff and visitors also describe a woman in a red dress seen with a cavalier in the keep, and the sound of wartime radio chatter and footsteps in the long tunnels after closing.",
+    "namedFigure":  "The Drummer Boy",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Dover_Castle",
+                        "title":  "Dover Castle - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.bbc.co.uk/kent/discover_kent/castles_houses/dover_tunnels.shtml",
+                        "title":  "Dover Castle Tunnels - BBC"
+                    }
+                ]
+}

@@ -1,0 +1,31 @@
+{
+  "visiting": "Open to visitors daily as a museum, with an audio guide tour available.",
+  "type": "fort",
+  "alts": [
+    "A view of Mehrangarh Fort, Jodhpur",
+    "Mehrangarh Fort walls",
+    "Inside the walls of Mehrangarh",
+    "Mehrangarh Fort's advanced defensive wall"
+  ],
+  "region": "Rajasthan",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "era": "15th century",
+  "chips": [
+    "Curse"
+  ],
+  "legend": "Mehrangarh Fort was built from 1459 by Rao Jodha, founder of Jodhpur, on a hill known as Bhakurcheeria that was home to a hermit named Cheeria Nathji before construction began. Tradition holds the hermit, displaced against his wishes, cursed the site with perpetual water scarcity, and that a man named Raja Ram Meghwal volunteered to be buried alive in the foundation to lift the curse, in exchange for his family lasting support from the royal house. A shrine on the grounds marks the spot, and guides report a sudden chill there despite the desert heat outside.",
+  "namedFigure": "Cheeria Nathji",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Mehrangarh",
+      "title": "Mehrangarh - Wikipedia"
+    },
+    {
+      "url": "https://timesofindia.indiatimes.com/travel/destinations/the-story-of-mehrangarh-fort-and-its-curse/articleshow/67977077.cms",
+      "title": "The story of Mehrangarh Fort and its curse - Times of India"
+    }
+  ]
+}

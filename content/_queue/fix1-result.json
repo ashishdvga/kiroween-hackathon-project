@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Jamaica Inn",
+    "slug": "jamaica-inn",
+    "images": [
+      {
+        "src": "/uploads/places/jamaica-inn/1.jpg",
+        "credit": "Roger A Smith",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_Bolventor,_Cornwall_-_geograph.org.uk_-_3857796.jpg",
+        "file": "File:Jamaica Inn, Bolventor, Cornwall - geograph.org.uk - 3857796.jpg"
+      },
+      {
+        "src": "/uploads/places/jamaica-inn/2.jpg",
+        "credit": "Robert Linsdell from St. Andrews, Canada",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_Bolventor_(461304)_(9456560157).jpg",
+        "file": "File:Jamaica Inn, Bolventor (461304) (9456560157).jpg"
+      },
+      {
+        "src": "/uploads/places/jamaica-inn/3.jpg",
+        "credit": "Forester2009",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_misty_morning_on_Bodmin_Moor_-_October_2014_-_panoramio.jpg",
+        "file": "File:Jamaica Inn, misty morning on Bodmin Moor - October 2014 - panoramio.jpg"
+      },
+      {
+        "src": "/uploads/places/jamaica-inn/4.jpg",
+        "credit": "John Sparshatt",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_Inn,_Bolventor,_Bodmin_Moor_-_geograph.org.uk_-_3183145.jpg",
+        "file": "File:Jamaica Inn, Bolventor, Bodmin Moor - geograph.org.uk - 3183145.jpg"
+      }
+    ],
+    "relevanceMatchCount": 22
+  }
+]

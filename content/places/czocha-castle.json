@@ -1,0 +1,64 @@
+{
+  "name": "Czocha Castle",
+  "slug": "czocha-castle",
+  "country": "Poland",
+  "region": "Lower Silesia",
+  "city": "Lesna",
+  "lat": 51.0306,
+  "lng": 15.3036,
+  "status": "draft",
+  "legend": "Czocha Castle was built in the mid-13th century on the Czech-Lusatian border and changed hands repeatedly between Czech, German and Polish rulers over the centuries. Local tradition names its oldest ghost Gertrude, said to have lived there in the 15th century and to have turned against her own brother after a falling-out, leading an enemy force to the gate in revenge; the plot failed, and she was condemned and cursed by him before her death. Visitors and guides report a cold presence in the chamber said to be hers and describe a white-clad figure occasionally glimpsed on the stairs.",
+  "images": [
+    {
+      "src": "/uploads/places/czocha-castle/1.jpg",
+      "alt": "Czocha Castle exterior",
+      "credit": "Scotch Mist",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha_Castle_01.jpg"
+    },
+    {
+      "src": "/uploads/places/czocha-castle/2.jpg",
+      "alt": "Czocha Castle view",
+      "credit": "Jerzy Strzelecki",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha(js)3.jpg"
+    },
+    {
+      "src": "/uploads/places/czocha-castle/3.jpg",
+      "alt": "Czocha Castle grounds",
+      "credit": "Piotr Guttmeyer",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czocha2.jpg"
+    },
+    {
+      "src": "/uploads/places/czocha-castle/4.jpg",
+      "alt": "Czocha Castle, Lesna",
+      "credit": "Zala",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le%C5%9Bna_Zamek_Czocha_02.jpg"
+    }
+  ],
+  "chips": [
+    "Curse",
+    "Apparition"
+  ],
+  "type": "castle",
+  "era": "13th century",
+  "phenomena": [
+    "cold spots",
+    "apparition"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open for guided tours; also operates as a hotel with overnight stays available.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Czocha_Castle",
+      "title": "Czocha Castle - Wikipedia"
+    },
+    {
+      "url": "https://vocal.media/horror/haunted-castles-of-poland",
+      "title": "Haunted Castles Of Poland - Vocal Media"
+    }
+  ],
+  "namedFigure": "Gertrude"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "Palacio de Linares",
+  "slug": "palacio-de-linares",
+  "country": "Spain",
+  "region": "Madrid",
+  "city": "Madrid",
+  "lat": 40.4199,
+  "lng": -3.6921,
+  "status": "draft",
+  "legend": "The Palacio de Linares was completed in the 1870s for the Marquis of Linares on Madrid Plaza de Cibeles and now houses the Casa de America cultural institute. An old Madrid legend holds the Marquis and his wife were secretly closely related and kept the fact hidden, and that a daughter born into the family, nicknamed Raimundita, grew up isolated in the palace and was never publicly acknowledged by her parents. In 1990, two hundred people gathered outside after a magazine circulated recordings its investigators said captured a child voice calling for her mother inside the empty palace.",
+  "images": [
+    {
+      "src": "/uploads/places/palacio-de-linares/1.jpg",
+      "alt": "Palacio de Linares, now Casa de America, Madrid",
+      "credit": "Diego Delso",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_de_Am%C3%A9rica,_Madrid,_Espa%C3%B1a,_2023-01-03,_DD_83.jpg"
+    },
+    {
+      "src": "/uploads/places/palacio-de-linares/2.jpg",
+      "alt": "Palacio de Linares facade",
+      "credit": "Américo Toledano",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_Linares_-_Madrid_-_001.jpg"
+    },
+    {
+      "src": "/uploads/places/palacio-de-linares/3.jpg",
+      "alt": "Casa de America building exterior",
+      "credit": "ajay_suresh",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_de_Am%C3%A9rica_(52141101067).jpg"
+    },
+    {
+      "src": "/uploads/places/palacio-de-linares/4.jpg",
+      "alt": "Palacio de Linares detail view",
+      "credit": "Heparina1985",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_Am%C3%A9rica,_Madrid_(Spain).jpg"
+    }
+  ],
+  "chips": [
+    "Curse",
+    "Apparition"
+  ],
+  "type": "palace",
+  "era": "19th century",
+  "phenomena": [
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open as the Casa de America cultural centre, with scheduled guided tours of the building.",
+  "sources": [
+    {
+      "url": "https://elpais.com/politica/2017/03/09/diario_de_espana/1489080761_808785.html",
+      "title": "Palacio de Linares - El Pais"
+    },
+    {
+      "url": "https://madridsecreto.co/en/voices-from-beyond-the-grave-turned-the-madrid-palace-into-a-media-sensation-today-you-can-tour-it-for-10-euros/",
+      "title": "In 1990, alleged voices from beyond the grave - Madrid Secreto"
+    }
+  ],
+  "namedFigure": "Raimundita"
+}

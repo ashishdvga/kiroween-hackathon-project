@@ -1,0 +1,578 @@
+[
+  {
+    "name": "Haapsalu Castle",
+    "slug": "haapsalu-castle",
+    "country": "Estonia",
+    "city": "Haapsalu",
+    "lat": 58.9472,
+    "lng": 23.5386,
+    "wikipedia": "https://en.wikipedia.org/wiki/Haapsalu_Castle",
+    "description": "castle with cathedral in Haapsalu, Estonia",
+    "images": [
+      {
+        "credit": "Johannes Pääsuke",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haapsalu_lossi_kirik,_Fk214_132.jpg",
+        "file": "File:Haapsalu lossi kirik, Fk214 132.jpg"
+      },
+      {
+        "credit": "Nileve",
+        "licence": "CC BY-SA 3.0 ee",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haapsalu_piiskopilinnuses.JPG",
+        "file": "File:Haapsalu piiskopilinnuses.JPG"
+      },
+      {
+        "credit": "Ireen Trummer",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ameerika_autode_n%C3%A4itus_Haapsalu_piiskopilinnuses.jpg",
+        "file": "File:Ameerika autode näitus Haapsalu piiskopilinnuses.jpg"
+      },
+      {
+        "credit": "Emil Eikner for the Southerly Clubs",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Demitz_at_Castle_Haapsalu_2024.jpg",
+        "file": "File:Demitz at Castle Haapsalu 2024.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Kronborg Castle",
+    "slug": "kronborg-castle",
+    "country": "Denmark",
+    "city": "Helsingor",
+    "lat": 56.0386,
+    "lng": 12.6219,
+    "wikipedia": "https://en.wikipedia.org/wiki/Kronborg",
+    "description": "castle in Helsingør, Denmark",
+    "images": [
+      {
+        "credit": "ArildV",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_April_2026_09.jpg",
+        "file": "File:Kronborg April 2026 09.jpg"
+      },
+      {
+        "credit": "kallerna",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_Castle_Helsing%C3%B8r_2.jpg",
+        "file": "File:Kronborg Castle Helsingør 2.jpg"
+      },
+      {
+        "credit": "ArildV",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_April_2026_03.jpg",
+        "file": "File:Kronborg April 2026 03.jpg"
+      },
+      {
+        "credit": "kallerna",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_Castle_Helsing%C3%B8r_1.jpg",
+        "file": "File:Kronborg Castle Helsingør 1.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Akershus Fortress",
+    "slug": "akershus-fortress",
+    "country": "Norway",
+    "city": "Oslo",
+    "lat": 59.9066,
+    "lng": 10.7362,
+    "wikipedia": "https://en.wikipedia.org/wiki/Akershus_Fortress",
+    "description": "former medieval castle in Oslo, Norway",
+    "images": [
+      {
+        "credit": "Leonhard Lenz",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akershus_festning_Oslo_2022-08-17_01.jpg",
+        "file": "File:Akershus festning Oslo 2022-08-17 01.jpg"
+      },
+      {
+        "credit": "Jorge Láscar from Melbourne, Australia",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akershus_Fortress_(Akershus_Festning)_(29765752982).jpg",
+        "file": "File:Akershus Fortress (Akershus Festning) (29765752982).jpg"
+      },
+      {
+        "credit": "Narve Skarpmoen",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akershus_f%C3%A6stning,_Vinterparti_-_no-nb_digifoto_20160118_00035_NB_NS_000143Q.jpg",
+        "file": "File:Akershus fæstning, Vinterparti - no-nb digifoto 20160118 00035 NB NS 000143Q.jpg"
+      },
+      {
+        "credit": "Holger Uwe Schmitt",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Am_Ufer_des_Oslofjords_liegt_die_Festung_Akershus%22_09.jpg",
+        "file": "File:\"Am Ufer des Oslofjords liegt die Festung Akershus\" 09.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Lacko Castle",
+    "slug": "lacko-castle",
+    "country": "Sweden",
+    "city": "Lidkoping",
+    "lat": 58.675,
+    "lng": 13.22,
+    "wikipedia": "https://en.wikipedia.org/wiki/L%C3%A4ck%C3%B6_Castle",
+    "description": "medieval castle in Sweden",
+    "images": [
+      {
+        "credit": "Bjoertvedt",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%C3%A4ck%C3%B6_slott_-_IMG_0730.jpg",
+        "file": "File:Läckö slott - IMG 0730.jpg"
+      },
+      {
+        "credit": "Cederskjold",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garden_of_L%C3%A4ck%C3%B6_Castle.jpg",
+        "file": "File:Garden of Läckö Castle.jpg"
+      },
+      {
+        "credit": "L.G.foto",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:0269L%C3%A4ck%C3%B6_slott.jpg",
+        "file": "File:0269Läckö slott.jpg"
+      },
+      {
+        "credit": "Henny stokseth",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%C3%A4ck%C3%B6_slott_august_2014.jpg",
+        "file": "File:Läckö slott august 2014.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Trakoscan Castle",
+    "slug": "trakoscan-castle",
+    "country": "Croatia",
+    "city": "Trakoscan",
+    "lat": 46.2592,
+    "lng": 15.95,
+    "wikipedia": "https://en.wikipedia.org/wiki/Trako%C5%A1%C4%87an_Castle",
+    "description": "Castle in northern Croatia",
+    "images": [
+      {
+        "credit": "DaliaPhoto",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dvorac_Trako%C5%A1%C4%87an_u_prolje%C4%87e.jpg",
+        "file": "File:Dvorac Trakošćan u proljeće.jpg"
+      },
+      {
+        "credit": "Miroslav.vajdic",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dvorac_Trako%C5%A1%C4%87an.jpg",
+        "file": "File:Dvorac Trakošćan.jpg"
+      },
+      {
+        "credit": "Miroslav Vajdic from Zagreb, Croatia",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trakoscan_Castle_(18590961095).jpg",
+        "file": "File:Trakoscan Castle (18590961095).jpg"
+      },
+      {
+        "credit": "Wykradt",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schloss_Trako%C5%A1%C4%87an,_Seeseite.jpg",
+        "file": "File:Schloss Trakošćan, Seeseite.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Predjama Castle",
+    "slug": "predjama-castle",
+    "country": "Slovenia",
+    "city": "Postojna",
+    "lat": 45.8152,
+    "lng": 14.1276,
+    "wikipedia": "https://en.wikipedia.org/wiki/Predjama_Castle",
+    "description": "castle",
+    "images": [
+      {
+        "credit": "Marco Almbauer",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toilette_auf_der_H%C3%B6hlenburg_Predjama.jpg",
+        "file": "File:Toilette auf der Höhlenburg Predjama.jpg"
+      },
+      {
+        "credit": "Ramón from Llanera, España",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_de_Predjama_007_(6862199421).jpg",
+        "file": "File:Castillo de Predjama 007 (6862199421).jpg"
+      },
+      {
+        "credit": "biosynthesis24",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Predjama_(35424700750).jpg",
+        "file": "File:Predjama (35424700750).jpg"
+      },
+      {
+        "credit": "Shesmax",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Predjama_Castle._Eastern_Tower._Entrance._2012-07-26_16-32-17.jpg",
+        "file": "File:Predjama Castle. Eastern Tower. Entrance. 2012-07-26 16-32-17.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Buda Castle",
+    "slug": "buda-castle",
+    "country": "Hungary",
+    "city": "Budapest",
+    "lat": 47.4961,
+    "lng": 19.0397,
+    "wikipedia": "https://en.wikipedia.org/wiki/Buda_Castle",
+    "description": "castle and palace complex of the Hungarian kings in Budapest",
+    "images": [
+      {
+        "credit": "Aktron",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Budape%C5%A1%C5%A5,_dostavba_Bud%C3%ADnsk%C3%A9ho_hradu_02.jpg",
+        "file": "File:Budapešť, dostavba Budínského hradu 02.jpg"
+      },
+      {
+        "credit": "Paul Colin Hennig firstdorsal.eu",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buda_Castle_(Royal_Palace)_from_across_the_Danube,_Budapest_(2025).jpg",
+        "file": "File:Buda Castle (Royal Palace) from across the Danube, Budapest (2025).jpg"
+      },
+      {
+        "credit": "Jorge Franganillo",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Budapest_Buda_Castle_(54176122200).jpg",
+        "file": "File:Budapest Buda Castle (54176122200).jpg"
+      },
+      {
+        "credit": "VargaA",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buda_Castle_rising_sun_2021.jpg",
+        "file": "File:Buda Castle rising sun 2021.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Al Jazirah Al Hamra",
+    "slug": "al-jazirah-al-hamra",
+    "country": "United Arab Emirates",
+    "city": "Ras Al Khaimah",
+    "lat": 25.7089,
+    "lng": 55.7972,
+    "wikipedia": "https://en.wikipedia.org/wiki/Al_Jazirah_Al_Hamra",
+    "description": "human settlement in United Arab Emirates",
+    "images": [
+      {
+        "credit": "Karachun",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_Jazirah_Al_Hamra_2026-01.jpg",
+        "file": "File:Al Jazirah Al Hamra 2026-01.jpg"
+      },
+      {
+        "credit": "Sanjana Biju",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_crumbled_down_wall_from_an_ancient_house_in_Jazirat_Al_Hamra.jpg",
+        "file": "File:A crumbled down wall from an ancient house in Jazirat Al Hamra.jpg"
+      },
+      {
+        "credit": "Slywire",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jazirat_al_Hamra_building.jpg",
+        "file": "File:Jazirat al Hamra building.jpg"
+      },
+      {
+        "credit": "Saminathan Suresh",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_Jazirah_Al_Hamra_-_Ras_al_Khaimah_-_United_Arab_Emirates_-_panoramio.jpg",
+        "file": "File:Al Jazirah Al Hamra - Ras al Khaimah - United Arab Emirates - panoramio.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Sumela Monastery",
+    "slug": "sumela-monastery",
+    "country": "Turkey",
+    "city": "Trabzon",
+    "lat": 40.69,
+    "lng": 39.6583,
+    "wikipedia": "https://en.wikipedia.org/wiki/Sumela_Monastery",
+    "description": "Greek Orthodox monastery and Tentative UNESCO World Heritage Site in Turkey",
+    "images": [
+      {
+        "credit": "Francesco Bini",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monastero_di_sumela,_antico_forno_03.jpg",
+        "file": "File:Monastero di sumela, antico forno 03.jpg"
+      },
+      {
+        "credit": "Rotadefterim",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:S%C3%BCmela_kanyon.jpg",
+        "file": "File:Sümela kanyon.jpg"
+      },
+      {
+        "credit": "Martin Cígler",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kl%C3%A1%C5%A1ter_Sumela_-_panoramio.jpg",
+        "file": "File:Klášter Sumela - panoramio.jpg"
+      },
+      {
+        "credit": "Jaba1977",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sumela_Monastery_(1)_02.jpg",
+        "file": "File:Sumela Monastery (1) 02.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Bahla Fort",
+    "slug": "bahla-fort",
+    "country": "Oman",
+    "city": "Bahla",
+    "lat": 22.9644,
+    "lng": 57.3007,
+    "wikipedia": "https://en.wikipedia.org/wiki/Bahla_Fort",
+    "description": "medieval Islamic fort in Oman",
+    "images": [
+      {
+        "credit": "Richard Mortel",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahla_Fort,_Oman,_12th-15th_centuries_(10).jpg",
+        "file": "File:Bahla Fort, Oman, 12th-15th centuries (10).jpg"
+      },
+      {
+        "credit": "Christoph Strässler",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Bahla.jpg",
+        "file": "File:View of Bahla.jpg"
+      },
+      {
+        "credit": "Francesco Bini",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahla,_forte_02.jpg",
+        "file": "File:Bahla, forte 02.jpg"
+      },
+      {
+        "credit": "Davide Mauro",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahla_Fort_10.jpg",
+        "file": "File:Bahla Fort 10.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Topkapi Palace",
+    "slug": "topkapi-palace",
+    "country": "Turkey",
+    "city": "Istanbul",
+    "lat": 41.013,
+    "lng": 28.984,
+    "wikipedia": "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace",
+    "description": "palace museum in Istanbul, Turkey",
+    "images": [
+      {
+        "credit": "JuliaDB",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace,_Istanbul_2.jpg",
+        "file": "File:Topkapi Palace, Istanbul 2.jpg"
+      },
+      {
+        "credit": "Bjørn Christian Tørrissen",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace_Seen_From_Harem.JPG",
+        "file": "File:Topkapi Palace Seen From Harem.JPG"
+      },
+      {
+        "credit": "Slyronit",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace_3.jpg",
+        "file": "File:Topkapi Palace 3.jpg"
+      },
+      {
+        "credit": "Lewis Vulliamy",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lewis_Vulliamy_-_Topkapi_Palace,_Istanbul_-_B1975.2.739_-_Yale_Center_for_British_Art.jpg",
+        "file": "File:Lewis Vulliamy - Topkapi Palace, Istanbul - B1975.2.739 - Yale Center for British Art.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Bhangarh Fort",
+    "slug": "bhangarh-fort",
+    "country": "India",
+    "city": "Alwar",
+    "lat": 27.0958,
+    "lng": 76.2875,
+    "wikipedia": "https://en.wikipedia.org/wiki/Bhangarh_Fort",
+    "description": "historical fort in Rajasthan, India",
+    "images": [
+      {
+        "credit": "IVinaySrivastava",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhangarh_-_Raw_and_Unfiltered.jpg",
+        "file": "File:Bhangarh - Raw and Unfiltered.jpg"
+      },
+      {
+        "credit": "Chinky sharma",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruins_at_bhangarh.jpg",
+        "file": "File:Ruins at bhangarh.jpg"
+      },
+      {
+        "credit": "Nidhish 98",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shadows_at_bhangarh.jpg",
+        "file": "File:Shadows at bhangarh.jpg"
+      },
+      {
+        "credit": "Vikramdeep Sidhu from Jhajjar, India",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Landscape_near_Bhangarh,_Rajasthan_(9240373168).jpg",
+        "file": "File:Landscape near Bhangarh, Rajasthan (9240373168).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Shaniwar Wada",
+    "slug": "shaniwar-wada",
+    "country": "India",
+    "city": "Pune",
+    "lat": 18.5192,
+    "lng": 73.8553,
+    "wikipedia": "https://en.wikipedia.org/wiki/Shaniwar_Wada",
+    "description": "Royal Palace of Peshwas",
+    "images": [
+      {
+        "credit": "Chawla.nishant",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shaniwar_Wada_1.JPG",
+        "file": "File:Shaniwar Wada 1.JPG"
+      },
+      {
+        "credit": "DATTATRAY GAVHANE",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SHANIWAR_WADA_PUNE_MAHARASTRA_INDIA_07.jpg",
+        "file": "File:SHANIWAR WADA PUNE MAHARASTRA INDIA 07.jpg"
+      },
+      {
+        "credit": "Pragya Sharan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shaniwar_Wada,_Poone_10.jpg",
+        "file": "File:Shaniwar Wada, Poone 10.jpg"
+      },
+      {
+        "credit": "Aakash.gautam",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_entrance_of_Shaniwar_Wada..JPG",
+        "file": "File:The entrance of Shaniwar Wada..JPG"
+      }
+    ]
+  },
+  {
+    "name": "Kuldhara",
+    "slug": "kuldhara",
+    "country": "India",
+    "city": "Jaisalmer",
+    "lat": 26.81,
+    "lng": 70.8,
+    "wikipedia": "https://en.wikipedia.org/wiki/Kuldhara",
+    "description": "abandoned village in Jaisalmer district, Rajasthan, India",
+    "images": [
+      {
+        "credit": "Mohd. Ghanim Khan",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Evening_at_Kuldhara,_Rajasthan.jpg",
+        "file": "File:Evening at Kuldhara, Rajasthan.jpg"
+      },
+      {
+        "credit": "कृष्ण कान्त शर्मा",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuldhara_2.jpg",
+        "file": "File:Kuldhara 2.jpg"
+      },
+      {
+        "credit": "Archan dave",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuldhara.JPG",
+        "file": "File:Kuldhara.JPG"
+      },
+      {
+        "credit": "Dinesh Valke from Thane, India",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuldhara,_an_abandoned_village_(44765041495).jpg",
+        "file": "File:Kuldhara, an abandoned village (44765041495).jpg"
+      }
+    ]
+  },
+  {
+    "name": "Mehrangarh Fort",
+    "slug": "mehrangarh-fort",
+    "country": "India",
+    "city": "Jodhpur",
+    "lat": 26.2981,
+    "lng": 73.0189,
+    "wikipedia": "https://en.wikipedia.org/wiki/Mehrangarh",
+    "description": "fort in Jodhpur, Rajasthan, India",
+    "images": [
+      {
+        "credit": "কুমুদ ঘোষ",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_part_of_Mehrangarh_Fort,_Jodhpur_IMG_9952.jpg",
+        "file": "File:A part of Mehrangarh Fort, Jodhpur IMG 9952.jpg"
+      },
+      {
+        "credit": "Kronnied",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_view_of_the_Mehrangarh_Fort,_Jodhpur,_Rajasthan.jpg",
+        "file": "File:A view of the Mehrangarh Fort, Jodhpur, Rajasthan.jpg"
+      },
+      {
+        "credit": "Janos Vasko",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_the_walls_of_Mehrangarh.jpg",
+        "file": "File:Inside the walls of Mehrangarh.jpg"
+      },
+      {
+        "credit": "Daniel VILLAFRUELA",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jodhpur-Mehrangarh_Fort-03-Advanced_wall-20131011.jpg",
+        "file": "File:Jodhpur-Mehrangarh Fort-03-Advanced wall-20131011.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Agrasen ki Baoli",
+    "slug": "agrasen-ki-baoli",
+    "country": "India",
+    "city": "New Delhi",
+    "lat": 28.6261,
+    "lng": 77.225,
+    "wikipedia": "https://en.wikipedia.org/wiki/Agrasen_Ki_Baoli",
+    "description": "One of the Ancient baolis of India",
+    "images": [
+      {
+        "credit": "Framesinfinite",
+        "licence": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli-_Nostalgia_in_the_air.jpg",
+        "file": "File:Agrasen ki Baoli- Nostalgia in the air.jpg"
+      },
+      {
+        "credit": "Slyronit",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli,_Delhi_2.jpg",
+        "file": "File:Agrasen ki Baoli, Delhi 2.jpg"
+      },
+      {
+        "credit": "Charles J. Sharp",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli_step_well,_New_Delhi,_India.jpg",
+        "file": "File:Agrasen ki Baoli step well, New Delhi, India.jpg"
+      },
+      {
+        "credit": "Shikhers",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Balconies_of_Agrasen_Ki_Baoli.jpg",
+        "file": "File:Balconies of Agrasen Ki Baoli.jpg"
+      }
+    ]
+  }
+]

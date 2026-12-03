@@ -1,0 +1,63 @@
+{
+  "name": "Hoia Baciu Forest",
+  "slug": "hoia-baciu-forest",
+  "country": "Romania",
+  "region": "Cluj County",
+  "city": "Cluj-Napoca",
+  "lat": 46.774,
+  "lng": 23.522,
+  "status": "draft",
+  "legend": "Hoia-Baciu Forest lies just west of Cluj-Napoca and takes its name, by local tradition, from a shepherd called Baciu who is said to have disappeared there along with two hundred sheep, never found. The forest is widely reported in Romanian folklore as a site of paranormal activity, including unexplained lights, orbs, and a treeless clearing locals call simply the Clearing, where photographs and video are said to show distortions. In 1968, a technician reported photographing an unidentified disc-shaped object over the forest, an account that remains unverified but is still retold by local guides.",
+  "images": [
+    {
+      "src": "/uploads/places/hoia-baciu-forest/1.jpg",
+      "alt": "Hoia-Baciu Forest path",
+      "credit": "Cristian Bortes www.eyeem.com/bortescristian from Cluj-Napoca, Romania",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padurea_Hoia_(8155448428).jpg"
+    },
+    {
+      "src": "/uploads/places/hoia-baciu-forest/2.jpg",
+      "alt": "Hoia-Baciu Forest in autumn",
+      "credit": "Miclaus George",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hoia_toamna-Hoia_Forest_autumn_2012_-_panoramio.jpg"
+    },
+    {
+      "src": "/uploads/places/hoia-baciu-forest/3.jpg",
+      "alt": "Hoia-Baciu Forest and Cluj-Napoca's Grigorescu district",
+      "credit": "Roamata",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cluj-Napoca_-_Hoia_Forest_and_Grigorescu_district.jpg"
+    },
+    {
+      "src": "/uploads/places/hoia-baciu-forest/4.jpg",
+      "alt": "Hoia-Baciu Forest trees",
+      "credit": "Cristian Bortes www.eyeem.com/bortescristian from Cluj-Napoca, Romania",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padurea_Hoia_(8155407983).jpg"
+    }
+  ],
+  "chips": [
+    "Unknown Entity",
+    "Vanishing"
+  ],
+  "type": "forest or lake",
+  "era": "20th century",
+  "phenomena": [
+    "lights",
+    "objects moving"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open public forest with marked trails; guided evening tours are available locally.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Hoia-Baciu_Forest",
+      "title": "Hoia-Baciu Forest - Wikipedia"
+    },
+    {
+      "url": "https://www.theguardian.com/travel/2017/oct/29/transylvania-hoia-baciu-haunted-forest-cluj-napoca-romania-culture",
+      "title": "Frights and sights in Transylvania - The Guardian"
+    }
+  ]
+}

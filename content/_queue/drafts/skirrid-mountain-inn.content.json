@@ -1,0 +1,34 @@
+{
+    "visiting":  "Operates as a working pub; the upstairs rooms are viewable on request when not in use.",
+    "type":  "inn or pub",
+    "alts":  [
+                 "The Skirrid Inn exterior with picnic tables",
+                 "Skirrid Mountain Inn signage on the building front",
+                 "The Skirrid Inn seen from the road",
+                 "The Skirrid Inn\u0027s stone facade"
+             ],
+    "region":  "Monmouthshire",
+    "phenomena":  [
+                      "cold spots",
+                      "touch",
+                      "footsteps"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "12th century",
+    "chips":  [
+                  "Curse",
+                  "Apparition"
+              ],
+    "legend":  "The Skirrid Mountain Inn dates to around 1110 near the Welsh border and is said to be the oldest public house in Wales. Tradition holds that its first floor once served as a courtroom, and that as many as 180 people convicted there were hanged from an oak beam above the staircase, the last by order of Oliver Cromwell for sheep stealing. Rope-worn grooves are still visible in the beam. Guests and staff report cold drafts on the stairs, a pressure around the neck in the room above, and footsteps climbing after the bar has closed.",
+    "namedFigure":  "John Crowther",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/The_Skirrid_Inn",
+                        "title":  "The Skirrid Inn - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.countryfile.com/go-outdoors/walks/the-skirrid-monmouthshire",
+                        "title":  "Walk: The Skirrid, Monmouthshire - Countryfile"
+                    }
+                ]
+}

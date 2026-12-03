@@ -1,0 +1,32 @@
+{
+    "visiting":  "Open for guided tours seasonally, with a clifftop path (Rilke Trail) open to the public.",
+    "type":  "castle",
+    "alts":  [
+                 "Duino Castle on the cliffs above the Adriatic",
+                 "Duino Castle seen from a different angle",
+                 "Staircase inside Duino Castle",
+                 "View from Duino, painted in the late 19th century"
+             ],
+    "region":  "Friuli-Venezia Giulia",
+    "phenomena":  [
+                      "apparition",
+                      "voices"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "14th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Duino Castle has stood on cliffs above the Adriatic since the 14th century and was later home to the Thurn und Taxis family, who hosted the poet Rainer Maria Rilke there in 1912, when he began his Duino Elegies. Local tradition names a White Lady, said to be a princess who waits each night at a castle window for a lover lost at sea centuries ago. Staff and visitors report a sense of being watched near that same window and describe hearing a woman\u0027s voice carried on the wind along the cliff path below.",
+    "namedFigure":  "The White Lady",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Duino_Castle",
+                        "title":  "Duino Castle - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.castellodiduino.it/",
+                        "title":  "Castello di Duino official site"
+                    }
+                ]
+}

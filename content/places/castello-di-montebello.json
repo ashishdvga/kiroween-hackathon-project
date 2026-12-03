@@ -1,0 +1,64 @@
+{
+  "name": "Castello di Montebello",
+  "slug": "castello-di-montebello",
+  "country": "Italy",
+  "region": "Emilia-Romagna",
+  "city": "Torriana",
+  "lat": 43.9704,
+  "lng": 12.3677,
+  "status": "draft",
+  "legend": "Castello di Montebello sits on a ridge above Torriana in Emilia-Romagna and has belonged in turn to the Malatesta and Guidi families since the Middle Ages. Local tradition names its ghost Azzurrina, a young girl with pale blue-tinted skin, reportedly a condition caused by illness, who is said to have vanished inside the castle during a storm in 1375 and never been found. Every June 21st, local legend holds that her voice can still be heard calling from the walls. The castle now offers themed tours built around her story.",
+  "images": [
+    {
+      "src": "/uploads/places/castello-di-montebello/1.jpg",
+      "alt": "Castello di Montebello on its hilltop",
+      "credit": "Carlo Pelagalli",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Montebello_-_panoramio.jpg"
+    },
+    {
+      "src": "/uploads/places/castello-di-montebello/2.jpg",
+      "alt": "Castello di Montebello's stone wall",
+      "credit": "Lorenzo Gaudenzi",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poggio_Torriana_-_Castello_di_Montebello_di_Torriana_-_2024-09-10_20-17-27_001.jpg"
+    },
+    {
+      "src": "/uploads/places/castello-di-montebello/3.jpg",
+      "alt": "Castello di Montebello seen from the base of the hill",
+      "credit": "Lamberto Zannotti",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Montebello,Torriana_(Rimini)_Maggio_2006_-_panoramio.jpg"
+    },
+    {
+      "src": "/uploads/places/castello-di-montebello/4.jpg",
+      "alt": "Corridor inside Castello di Montebello linked to the Azzurrina legend",
+      "credit": "Utente:RobertoReggi",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corridoio_Azzurrina.JPG"
+    }
+  ],
+  "chips": [
+    "Vanishing",
+    "Curse"
+  ],
+  "type": "castle",
+  "era": "14th century",
+  "phenomena": [
+    "voices",
+    "apparition"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open for guided tours on specific dates, with special tours around the Azzurrina legend in June.",
+  "sources": [
+    {
+      "url": "https://www.comune.poggiotorriana.rn.it/",
+      "title": "Castello di Montebello (Torriana) - Comune di Poggio Torriana"
+    },
+    {
+      "url": "https://www.emiliaromagnaturismo.it/",
+      "title": "La leggenda di Azzurrina - Emilia Romagna Turismo"
+    }
+  ],
+  "namedFigure": "Azzurrina"
+}

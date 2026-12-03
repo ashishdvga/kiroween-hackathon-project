@@ -1,0 +1,65 @@
+{
+  "name": "Charleville Castle",
+  "slug": "charleville-castle",
+  "country": "Ireland",
+  "region": "County Offaly",
+  "city": "Tullamore",
+  "lat": 53.2604,
+  "lng": -7.5279,
+  "status": "draft",
+  "legend": "Charleville Castle was built between 1798 and 1812 for Charles William Bury, first Earl of Charleville, in the neo-Gothic style. Local tradition holds that Harriet, a young daughter of the third Earl, died in 1861 after sliding down the grand staircase banister and falling to the floor below. Visitors and staff report small footsteps and a child's laughter on the stairs, along with indistinct figures glimpsed in doorways that vanish when looked at directly. A beech tree on the grounds is said to mark a family member's death each time one of its branches falls.",
+  "images": [
+    {
+      "src": "/uploads/places/charleville-castle/1.jpg",
+      "alt": "Charleville Castle exterior at Tullamore",
+      "credit": "Trenchspike",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tullamore_-_Charleville_Castle_-_20210916153026.jpg"
+    },
+    {
+      "src": "/uploads/places/charleville-castle/2.jpg",
+      "alt": "Trees in Charleville Forest near the castle forecourt",
+      "credit": "Niall Kearney",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trees_in_Charleville_Forest_Charleville_Castle_forecourt.._13.jpg"
+    },
+    {
+      "src": "/uploads/places/charleville-castle/3.jpg",
+      "alt": "Charleville Castle cropped exterior view",
+      "credit": "User:Jgillett",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charleville_Castle_(cropped).png"
+    },
+    {
+      "src": "/uploads/places/charleville-castle/4.jpg",
+      "alt": "A house on the Charleville Castle estate",
+      "credit": "ingawh",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:House_on_the_Estate_of_Charleville_Castle,_Tullamore_-_panoramio.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Curse"
+  ],
+  "type": "castle",
+  "era": "19th century",
+  "phenomena": [
+    "apparition",
+    "footsteps",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Grounds and selected rooms open for tours and events; check ahead as parts of the castle are under restoration.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Charleville_Castle",
+      "title": "Charleville Castle - Wikipedia"
+    },
+    {
+      "url": "https://www.ireland.com/magazine/built-heritage/ghoulish-tales-at-charleville-castle/",
+      "title": "Ghoulish Tales at Charleville Castle - Ireland.com"
+    }
+  ],
+  "namedFigure": "Harriet"
+}

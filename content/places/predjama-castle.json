@@ -1,0 +1,62 @@
+{
+  "name": "Predjama Castle",
+  "slug": "predjama-castle",
+  "country": "Slovenia",
+  "region": "Inner Carniola",
+  "city": "Postojna",
+  "lat": 45.8152,
+  "lng": 14.1276,
+  "status": "draft",
+  "legend": "Predjama Castle is built into a cliff face above a cave system in Inner Carniola and is tied to Erazem Lueger, a 15th-century knight who, by tradition, killed an imperial commander over an insult to a friend honour and was declared an outlaw by the Habsburgs. He is said to have held out against an imperial siege for over a year, resupplied secretly through tunnels behind the castle that let him bring in food while his besiegers went hungry outside. Visitors to the caves below report cold drafts and unease in the tunnels said to have sheltered him.",
+  "images": [
+    {
+      "src": "/uploads/places/predjama-castle/1.jpg",
+      "alt": "Predjama Castle entrance tower",
+      "credit": "Marco Almbauer",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toilette_auf_der_H%C3%B6hlenburg_Predjama.jpg"
+    },
+    {
+      "src": "/uploads/places/predjama-castle/2.jpg",
+      "alt": "Predjama Castle exterior",
+      "credit": "Ramón from Llanera, España",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_de_Predjama_007_(6862199421).jpg"
+    },
+    {
+      "src": "/uploads/places/predjama-castle/3.jpg",
+      "alt": "Predjama Castle built into the cliff",
+      "credit": "biosynthesis24",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Predjama_(35424700750).jpg"
+    },
+    {
+      "src": "/uploads/places/predjama-castle/4.jpg",
+      "alt": "Predjama Castle, eastern tower entrance",
+      "credit": "Shesmax",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Predjama_Castle._Eastern_Tower._Entrance._2012-07-26_16-32-17.jpg"
+    }
+  ],
+  "chips": [
+    "Curse"
+  ],
+  "type": "cave",
+  "era": "15th century",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors year-round with a combined ticket available for the nearby Postojna Cave.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Predjama_Castle",
+      "title": "Predjama Castle - Wikipedia"
+    },
+    {
+      "url": "https://culture.gov.si/en/Predjama_Castle",
+      "title": "Culture of Slovenia - Predjama Castle"
+    }
+  ],
+  "namedFigure": "Erazem Lueger"
+}

@@ -1,0 +1,31 @@
+{
+    "visiting":  "Open to visitors seasonally as a Manx National Heritage site.",
+    "type":  "castle",
+    "alts":  [
+                 "Historic photograph of Castle Rushen, Isle of Man",
+                 "Elizabethan clock on Castle Rushen",
+                 "Castle Rushen\u0027s exterior, north side",
+                 "Castletown with Castle Rushen in view"
+             ],
+    "region":  "Castletown",
+    "phenomena":  [
+                      "apparition",
+                      "cold spots"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "13th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Castle Rushen has stood in Castletown since the 13th century, serving in turn as the seat of Manx kings, a courthouse and a prison. Garrison soldiers in the 19th century reported a recurring apparition of a woman, said locally to have once been held and executed at the castle over the death of her own child, a case recorded in older Manx accounts. Visitors and former prison staff also describe cold spots in the keep and a presence felt on the stairs leading to the old cells, long after the building stopped holding prisoners.",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Castle_Rushen",
+                        "title":  "Castle Rushen - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.spookyisles.com/hauntings/isle-of-man/",
+                        "title":  "Haunted Places In Isle Of Man - Spooky Isles"
+                    }
+                ]
+}

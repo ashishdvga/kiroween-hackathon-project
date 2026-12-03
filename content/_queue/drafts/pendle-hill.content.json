@@ -1,0 +1,33 @@
+{
+    "visiting":  "Open moorland with public footpaths; no entry restrictions, but the summit path is exposed in bad weather.",
+    "type":  "forest or lake",
+    "alts":  [
+                 "Footpath along the edge of Pendle Hill",
+                 "Pendle Hill at sunset",
+                 "View of Pendle Hill from Weets Hill",
+                 "Field leading toward Pendle Hill"
+             ],
+    "region":  "Lancashire",
+    "phenomena":  [
+                      "apparition",
+                      "cold spots"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "17th century",
+    "chips":  [
+                  "Black Magic",
+                  "Apparition"
+              ],
+    "legend":  "In the spring of 1612, two families living near Pendle Hill accused each other of witchcraft before the magistrate Roger Nowell. Twelve people stood trial at Lancaster; ten were hanged, among them an eighty-year-old woman and the nine-year-old girl whose testimony convicted her own mother and siblings. Locals say the last patch of snow to melt on the hillside each spring takes the shape of a witch. Walkers on the moor report sudden breathlessness and a sense of being watched, and some tell of a ghostly procession climbing toward the summit on autumn nights.",
+    "namedFigure":  "The Pendle Witches",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Pendle_witches",
+                        "title":  "Pendle witches - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.lancastercastle.com/history-heritage/further-articles/the-pendle-witches/",
+                        "title":  "The Pendle Witches - Lancaster Castle"
+                    }
+                ]
+}

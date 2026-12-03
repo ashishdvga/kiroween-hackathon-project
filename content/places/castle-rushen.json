@@ -1,0 +1,62 @@
+{
+  "name": "Castle Rushen",
+  "slug": "castle-rushen",
+  "country": "Isle of Man",
+  "region": "Castletown",
+  "city": "Castletown",
+  "lat": 54.0736,
+  "lng": -4.6528,
+  "status": "draft",
+  "legend": "Castle Rushen has stood in Castletown since the 13th century, serving in turn as the seat of Manx kings, a courthouse and a prison. Garrison soldiers in the 19th century reported a recurring apparition of a woman, said locally to have once been held and executed at the castle over the death of her own child, a case recorded in older Manx accounts. Visitors and former prison staff also describe cold spots in the keep and a presence felt on the stairs leading to the old cells, long after the building stopped holding prisoners.",
+  "images": [
+    {
+      "src": "/uploads/places/castle-rushen/1.jpg",
+      "alt": "Historic photograph of Castle Rushen, Isle of Man",
+      "credit": "Photochrom Print Collection",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castletown,_Rushen_Castle,_Isle_of_Man-LCCN2002697024.jpg"
+    },
+    {
+      "src": "/uploads/places/castle-rushen/2.jpg",
+      "alt": "Elizabethan clock on Castle Rushen",
+      "credit": "Zairon",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castletown_Castle_Rushen_Exterior_North_Side_5.jpg"
+    },
+    {
+      "src": "/uploads/places/castle-rushen/3.jpg",
+      "alt": "Castle Rushen's exterior, north side",
+      "credit": "Keith Ruffles",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_Rushen_-_panoramio.jpg"
+    },
+    {
+      "src": "/uploads/places/castle-rushen/4.jpg",
+      "alt": "Castletown with Castle Rushen in view",
+      "credit": "Malost",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:IOM_Castle_Rushen_by_Malost.JPG"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "castle",
+  "era": "13th century",
+  "phenomena": [
+    "apparition",
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors seasonally as a Manx National Heritage site.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Castle_Rushen",
+      "title": "Castle Rushen - Wikipedia"
+    },
+    {
+      "url": "https://www.spookyisles.com/hauntings/isle-of-man/",
+      "title": "Haunted Places In Isle Of Man - Spooky Isles"
+    }
+  ]
+}

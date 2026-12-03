@@ -1,0 +1,62 @@
+{
+  "name": "Raynham Hall",
+  "slug": "raynham-hall",
+  "country": "United Kingdom",
+  "region": "Norfolk",
+  "city": "Fakenham",
+  "lat": 52.7965,
+  "lng": 0.7902,
+  "status": "draft",
+  "legend": "Raynham Hall has been the seat of the Townshend family for nearly 400 years. Local tradition names its ghost as Dorothy Walpole, sister of Britain's first prime minister Robert Walpole, who married Charles Townshend in 1713 and is said to have died at the hall in 1726 under disputed circumstances. In 1936, two photographers working for Country Life magazine captured an image of a cloaked figure on the staircase that one of them had not seen in person; it became one of the most reproduced ghost photographs on record, though its authenticity has been disputed ever since.",
+  "images": [
+    {
+      "src": "/uploads/places/raynham-hall/1.jpg",
+      "alt": "Raynham Hall, described as the home of a famous reported ghost",
+      "credit": "John Fielding from Norwich, UK",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Home_of_the_world%27s_most_famous_ghost._(19107195793).jpg"
+    },
+    {
+      "src": "/uploads/places/raynham-hall/2.jpg",
+      "alt": "Raynham Hall’s eastern facade",
+      "credit": "Charles Latham (1847-1912)",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_English_Homes_Vol_3_Rainham_Hall_Norfolk_eastern_facade_31295005735708_0137.jpg"
+    },
+    {
+      "src": "/uploads/places/raynham-hall/3.jpg",
+      "alt": "Raynham Hall’s front door",
+      "credit": "Charles Latham (1847-1912)",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_English_Homes_Vol_3_Rainham_Hall_Norfolk_the_front_door_31295005735708_0136.jpg"
+    },
+    {
+      "src": "/uploads/places/raynham-hall/4.jpg",
+      "alt": "Raynham Hall’s western facade",
+      "credit": "Charles Latham (1847-1912)",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_English_Homes_Vol_3_Rainham_Hall_Norfolk_western_facade_31295005735708_0143.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "house",
+  "era": "18th century",
+  "phenomena": [
+    "apparition"
+  ],
+  "openToVisitors": "limited",
+  "visiting": "A private family home; open to the public only on specific pre-arranged open days.",
+  "sources": [
+    {
+      "title": "Raynham Hall - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Raynham_Hall"
+    },
+    {
+      "title": "The day a Country Life photographer captured an image of a ghost - Country Life",
+      "url": "https://www.countrylife.co.uk/nature/the-day-a-country-life-photographer-captured-an-image-of-a-ghost-234642"
+    }
+  ],
+  "namedFigure": "The Brown Lady"
+}

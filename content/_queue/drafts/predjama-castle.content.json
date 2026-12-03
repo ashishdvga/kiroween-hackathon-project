@@ -1,0 +1,31 @@
+{
+  "visiting": "Open to visitors year-round with a combined ticket available for the nearby Postojna Cave.",
+  "type": "cave",
+  "alts": [
+    "Predjama Castle entrance tower",
+    "Predjama Castle exterior",
+    "Predjama Castle built into the cliff",
+    "Predjama Castle, eastern tower entrance"
+  ],
+  "region": "Inner Carniola",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "era": "15th century",
+  "chips": [
+    "Curse"
+  ],
+  "legend": "Predjama Castle is built into a cliff face above a cave system in Inner Carniola and is tied to Erazem Lueger, a 15th-century knight who, by tradition, killed an imperial commander over an insult to a friend honour and was declared an outlaw by the Habsburgs. He is said to have held out against an imperial siege for over a year, resupplied secretly through tunnels behind the castle that let him bring in food while his besiegers went hungry outside. Visitors to the caves below report cold drafts and unease in the tunnels said to have sheltered him.",
+  "namedFigure": "Erazem Lueger",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Predjama_Castle",
+      "title": "Predjama Castle - Wikipedia"
+    },
+    {
+      "url": "https://culture.gov.si/en/Predjama_Castle",
+      "title": "Culture of Slovenia - Predjama Castle"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+    "visiting":  "Open to visitors year-round as a museum with costumed guides.",
+    "type":  "castle",
+    "alts":  [
+                 "Muiderslot castle exterior",
+                 "Muiderslot courtyard",
+                 "Muiderslot seen across the moat",
+                 "Muiderslot towers"
+             ],
+    "region":  "North Holland",
+    "phenomena":  [
+                      "footsteps",
+                      "cold spots"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "13th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Muiderslot was built around 1285 at the mouth of the Vecht river to guard Amsterdam\u0027s approach and was later the home of poet and historian Pieter Corneliszoon Hooft in the 17th century, when it hosted a circle of writers and artists known as the Muiderkring. Staff and visitors report footsteps and a cold draft in the castle\u0027s older rooms, and some describe a sense of being watched in the tower said to have once held prisoners. No single named ghost is consistently attached to the castle; the reports are generally described as a residual presence rather than a specific figure.",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Muiderslot",
+                        "title":  "Muiderslot - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.muiderslot.nl/en/",
+                        "title":  "Muiderslot official site"
+                    }
+                ]
+}

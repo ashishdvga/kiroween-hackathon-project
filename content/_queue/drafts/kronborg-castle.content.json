@@ -1,0 +1,32 @@
+{
+    "visiting":  "Open to visitors year-round as a UNESCO World Heritage site; the casemates have separate opening hours.",
+    "type":  "castle",
+    "alts":  [
+                 "Kronborg Castle exterior",
+                 "Kronborg Castle, Helsingor",
+                 "Kronborg Castle seen from the grounds",
+                 "Kronborg Castle, second exterior view"
+             ],
+    "region":  "Helsingor",
+    "phenomena":  [
+                      "apparition"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "15th century",
+    "chips":  [
+                  "On Screen",
+                  "Apparition"
+              ],
+    "legend":  "Kronborg Castle was rebuilt into its present Renaissance form between 1574 and 1585 on a site first fortified in the 1420s to guard the narrow strait between Denmark and Sweden. William Shakespeare set Hamlet within its walls under the name Elsinore, opening with two guards describing the ghost of the dead king on the battlements, though there is no record that Shakespeare ever visited. In the castle\u0027s casemates, Danish legend places the folk hero Holger Danske, said to sleep there until the country faces its darkest hour, when he will wake to defend it.",
+    "namedFigure":  "Holger Danske",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Kronborg",
+                        "title":  "Kronborg - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.bbc.com/travel/article/20250416-inside-the-fortress-that-inspired-hamlet",
+                        "title":  "Inside the fortress that inspired Hamlet - BBC"
+                    }
+                ]
+}

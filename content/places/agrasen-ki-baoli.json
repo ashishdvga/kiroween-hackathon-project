@@ -1,0 +1,62 @@
+{
+  "name": "Agrasen ki Baoli",
+  "slug": "agrasen-ki-baoli",
+  "country": "India",
+  "region": "New Delhi",
+  "city": "New Delhi",
+  "lat": 28.6261,
+  "lng": 77.225,
+  "status": "draft",
+  "legend": "Agrasen ki Baoli is a 60-metre stepwell near Connaught Place, protected by the Archaeological Survey of India, though no record confirms who built it; tradition credits the Agrawal community's ancestor Agrasen, with the current stonework dating to the 14th century. Older residents say the well once held water that had turned black, said locally to carry an unseen pull toward those who leaned too far over the edge. Visitors today report hearing footsteps keeping pace with their own in the dry stepped corridor and a persistent sense of being followed down into the well.",
+  "images": [
+    {
+      "src": "/uploads/places/agrasen-ki-baoli/1.jpg",
+      "alt": "Agrasen ki Baoli stepwell steps",
+      "credit": "Framesinfinite",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli-_Nostalgia_in_the_air.jpg"
+    },
+    {
+      "src": "/uploads/places/agrasen-ki-baoli/2.jpg",
+      "alt": "Agrasen ki Baoli stepped corridor",
+      "credit": "Slyronit",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli,_Delhi_2.jpg"
+    },
+    {
+      "src": "/uploads/places/agrasen-ki-baoli/3.jpg",
+      "alt": "Agrasen ki Baoli stone steps, New Delhi",
+      "credit": "Charles J. Sharp",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli_step_well,_New_Delhi,_India.jpg"
+    },
+    {
+      "src": "/uploads/places/agrasen-ki-baoli/4.jpg",
+      "alt": "Arched balconies of Agrasen ki Baoli",
+      "credit": "Shikhers",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Balconies_of_Agrasen_Ki_Baoli.jpg"
+    }
+  ],
+  "chips": [
+    "Unknown Entity"
+  ],
+  "type": "tunnel or mine",
+  "era": "14th century",
+  "phenomena": [
+    "footsteps",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to the public daily during daylight hours; no entry fee.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Agrasen_Ki_Baoli",
+      "title": "Agrasen Ki Baoli - Wikipedia"
+    },
+    {
+      "url": "https://www.ndtv.com/travel/agrasen-ki-baoli-the-dry-stepwell-in-delhi-that-was-once-filled-with-haunted-black-water-11480551",
+      "title": "Agrasen Ki Baoli - NDTV"
+    }
+  ]
+}

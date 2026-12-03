@@ -1,1268 +1,5 @@
 [
   {
-    "line": "Glamis Castle, Glamis, Scotland",
-    "name": "Glamis Castle",
-    "city": "Glamis",
-    "country": "Scotland",
-    "forcedId": null,
-    "status": "PASS",
-    "notes": [],
-    "wikidata": "Q1529151",
-    "label": "Glamis Castle",
-    "description": "castle in Angus, Scotland, UK",
-    "lat": 56.6203,
-    "lng": -3.0024,
-    "wikipedia": "https://en.wikipedia.org/wiki/Glamis_Castle",
-    "commonsCategory": "Glamis Castle",
-    "imageCount": 68,
-    "images": [
-      {
-        "file": "File:Natural Trellis in the gardens behind Glamis Castle.jpg",
-        "credit": "Eric Kilby",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Natural_Trellis_in_the_gardens_behind_Glamis_Castle.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Natural_Trellis_in_the_gardens_behind_Glamis_Castle.jpg/1280px-Natural_Trellis_in_the_gardens_behind_Glamis_Castle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5504,
-        "height": 8256
-      },
-      {
-        "file": "File:Glamis Panoramic.jpg",
-        "credit": "LeCardinal",
-        "licence": "CC BY-SA 3.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Panoramic.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Glamis_Panoramic.jpg/1280px-Glamis_Panoramic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5942,
-        "height": 4161
-      },
-      {
-        "file": "File:Glamis Castle, Scotland.jpg",
-        "credit": "rboed*",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Castle,_Scotland.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Glamis_Castle%2C_Scotland.jpg/1280px-Glamis_Castle%2C_Scotland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5766,
-        "height": 3813
-      },
-      {
-        "file": "File:Glamis-Castle.jpg",
-        "credit": "Ronnie Deas",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis-Castle.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Glamis-Castle.jpg/1280px-Glamis-Castle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5483,
-        "height": 4000
-      },
-      {
-        "file": "File:Entrance gate to Glamis Castle - geograph.org.uk - 5222126.jpg",
-        "credit": "Scott Cormie",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_gate_to_Glamis_Castle_-_geograph.org.uk_-_5222126.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Entrance_gate_to_Glamis_Castle_-_geograph.org.uk_-_5222126.jpg/1280px-Entrance_gate_to_Glamis_Castle_-_geograph.org.uk_-_5222126.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5184,
-        "height": 3888
-      },
-      {
-        "file": "File:Angus - Glamis Castle - 2025-09-26 01-18-20 001.JPG",
-        "credit": "Worldfootage",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angus_-_Glamis_Castle_-_2025-09-26_01-18-20_001.JPG",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Angus_-_Glamis_Castle_-_2025-09-26_01-18-20_001.JPG/1280px-Angus_-_Glamis_Castle_-_2025-09-26_01-18-20_001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5472,
-        "height": 3648
-      },
-      {
-        "file": "File:Glamis Castle 01.jpg",
-        "credit": "Spike",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Castle_01.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Glamis_Castle_01.jpg/1280px-Glamis_Castle_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5472,
-        "height": 3648
-      },
-      {
-        "file": "File:Glamis Castle - Sundial - geograph.org.uk - 7850217.jpg",
-        "credit": "Colin Smith",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Castle_-_Sundial_-_geograph.org.uk_-_7850217.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Glamis_Castle_-_Sundial_-_geograph.org.uk_-_7850217.jpg/1280px-Glamis_Castle_-_Sundial_-_geograph.org.uk_-_7850217.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3864,
-        "height": 5152
-      },
-      {
-        "file": "File:East Tower, Glamis Castle grounds - geograph.org.uk - 4720468.jpg",
-        "credit": "Stanley Howe",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:East_Tower,_Glamis_Castle_grounds_-_geograph.org.uk_-_4720468.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/East_Tower%2C_Glamis_Castle_grounds_-_geograph.org.uk_-_4720468.jpg/1280px-East_Tower%2C_Glamis_Castle_grounds_-_geograph.org.uk_-_4720468.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4608,
-        "height": 3456
-      },
-      {
-        "file": "File:Entrance to Glamis Castle - geograph.org.uk - 2892111.jpg",
-        "credit": "Roger Davies",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_to_Glamis_Castle_-_geograph.org.uk_-_2892111.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Entrance_to_Glamis_Castle_-_geograph.org.uk_-_2892111.jpg/1280px-Entrance_to_Glamis_Castle_-_geograph.org.uk_-_2892111.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4752,
-        "height": 3168
-      },
-      {
-        "file": "File:Chimney sweeps heaven or hell - geograph.org.uk - 2566683.jpg",
-        "credit": "Ian Murfitt",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chimney_sweeps_heaven_or_hell_-_geograph.org.uk_-_2566683.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Chimney_sweeps_heaven_or_hell_-_geograph.org.uk_-_2566683.jpg/1280px-Chimney_sweeps_heaven_or_hell_-_geograph.org.uk_-_2566683.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4000,
-        "height": 3000
-      },
-      {
-        "file": "File:Glamis Castle 05.jpg",
-        "credit": "PaulT (Gunther Tschuch)",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Castle_05.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Glamis_Castle_05.jpg/1280px-Glamis_Castle_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2876,
-        "height": 3873
-      },
-      {
-        "file": "File:Clock dating from 1811 - geograph.org.uk - 3198890.jpg",
-        "credit": "Andrew Abbott",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clock_dating_from_1811_-_geograph.org.uk_-_3198890.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Clock_dating_from_1811_-_geograph.org.uk_-_3198890.jpg/1280px-Clock_dating_from_1811_-_geograph.org.uk_-_3198890.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3648,
-        "height": 2736
-      },
-      {
-        "file": "File:Scottish and Irish Architecture 520.jpg",
-        "credit": "Sir Banister Fletcher (1866-1953)",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scottish_and_Irish_Architecture_520.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Scottish_and_Irish_Architecture_520.jpg/1280px-Scottish_and_Irish_Architecture_520.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2335,
-        "height": 3733
-      },
-      {
-        "file": "File:Glamis Castle - geograph.org.uk - 6365691.jpg",
-        "credit": "Peter Jeffery",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Castle_-_geograph.org.uk_-_6365691.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Glamis_Castle_-_geograph.org.uk_-_6365691.jpg/1280px-Glamis_Castle_-_geograph.org.uk_-_6365691.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3528,
-        "height": 2296
-      },
-      {
-        "file": "File:Garden gate at Glamis - geograph.org.uk - 3166719.jpg",
-        "credit": "M J Richardson",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garden_gate_at_Glamis_-_geograph.org.uk_-_3166719.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Garden_gate_at_Glamis_-_geograph.org.uk_-_3166719.jpg/1280px-Garden_gate_at_Glamis_-_geograph.org.uk_-_3166719.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3264,
-        "height": 2448
-      },
-      {
-        "file": "File:Glamis sca2.jpg",
-        "credit": "Julien.scavini",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_sca2.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Glamis_sca2.jpg/1280px-Glamis_sca2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2448,
-        "height": 3264
-      },
-      {
-        "file": "File:Back Of Glamis.JPG",
-        "credit": "Kylemunro1",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Back_Of_Glamis.JPG",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Back_Of_Glamis.JPG/1280px-Back_Of_Glamis.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3008,
-        "height": 2000
-      },
-      {
-        "file": "File:CS p5.384 - Glamis Castle, Forfarshire - Morris's County Seats, 1880.jpg",
-        "credit": "This file is from the Mechanical Curator collection, a set of over 1 million images scanned from out-of-copyright books ",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CS_p5.384_-_Glamis_Castle,_Forfarshire_-_Morris%27s_County_Seats,_1880.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/CS_p5.384_-_Glamis_Castle%2C_Forfarshire_-_Morris%27s_County_Seats%2C_1880.jpg/1280px-CS_p5.384_-_Glamis_Castle%2C_Forfarshire_-_Morris%27s_County_Seats%2C_1880.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2848,
-        "height": 2074
-      },
-      {
-        "file": "File:Coo.jpg",
-        "credit": "Hellinterface",
-        "licence": "CC BY-SA 3.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coo.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Coo.jpg/1280px-Coo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2580,
-        "height": 1932
-      },
-      {
-        "file": "File:Glamis Castle 02.jpg",
-        "credit": "Rev Stan",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Castle_02.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Glamis_Castle_02.jpg/1280px-Glamis_Castle_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2581,
-        "height": 1836
-      },
-      {
-        "file": "File:Glamis Castle in 1992 - geograph.org.uk - 7140150.jpg",
-        "credit": "Kevin Waterhouse",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Castle_in_1992_-_geograph.org.uk_-_7140150.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Glamis_Castle_in_1992_-_geograph.org.uk_-_7140150.jpg/1280px-Glamis_Castle_in_1992_-_geograph.org.uk_-_7140150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2127,
-        "height": 1934
-      },
-      {
-        "file": "File:The 10th Earl of Strathmore and Kinghorne.jpg",
-        "credit": "Unidentified painter",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_10th_Earl_of_Strathmore_and_Kinghorne.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/The_10th_Earl_of_Strathmore_and_Kinghorne.jpg/1280px-The_10th_Earl_of_Strathmore_and_Kinghorne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1716,
-        "height": 2174
-      },
-      {
-        "file": "File:Glamis Castle 28 July 2011.jpg",
-        "credit": "Cp111",
-        "licence": "CC BY-SA 3.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glamis_Castle_28_July_2011.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Glamis_Castle_28_July_2011.jpg/1280px-Glamis_Castle_28_July_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2048,
-        "height": 1536
-      }
-    ],
-    "wikidataCountry": "United Kingdom"
-  },
-  {
-    "line": "Tower of London, London, United Kingdom",
-    "name": "Tower of London",
-    "city": "London",
-    "country": "United Kingdom",
-    "forcedId": null,
-    "status": "PASS",
-    "notes": [],
-    "wikidata": "Q62378",
-    "label": "Tower of London",
-    "description": "castle in central London, United Kingdom",
-    "lat": 51.5082,
-    "lng": -0.0762,
-    "wikipedia": "https://en.wikipedia.org/wiki/Tower_of_London",
-    "commonsCategory": "Tower of London",
-    "imageCount": 178,
-    "images": [
-      {
-        "file": "File:16th-century Maximilian style fluted field armor, Royal Armories collection.jpg",
-        "credit": "Oleg Yunakov",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:16th-century_Maximilian_style_fluted_field_armor,_Royal_Armories_collection.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/16th-century_Maximilian_style_fluted_field_armor%2C_Royal_Armories_collection.jpg/1280px-16th-century_Maximilian_style_fluted_field_armor%2C_Royal_Armories_collection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 6048,
-        "height": 8064
-      },
-      {
-        "file": "File:Beuchamp Tower, part of the Tower of London complex, London, England (U.K.) (53337384492).jpg",
-        "credit": "Charles from Port Chester, New York",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beuchamp_Tower,_part_of_the_Tower_of_London_complex,_London,_England_(U.K.)_(53337384492).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Beuchamp_Tower%2C_part_of_the_Tower_of_London_complex%2C_London%2C_England_%28U.K.%29_%2853337384492%29.jpg/1280px-Beuchamp_Tower%2C_part_of_the_Tower_of_London_complex%2C_London%2C_England_%28U.K.%29_%2853337384492%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 6000,
-        "height": 4000
-      },
-      {
-        "file": "File:Eastern outer wall - geograph.org.uk - 4537930.jpg",
-        "credit": "Anthony O'Neil",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastern_outer_wall_-_geograph.org.uk_-_4537930.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Eastern_outer_wall_-_geograph.org.uk_-_4537930.jpg/1280px-Eastern_outer_wall_-_geograph.org.uk_-_4537930.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 6000,
-        "height": 4000
-      },
-      {
-        "file": "File:England 20110522 0909.jpg",
-        "credit": "Beltanemoon",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:England_20110522_0909.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/England_20110522_0909.jpg/1280px-England_20110522_0909.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5616,
-        "height": 3744
-      },
-      {
-        "file": "File:IMG 0297 London 2018.jpg",
-        "credit": "Øyvind Holmstad",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:IMG_0297_London_2018.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/IMG_0297_London_2018.jpg/1280px-IMG_0297_London_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5472,
-        "height": 3648
-      },
-      {
-        "file": "File:Henry VIII armor, London Tower, London, UK, KW (15105739143).jpg",
-        "credit": "traveljunction",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henry_VIII_armor,_London_Tower,_London,_UK,_KW_(15105739143).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Henry_VIII_armor%2C_London_Tower%2C_London%2C_UK%2C_KW_%2815105739143%29.jpg/1280px-Henry_VIII_armor%2C_London_Tower%2C_London%2C_UK%2C_KW_%2815105739143%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3456,
-        "height": 5184
-      },
-      {
-        "file": "File:2024 Constable's Dues Ceremony at Tower of London.jpg",
-        "credit": "Daniel Cooper",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Constable%27s_Dues_Ceremony_at_Tower_of_London.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2024_Constable%27s_Dues_Ceremony_at_Tower_of_London.jpg/1280px-2024_Constable%27s_Dues_Ceremony_at_Tower_of_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5472,
-        "height": 3080
-      },
-      {
-        "file": "File:Home DSCN0310.jpg",
-        "credit": "Horst59",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Home_DSCN0310.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Home_DSCN0310.jpg/1280px-Home_DSCN0310.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4608,
-        "height": 3456
-      },
-      {
-        "file": "File:Glass Egg and London Tower (4902728475).jpg",
-        "credit": "cogdogblog",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glass_Egg_and_London_Tower_(4902728475).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Glass_Egg_and_London_Tower_%284902728475%29.jpg/1280px-Glass_Egg_and_London_Tower_%284902728475%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4709,
-        "height": 3139
-      },
-      {
-        "file": "File:DSC5787 - Flickr - dconvertini.jpg",
-        "credit": "dconvertini",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:DSC5787_-_Flickr_-_dconvertini.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/DSC5787_-_Flickr_-_dconvertini.jpg/1280px-DSC5787_-_Flickr_-_dconvertini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3068,
-        "height": 4602
-      },
-      {
-        "file": "File:Gable and Tower - geograph.org.uk - 2940397.jpg",
-        "credit": "Colin Smith",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gable_and_Tower_-_geograph.org.uk_-_2940397.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Gable_and_Tower_-_geograph.org.uk_-_2940397.jpg/1280px-Gable_and_Tower_-_geograph.org.uk_-_2940397.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4288,
-        "height": 3216
-      },
-      {
-        "file": "File:London (28227533899).jpg",
-        "credit": "Jorge Franganillo",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:London_(28227533899).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/London_%2828227533899%29.jpg/1280px-London_%2828227533899%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4512,
-        "height": 3008
-      },
-      {
-        "file": "File:1 pound of silver.jpg",
-        "credit": "-JvL-",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_pound_of_silver.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/1_pound_of_silver.jpg/1280px-1_pound_of_silver.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4896,
-        "height": 2752
-      },
-      {
-        "file": "File:City of London from the Potters Fields Park.jpg",
-        "credit": "Aspargos",
-        "licence": "CC BY 3.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_of_London_from_the_Potters_Fields_Park.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/City_of_London_from_the_Potters_Fields_Park.jpg/1280px-City_of_London_from_the_Potters_Fields_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4288,
-        "height": 2848
-      },
-      {
-        "file": "File:London , Tower Hamlets - Tower of London - geograph.org.uk - 4227512.jpg",
-        "credit": "Lewis Clarke",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:London_,_Tower_Hamlets_-_Tower_of_London_-_geograph.org.uk_-_4227512.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/London_%2C_Tower_Hamlets_-_Tower_of_London_-_geograph.org.uk_-_4227512.jpg/1280px-London_%2C_Tower_Hamlets_-_Tower_of_London_-_geograph.org.uk_-_4227512.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2848,
-        "height": 4288
-      },
-      {
-        "file": "File:At London 2025 050.jpg",
-        "credit": "Photograph by Mike Peel (www.mikepeel.net).",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:At_London_2025_050.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/At_London_2025_050.jpg/1280px-At_London_2025_050.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4032,
-        "height": 3024
-      },
-      {
-        "file": "File:Chapel at Tower of London.jpg",
-        "credit": "SkyRose18",
-        "licence": "CC0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chapel_at_Tower_of_London.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Chapel_at_Tower_of_London.jpg/1280px-Chapel_at_Tower_of_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4032,
-        "height": 3024
-      },
-      {
-        "file": "File:Domestic living quarters inside The Tower of London - geograph.org.uk - 6154373.jpg",
-        "credit": "Richard Humphrey",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domestic_living_quarters_inside_The_Tower_of_London_-_geograph.org.uk_-_6154373.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Domestic_living_quarters_inside_The_Tower_of_London_-_geograph.org.uk_-_6154373.jpg/1280px-Domestic_living_quarters_inside_The_Tower_of_London_-_geograph.org.uk_-_6154373.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4032,
-        "height": 3024
-      },
-      {
-        "file": "File:Inside the Tower of London 2026-02-22.jpg",
-        "credit": "Matt Brown",
-        "licence": "CC BY 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_the_Tower_of_London_2026-02-22.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Inside_the_Tower_of_London_2026-02-22.jpg/1280px-Inside_the_Tower_of_London_2026-02-22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4032,
-        "height": 3024
-      },
-      {
-        "file": "File:A good time to join the queue - geograph.org.uk - 7556452.jpg",
-        "credit": "Neil Owen",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_good_time_to_join_the_queue_-_geograph.org.uk_-_7556452.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/A_good_time_to_join_the_queue_-_geograph.org.uk_-_7556452.jpg/1280px-A_good_time_to_join_the_queue_-_geograph.org.uk_-_7556452.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4000,
-        "height": 3000
-      },
-      {
-        "file": "File:Hrad Tower of London, City, Londýn, Anglie 02.jpg",
-        "credit": "Fry72",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hrad_Tower_of_London,_City,_Lond%C3%BDn,_Anglie_02.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Hrad_Tower_of_London%2C_City%2C_Lond%C3%BDn%2C_Anglie_02.jpg/1280px-Hrad_Tower_of_London%2C_City%2C_Lond%C3%BDn%2C_Anglie_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4000,
-        "height": 3000
-      },
-      {
-        "file": "File:Cleaning (10381805144).jpg",
-        "credit": "oatsy40",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cleaning_(10381805144).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Cleaning_%2810381805144%29.jpg/1280px-Cleaning_%2810381805144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4608,
-        "height": 2592
-      },
-      {
-        "file": "File:Guided Tour at the Tower of London - geograph.org.uk - 3164921.jpg",
-        "credit": "Peter Trimming",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guided_Tour_at_the_Tower_of_London_-_geograph.org.uk_-_3164921.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Guided_Tour_at_the_Tower_of_London_-_geograph.org.uk_-_3164921.jpg/1280px-Guided_Tour_at_the_Tower_of_London_-_geograph.org.uk_-_3164921.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4132,
-        "height": 2750
-      },
-      {
-        "file": "File:De Tower of London aan de Theems London Illuminations at the Prince of Wales' Marriage (titel op object), RP-F-F09275.jpg",
-        "credit": "Rijksmuseum",
-        "licence": "CC0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:De_Tower_of_London_aan_de_Theems_London_Illuminations_at_the_Prince_of_Wales%27_Marriage_(titel_op_object),_RP-F-F09275.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/De_Tower_of_London_aan_de_Theems_London_Illuminations_at_the_Prince_of_Wales%27_Marriage_%28titel_op_object%29%2C_RP-F-F09275.jpg/1280px-De_Tower_of_London_aan_de_Theems_London_Illuminations_at_the_Prince_of_Wales%27_Marriage_%28titel_op_object%29%2C_RP-F-F09275.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4532,
-        "height": 2366
-      }
-    ],
-    "wikidataCountry": "United Kingdom"
-  },
-  {
-    "line": "Edinburgh Castle, Edinburgh, United Kingdom",
-    "name": "Edinburgh Castle",
-    "city": "Edinburgh",
-    "country": "United Kingdom",
-    "forcedId": null,
-    "status": "PASS",
-    "notes": [],
-    "wikidata": "Q212065",
-    "label": "Edinburgh Castle",
-    "description": "castle in Edinburgh, Scotland, UK",
-    "lat": 55.9487,
-    "lng": -3.2007,
-    "wikipedia": "https://en.wikipedia.org/wiki/Edinburgh_Castle",
-    "commonsCategory": "Edinburgh Castle",
-    "imageCount": 183,
-    "images": [
-      {
-        "file": "File:Edinburgh 05 (9358700633).jpg",
-        "credit": "Maarten Heerlien from Voorschoten, The Netherlands",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_05_(9358700633).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Edinburgh_05_%289358700633%29.jpg/1280px-Edinburgh_05_%289358700633%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 7360,
-        "height": 4912
-      },
-      {
-        "file": "File:Church spire in front of Edinburgh Castle in autumn, Edinburgh (2026-11-09, LDLT1509).jpg",
-        "credit": "Ludovic Delot",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church_spire_in_front_of_Edinburgh_Castle_in_autumn,_Edinburgh_(2026-11-09,_LDLT1509).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Church_spire_in_front_of_Edinburgh_Castle_in_autumn%2C_Edinburgh_%282026-11-09%2C_LDLT1509%29.jpg/1280px-Church_spire_in_front_of_Edinburgh_Castle_in_autumn%2C_Edinburgh_%282026-11-09%2C_LDLT1509%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 6960,
-        "height": 4640
-      },
-      {
-        "file": "File:3W6A5025.jpg",
-        "credit": "EugenStoica",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:3W6A5025.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/3W6A5025.jpg/1280px-3W6A5025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 6720,
-        "height": 4480
-      },
-      {
-        "file": "File:8. Inside Edinburgh Castle. Scotland, UK. A view of Edinburgh.jpg",
-        "credit": "Osama Shukir Muhammed Amin FRCP(Glasg)",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:8._Inside_Edinburgh_Castle._Scotland,_UK._A_view_of_Edinburgh.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/8._Inside_Edinburgh_Castle._Scotland%2C_UK._A_view_of_Edinburgh.jpg/1280px-8._Inside_Edinburgh_Castle._Scotland%2C_UK._A_view_of_Edinburgh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 6016,
-        "height": 4016
-      },
-      {
-        "file": "File:Edinburgh - Edinburgh Castle - 20230412140249.jpg",
-        "credit": "Olliebailie",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_-_Edinburgh_Castle_-_20230412140249.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Edinburgh_-_Edinburgh_Castle_-_20230412140249.jpg/1280px-Edinburgh_-_Edinburgh_Castle_-_20230412140249.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4012,
-        "height": 6010
-      },
-      {
-        "file": "File:2017-08-26 09-09 Schottland 097 Edinburgh, Edinburgh Castle (36949004323).jpg",
-        "credit": "Allie_Caulfield",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-08-26_09-09_Schottland_097_Edinburgh,_Edinburgh_Castle_(36949004323).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/2017-08-26_09-09_Schottland_097_Edinburgh%2C_Edinburgh_Castle_%2836949004323%29.jpg/1280px-2017-08-26_09-09_Schottland_097_Edinburgh%2C_Edinburgh_Castle_%2836949004323%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 6000,
-        "height": 4000
-      },
-      {
-        "file": "File:Edinburgh , Edinburgh Castle - geograph.org.uk - 4947482.jpg",
-        "credit": "Lewis Clarke",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_,_Edinburgh_Castle_-_geograph.org.uk_-_4947482.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Edinburgh_%2C_Edinburgh_Castle_-_geograph.org.uk_-_4947482.jpg/1280px-Edinburgh_%2C_Edinburgh_Castle_-_geograph.org.uk_-_4947482.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 6000,
-        "height": 4000
-      },
-      {
-        "file": "File:Edinburgh castle (41394699134).jpg",
-        "credit": "Gary Campbell-Hall from Edinburgh, UK",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_castle_(41394699134).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Edinburgh_castle_%2841394699134%29.jpg/1280px-Edinburgh_castle_%2841394699134%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5193,
-        "height": 3881
-      },
-      {
-        "file": "File:+1093 wurd die Burg erstmals urkundlich erwähnt. 14.jpg",
-        "credit": "Holger Uwe Schmitt",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%2B1093_wurd_die_Burg_erstmals_urkundlich_erw%C3%A4hnt._14.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/%2B1093_wurd_die_Burg_erstmals_urkundlich_erw%C3%A4hnt._14.jpg/1280px-%2B1093_wurd_die_Burg_erstmals_urkundlich_erw%C3%A4hnt._14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5909,
-        "height": 3385
-      },
-      {
-        "file": "File:Château Édimbourg 22.jpg",
-        "credit": "Chabe01",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_%C3%89dimbourg_22.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Ch%C3%A2teau_%C3%89dimbourg_22.jpg/1280px-Ch%C3%A2teau_%C3%89dimbourg_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5184,
-        "height": 3456
-      },
-      {
-        "file": "File:Argyle Tower - view of upper level from S.jpg",
-        "credit": "Tom Parnell",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Argyle_Tower_-_view_of_upper_level_from_S.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Argyle_Tower_-_view_of_upper_level_from_S.jpg/1280px-Argyle_Tower_-_view_of_upper_level_from_S.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3392,
-        "height": 5016
-      },
-      {
-        "file": "File:CITROËN (35321702413).jpg",
-        "credit": "Hernán Piñera from Marbella",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CITRO%C3%8BN_(35321702413).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/CITRO%C3%8BN_%2835321702413%29.jpg/1280px-CITRO%C3%8BN_%2835321702413%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3318,
-        "height": 4977
-      },
-      {
-        "file": "File:Edinburgh (16156935511).jpg",
-        "credit": "amateur photography by michel",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_(16156935511).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Edinburgh_%2816156935511%29.jpg/1280px-Edinburgh_%2816156935511%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5312,
-        "height": 2988
-      },
-      {
-        "file": "File:Edinburgh (15972749919) (2).jpg",
-        "credit": "Michel Curi",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_(15972749919)_(2).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Edinburgh_%2815972749919%29_%282%29.jpg/1280px-Edinburgh_%2815972749919%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5312,
-        "height": 2988
-      },
-      {
-        "file": "File:Edinburgh Castle (10672714786).jpg",
-        "credit": "[Duncan] from Nottingham, UK",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_(10672714786).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Edinburgh_Castle_%2810672714786%29.jpg/1280px-Edinburgh_Castle_%2810672714786%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4806,
-        "height": 3185
-      },
-      {
-        "file": "File:Edinburgh castle (4823945896).jpg",
-        "credit": "Martin Abegglen from Bern, Switzerland",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_castle_(4823945896).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Edinburgh_castle_%284823945896%29.jpg/1280px-Edinburgh_castle_%284823945896%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4592,
-        "height": 3056
-      },
-      {
-        "file": "File:David'sTower (8595668604).jpg",
-        "credit": "ozz13x",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:David%27sTower_(8595668604).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/David%27sTower_%288595668604%29.jpg/1280px-David%27sTower_%288595668604%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3216,
-        "height": 4288
-      },
-      {
-        "file": "File:Edinburgh 20. srpnja 2024.jpg",
-        "credit": "August Dominus",
-        "licence": "CC0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_20._srpnja_2024.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Edinburgh_20._srpnja_2024.jpg/1280px-Edinburgh_20._srpnja_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3060,
-        "height": 4080
-      },
-      {
-        "file": "File:Edinburgh 31 (9904463925).jpg",
-        "credit": "TomGough from Birmingham, UK",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_31_(9904463925).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Edinburgh_31_%289904463925%29.jpg/1280px-Edinburgh_31_%289904463925%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2848,
-        "height": 4288
-      },
-      {
-        "file": "File:Canon du château de Edimbourg.jpg",
-        "credit": "Unknown authorUnknown author",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canon_du_ch%C3%A2teau_de_Edimbourg.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Canon_du_ch%C3%A2teau_de_Edimbourg.jpg/1280px-Canon_du_ch%C3%A2teau_de_Edimbourg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4032,
-        "height": 3024
-      },
-      {
-        "file": "File:Edinburgh Castle (14604114348).jpg",
-        "credit": "Connie Ma from Chicago, United States of America",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_(14604114348).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Edinburgh_Castle_%2814604114348%29.jpg/1280px-Edinburgh_Castle_%2814604114348%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4272,
-        "height": 2848
-      },
-      {
-        "file": "File:Edinburgh Castle (37707370336).jpg",
-        "credit": "Shadowgate from Novara, ITALY",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_(37707370336).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Edinburgh_Castle_%2837707370336%29.jpg/1280px-Edinburgh_Castle_%2837707370336%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4272,
-        "height": 2848
-      },
-      {
-        "file": "File:Dismantling the stands, Castle Esplanade - geograph.org.uk - 7603284.jpg",
-        "credit": "Richard Webb",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dismantling_the_stands,_Castle_Esplanade_-_geograph.org.uk_-_7603284.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Dismantling_the_stands%2C_Castle_Esplanade_-_geograph.org.uk_-_7603284.jpg/1280px-Dismantling_the_stands%2C_Castle_Esplanade_-_geograph.org.uk_-_7603284.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4000,
-        "height": 3000
-      },
-      {
-        "file": "File:Edinburgh (4514196598).jpg",
-        "credit": "Lisa from United States of America",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_(4514196598).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Edinburgh_%284514196598%29.jpg/1280px-Edinburgh_%284514196598%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3968,
-        "height": 2976
-      }
-    ],
-    "wikidataCountry": "United Kingdom"
-  },
-  {
-    "line": "Mary King's Close, Edinburgh, United Kingdom",
-    "name": "Mary King's Close",
-    "city": "Edinburgh",
-    "country": "United Kingdom",
-    "forcedId": null,
-    "status": "PASS",
-    "notes": [],
-    "wikidata": "Q1084992",
-    "label": "Mary King's Close",
-    "description": "underground streets and tourist attraction in Edinburgh, Scotland",
-    "lat": 55.9501,
-    "lng": -3.1907,
-    "wikipedia": "https://en.wikipedia.org/wiki/Mary_King's_Close",
-    "commonsCategory": "Mary King's Close",
-    "imageCount": 7,
-    "images": [
-      {
-        "file": "File:Mercer Family.jpg",
-        "credit": "Memorialman",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercer_Family.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Mercer_Family.jpg/1280px-Mercer_Family.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4509,
-        "height": 3471
-      },
-      {
-        "file": "File:Mary King's Close tour (under Edinburgh)... (Blake Patterson) - Flickr.jpg",
-        "credit": "Blake Patterson from Alexandria, VA, USA",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_King%27s_Close_tour_(under_Edinburgh)..._(Blake_Patterson)_-_Flickr.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Mary_King%27s_Close_tour_%28under_Edinburgh%29..._%28Blake_Patterson%29_-_Flickr.jpg/1280px-Mary_King%27s_Close_tour_%28under_Edinburgh%29..._%28Blake_Patterson%29_-_Flickr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3024,
-        "height": 4032
-      },
-      {
-        "file": "File:Flickr - law keven - On Golden pond......jpg",
-        "credit": "Keven Law from Los Angeles, USA",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_law_keven_-_On_Golden_pond......jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Flickr_-_law_keven_-_On_Golden_pond......jpg/1280px-Flickr_-_law_keven_-_On_Golden_pond......jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3780,
-        "height": 1960
-      },
-      {
-        "file": "File:Mary King's Close (Mario RM) - Flickr.jpg",
-        "credit": "Mario RM from Madrid, Spain",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_King%27s_Close_(Mario_RM)_-_Flickr.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mary_King%27s_Close_%28Mario_RM%29_-_Flickr.jpg/1280px-Mary_King%27s_Close_%28Mario_RM%29_-_Flickr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2112,
-        "height": 2816
-      },
-      {
-        "file": "File:Portrait of King Henry II of France (by Studio of François Clouet) - Royal Collection.jpg",
-        "credit": "Workshop of François Clouet",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_King_Henry_II_of_France_(by_Studio_of_Fran%C3%A7ois_Clouet)_-_Royal_Collection.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Portrait_of_King_Henry_II_of_France_%28by_Studio_of_Fran%C3%A7ois_Clouet%29_-_Royal_Collection.jpg/1280px-Portrait_of_King_Henry_II_of_France_%28by_Studio_of_Fran%C3%A7ois_Clouet%29_-_Royal_Collection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1459,
-        "height": 2000
-      },
-      {
-        "file": "File:Stirling Head, Mary of Guise (7272049880).jpg",
-        "credit": "dun_deagh",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stirling_Head,_Mary_of_Guise_(7272049880).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Stirling_Head%2C_Mary_of_Guise_%287272049880%29.jpg/1280px-Stirling_Head%2C_Mary_of_Guise_%287272049880%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1600,
-        "height": 1574
-      },
-      {
-        "file": "File:Henry II of France-François Clouet (altered).jpg",
-        "credit": "Workshop of François Clouet",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henry_II_of_France-Fran%C3%A7ois_Clouet_(altered).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Henry_II_of_France-Fran%C3%A7ois_Clouet_%28altered%29.jpg/1280px-Henry_II_of_France-Fran%C3%A7ois_Clouet_%28altered%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1459,
-        "height": 2000
-      }
-    ],
-    "wikidataCountry": "United Kingdom"
-  },
-  {
-    "line": "Hampton Court Palace, London, United Kingdom",
-    "name": "Hampton Court Palace",
-    "city": "London",
-    "country": "United Kingdom",
-    "forcedId": null,
-    "status": "PASS",
-    "notes": [],
-    "wikidata": "Q205666",
-    "label": "Hampton Court Palace",
-    "description": "historic royal palace in Richmond, Greater London",
-    "lat": 51.4034,
-    "lng": -0.3375,
-    "wikipedia": "https://en.wikipedia.org/wiki/Hampton_Court_Palace",
-    "commonsCategory": "Hampton Court Palace",
-    "imageCount": 174,
-    "images": [
-      {
-        "file": "File:At Hampton Court Palace 2024 001.jpg",
-        "credit": "Photograph by Mike Peel (www.mikepeel.net).",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:At_Hampton_Court_Palace_2024_001.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/At_Hampton_Court_Palace_2024_001.jpg/1280px-At_Hampton_Court_Palace_2024_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 6960,
-        "height": 4640
-      },
-      {
-        "file": "File:Hampton Court Palace (35775193031).jpg",
-        "credit": "Kent Wang from Barcelona, Spain",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_Palace_(35775193031).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Hampton_Court_Palace_%2835775193031%29.jpg/1280px-Hampton_Court_Palace_%2835775193031%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5472,
-        "height": 3648
-      },
-      {
-        "file": "File:Gardens overlooking Hampton Court Palace, UK, KW (15539228029).jpg",
-        "credit": "traveljunction",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gardens_overlooking_Hampton_Court_Palace,_UK,_KW_(15539228029).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Gardens_overlooking_Hampton_Court_Palace%2C_UK%2C_KW_%2815539228029%29.jpg/1280px-Gardens_overlooking_Hampton_Court_Palace%2C_UK%2C_KW_%2815539228029%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5184,
-        "height": 3456
-      },
-      {
-        "file": "File:Flickr - Duncan~ - Wall.jpg",
-        "credit": "Duncan Harris from Nottingham, UK",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_Duncan~_-_Wall.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Flickr_-_Duncan~_-_Wall.jpg/1280px-Flickr_-_Duncan~_-_Wall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4796,
-        "height": 3264
-      },
-      {
-        "file": "File:Apartments at Hampton Court Palace seen across the Thames from Cigarette Island Park (geograph 3864992).jpg",
-        "credit": "Marathon",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apartments_at_Hampton_Court_Palace_seen_across_the_Thames_from_Cigarette_Island_Park_(geograph_3864992).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Apartments_at_Hampton_Court_Palace_seen_across_the_Thames_from_Cigarette_Island_Park_%28geograph_3864992%29.jpg/1280px-Apartments_at_Hampton_Court_Palace_seen_across_the_Thames_from_Cigarette_Island_Park_%28geograph_3864992%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4000,
-        "height": 3000
-      },
-      {
-        "file": "File:Hampton Court from Ditton Field.jpg",
-        "credit": "AndyScott",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_from_Ditton_Field.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Hampton_Court_from_Ditton_Field.jpg/1280px-Hampton_Court_from_Ditton_Field.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4000,
-        "height": 2668
-      },
-      {
-        "file": "File:Front View of Hampton Court Palace.jpg",
-        "credit": "DiscoA340",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Front_View_of_Hampton_Court_Palace.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Front_View_of_Hampton_Court_Palace.jpg/1280px-Front_View_of_Hampton_Court_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3720,
-        "height": 2772
-      },
-      {
-        "file": "File:Agapanthus - Hampton Court Palace (6438082009).jpg",
-        "credit": "Mark from Brighton",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agapanthus_-_Hampton_Court_Palace_(6438082009).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Agapanthus_-_Hampton_Court_Palace_%286438082009%29.jpg/1280px-Agapanthus_-_Hampton_Court_Palace_%286438082009%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2592,
-        "height": 3872
-      },
-      {
-        "file": "File:Gateway to the Clore Learning Centre - geograph.org.uk - 1690131.jpg",
-        "credit": "Peter Trimming",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gateway_to_the_Clore_Learning_Centre_-_geograph.org.uk_-_1690131.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Gateway_to_the_Clore_Learning_Centre_-_geograph.org.uk_-_1690131.jpg/1280px-Gateway_to_the_Clore_Learning_Centre_-_geograph.org.uk_-_1690131.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2592,
-        "height": 3872
-      },
-      {
-        "file": "File:Clore Learning Centre, Hampton Court Palace - entranceway.jpg",
-        "credit": "APK",
-        "licence": "CC BY 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clore_Learning_Centre,_Hampton_Court_Palace_-_entranceway.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Clore_Learning_Centre%2C_Hampton_Court_Palace_-_entranceway.jpg/1280px-Clore_Learning_Centre%2C_Hampton_Court_Palace_-_entranceway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2566,
-        "height": 3414
-      },
-      {
-        "file": "File:Hampton Court Palace (14806987717).jpg",
-        "credit": "y.naomi from São Paulo, Brazil",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_Palace_(14806987717).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Hampton_Court_Palace_%2814806987717%29.jpg/1280px-Hampton_Court_Palace_%2814806987717%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3264,
-        "height": 2448
-      },
-      {
-        "file": "File:Cloister off Chapel Court Garden, Hampton Court Palace, Molesey, London, England UK (53110794858).jpg",
-        "credit": "Stuart Smith.",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cloister_off_Chapel_Court_Garden,_Hampton_Court_Palace,_Molesey,_London,_England_UK_(53110794858).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Cloister_off_Chapel_Court_Garden%2C_Hampton_Court_Palace%2C_Molesey%2C_London%2C_England_UK_%2853110794858%29.jpg/1280px-Cloister_off_Chapel_Court_Garden%2C_Hampton_Court_Palace%2C_Molesey%2C_London%2C_England_UK_%2853110794858%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2000,
-        "height": 3000
-      },
-      {
-        "file": "File:Hampton Court - panoramio (3).jpg",
-        "credit": "Nikolai Karaneschev",
-        "licence": "CC BY 3.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_-_panoramio_(3).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Hampton_Court_-_panoramio_%283%29.jpg/1280px-Hampton_Court_-_panoramio_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2112,
-        "height": 2816
-      },
-      {
-        "file": "File:Hampton Court Palace (3037131473).jpg",
-        "credit": "Cristian Bortes from Cluj-Napoca, Romania",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_Palace_(3037131473).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Hampton_Court_Palace_%283037131473%29.jpg/1280px-Hampton_Court_Palace_%283037131473%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2112,
-        "height": 2816
-      },
-      {
-        "file": "File:Hampton Court - The Stone Bridge as Exposed by Excavation, 1909.png",
-        "credit": "Unknown photographer Published by the Society of Antiquaries of London, 1910",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_-_The_Stone_Bridge_as_Exposed_by_Excavation,_1909.png",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Hampton_Court_-_The_Stone_Bridge_as_Exposed_by_Excavation%2C_1909.png/1280px-Hampton_Court_-_The_Stone_Bridge_as_Exposed_by_Excavation%2C_1909.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2063,
-        "height": 2300
-      },
-      {
-        "file": "File:Building at southwest corner of Hampton Court Palace - geograph.org.uk - 5171072.jpg",
-        "credit": "Derek Harper",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Building_at_southwest_corner_of_Hampton_Court_Palace_-_geograph.org.uk_-_5171072.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Building_at_southwest_corner_of_Hampton_Court_Palace_-_geograph.org.uk_-_5171072.jpg/1280px-Building_at_southwest_corner_of_Hampton_Court_Palace_-_geograph.org.uk_-_5171072.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1801,
-        "height": 2227
-      },
-      {
-        "file": "File:Bernard Lens III - Figures on Bank of the Long Water, Hampton Court Palace - B1977.14.5690 - Yale Center for British Art.jpg",
-        "credit": "Bernard Lens III",
-        "licence": "CC0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bernard_Lens_III_-_Figures_on_Bank_of_the_Long_Water,_Hampton_Court_Palace_-_B1977.14.5690_-_Yale_Center_for_British_Art.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Bernard_Lens_III_-_Figures_on_Bank_of_the_Long_Water%2C_Hampton_Court_Palace_-_B1977.14.5690_-_Yale_Center_for_British_Art.jpg/1280px-Bernard_Lens_III_-_Figures_on_Bank_of_the_Long_Water%2C_Hampton_Court_Palace_-_B1977.14.5690_-_Yale_Center_for_British_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1920,
-        "height": 1294
-      },
-      {
-        "file": "File:Hampton Court Avri 2009 72.jpg",
-        "credit": "Man vyi",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_Avri_2009_72.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Hampton_Court_Avri_2009_72.jpg/1280px-Hampton_Court_Avri_2009_72.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1573,
-        "height": 992
-      },
-      {
-        "file": "File:Hampton Court from the air - geograph.org.uk - 8357455.jpg",
-        "credit": "Jonathan Billinger",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_from_the_air_-_geograph.org.uk_-_8357455.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Hampton_Court_from_the_air_-_geograph.org.uk_-_8357455.jpg/1280px-Hampton_Court_from_the_air_-_geograph.org.uk_-_8357455.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1480,
-        "height": 987
-      },
-      {
-        "file": "File:Arrival of the paddlesteamer \"Queen Elizabeth\" at Hampton Court 1911.png",
-        "credit": "Unknown",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrival_of_the_paddlesteamer_%22Queen_Elizabeth%22_at_Hampton_Court_1911.png",
-        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Arrival_of_the_paddlesteamer_%22Queen_Elizabeth%22_at_Hampton_Court_1911.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "width": 1266,
-        "height": 799
-      },
-      {
-        "file": "File:George Hilditch (1803-1857) - View of the South Front of Hampton Court Palace from the Broad Walk - 3004199 - Hampton Court Palace.jpg",
-        "credit": "George Hilditch",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_Hilditch_(1803-1857)_-_View_of_the_South_Front_of_Hampton_Court_Palace_from_the_Broad_Walk_-_3004199_-_Hampton_Court_Palace.jpg",
-        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/George_Hilditch_%281803-1857%29_-_View_of_the_South_Front_of_Hampton_Court_Palace_from_the_Broad_Walk_-_3004199_-_Hampton_Court_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "width": 1200,
-        "height": 777
-      },
-      {
-        "file": "File:Corridor near Postbox, Hampton Court Palace, Surrey - geograph.org.uk - 2509998.jpg",
-        "credit": "Christine Matthews",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corridor_near_Postbox,_Hampton_Court_Palace,_Surrey_-_geograph.org.uk_-_2509998.jpg",
-        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Corridor_near_Postbox%2C_Hampton_Court_Palace%2C_Surrey_-_geograph.org.uk_-_2509998.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "width": 1024,
-        "height": 683
-      },
-      {
-        "file": "File:Hampton Court - geograph.org.uk - 2586349.jpg",
-        "credit": "Philip Halling",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_-_geograph.org.uk_-_2586349.jpg",
-        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Hampton_Court_-_geograph.org.uk_-_2586349.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "width": 1024,
-        "height": 680
-      },
-      {
-        "file": "File:At Hampton Court Palace 2024 002.jpg",
-        "credit": "Photograph by Mike Peel (www.mikepeel.net).",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:At_Hampton_Court_Palace_2024_002.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/At_Hampton_Court_Palace_2024_002.jpg/1280px-At_Hampton_Court_Palace_2024_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 6960,
-        "height": 4640
-      }
-    ],
-    "wikidataCountry": "United Kingdom"
-  },
-  {
-    "line": "Chillingham Castle, Chillingham, United Kingdom",
-    "name": "Chillingham Castle",
-    "city": "Chillingham",
-    "country": "United Kingdom",
-    "forcedId": null,
-    "status": "PASS",
-    "notes": [],
-    "wikidata": "Q1072990",
-    "label": "Chillingham Castle",
-    "description": "Grade I listed historic house museum in Northumberland, England, UK",
-    "lat": 55.5258,
-    "lng": -1.9041,
-    "wikipedia": "https://en.wikipedia.org/wiki/Chillingham_Castle",
-    "commonsCategory": "Chillingham Castle",
-    "imageCount": 47,
-    "images": [
-      {
-        "file": "File:Chillingham Castle south front.jpg",
-        "credit": "TSP",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_south_front.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Chillingham_Castle_south_front.jpg/1280px-Chillingham_Castle_south_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 6000,
-        "height": 4000
-      },
-      {
-        "file": "File:Cannons at Chillingham Castle - geograph.org.uk - 6760398.jpg",
-        "credit": "Bill Boaden",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cannons_at_Chillingham_Castle_-_geograph.org.uk_-_6760398.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Cannons_at_Chillingham_Castle_-_geograph.org.uk_-_6760398.jpg/1280px-Cannons_at_Chillingham_Castle_-_geograph.org.uk_-_6760398.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5534,
-        "height": 3688
-      },
-      {
-        "file": "File:Garden Wall And Gateway South East Of Chillingham Castle.jpg",
-        "credit": "Outwivcamera",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garden_Wall_And_Gateway_South_East_Of_Chillingham_Castle.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Garden_Wall_And_Gateway_South_East_Of_Chillingham_Castle.jpg/1280px-Garden_Wall_And_Gateway_South_East_Of_Chillingham_Castle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4928,
-        "height": 3264
-      },
-      {
-        "file": "File:Chillingham Castle and garden.jpg",
-        "credit": "Hadrianus1959",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_and_garden.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Chillingham_Castle_and_garden.jpg/1280px-Chillingham_Castle_and_garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4320,
-        "height": 3240
-      },
-      {
-        "file": "File:Chillingham Castle gates - geograph.org.uk - 2457826.jpg",
-        "credit": "Michael Dibb",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_gates_-_geograph.org.uk_-_2457826.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Chillingham_Castle_gates_-_geograph.org.uk_-_2457826.jpg/1280px-Chillingham_Castle_gates_-_geograph.org.uk_-_2457826.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4288,
-        "height": 3216
-      },
-      {
-        "file": "File:Chillingham Castle, South Range - geograph.org.uk - 7199056.jpg",
-        "credit": "Kevin Waterhouse",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle,_South_Range_-_geograph.org.uk_-_7199056.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Chillingham_Castle%2C_South_Range_-_geograph.org.uk_-_7199056.jpg/1280px-Chillingham_Castle%2C_South_Range_-_geograph.org.uk_-_7199056.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4000,
-        "height": 3000
-      },
-      {
-        "file": "File:Chillingham Castle - geograph.org.uk - 7913537.jpg",
-        "credit": "Chris Morgan",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_-_geograph.org.uk_-_7913537.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Chillingham_Castle_-_geograph.org.uk_-_7913537.jpg/1280px-Chillingham_Castle_-_geograph.org.uk_-_7913537.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3920,
-        "height": 2940
-      },
-      {
-        "file": "File:Chillingham Castle 1905.jpg",
-        "credit": "Unknown authorUnknown author",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_1905.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Chillingham_Castle_1905.jpg/1280px-Chillingham_Castle_1905.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4021,
-        "height": 2619
-      },
-      {
-        "file": "File:West Drive Chillingham Castle - geograph.org.uk - 5239082.jpg",
-        "credit": "Peter Turner",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_Drive_Chillingham_Castle_-_geograph.org.uk_-_5239082.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/West_Drive_Chillingham_Castle_-_geograph.org.uk_-_5239082.jpg/1280px-West_Drive_Chillingham_Castle_-_geograph.org.uk_-_5239082.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3648,
-        "height": 2432
-      },
-      {
-        "file": "File:Common pheasant profile (22163086700).jpg",
-        "credit": "Thomas Quine",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_pheasant_profile_(22163086700).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Common_pheasant_profile_%2822163086700%29.jpg/1280px-Common_pheasant_profile_%2822163086700%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3546,
-        "height": 2374
-      },
-      {
-        "file": "File:Chillingham Castle, Chapel Window (34448467795).jpg",
-        "credit": "Amanda Slater from Coventry, West Midlands, UK",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle,_Chapel_Window_(34448467795).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Chillingham_Castle%2C_Chapel_Window_%2834448467795%29.jpg/1280px-Chillingham_Castle%2C_Chapel_Window_%2834448467795%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2174,
-        "height": 3518
-      },
-      {
-        "file": "File:West Lodge, Chillingham Castle - geograph.org.uk - 5518353.jpg",
-        "credit": "Des Blenkinsopp",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_Lodge,_Chillingham_Castle_-_geograph.org.uk_-_5518353.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/West_Lodge%2C_Chillingham_Castle_-_geograph.org.uk_-_5518353.jpg/1280px-West_Lodge%2C_Chillingham_Castle_-_geograph.org.uk_-_5518353.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3881,
-        "height": 1910
-      },
-      {
-        "file": "File:The English flower garden and home grounds (Page 59) BHL20204918.jpg",
-        "credit": "Robinson, W.",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_English_flower_garden_and_home_grounds_(Page_59)_BHL20204918.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/The_English_flower_garden_and_home_grounds_%28Page_59%29_BHL20204918.jpg/1280px-The_English_flower_garden_and_home_grounds_%28Page_59%29_BHL20204918.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3280,
-        "height": 2072
-      },
-      {
-        "file": "File:Cannon Balls at Chillingham Castle. - panoramio.jpg",
-        "credit": "tormentor4555",
-        "licence": "CC BY-SA 3.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cannon_Balls_at_Chillingham_Castle._-_panoramio.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Cannon_Balls_at_Chillingham_Castle._-_panoramio.jpg/1280px-Cannon_Balls_at_Chillingham_Castle._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3008,
-        "height": 2000
-      },
-      {
-        "file": "File:Chillingham Castle - geograph.org.uk - 3230323.jpg",
-        "credit": "John Sparshatt",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_-_geograph.org.uk_-_3230323.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Chillingham_Castle_-_geograph.org.uk_-_3230323.jpg/1280px-Chillingham_Castle_-_geograph.org.uk_-_3230323.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3008,
-        "height": 2000
-      },
-      {
-        "file": "File:Chillingham-symbol.jpg",
-        "credit": "Doug Belshaw",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham-symbol.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Chillingham-symbol.jpg/1280px-Chillingham-symbol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1858,
-        "height": 2127
-      },
-      {
-        "file": "File:Chillingham Castle.jpg",
-        "credit": "Glen Bowman from Newcastle, England",
-        "licence": "CC BY 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Chillingham_Castle.jpg/1280px-Chillingham_Castle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2272,
-        "height": 1704
-      },
-      {
-        "file": "File:Cannon, Chillingham Castle - geograph.org.uk - 7257556.jpg",
-        "credit": "Geoff Holland",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cannon,_Chillingham_Castle_-_geograph.org.uk_-_7257556.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Cannon%2C_Chillingham_Castle_-_geograph.org.uk_-_7257556.jpg/1280px-Cannon%2C_Chillingham_Castle_-_geograph.org.uk_-_7257556.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1600,
-        "height": 1200
-      },
-      {
-        "file": "File:Ornate Western Entrance to the Chillingham Estate - geograph.org.uk - 4290743.jpg",
-        "credit": "Les Hull",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ornate_Western_Entrance_to_the_Chillingham_Estate_-_geograph.org.uk_-_4290743.jpg",
-        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Ornate_Western_Entrance_to_the_Chillingham_Estate_-_geograph.org.uk_-_4290743.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "width": 1066,
-        "height": 800
-      },
-      {
-        "file": "File:Chillingham Castle - geograph.org.uk - 7526848.jpg",
-        "credit": "David M Clark",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_-_geograph.org.uk_-_7526848.jpg",
-        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Chillingham_Castle_-_geograph.org.uk_-_7526848.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "width": 1024,
-        "height": 768
-      },
-      {
-        "file": "File:The Courtyard of Chillingham Castle - geograph.org.uk - 3059254.jpg",
-        "credit": "Derek Voller",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Courtyard_of_Chillingham_Castle_-_geograph.org.uk_-_3059254.jpg",
-        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/The_Courtyard_of_Chillingham_Castle_-_geograph.org.uk_-_3059254.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "width": 1024,
-        "height": 768
-      },
-      {
-        "file": "File:West Lodge and Gateway to Chillingham Castle - geograph.org.uk - 3451002.jpg",
-        "credit": "Graham Robson",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_Lodge_and_Gateway_to_Chillingham_Castle_-_geograph.org.uk_-_3451002.jpg",
-        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/West_Lodge_and_Gateway_to_Chillingham_Castle_-_geograph.org.uk_-_3451002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "width": 1024,
-        "height": 768
-      },
-      {
-        "file": "File:A glimpse of the wild cattle at Chillingham - geograph.org.uk - 3707020.jpg",
-        "credit": "Roger Cornfoot",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_glimpse_of_the_wild_cattle_at_Chillingham_-_geograph.org.uk_-_3707020.jpg",
-        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/A_glimpse_of_the_wild_cattle_at_Chillingham_-_geograph.org.uk_-_3707020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "width": 1024,
-        "height": 761
-      },
-      {
-        "file": "File:Chillingham Castle - geograph.org.uk - 7216867.jpg",
-        "credit": "DS Pugh",
-        "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chillingham_Castle_-_geograph.org.uk_-_7216867.jpg",
-        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Chillingham_Castle_-_geograph.org.uk_-_7216867.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "width": 1024,
-        "height": 683
-      }
-    ],
-    "wikidataCountry": "United Kingdom"
-  },
-  {
     "line": "Pendle Hill, Barley, United Kingdom",
     "name": "Pendle Hill",
     "city": "Barley",
@@ -9927,13 +8664,13 @@
         "height": 4000
       },
       {
-        "file": "File:Throne in the Fourth Courtyard of the Topkapı Palace.jpg",
+        "file": "File:Swords in Topkapı Palace.jpg",
         "credit": "Joseolgon",
         "licence": "CC BY 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Throne_in_the_Fourth_Courtyard_of_the_Topkap%C4%B1_Palace.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Throne_in_the_Fourth_Courtyard_of_the_Topkap%C4%B1_Palace.jpg/1280px-Throne_in_the_Fourth_Courtyard_of_the_Topkap%C4%B1_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3648,
-        "height": 5472
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Swords_in_Topkap%C4%B1_Palace.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Swords_in_Topkap%C4%B1_Palace.jpg/1280px-Swords_in_Topkap%C4%B1_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5472,
+        "height": 3648
       },
       {
         "file": "File:Topkapi Palace, Istanbul 2.jpg",
@@ -9999,13 +8736,13 @@
         "height": 4000
       },
       {
-        "file": "File:Swords in Topkapı Palace.jpg",
+        "file": "File:Throne in the Fourth Courtyard of the Topkapı Palace.jpg",
         "credit": "Joseolgon",
         "licence": "CC BY 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Swords_in_Topkap%C4%B1_Palace.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Swords_in_Topkap%C4%B1_Palace.jpg/1280px-Swords_in_Topkap%C4%B1_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5472,
-        "height": 3648
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Throne_in_the_Fourth_Courtyard_of_the_Topkap%C4%B1_Palace.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Throne_in_the_Fourth_Courtyard_of_the_Topkap%C4%B1_Palace.jpg/1280px-Throne_in_the_Fourth_Courtyard_of_the_Topkap%C4%B1_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3648,
+        "height": 5472
       },
       {
         "file": "File:Baghdad Kiosk at the Topkapı Palace in Istanbul, Turkey 001.JPG",
@@ -10017,11 +8754,11 @@
         "height": 2778
       },
       {
-        "file": "File:Topkapi Palace 4.jpg",
+        "file": "File:Topkapi Palace 6.jpg",
         "credit": "Slyronit",
         "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace_4.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Topkapi_Palace_4.jpg/1280px-Topkapi_Palace_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace_6.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Topkapi_Palace_6.jpg/1280px-Topkapi_Palace_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 2048,
         "height": 1536
       },
@@ -10035,11 +8772,11 @@
         "height": 4000
       },
       {
-        "file": "File:Topkapı Palace 090.jpg",
+        "file": "File:Topkapı Palace 055.jpg",
         "credit": "Joseolgon",
         "licence": "CC BY 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkap%C4%B1_Palace_090.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Topkap%C4%B1_Palace_090.jpg/1280px-Topkap%C4%B1_Palace_090.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkap%C4%B1_Palace_055.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Topkap%C4%B1_Palace_055.jpg/1280px-Topkap%C4%B1_Palace_055.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 3648,
         "height": 5472
       },
@@ -10053,11 +8790,11 @@
         "height": 3848
       },
       {
-        "file": "File:Topkapi Palace 6.jpg",
+        "file": "File:Topkapi Palace 4.jpg",
         "credit": "Slyronit",
         "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace_6.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Topkapi_Palace_6.jpg/1280px-Topkapi_Palace_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace_4.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Topkapi_Palace_4.jpg/1280px-Topkapi_Palace_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 2048,
         "height": 1536
       },
@@ -10071,13 +8808,13 @@
         "height": 3686
       },
       {
-        "file": "File:Apartments of the Queen Mother (Topkapı Palace).jpg",
+        "file": "File:Topkapı Palace 090.jpg",
         "credit": "Joseolgon",
         "licence": "CC BY 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apartments_of_the_Queen_Mother_(Topkap%C4%B1_Palace).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Apartments_of_the_Queen_Mother_%28Topkap%C4%B1_Palace%29.jpg/1280px-Apartments_of_the_Queen_Mother_%28Topkap%C4%B1_Palace%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 5472,
-        "height": 3648
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkap%C4%B1_Palace_090.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Topkap%C4%B1_Palace_090.jpg/1280px-Topkap%C4%B1_Palace_090.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3648,
+        "height": 5472
       },
       {
         "file": "File:Grand Kiosk of Topkapı Palace in Istanbul, Turkey 002.jpg",
@@ -10089,13 +8826,13 @@
         "height": 2606
       },
       {
-        "file": "File:Topkapı Palace 118.jpg",
+        "file": "File:Apartments of the Queen Mother (Topkapı Palace).jpg",
         "credit": "Joseolgon",
         "licence": "CC BY 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkap%C4%B1_Palace_118.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Topkap%C4%B1_Palace_118.jpg/1280px-Topkap%C4%B1_Palace_118.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3648,
-        "height": 5472
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apartments_of_the_Queen_Mother_(Topkap%C4%B1_Palace).jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Apartments_of_the_Queen_Mother_%28Topkap%C4%B1_Palace%29.jpg/1280px-Apartments_of_the_Queen_Mother_%28Topkap%C4%B1_Palace%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5472,
+        "height": 3648
       },
       {
         "file": "File:Chamber of the Holy Mantle in Topkapı Palace, Istanbul, Turkey 001.jpg",
@@ -11254,75 +9991,237 @@
     "wikidataCountry": "India"
   },
   {
-    "line": "Malcha Mahal, New Delhi, India",
-    "name": "Malcha Mahal",
+    "line": "Jamali Kamali Mosque and Tomb, New Delhi, India",
+    "name": "Jamali Kamali Mosque and Tomb",
     "city": "New Delhi",
     "country": "India",
     "forcedId": null,
     "status": "PASS",
     "notes": [],
-    "wikidata": "Q16932115",
-    "label": "Malcha Mahal",
-    "description": "hunting lodge in New Delhi, India",
-    "lat": 28.6096,
-    "lng": 77.1811,
-    "wikipedia": "https://en.wikipedia.org/wiki/Malcha_Mahal",
-    "commonsCategory": "Malcha Mahal",
-    "imageCount": 6,
+    "wikidata": "Q4292384",
+    "label": "Jamali Kamali Mosque and Tomb",
+    "description": "medieval mosque in Delhi associated with the myth of Jamali Kamali and djinns",
+    "lat": 28.5196,
+    "lng": 77.1871,
+    "wikipedia": "https://en.wikipedia.org/wiki/Jamali_Kamali_Mosque_and_Tomb",
+    "commonsCategory": "Jamali Kamali mosque and tomb",
+    "imageCount": 198,
     "images": [
       {
-        "file": "File:Embassy of Vietnam in India.jpg",
-        "credit": "कृष्ण कान्त शर्मा",
+        "file": "File:Jamali Kamali Mosque and Tomb (Q4292384)- Mehrauli - Delhi -N-DL-95 4.jpg",
+        "credit": "Pawan.kamrani",
         "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Embassy_of_Vietnam_in_India.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Embassy_of_Vietnam_in_India.jpg/1280px-Embassy_of_Vietnam_in_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4096,
-        "height": 3072
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_Mosque_and_Tomb_(Q4292384)-_Mehrauli_-_Delhi_-N-DL-95_4.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Jamali_Kamali_Mosque_and_Tomb_%28Q4292384%29-_Mehrauli_-_Delhi_-N-DL-95_4.jpg/1280px-Jamali_Kamali_Mosque_and_Tomb_%28Q4292384%29-_Mehrauli_-_Delhi_-N-DL-95_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6116,
+        "height": 3992
       },
       {
-        "file": "File:Malcha mahal.jpg",
-        "credit": "Jeet baisoya",
+        "file": "File:Jamali Kamali Mosque 181.jpg",
+        "credit": "Anupamg",
         "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malcha_mahal.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Malcha_mahal.jpg/1280px-Malcha_mahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4032,
-        "height": 3024
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_Mosque_181.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Jamali_Kamali_Mosque_181.jpg/1280px-Jamali_Kamali_Mosque_181.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6000,
+        "height": 4000
       },
       {
-        "file": "File:Embassy of Vietnam in India 2.jpg",
-        "credit": "कृष्ण कान्त शर्मा",
+        "file": "File:Ceiling of jamali kamali mosque.jpg",
+        "credit": "Mahi zahidi",
         "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Embassy_of_Vietnam_in_India_2.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Embassy_of_Vietnam_in_India_2.jpg/1280px-Embassy_of_Vietnam_in_India_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ceiling_of_jamali_kamali_mosque.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Ceiling_of_jamali_kamali_mosque.jpg/1280px-Ceiling_of_jamali_kamali_mosque.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4000,
+        "height": 6000
+      },
+      {
+        "file": "File:Back side ofJamali Kamali Mosque and Tomb, New Delhi, India.jpg",
+        "credit": "Harvinder Chandigarh",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Back_side_ofJamali_Kamali_Mosque_and_Tomb,_New_Delhi,_India.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Back_side_ofJamali_Kamali_Mosque_and_Tomb%2C_New_Delhi%2C_India.jpg/1280px-Back_side_ofJamali_Kamali_Mosque_and_Tomb%2C_New_Delhi%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5456,
+        "height": 3632
+      },
+      {
+        "file": "File:Arches of Jamali Kamali Mosque.jpg",
+        "credit": "Tanvi.bikhchandani",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arches_of_Jamali_Kamali_Mosque.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Arches_of_Jamali_Kamali_Mosque.jpg/1280px-Arches_of_Jamali_Kamali_Mosque.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3456,
+        "height": 5184
+      },
+      {
+        "file": "File:Interiors, Jamali Kamali Mosque, Mehrauli Archaeological Park.jpg",
+        "credit": "Ronakshah1990",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interiors,_Jamali_Kamali_Mosque,_Mehrauli_Archaeological_Park.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Interiors%2C_Jamali_Kamali_Mosque%2C_Mehrauli_Archaeological_Park.jpg/1280px-Interiors%2C_Jamali_Kamali_Mosque%2C_Mehrauli_Archaeological_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5184,
+        "height": 3456
+      },
+      {
+        "file": "File:Jamali kamali mosque & tomb.jpg",
+        "credit": "Drsoniakgmu",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_kamali_mosque_%26_tomb.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Jamali_kamali_mosque_%26_tomb.jpg/1280px-Jamali_kamali_mosque_%26_tomb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4608,
+        "height": 3456
+      },
+      {
+        "file": "File:Jamali Kamali Mosque and Monument.jpg",
+        "credit": "Amankhan1215",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_Mosque_and_Monument.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Jamali_Kamali_Mosque_and_Monument.jpg/1280px-Jamali_Kamali_Mosque_and_Monument.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4000,
+        "height": 3000
+      },
+      {
+        "file": "File:Jamali Kamali Mosque .jpg",
+        "credit": "Aman Ahmad Khan Jamia",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_Mosque_.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Jamali_Kamali_Mosque_.jpg/1280px-Jamali_Kamali_Mosque_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3264,
+        "height": 2448
+      },
+      {
+        "file": "File:Decoration in Jamali Kamali Tomb, Mehrauli 2009-03-13.jpg",
+        "credit": "Vu2sga",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Decoration_in_Jamali_Kamali_Tomb,_Mehrauli_2009-03-13.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Decoration_in_Jamali_Kamali_Tomb%2C_Mehrauli_2009-03-13.jpg/1280px-Decoration_in_Jamali_Kamali_Tomb%2C_Mehrauli_2009-03-13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 3072,
-        "height": 4096
+        "height": 2304
       },
       {
-        "file": "File:Embassy of Vietnam in India 3.jpg",
-        "credit": "कृष्ण कान्त शर्मा",
+        "file": "File:Jamali Kamali entrance.jpg",
+        "credit": "Garimapandey93",
         "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Embassy_of_Vietnam_in_India_3.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Embassy_of_Vietnam_in_India_3.jpg/1280px-Embassy_of_Vietnam_in_India_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_entrance.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Jamali_Kamali_entrance.jpg/1280px-Jamali_Kamali_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2560,
+        "height": 1920
+      },
+      {
+        "file": "File:Jamali Kamali mosque1.jpg",
+        "credit": "Varun Shiv Kapur",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_mosque1.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Jamali_Kamali_mosque1.jpg/1280px-Jamali_Kamali_mosque1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2048,
+        "height": 1536
+      },
+      {
+        "file": "File:Entrance archway leading to enclosure near Jamali Kamali (3701773620) (2).jpg",
+        "credit": "Varun Shiv Kapur from New Delhi, India",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_archway_leading_to_enclosure_near_Jamali_Kamali_(3701773620)_(2).jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Entrance_archway_leading_to_enclosure_near_Jamali_Kamali_%283701773620%29_%282%29.jpg/1280px-Entrance_archway_leading_to_enclosure_near_Jamali_Kamali_%283701773620%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2048,
+        "height": 1536
+      },
+      {
+        "file": "File:A mihrab in the Jamali Kamali Masjid courtyard, Mehrauli.jpg",
+        "credit": "Shashwat Nagpal",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_mihrab_in_the_Jamali_Kamali_Masjid_courtyard,_Mehrauli.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/A_mihrab_in_the_Jamali_Kamali_Masjid_courtyard%2C_Mehrauli.jpg/1280px-A_mihrab_in_the_Jamali_Kamali_Masjid_courtyard%2C_Mehrauli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "file": "File:Inside Jamali Kamali Mosque.jpg",
+        "credit": "Abhishek Khanna",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_Jamali_Kamali_Mosque.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Inside_Jamali_Kamali_Mosque.jpg/1280px-Inside_Jamali_Kamali_Mosque.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1732,
+        "height": 1155
+      },
+      {
+        "file": "File:Jamali Kamali Mosque and Tomb (Q4292384)- Mehrauli - Delhi -N-DL-95 1.jpg",
+        "credit": "Pawan.kamrani",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_Mosque_and_Tomb_(Q4292384)-_Mehrauli_-_Delhi_-N-DL-95_1.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Jamali_Kamali_Mosque_and_Tomb_%28Q4292384%29-_Mehrauli_-_Delhi_-N-DL-95_1.jpg/1280px-Jamali_Kamali_Mosque_and_Tomb_%28Q4292384%29-_Mehrauli_-_Delhi_-N-DL-95_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4608,
+        "height": 3456
+      },
+      {
+        "file": "File:Jamali Kamali Mosque and Tomb of Maulana Jamali Kamali ag081.jpg",
+        "credit": "Anupamg",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_Mosque_and_Tomb_of_Maulana_Jamali_Kamali_ag081.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Jamali_Kamali_Mosque_and_Tomb_of_Maulana_Jamali_Kamali_ag081.jpg/1280px-Jamali_Kamali_Mosque_and_Tomb_of_Maulana_Jamali_Kamali_ag081.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6000,
+        "height": 4000
+      },
+      {
+        "file": "File:Boundaries of Jamali kamali tomb.jpg",
+        "credit": "Mahi zahidi",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boundaries_of_Jamali_kamali_tomb.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Boundaries_of_Jamali_kamali_tomb.jpg/1280px-Boundaries_of_Jamali_kamali_tomb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2048,
+        "height": 1366
+      },
+      {
+        "file": "File:Inner architect of Jamali Kamali Mosque and Tomb, New Delhi, India.jpg",
+        "credit": "Harvinder Chandigarh",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inner_architect_of_Jamali_Kamali_Mosque_and_Tomb,_New_Delhi,_India.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Inner_architect_of_Jamali_Kamali_Mosque_and_Tomb%2C_New_Delhi%2C_India.jpg/1280px-Inner_architect_of_Jamali_Kamali_Mosque_and_Tomb%2C_New_Delhi%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5456,
+        "height": 3632
+      },
+      {
+        "file": "File:Distant view of Jamali Kamali Mosque.JPG",
+        "credit": "Tanvi.bikhchandani",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Distant_view_of_Jamali_Kamali_Mosque.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Distant_view_of_Jamali_Kamali_Mosque.JPG/1280px-Distant_view_of_Jamali_Kamali_Mosque.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5184,
+        "height": 3456
+      },
+      {
+        "file": "File:JAMALI KAMALI MOSQUE & TOMB.jpg",
+        "credit": "Drsoniakgmu",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:JAMALI_KAMALI_MOSQUE_%26_TOMB.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/JAMALI_KAMALI_MOSQUE_%26_TOMB.jpg/1280px-JAMALI_KAMALI_MOSQUE_%26_TOMB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4608,
+        "height": 3456
+      },
+      {
+        "file": "File:Inside Jamali Kamali Tomb, Mehrauli 2009-03-13.jpg",
+        "credit": "Vu2sga",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_Jamali_Kamali_Tomb,_Mehrauli_2009-03-13.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Inside_Jamali_Kamali_Tomb%2C_Mehrauli_2009-03-13.jpg/1280px-Inside_Jamali_Kamali_Tomb%2C_Mehrauli_2009-03-13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 3072,
-        "height": 4096
+        "height": 2304
       },
       {
-        "file": "File:Embassy of Vietnam in India 6.jpg",
-        "credit": "कृष्ण कान्त शर्मा",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Embassy_of_Vietnam_in_India_6.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Embassy_of_Vietnam_in_India_6.jpg/1280px-Embassy_of_Vietnam_in_India_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 3072,
-        "height": 4096
+        "file": "File:Entrance archway leading to enclosure near Jamali Kamali.jpg",
+        "credit": "Varun Shiv Kapur",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_archway_leading_to_enclosure_near_Jamali_Kamali.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Entrance_archway_leading_to_enclosure_near_Jamali_Kamali.jpg/1280px-Entrance_archway_leading_to_enclosure_near_Jamali_Kamali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2048,
+        "height": 1536
       },
       {
-        "file": "File:Malcha Mahal.jpg",
-        "credit": "कृष्ण कान्त शर्मा",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malcha_Mahal.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Malcha_Mahal.jpg/1280px-Malcha_Mahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4096,
-        "height": 3072
+        "file": "File:Jamali Kamali mosque (3700939633).jpg",
+        "credit": "Varun Shiv Kapur from New Delhi, India",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_mosque_(3700939633).jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Jamali_Kamali_mosque_%283700939633%29.jpg/1280px-Jamali_Kamali_mosque_%283700939633%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2048,
+        "height": 1536
       }
     ],
     "wikidataCountry": "India"
@@ -16103,57 +15002,237 @@
     "wikidataCountry": "Australia"
   },
   {
-    "line": "Monte Cristo Homestead, Junee, Australia",
-    "name": "Monte Cristo Homestead",
-    "city": "Junee",
+    "line": "Port Arthur, Port Arthur, Australia",
+    "name": "Port Arthur",
+    "city": "Port Arthur",
     "country": "Australia",
     "forcedId": null,
     "status": "PASS",
     "notes": [],
-    "wikidata": "Q717637",
-    "label": "Monte Cristo Homestead",
-    "description": "building in Junee, New South Wales, Australia",
-    "lat": -34.8683,
-    "lng": 147.5758,
-    "wikipedia": "https://en.wikipedia.org/wiki/Monte_Cristo_Homestead",
-    "commonsCategory": "Monte Cristo Homestead",
-    "imageCount": 4,
+    "wikidata": "Q999109",
+    "label": "Port Arthur",
+    "description": "small town and former convict settlement on the Tasman Peninsula, in Tasmania, Australia",
+    "lat": -43.1564,
+    "lng": 147.8472,
+    "wikipedia": "https://en.wikipedia.org/wiki/Port_Arthur%2C_Tasmania",
+    "commonsCategory": "Port Arthur, Tasmania",
+    "imageCount": 115,
     "images": [
       {
-        "file": "File:Aerial view of Junee.jpg",
-        "credit": "Bidgee",
-        "licence": "CC BY-SA 3.0 au",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Junee.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Aerial_view_of_Junee.jpg/1280px-Aerial_view_of_Junee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 4000,
-        "height": 2248
+        "file": "File:Admiralty Chart No 1475 Tasmania - South Coast. Port Arthur, Published 1893.jpg",
+        "credit": "United Kingdom Hydrographic Office",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_1475_Tasmania_-_South_Coast._Port_Arthur,_Published_1893.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Admiralty_Chart_No_1475_Tasmania_-_South_Coast._Port_Arthur%2C_Published_1893.jpg/1280px-Admiralty_Chart_No_1475_Tasmania_-_South_Coast._Port_Arthur%2C_Published_1893.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6046,
+        "height": 8083
       },
       {
-        "file": "File:Ryan memorial, Monte Cristo homestead.jpg",
-        "credit": "Doug butler",
-        "licence": "CC0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ryan_memorial,_Monte_Cristo_homestead.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Ryan_memorial%2C_Monte_Cristo_homestead.jpg/1280px-Ryan_memorial%2C_Monte_Cristo_homestead.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2560,
-        "height": 1920
-      },
-      {
-        "file": "File:Monte Cristo Homestead.jpg",
-        "credit": "Bidgee",
-        "licence": "CC BY-SA 3.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monte_Cristo_Homestead.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Monte_Cristo_Homestead.jpg/1280px-Monte_Cristo_Homestead.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1600,
-        "height": 1274
-      },
-      {
-        "file": "File:Baggs signature.jpg",
-        "credit": "Doug butler",
+        "file": "File:Blow Hole.jpg",
+        "credit": "Tinghao Wang",
         "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baggs_signature.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Baggs_signature.jpg/1280px-Baggs_signature.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1416,
-        "height": 1412
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blow_Hole.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Blow_Hole.jpg/1280px-Blow_Hole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5534,
+        "height": 7088
+      },
+      {
+        "file": "File:Green Rosella at Port Arthur.jpg",
+        "credit": "Copperflopper",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_Rosella_at_Port_Arthur.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Green_Rosella_at_Port_Arthur.jpg/1280px-Green_Rosella_at_Port_Arthur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6000,
+        "height": 4000
+      },
+      {
+        "file": "File:Port Arthur historic site, May 2018 2.jpg",
+        "credit": "Jami430",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_historic_site,_May_2018_2.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Port_Arthur_historic_site%2C_May_2018_2.jpg/1280px-Port_Arthur_historic_site%2C_May_2018_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6000,
+        "height": 4000
+      },
+      {
+        "file": "File:Hall and Cell Corridors, Penitentiary Port Arthur Anson Brothers.jpg",
+        "credit": "Anson Brothers",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hall_and_Cell_Corridors,_Penitentiary_Port_Arthur_Anson_Brothers.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Hall_and_Cell_Corridors%2C_Penitentiary_Port_Arthur_Anson_Brothers.jpg/1280px-Hall_and_Cell_Corridors%2C_Penitentiary_Port_Arthur_Anson_Brothers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5244,
+        "height": 4166
+      },
+      {
+        "file": "File:Port Arthur site frontal panorama.jpg",
+        "credit": "Thennicke",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_site_frontal_panorama.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Port_Arthur_site_frontal_panorama.jpg/1280px-Port_Arthur_site_frontal_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6408,
+        "height": 3204
+      },
+      {
+        "file": "File:2018-02-15 115553 Port Arthur anagoria.jpg",
+        "credit": "Anagoria",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018-02-15_115553_Port_Arthur_anagoria.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/2018-02-15_115553_Port_Arthur_anagoria.jpg/1280px-2018-02-15_115553_Port_Arthur_anagoria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5296,
+        "height": 3872
+      },
+      {
+        "file": "File:Colónia penal de Port Arthur, Tasmânia, aguarela de Edwin Augustus Porcher, 1844.jpg",
+        "credit": "Edwin Augustus Porcher",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Col%C3%B3nia_penal_de_Port_Arthur,_Tasm%C3%A2nia,_aguarela_de_Edwin_Augustus_Porcher,_1844.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Col%C3%B3nia_penal_de_Port_Arthur%2C_Tasm%C3%A2nia%2C_aguarela_de_Edwin_Augustus_Porcher%2C_1844.jpg/1280px-Col%C3%B3nia_penal_de_Port_Arthur%2C_Tasm%C3%A2nia%2C_aguarela_de_Edwin_Augustus_Porcher%2C_1844.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5000,
+        "height": 3645
+      },
+      {
+        "file": "File:Port Arthur Penitentiary, Darwin.jpg",
+        "credit": "Rakesh Vyas",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_Penitentiary,_Darwin.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Port_Arthur_Penitentiary%2C_Darwin.jpg/1280px-Port_Arthur_Penitentiary%2C_Darwin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4608,
+        "height": 3456
+      },
+      {
+        "file": "File:Port Arthur Prison Settlement.jpg",
+        "credit": "Eli Duke",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_Prison_Settlement.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Port_Arthur_Prison_Settlement.jpg/1280px-Port_Arthur_Prison_Settlement.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4752,
+        "height": 3168
+      },
+      {
+        "file": "File:The beautiful gardens of Port Arthur, 2009. Peter Neaum. - panoramio.jpg",
+        "credit": "Peter Neaum",
+        "licence": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_beautiful_gardens_of_Port_Arthur,_2009._Peter_Neaum._-_panoramio.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/The_beautiful_gardens_of_Port_Arthur%2C_2009._Peter_Neaum._-_panoramio.jpg/1280px-The_beautiful_gardens_of_Port_Arthur%2C_2009._Peter_Neaum._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3078,
+        "height": 4315
+      },
+      {
+        "file": "File:Cruise at Port Arthur.jpg",
+        "credit": "Abdullah Ali Syed",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cruise_at_Port_Arthur.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Cruise_at_Port_Arthur.jpg/1280px-Cruise_at_Port_Arthur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4160,
+        "height": 3120
+      },
+      {
+        "file": "File:Radcliffe Creek debouching into Carnarvon Bay.jpg",
+        "credit": "Dicklyon",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Radcliffe_Creek_debouching_into_Carnarvon_Bay.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Radcliffe_Creek_debouching_into_Carnarvon_Bay.jpg/1280px-Radcliffe_Creek_debouching_into_Carnarvon_Bay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4080,
+        "height": 3072
+      },
+      {
+        "file": "File:Port Arthur Penitentiary, June 2026 - Tasmania.jpg",
+        "credit": "Pacificwizard",
+        "licence": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_Penitentiary,_June_2026_-_Tasmania.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Port_Arthur_Penitentiary%2C_June_2026_-_Tasmania.jpg/1280px-Port_Arthur_Penitentiary%2C_June_2026_-_Tasmania.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4080,
+        "height": 3060
+      },
+      {
+        "file": "File:Port Arthur Prout 1845 V1-FL3233366.jpg",
+        "credit": "John Skinner Prout",
+        "licence": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_Prout_1845_V1-FL3233366.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Port_Arthur_Prout_1845_V1-FL3233366.jpg/1280px-Port_Arthur_Prout_1845_V1-FL3233366.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4107,
+        "height": 3000
+      },
+      {
+        "file": "File:Near Remarkable Cave Port Arthur Tasmania.jpg",
+        "credit": "HilACT",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Near_Remarkable_Cave_Port_Arthur_Tasmania.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Near_Remarkable_Cave_Port_Arthur_Tasmania.jpg/1280px-Near_Remarkable_Cave_Port_Arthur_Tasmania.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4032,
+        "height": 3024
+      },
+      {
+        "file": "File:Port Arthur (30147406751).jpg",
+        "credit": "Phil Whitehouse from London, United Kingdom",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_(30147406751).jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Port_Arthur_%2830147406751%29.jpg/1280px-Port_Arthur_%2830147406751%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4032,
+        "height": 3024
+      },
+      {
+        "file": "File:Penetentiary, Port Arthur (3982410405).jpg",
+        "credit": "Christopher Neugebauer from Hobart, Australia",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Penetentiary,_Port_Arthur_(3982410405).jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Penetentiary%2C_Port_Arthur_%283982410405%29.jpg/1280px-Penetentiary%2C_Port_Arthur_%283982410405%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4272,
+        "height": 2840
+      },
+      {
+        "file": "File:Port Arthur hospital remains.jpg",
+        "credit": "Andrew Braithwaite from Melbourne, Australia",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_hospital_remains.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Port_Arthur_hospital_remains.jpg/1280px-Port_Arthur_hospital_remains.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3888,
+        "height": 2592
+      },
+      {
+        "file": "File:Remains of Porth Arthur, Tasmania.jpg",
+        "credit": "Andrew Brathwaite",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Remains_of_Porth_Arthur,_Tasmania.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Remains_of_Porth_Arthur%2C_Tasmania.jpg/1280px-Remains_of_Porth_Arthur%2C_Tasmania.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3888,
+        "height": 2592
+      },
+      {
+        "file": "File:An Officer's Home, Port Arthur, Tas.jpg",
+        "credit": "S Pwz",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_Officer%27s_Home,_Port_Arthur,_Tas.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/An_Officer%27s_Home%2C_Port_Arthur%2C_Tas.jpg/1280px-An_Officer%27s_Home%2C_Port_Arthur%2C_Tas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3648,
+        "height": 2736
+      },
+      {
+        "file": "File:Port Arthur wall with graffiti and bullet holes.JPG",
+        "credit": "Bill",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_wall_with_graffiti_and_bullet_holes.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Port_Arthur_wall_with_graffiti_and_bullet_holes.JPG/1280px-Port_Arthur_wall_with_graffiti_and_bullet_holes.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3648,
+        "height": 2736
+      },
+      {
+        "file": "File:Birds on ruins Port Arthur.jpg",
+        "credit": "Peripitus",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birds_on_ruins_Port_Arthur.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Birds_on_ruins_Port_Arthur.jpg/1280px-Birds_on_ruins_Port_Arthur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2611,
+        "height": 3668
+      },
+      {
+        "file": "File:Canal at Port Arthur Tasmania in Nov 2010.JPG",
+        "credit": "Nick-D",
+        "licence": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canal_at_Port_Arthur_Tasmania_in_Nov_2010.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Canal_at_Port_Arthur_Tasmania_in_Nov_2010.JPG/1280px-Canal_at_Port_Arthur_Tasmania_in_Nov_2010.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3264,
+        "height": 2448
       }
     ],
     "wikidataCountry": "Australia"
@@ -16395,60 +15474,240 @@
     "wikidataCountry": "Australia"
   },
   {
-    "line": "Adelaide Gaol, Adelaide, Australia",
-    "name": "Adelaide Gaol",
-    "city": "Adelaide",
-    "country": "Australia",
+    "line": "Pluckley, Ashford, United Kingdom",
+    "name": "Pluckley",
+    "city": "Ashford",
+    "country": "United Kingdom",
     "forcedId": null,
     "status": "PASS",
     "notes": [],
-    "wikidata": "Q4681717",
-    "label": "Adelaide Gaol",
-    "description": "former prison in Adelaide, South Australia",
-    "lat": -34.9176,
-    "lng": 138.585,
-    "wikipedia": "https://en.wikipedia.org/wiki/Adelaide_Gaol",
-    "commonsCategory": "Adelaide Gaol",
-    "imageCount": 4,
+    "wikidata": "Q683598",
+    "label": "Pluckley",
+    "description": "village in Kent, England",
+    "lat": 51.1761,
+    "lng": 0.7578,
+    "wikipedia": "https://en.wikipedia.org/wiki/Pluckley",
+    "commonsCategory": "Pluckley",
+    "imageCount": 121,
     "images": [
       {
-        "file": "File:Adelaide gaol tower.jpg",
-        "credit": "Peripitus",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adelaide_gaol_tower.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Adelaide_gaol_tower.jpg/1280px-Adelaide_gaol_tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1704,
-        "height": 2272
+        "file": "File:Elvey Farm - geograph.org.uk - 8174768.jpg",
+        "credit": "Marathon",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elvey_Farm_-_geograph.org.uk_-_8174768.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Elvey_Farm_-_geograph.org.uk_-_8174768.jpg/1280px-Elvey_Farm_-_geograph.org.uk_-_8174768.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4608,
+        "height": 3456
       },
       {
-        "file": "File:Look - up in the sky! (409790155).jpg",
-        "credit": "badjonni from Adelaide, Australia",
+        "file": "File:1, Chambers Green Cottage - geograph.org.uk - 5082272.jpg",
+        "credit": "John Baker",
         "licence": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Look_-_up_in_the_sky!_(409790155).jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Look_-_up_in_the_sky%21_%28409790155%29.jpg/1280px-Look_-_up_in_the_sky%21_%28409790155%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1,_Chambers_Green_Cottage_-_geograph.org.uk_-_5082272.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/1%2C_Chambers_Green_Cottage_-_geograph.org.uk_-_5082272.jpg/1280px-1%2C_Chambers_Green_Cottage_-_geograph.org.uk_-_5082272.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2448,
+        "height": 3264
+      },
+      {
+        "file": "File:Cupola and weather vane, Sheerland farm, Pluckley.jpg",
+        "credit": "Tim Sheerman-Chase",
+        "licence": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cupola_and_weather_vane,_Sheerland_farm,_Pluckley.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Cupola_and_weather_vane%2C_Sheerland_farm%2C_Pluckley.jpg/1280px-Cupola_and_weather_vane%2C_Sheerland_farm%2C_Pluckley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2272,
+        "height": 3408
+      },
+      {
+        "file": "File:\"The History of Pluckley Station\" Noticeboard - geograph.org.uk - 4875438.jpg",
+        "credit": "David Hillas",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22The_History_of_Pluckley_Station%22_Noticeboard_-_geograph.org.uk_-_4875438.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/%22The_History_of_Pluckley_Station%22_Noticeboard_-_geograph.org.uk_-_4875438.jpg/1280px-%22The_History_of_Pluckley_Station%22_Noticeboard_-_geograph.org.uk_-_4875438.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2592,
+        "height": 1944
+      },
+      {
+        "file": "File:Bell Lane, near Dering Wood - geograph.org.uk - 1983426.jpg",
+        "credit": "Stacey Harris",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bell_Lane,_near_Dering_Wood_-_geograph.org.uk_-_1983426.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Bell_Lane%2C_near_Dering_Wood_-_geograph.org.uk_-_1983426.jpg/1280px-Bell_Lane%2C_near_Dering_Wood_-_geograph.org.uk_-_1983426.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 2048,
         "height": 1536
       },
       {
-        "file": "File:Adelaide gaol cell block.jpg",
-        "credit": "Peripitus",
-        "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adelaide_gaol_cell_block.jpg",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Adelaide_gaol_cell_block.jpg/1280px-Adelaide_gaol_cell_block.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 2272,
-        "height": 1704
+        "file": "File:Cooper Farmhouse - geograph.org.uk - 6647087.jpg",
+        "credit": "N Chadwick",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cooper_Farmhouse_-_geograph.org.uk_-_6647087.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Cooper_Farmhouse_-_geograph.org.uk_-_6647087.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 858
       },
       {
-        "file": "File:Adelaide Gaol main door.JPG",
-        "credit": "Peripitus",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adelaide_Gaol_main_door.JPG",
-        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Adelaide_Gaol_main_door.JPG/1280px-Adelaide_Gaol_main_door.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "width": 1612,
-        "height": 1461
+        "file": "File:Black Horse at Pluckley - geograph.org.uk - 7288035.jpg",
+        "credit": "David M Clark",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Horse_at_Pluckley_-_geograph.org.uk_-_7288035.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Black_Horse_at_Pluckley_-_geograph.org.uk_-_7288035.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "File:Entrance, Catchpole and Rye - geograph.org.uk - 6026865.jpg",
+        "credit": "Robin Webster",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance,_Catchpole_and_Rye_-_geograph.org.uk_-_6026865.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Entrance%2C_Catchpole_and_Rye_-_geograph.org.uk_-_6026865.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "File:Abutilon 'Kentish Belle' in the garden of The Black Horse - geograph.org.uk - 5574406.jpg",
+        "credit": "Marathon",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abutilon_%27Kentish_Belle%27_in_the_garden_of_The_Black_Horse_-_geograph.org.uk_-_5574406.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Abutilon_%27Kentish_Belle%27_in_the_garden_of_The_Black_Horse_-_geograph.org.uk_-_5574406.jpg/1280px-Abutilon_%27Kentish_Belle%27_in_the_garden_of_The_Black_Horse_-_geograph.org.uk_-_5574406.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4000,
+        "height": 3000
+      },
+      {
+        "file": "File:\"The Countryside Around Pluckley\" Noticeboard - geograph.org.uk - 4878185.jpg",
+        "credit": "David Hillas",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22The_Countryside_Around_Pluckley%22_Noticeboard_-_geograph.org.uk_-_4878185.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/%22The_Countryside_Around_Pluckley%22_Noticeboard_-_geograph.org.uk_-_4878185.jpg/1280px-%22The_Countryside_Around_Pluckley%22_Noticeboard_-_geograph.org.uk_-_4878185.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2592,
+        "height": 1944
+      },
+      {
+        "file": "File:Field near Pluckley Thorne - geograph.org.uk - 1970349.jpg",
+        "credit": "Stacey Harris",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Field_near_Pluckley_Thorne_-_geograph.org.uk_-_1970349.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Field_near_Pluckley_Thorne_-_geograph.org.uk_-_1970349.jpg/1280px-Field_near_Pluckley_Thorne_-_geograph.org.uk_-_1970349.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2048,
+        "height": 1536
+      },
+      {
+        "file": "File:Egerton Rd - geograph.org.uk - 6773111.jpg",
+        "credit": "N Chadwick",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egerton_Rd_-_geograph.org.uk_-_6773111.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Egerton_Rd_-_geograph.org.uk_-_6773111.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 751
+      },
+      {
+        "file": "File:Dering Farm - geograph.org.uk - 8386371.jpg",
+        "credit": "David M Clark",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dering_Farm_-_geograph.org.uk_-_8386371.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Dering_Farm_-_geograph.org.uk_-_8386371.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "File:Field looking towards River Beult - geograph.org.uk - 6153256.jpg",
+        "credit": "Robin Webster",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Field_looking_towards_River_Beult_-_geograph.org.uk_-_6153256.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Field_looking_towards_River_Beult_-_geograph.org.uk_-_6153256.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "File:Cattle below the Greensand Ridge - geograph.org.uk - 5574295.jpg",
+        "credit": "Marathon",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cattle_below_the_Greensand_Ridge_-_geograph.org.uk_-_5574295.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Cattle_below_the_Greensand_Ridge_-_geograph.org.uk_-_5574295.jpg/1280px-Cattle_below_the_Greensand_Ridge_-_geograph.org.uk_-_5574295.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4000,
+        "height": 3000
+      },
+      {
+        "file": "File:Barn - car port, Dowle Street Farm - geograph.org.uk - 6437036.jpg",
+        "credit": "N Chadwick",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barn_-_car_port,_Dowle_Street_Farm_-_geograph.org.uk_-_6437036.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Barn_-_car_port%2C_Dowle_Street_Farm_-_geograph.org.uk_-_6437036.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 748
+      },
+      {
+        "file": "File:Egerton Greenhill Farm - geograph.org.uk - 7288319.jpg",
+        "credit": "David M Clark",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egerton_Greenhill_Farm_-_geograph.org.uk_-_7288319.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Egerton_Greenhill_Farm_-_geograph.org.uk_-_7288319.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "File:Chambers Green Road - geograph.org.uk - 6023526.jpg",
+        "credit": "Robin Webster",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chambers_Green_Road_-_geograph.org.uk_-_6023526.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Chambers_Green_Road_-_geograph.org.uk_-_6023526.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "File:Field next to Newhouse Farm - geograph.org.uk - 7164731.jpg",
+        "credit": "Marathon",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Field_next_to_Newhouse_Farm_-_geograph.org.uk_-_7164731.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Field_next_to_Newhouse_Farm_-_geograph.org.uk_-_7164731.jpg/1280px-Field_next_to_Newhouse_Farm_-_geograph.org.uk_-_7164731.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1920,
+        "height": 1440
+      },
+      {
+        "file": "File:Catchpole ^ Rye - geograph.org.uk - 6978452.jpg",
+        "credit": "N Chadwick",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catchpole_%5E_Rye_-_geograph.org.uk_-_6978452.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Catchpole_%5E_Rye_-_geograph.org.uk_-_6978452.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 685
+      },
+      {
+        "file": "File:Elvey Farm's Oast - geograph.org.uk - 8041304.jpg",
+        "credit": "David M Clark",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elvey_Farm%27s_Oast_-_geograph.org.uk_-_8041304.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Elvey_Farm%27s_Oast_-_geograph.org.uk_-_8041304.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "File:Egerton Road at Pivington Lane junction - geograph.org.uk - 6023434.jpg",
+        "credit": "Robin Webster",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egerton_Road_at_Pivington_Lane_junction_-_geograph.org.uk_-_6023434.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Egerton_Road_at_Pivington_Lane_junction_-_geograph.org.uk_-_6023434.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "File:Chambers' Green Rd - geograph.org.uk - 6647428.jpg",
+        "credit": "N Chadwick",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chambers%27_Green_Rd_-_geograph.org.uk_-_6647428.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Chambers%27_Green_Rd_-_geograph.org.uk_-_6647428.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 685
+      },
+      {
+        "file": "File:Egerton Road - geograph.org.uk - 6023435.jpg",
+        "credit": "Robin Webster",
+        "licence": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egerton_Road_-_geograph.org.uk_-_6023435.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Egerton_Road_-_geograph.org.uk_-_6023435.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 1024,
+        "height": 684
       }
     ],
-    "wikidataCountry": "Australia"
+    "wikidataCountry": "United Kingdom"
   },
   {
     "line": "Larnach Castle, Dunedin, New Zealand",

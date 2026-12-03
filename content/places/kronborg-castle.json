@@ -1,0 +1,63 @@
+{
+  "name": "Kronborg Castle",
+  "slug": "kronborg-castle",
+  "country": "Denmark",
+  "region": "Helsingor",
+  "city": "Helsingor",
+  "lat": 56.0386,
+  "lng": 12.6219,
+  "status": "draft",
+  "legend": "Kronborg Castle was rebuilt into its present Renaissance form between 1574 and 1585 on a site first fortified in the 1420s to guard the narrow strait between Denmark and Sweden. William Shakespeare set Hamlet within its walls under the name Elsinore, opening with two guards describing the ghost of the dead king on the battlements, though there is no record that Shakespeare ever visited. In the castle's casemates, Danish legend places the folk hero Holger Danske, said to sleep there until the country faces its darkest hour, when he will wake to defend it.",
+  "images": [
+    {
+      "src": "/uploads/places/kronborg-castle/1.jpg",
+      "alt": "Kronborg Castle exterior",
+      "credit": "ArildV",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_April_2026_09.jpg"
+    },
+    {
+      "src": "/uploads/places/kronborg-castle/2.jpg",
+      "alt": "Kronborg Castle, Helsingor",
+      "credit": "kallerna",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_Castle_Helsing%C3%B8r_2.jpg"
+    },
+    {
+      "src": "/uploads/places/kronborg-castle/3.jpg",
+      "alt": "Kronborg Castle seen from the grounds",
+      "credit": "ArildV",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_April_2026_03.jpg"
+    },
+    {
+      "src": "/uploads/places/kronborg-castle/4.jpg",
+      "alt": "Kronborg Castle, second exterior view",
+      "credit": "kallerna",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronborg_Castle_Helsing%C3%B8r_1.jpg"
+    }
+  ],
+  "chips": [
+    "On Screen",
+    "Apparition"
+  ],
+  "type": "castle",
+  "era": "15th century",
+  "phenomena": [
+    "apparition"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors year-round as a UNESCO World Heritage site; the casemates have separate opening hours.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Kronborg",
+      "title": "Kronborg - Wikipedia"
+    },
+    {
+      "url": "https://www.bbc.com/travel/article/20250416-inside-the-fortress-that-inspired-hamlet",
+      "title": "Inside the fortress that inspired Hamlet - BBC"
+    }
+  ],
+  "namedFigure": "Holger Danske"
+}

@@ -1,0 +1,33 @@
+{
+    "visiting":  "Grounds and ruins open to the public; a Halloween event runs annually in October.",
+    "type":  "castle",
+    "alts":  [
+                 "Burg Frankenstein ruins",
+                 "Burg Frankenstein\u0027s ruined chapel",
+                 "Burg Frankenstein exterior",
+                 "Ruins of Burg Frankenstein in the Odenwald near Darmstadt"
+             ],
+    "region":  "Hesse",
+    "phenomena":  [
+                      "cold spots",
+                      "shadow figures"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "13th century",
+    "chips":  [
+                  "Black Magic",
+                  "On Screen"
+              ],
+    "legend":  "Burg Frankenstein overlooks Darmstadt from the Odenwald hills and dates to the 13th century. The alchemist and theologian Johann Conrad Dippel was born there in 1673 and later experimented with distilling an animal oil he claimed could prolong life, work that fed local rumours of attempts to reanimate the dead. Some researchers have suggested Mary Shelley may have heard of the castle and Dippel\u0027s reputation on her travels before writing Frankenstein in 1818, though no direct evidence links them. Visitors report cold drafts in the ruined chapel and a sense of being watched near Dippel\u0027s old laboratory site.",
+    "namedFigure":  "Johann Conrad Dippel",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Frankenstein_Castle",
+                        "title":  "Frankenstein Castle - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.bbc.com/travel/article/20161018-germanys-most-monstrous-castle",
+                        "title":  "Germany\u0027s most monstrous castle - BBC Travel"
+                    }
+                ]
+}

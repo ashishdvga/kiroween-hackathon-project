@@ -1,0 +1,62 @@
+{
+  "name": "Burg Lockenhaus",
+  "slug": "burg-lockenhaus",
+  "country": "Austria",
+  "region": "Burgenland",
+  "city": "Lockenhaus",
+  "lat": 47.4038,
+  "lng": 16.4244,
+  "status": "draft",
+  "legend": "Burg Lockenhaus was built in the 13th century and later held by the Hungarian Nadasdy family, who are locally said to have used its chambers for cruelty toward servants during the same era that produced the better-documented stories tied to other Nadasdy properties. Visitors and staff describe a cold, oppressive feeling in the castle's lower rooms and report unexplained sounds from the old torture-chamber display after the museum closes. The castle also hosts a chamber-music festival each summer, a contrast locals note against its darker reputation.",
+  "images": [
+    {
+      "src": "/uploads/places/burg-lockenhaus/1.jpg",
+      "alt": "Burg Lockenhaus exterior",
+      "credit": "Nxr-at",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burg_Lockenhaus_01.jpg"
+    },
+    {
+      "src": "/uploads/places/burg-lockenhaus/2.jpg",
+      "alt": "Burg Lockenhaus courtyard",
+      "credit": "Arths-at",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burg_Lockenhaus_05.jpg"
+    },
+    {
+      "src": "/uploads/places/burg-lockenhaus/3.jpg",
+      "alt": "Stonemason's mark in the vault of Burg Lockenhaus",
+      "credit": "Kiwi05",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steinmetzzeichen_im_Gew%C3%B6lbe,_Burg_Lockenhaus.jpg"
+    },
+    {
+      "src": "/uploads/places/burg-lockenhaus/4.jpg",
+      "alt": "Church near the former monastery at Lockenhaus",
+      "credit": "C.Stadler/Bwag",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lockenhaus_-_Kirche_mit_ehem._Kloster.JPG"
+    }
+  ],
+  "chips": [
+    "Curse"
+  ],
+  "type": "castle",
+  "era": "13th century",
+  "phenomena": [
+    "cold spots",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open seasonally for tours; hosts an annual chamber-music festival in July.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Burg_Lockenhaus",
+      "title": "Burg Lockenhaus - Wikipedia"
+    },
+    {
+      "url": "https://www.burgenland.info/en/",
+      "title": "Lockenhaus Castle - Burgenland Tourism"
+    }
+  ]
+}

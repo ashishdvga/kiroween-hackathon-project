@@ -1,0 +1,30 @@
+{
+  "visiting": "Open to visitors seasonally, typically May through September, with guided tours.",
+  "type": "castle",
+  "alts": [
+    "Lacko Castle exterior",
+    "Garden at Lacko Castle",
+    "Lacko Castle facade detail",
+    "Lacko Castle, summer view"
+  ],
+  "region": "Vastergotland",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "era": "13th century",
+  "chips": [
+    "Abandoned"
+  ],
+  "legend": "Lacko Castle began as a fortified bishop residence on Lake Vanern in 1298 and passed through the Reformation into royal hands before Count Magnus Gabriel De la Gardie rebuilt it into its present Baroque form in the 1650s. After his death the castle fell into disrepair for over two centuries, abandoned and left to decay before a 20th-century restoration returned it to its current state. Staff describe an unusual stillness in the rooms that stood empty longest, and the castle now runs an annual autumn Ghost Night built around that long abandonment.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/L%C3%A4ck%C3%B6_Castle",
+      "title": "Lacko Castle - Wikipedia"
+    },
+    {
+      "url": "https://mastermindparis.com/features/lacko-slott-palace/",
+      "title": "The Story of Sweden's Lacko Castle - Mastermind Paris"
+    }
+  ]
+}

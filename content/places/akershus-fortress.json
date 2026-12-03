@@ -1,0 +1,63 @@
+{
+  "name": "Akershus Fortress",
+  "slug": "akershus-fortress",
+  "country": "Norway",
+  "region": "Oslo",
+  "city": "Oslo",
+  "lat": 59.9066,
+  "lng": 10.7362,
+  "status": "draft",
+  "legend": "Akershus Fortress was built at the end of the 13th century to defend Oslo and has served since as a royal residence, garrison and prison, holding Norwegian prisoners through the 19th century, including survivors of the 1852 Sami uprising at Kautokeino. Local tradition names its best-known ghost Mantelgeisten, said to be a woman walled into the fortress alive during the medieval period and seen since gliding in a long cloak with no visible face. A second legend describes Malcanis, a black dog said to guard the grounds at night and startle guards on patrol.",
+  "images": [
+    {
+      "src": "/uploads/places/akershus-fortress/1.jpg",
+      "alt": "Akershus Fortress, Oslo",
+      "credit": "Leonhard Lenz",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akershus_festning_Oslo_2022-08-17_01.jpg"
+    },
+    {
+      "src": "/uploads/places/akershus-fortress/2.jpg",
+      "alt": "Akershus Fortress aerial view",
+      "credit": "Jorge Láscar from Melbourne, Australia",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akershus_Fortress_(Akershus_Festning)_(29765752982).jpg"
+    },
+    {
+      "src": "/uploads/places/akershus-fortress/3.jpg",
+      "alt": "Akershus Fortress in winter",
+      "credit": "Narve Skarpmoen",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akershus_f%C3%A6stning,_Vinterparti_-_no-nb_digifoto_20160118_00035_NB_NS_000143Q.jpg"
+    },
+    {
+      "src": "/uploads/places/akershus-fortress/4.jpg",
+      "alt": "View of Akershus Fortress from the Oslofjord",
+      "credit": "Holger Uwe Schmitt",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Am_Ufer_des_Oslofjords_liegt_die_Festung_Akershus%22_09.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "fort",
+  "era": "13th century",
+  "phenomena": [
+    "apparition",
+    "animals"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Grounds open to the public daily; the castle and prison buildings have separate guided-tour hours.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Akershus_Fortress",
+      "title": "Akershus Fortress - Wikipedia"
+    },
+    {
+      "url": "https://occult-world.com/akershus-fortress/",
+      "title": "Akershus Fortress - Occult World"
+    }
+  ],
+  "namedFigure": "Mantelgeisten"
+}

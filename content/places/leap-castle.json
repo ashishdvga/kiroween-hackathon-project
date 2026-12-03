@@ -1,0 +1,65 @@
+{
+  "name": "Leap Castle",
+  "slug": "leap-castle",
+  "country": "Ireland",
+  "region": "County Offaly",
+  "city": "Coolderry",
+  "lat": 53.0281,
+  "lng": -7.8085,
+  "status": "draft",
+  "legend": "Leap Castle was built by the O'Bannon clan and later held by the O'Carroll family, whose internal feuds are said to have included a chieftain killing his own brother in the castle chapel. A small, foul-smelling room above the chapel became known as the Bloody Chapel, where human remains were reportedly found during a 20th-century renovation. Visitors describe an elongated, shadowy figure known locally as the Elemental, said to be felt as a wave of cold and a smell of decay, along with a woman in white seen near the upper floors.",
+  "images": [
+    {
+      "src": "/uploads/places/leap-castle/1.jpg",
+      "alt": "Leap Castle exterior with ivy on the walls",
+      "credit": "Dieglop",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roscrea_-_Leap_Castle_-_20200801121044.jpg"
+    },
+    {
+      "src": "/uploads/places/leap-castle/2.jpg",
+      "alt": "Leap Castle viewed across the grounds",
+      "credit": "Trenchspike",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roscrea_-_Leap_Castle_-_20200827115555.jpg"
+    },
+    {
+      "src": "/uploads/places/leap-castle/3.jpg",
+      "alt": "Leap Castle's ruined tower",
+      "credit": "D. Brands",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_Leap,_Birr,_Ireland.jpg"
+    },
+    {
+      "src": "/uploads/places/leap-castle/4.jpg",
+      "alt": "Leap Castle seen from the road",
+      "credit": "Mike Searle",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castles_of_Leinster-_Leap,_Offaly_(geograph_1952750).jpg"
+    }
+  ],
+  "chips": [
+    "Curse",
+    "Unknown Entity"
+  ],
+  "type": "castle",
+  "era": "15th century",
+  "phenomena": [
+    "apparition",
+    "smells",
+    "shadow figures"
+  ],
+  "openToVisitors": "limited",
+  "visiting": "Privately owned; tours run on a limited, pre-booked basis through the current owners.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Leap_Castle",
+      "title": "Leap Castle - Wikipedia"
+    },
+    {
+      "url": "https://www.mysteriousbritain.co.uk/featured-sites/leap-castle/",
+      "title": "Ghosts of Leap Castle - Mysterious Britain"
+    }
+  ],
+  "namedFigure": "The Elemental"
+}

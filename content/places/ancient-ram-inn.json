@@ -1,0 +1,65 @@
+{
+  "name": "Ancient Ram Inn",
+  "slug": "ancient-ram-inn",
+  "country": "United Kingdom",
+  "region": "Gloucestershire",
+  "city": "Wotton-under-Edge",
+  "lat": 51.638,
+  "lng": -2.3479,
+  "status": "draft",
+  "legend": "The Ancient Ram Inn traces its structure to the 12th century and stands on what local tradition holds is an old pagan burial ground. It served as a public house until the 1960s, when John Humphries bought the derelict building in 1968 to save it from demolition and made it his home. He reported being pulled from his bed on his first night there, and later said he found old human remains beneath the floor, which he linked to much earlier, undocumented rites on the site. Visitors to the Bishop's Room describe being pushed or gripped by something unseen.",
+  "images": [
+    {
+      "src": "/uploads/places/ancient-ram-inn/1.jpg",
+      "alt": "Ancient Ram Inn exterior courtyard",
+      "credit": "don cload",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ram_Inn_-_geograph.org.uk_-_5381924.jpg"
+    },
+    {
+      "src": "/uploads/places/ancient-ram-inn/2.jpg",
+      "alt": "The Ram Inn, Wotton-under-Edge, closed",
+      "credit": "Ray Bird",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ram_Inn_(closed),_Wotton_Under_Edge,_Gloucestershire_2015_-_geograph.org.uk_-_5793369.jpg"
+    },
+    {
+      "src": "/uploads/places/ancient-ram-inn/3.jpg",
+      "alt": "The Ancient Ram Inn's timber-framed facade",
+      "credit": "Ray Bird",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ram_Inn_(closed),_Wotton_Under_Edge,_Gloucestershire_2015_-_geograph.org.uk_-_5793361.jpg"
+    },
+    {
+      "src": "/uploads/places/ancient-ram-inn/4.jpg",
+      "alt": "The Ram Inn seen from the street",
+      "credit": "Ray Bird",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ram_Inn_(closed),_Wotton_Under_Edge,_Gloucestershire_2015_-_geograph.org.uk_-_5793373.jpg"
+    }
+  ],
+  "chips": [
+    "Unknown Entity",
+    "Curse"
+  ],
+  "type": "inn or pub",
+  "era": "12th century",
+  "phenomena": [
+    "touch",
+    "shadow figures",
+    "cold spots"
+  ],
+  "openToVisitors": "limited",
+  "visiting": "Privately owned; tours and overnight paranormal investigations run by appointment only.",
+  "sources": [
+    {
+      "url": "https://strangeandtwisted.com/blogs/the-twisted-guide-to-the-paranormal/the-haunted-ancient-ram-inn-edition",
+      "title": "The Ancient Ram Inn - Twisted Guide to the Paranormal"
+    },
+    {
+      "url": "https://www.bbc.co.uk/gloucestershire/content/articles/2005/05/04/ram_feature.shtml",
+      "title": "The most haunted place in England? - BBC"
+    }
+  ],
+  "namedFigure": "John Humphries"
+}

@@ -1,7 +1,7 @@
 # Places queue
 
 One place per line: `- [ ] Place name, City, Country`. Run `/research-places` in Kiro chat to process the next 5.
-Marks: `[x] <slug>` done Â· `[-] (excluded: reason)` Â· `(needs images)` left open.
+Marks: `[x] <slug>` done Ã‚Â· `[-] (excluded: reason)` Ã‚Â· `(needs images)` left open.
 
 - [x] glamis-castle
 - [x] tower-of-london
@@ -57,7 +57,7 @@ Marks: `[x] <slug>` done Â· `[-] (excluded: reason)` Â· `(needs images)` lef
 - [ ] Kuldhara, Jaisalmer, India
 - [ ] Mehrangarh Fort, Jodhpur, India
 - [ ] Agrasen ki Baoli, New Delhi, India
-- [ ] Malcha Mahal, New Delhi, India
+- [ ] Jamali Kamali Mosque and Tomb, New Delhi, India
 - [ ] Himeji Castle, Himeji, Japan
 - [ ] Matsue Castle, Matsue, Japan
 - [ ] Osorezan, Mutsu, Japan
@@ -79,9 +79,9 @@ Marks: `[x] <slug>` done Â· `[-] (excluded: reason)` Â· `(needs images)` lef
 - [ ] Chellah, Rabat, Morocco
 - [ ] Valley of the Kings, Luxor, Egypt
 - [ ] Old Melbourne Gaol, Melbourne, Australia
-- [ ] Monte Cristo Homestead, Junee, Australia
+- [ ] Port Arthur, Port Arthur, Australia
 - [ ] Fremantle Prison, Fremantle, Australia
-- [ ] Adelaide Gaol, Adelaide, Australia
+- [ ] Pluckley, Ashford, United Kingdom
 - [ ] Larnach Castle, Dunedin, New Zealand
 - [ ] Stanley Hotel, Estes Park, United States
 - [ ] Winchester Mystery House, San Jose, United States

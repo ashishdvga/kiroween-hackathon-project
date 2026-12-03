@@ -1,0 +1,64 @@
+{
+  "name": "Haapsalu Castle",
+  "slug": "haapsalu-castle",
+  "country": "Estonia",
+  "region": "Laane County",
+  "city": "Haapsalu",
+  "lat": 58.9472,
+  "lng": 23.5386,
+  "status": "draft",
+  "legend": "Haapsalu Castle was the seat of the Bishopric of Osel-Wiek and holds the largest single-naved church in the Baltic countries within its walls. Local legend tells of a canon who secretly brought a woman he loved into the monastery disguised as a choirboy, and that when the bishop discovered her true identity, he ordered her sealed alive inside the castle wall. Tradition holds that every August, during the full moon, a pale figure known as the White Lady appears on the inner wall of the chapel, and the town now marks the date each year with a White Lady festival.",
+  "images": [
+    {
+      "src": "/uploads/places/haapsalu-castle/1.jpg",
+      "alt": "Haapsalu Castle church interior",
+      "credit": "Johannes Pääsuke",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haapsalu_lossi_kirik,_Fk214_132.jpg"
+    },
+    {
+      "src": "/uploads/places/haapsalu-castle/2.jpg",
+      "alt": "Haapsalu Castle grounds",
+      "credit": "Laima Gūtmane",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haapsalu_castle_-_panoramio_(3).jpg"
+    },
+    {
+      "src": "/uploads/places/haapsalu-castle/3.jpg",
+      "alt": "Historic view of Haapsalu Castle",
+      "credit": "Ehitisennistaja",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haapsalu_piiskopilinnus_suvel.JPG"
+    },
+    {
+      "src": "/uploads/places/haapsalu-castle/4.jpg",
+      "alt": "Haapsalu Castle in autumn colours",
+      "credit": "Zairon",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haapsalu_Ordensburg_Haapsalu_Blick_vom_Aussichtsturm_2.JPG"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Curse"
+  ],
+  "type": "temple or church",
+  "era": "13th century",
+  "phenomena": [
+    "apparition",
+    "lights"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors seasonally; the White Lady festival is held each August during the full moon.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Haapsalu_Castle",
+      "title": "Haapsalu Castle - Wikipedia"
+    },
+    {
+      "url": "https://visitestonia.com/en/where-to-go/haapsalu",
+      "title": "Haapsalu, Estonia's oldest resort town - Visit Estonia"
+    }
+  ],
+  "namedFigure": "The White Lady"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "Bran Castle",
+  "slug": "bran-castle",
+  "country": "Romania",
+  "region": "Transylvania",
+  "city": "Bran",
+  "lat": 45.515,
+  "lng": 25.3671,
+  "status": "draft",
+  "legend": "Bran Castle was built in the 14th century on a defensive route between Transylvania and Wallachia and later became a residence of Queen Marie of Romania. It has only a tangential historical link to Vlad III, the Wallachian ruler known as Vlad the Impaler, whose epithet Draculea inspired the name of Bram Stoker's fictional count; by Stoker's own account, he never visited Romania and had no documented connection to the castle. Romania's tourism authorities began marketing it as Dracula's Castle in the 1960s, and visitors today report cold drafts and a heavy atmosphere in its older passages.",
+  "images": [
+    {
+      "src": "/uploads/places/bran-castle/1.jpg",
+      "alt": "Bran Castle exterior",
+      "credit": "Vislupus",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle_002.jpg"
+    },
+    {
+      "src": "/uploads/places/bran-castle/2.jpg",
+      "alt": "Bran Castle, Transylvania",
+      "credit": "Paul Colin Hennig firstdorsal.eu",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle,_Transylvania_(2023).jpg"
+    },
+    {
+      "src": "/uploads/places/bran-castle/3.jpg",
+      "alt": "Cross at Bran Castle",
+      "credit": "EverlastingStar",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle_-_cross.png"
+    },
+    {
+      "src": "/uploads/places/bran-castle/4.jpg",
+      "alt": "Bran Castle viewed from below",
+      "credit": "VargaA",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bran_Castle_2013_08.jpg"
+    }
+  ],
+  "chips": [
+    "On Screen",
+    "Curse"
+  ],
+  "type": "castle",
+  "era": "14th century",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors year-round as a museum, with extended hours around Halloween.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Bran_Castle",
+      "title": "Bran Castle - Wikipedia"
+    },
+    {
+      "url": "https://allthatsinteresting.com/bran-castle",
+      "title": "How Bran Castle Became Better Known As Dracula's Castle - All That's Interesting"
+    }
+  ],
+  "namedFigure": "Vlad the Impaler"
+}

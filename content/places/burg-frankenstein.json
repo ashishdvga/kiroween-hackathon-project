@@ -1,0 +1,64 @@
+{
+  "name": "Burg Frankenstein",
+  "slug": "burg-frankenstein",
+  "country": "Germany",
+  "region": "Hesse",
+  "city": "Muhltal",
+  "lat": 49.7933,
+  "lng": 8.6683,
+  "status": "draft",
+  "legend": "Burg Frankenstein overlooks Darmstadt from the Odenwald hills and dates to the 13th century. The alchemist and theologian Johann Conrad Dippel was born there in 1673 and later experimented with distilling an animal oil he claimed could prolong life, work that fed local rumours of attempts to reanimate the dead. Some researchers have suggested Mary Shelley may have heard of the castle and Dippel's reputation on her travels before writing Frankenstein in 1818, though no direct evidence links them. Visitors report cold drafts in the ruined chapel and a sense of being watched near Dippel's old laboratory site.",
+  "images": [
+    {
+      "src": "/uploads/places/burg-frankenstein/1.jpg",
+      "alt": "Burg Frankenstein ruins",
+      "credit": "Jens Czarny",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_Frankenstein.jpg"
+    },
+    {
+      "src": "/uploads/places/burg-frankenstein/2.jpg",
+      "alt": "Burg Frankenstein's ruined chapel",
+      "credit": "Frank Vincentz",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%BChltal_-_Burg_Frankenstein_-_Kapelle_02_ies.jpg"
+    },
+    {
+      "src": "/uploads/places/burg-frankenstein/3.jpg",
+      "alt": "Burg Frankenstein exterior",
+      "credit": "Twine333",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burg_Frankenstein.jpg"
+    },
+    {
+      "src": "/uploads/places/burg-frankenstein/4.jpg",
+      "alt": "Ruins of Burg Frankenstein in the Odenwald near Darmstadt",
+      "credit": "Polybert49",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruine_der_Burg_Frankenstein_im_Odenwald,_nahe_Darmstadt-1_(15387041536).jpg"
+    }
+  ],
+  "chips": [
+    "Black Magic",
+    "On Screen"
+  ],
+  "type": "castle",
+  "era": "13th century",
+  "phenomena": [
+    "cold spots",
+    "shadow figures"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Grounds and ruins open to the public; a Halloween event runs annually in October.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Frankenstein_Castle",
+      "title": "Frankenstein Castle - Wikipedia"
+    },
+    {
+      "url": "https://www.bbc.com/travel/article/20161018-germanys-most-monstrous-castle",
+      "title": "Germany's most monstrous castle - BBC Travel"
+    }
+  ],
+  "namedFigure": "Johann Conrad Dippel"
+}

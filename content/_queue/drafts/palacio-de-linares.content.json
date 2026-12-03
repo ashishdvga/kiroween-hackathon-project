@@ -1,0 +1,32 @@
+{
+  "visiting": "Open as the Casa de America cultural centre, with scheduled guided tours of the building.",
+  "type": "palace",
+  "alts": [
+    "Palacio de Linares, now Casa de America, Madrid",
+    "Palacio de Linares facade",
+    "Casa de America building exterior",
+    "Palacio de Linares detail view"
+  ],
+  "region": "Madrid",
+  "phenomena": [
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "era": "19th century",
+  "chips": [
+    "Curse",
+    "Apparition"
+  ],
+  "legend": "The Palacio de Linares was completed in the 1870s for the Marquis of Linares on Madrid Plaza de Cibeles and now houses the Casa de America cultural institute. An old Madrid legend holds the Marquis and his wife were secretly closely related and kept the fact hidden, and that a daughter born into the family, nicknamed Raimundita, grew up isolated in the palace and was never publicly acknowledged by her parents. In 1990, two hundred people gathered outside after a magazine circulated recordings its investigators said captured a child voice calling for her mother inside the empty palace.",
+  "namedFigure": "Raimundita",
+  "sources": [
+    {
+      "url": "https://elpais.com/politica/2017/03/09/diario_de_espana/1489080761_808785.html",
+      "title": "Palacio de Linares - El Pais"
+    },
+    {
+      "url": "https://madridsecreto.co/en/voices-from-beyond-the-grave-turned-the-madrid-palace-into-a-media-sensation-today-you-can-tour-it-for-10-euros/",
+      "title": "In 1990, alleged voices from beyond the grave - Madrid Secreto"
+    }
+  ]
+}

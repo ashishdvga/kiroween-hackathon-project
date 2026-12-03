@@ -1,0 +1,64 @@
+{
+  "name": "Chateau de Puymartin",
+  "slug": "chateau-de-puymartin",
+  "country": "France",
+  "region": "Dordogne",
+  "city": "Sarlat-la-Caneda",
+  "lat": 44.9106,
+  "lng": 1.1425,
+  "status": "draft",
+  "legend": "Chateau de Puymartin was built in the 13th century above the Beune valley in the Perigord region and has belonged to one family for five centuries. Local tradition names its ghost the White Lady, said to be Therese de Saint-Clar, reportedly locked in a small room in the north tower for fifteen years after her husband found her with another man, who was executed for the affair. Tradition holds her body remained in that room after her death. Visitors report a cold presence in the tower's upper floor and a white-clad figure glimpsed at the same window each evening.",
+  "images": [
+    {
+      "src": "/uploads/places/chateau-de-puymartin/1.jpg",
+      "alt": "Chateau de Puymartin exterior",
+      "credit": "Benjamin Smith",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Puymartin_-_01.jpg"
+    },
+    {
+      "src": "/uploads/places/chateau-de-puymartin/2.jpg",
+      "alt": "Chateau de Puymartin towers",
+      "credit": "Juliofsanguino",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puymartin1.jpg"
+    },
+    {
+      "src": "/uploads/places/chateau-de-puymartin/3.jpg",
+      "alt": "Chateau de Puymartin grounds",
+      "credit": "Jebulon",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Puymartin_Tour_3.jpg"
+    },
+    {
+      "src": "/uploads/places/chateau-de-puymartin/4.jpg",
+      "alt": "Chateau de Puymartin facade detail",
+      "credit": "Ambroise1415",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_de_Puymartin-7.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Curse"
+  ],
+  "type": "castle",
+  "era": "13th century",
+  "phenomena": [
+    "apparition",
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open for guided tours seasonally, typically spring through autumn.",
+  "sources": [
+    {
+      "url": "https://www.detoursenfrance.fr/patrimoine/chateaux-et-monuments/le-chateau-de-puymartin-lombre-de-la-dame-blanche-1043376",
+      "title": "Le chateau de Puymartin - Detours en France"
+    },
+    {
+      "url": "https://www.francethisway.com/places/chateaupuymartin.php",
+      "title": "Chateau de Puymartin visitor guide - France This Way"
+    }
+  ],
+  "namedFigure": "Therese de Saint-Clar"
+}

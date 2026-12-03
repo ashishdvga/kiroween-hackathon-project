@@ -1,0 +1,62 @@
+{
+  "name": "Gravensteen",
+  "slug": "gravensteen",
+  "country": "Belgium",
+  "region": "Ghent",
+  "city": "Ghent",
+  "lat": 51.0572,
+  "lng": 3.7206,
+  "status": "draft",
+  "legend": "The Gravensteen, or Castle of the Counts, was built in 1180 by Philip of Alsace to project the authority of the Counts of Flanders over the restive city of Ghent. It later served as a courthouse and prison, and its collection of historic judicial and restraint equipment is still displayed in the former pantry. Visitors and guides report a heaviness in the old cell rooms and a sense of being watched in the lower chambers, attributed locally to the building's long use for interrogation and imprisonment rather than to any single named figure.",
+  "images": [
+    {
+      "src": "/uploads/places/gravensteen/1.jpg",
+      "alt": "Gravensteen castle in Ghent",
+      "credit": "Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens. Example: © Ad ",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gent_Gravensteen_08.jpg"
+    },
+    {
+      "src": "/uploads/places/gravensteen/2.jpg",
+      "alt": "Gravensteen's donjon and walls",
+      "credit": "Davidh820",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:25890_Gravensteen_bij_zonsondergang_vanuit_de_Sint-Widostraat,_Gent.jpg"
+    },
+    {
+      "src": "/uploads/places/gravensteen/3.jpg",
+      "alt": "Gravensteen exterior view",
+      "credit": "Michielverbeek",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gent,_de_Korenlei_(met_oeg25132-38),_een_toren_van_Het_Gravensteen_oeg25890_en_de_Grasbrug_IMG_0599_2021-08-15_09.19.jpg"
+    },
+    {
+      "src": "/uploads/places/gravensteen/4.jpg",
+      "alt": "Gravensteen seen across the canal",
+      "credit": "Tom Parnell from Scottish Borders, Scotland",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gravensteen_(31773752077).jpg"
+    }
+  ],
+  "chips": [
+    "Abandoned"
+  ],
+  "type": "fort",
+  "era": "12th century",
+  "phenomena": [
+    "cold spots",
+    "shadow figures"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors year-round as a museum with an audio guide tour.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Gravensteen",
+      "title": "Gravensteen - Wikipedia"
+    },
+    {
+      "url": "https://visit.gent.be/en/see-do/castle-counts",
+      "title": "The Castle of the Counts - Visit Gent"
+    }
+  ]
+}

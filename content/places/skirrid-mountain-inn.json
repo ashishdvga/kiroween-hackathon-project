@@ -1,0 +1,65 @@
+{
+  "name": "Skirrid Mountain Inn",
+  "slug": "skirrid-mountain-inn",
+  "country": "United Kingdom",
+  "region": "Monmouthshire",
+  "city": "Llanvihangel Crucorney",
+  "lat": 51.8805,
+  "lng": -2.9807,
+  "status": "draft",
+  "legend": "The Skirrid Mountain Inn dates to around 1110 near the Welsh border and is said to be the oldest public house in Wales. Tradition holds that its first floor once served as a courtroom, and that as many as 180 people convicted there were hanged from an oak beam above the staircase, the last by order of Oliver Cromwell for sheep stealing. Rope-worn grooves are still visible in the beam. Guests and staff report cold drafts on the stairs, a pressure around the neck in the room above, and footsteps climbing after the bar has closed.",
+  "images": [
+    {
+      "src": "/uploads/places/skirrid-mountain-inn/1.jpg",
+      "alt": "The Skirrid Inn exterior with picnic tables",
+      "credit": "John Lord",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Skirrid_Inn,_Llanvihangel_Crucorney_-_geograph.org.uk_-_6585256.jpg"
+    },
+    {
+      "src": "/uploads/places/skirrid-mountain-inn/2.jpg",
+      "alt": "Skirrid Mountain Inn signage on the building front",
+      "credit": "Robert Powell",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skerrid_Mountain_Inn,_Llvihangel_Crucorney._-_panoramio.jpg"
+    },
+    {
+      "src": "/uploads/places/skirrid-mountain-inn/3.jpg",
+      "alt": "The Skirrid Inn seen from the road",
+      "credit": "andy dolman",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skirrid_Inn_-_geograph.org.uk_-_2065201.jpg"
+    },
+    {
+      "src": "/uploads/places/skirrid-mountain-inn/4.jpg",
+      "alt": "The Skirrid Inn's stone facade",
+      "credit": "Ian Capper",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Skirrid_Inn_-_geograph.org.uk_-_7129235.jpg"
+    }
+  ],
+  "chips": [
+    "Curse",
+    "Apparition"
+  ],
+  "type": "inn or pub",
+  "era": "12th century",
+  "phenomena": [
+    "cold spots",
+    "touch",
+    "footsteps"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Operates as a working pub; the upstairs rooms are viewable on request when not in use.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Skirrid_Inn",
+      "title": "The Skirrid Inn - Wikipedia"
+    },
+    {
+      "url": "https://www.countryfile.com/go-outdoors/walks/the-skirrid-monmouthshire",
+      "title": "Walk: The Skirrid, Monmouthshire - Countryfile"
+    }
+  ],
+  "namedFigure": "John Crowther"
+}

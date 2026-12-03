@@ -1,0 +1,31 @@
+{
+    "visiting":  "Open to visitors year-round as a museum, with reduced hours on Mondays.",
+    "type":  "fort",
+    "alts":  [
+                 "Castel Sant\u0027Angelo at sunset",
+                 "Castel Sant\u0027Angelo entrance ticket area",
+                 "Castel Sant\u0027Angelo exterior",
+                 "Castel Sant\u0027Angelo seen through tree branches"
+             ],
+    "region":  "Lazio",
+    "phenomena":  [
+                      "apparition"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "2nd century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Castel Sant\u0027Angelo began as the mausoleum of the emperor Hadrian in the 2nd century and later served as a papal fortress, prison and place of execution. On 11 September 1599, Beatrice Cenci, a young Roman noblewoman convicted in the death of her abusive father, was beheaded in the square before its walls after years of appeals for clemency were denied. Locals have long said her spirit appears near the bridge and fortress each year on the anniversary, and that a melancholy figure in white is sometimes seen along the ramparts at dusk.",
+    "namedFigure":  "Beatrice Cenci",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Beatrice_Cenci",
+                        "title":  "Beatrice Cenci - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.ancient-origins.net/history-famous-people/spirit-beatrice-cenci-tale-terrible-injustice-ancient-rome-002764",
+                        "title":  "The Spirit of Beatrice Cenci - Ancient Origins"
+                    }
+                ]
+}

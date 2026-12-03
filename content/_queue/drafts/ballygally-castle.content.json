@@ -1,0 +1,32 @@
+{
+    "visiting":  "Operates as a hotel; the ground floor and grounds are open to visitors and guests.",
+    "type":  "castle",
+    "alts":  [
+                 "Ballygally Castle exterior on the coast road",
+                 "Ballygally Castle\u0027s turret room interior",
+                 "Ballygally Castle with cars parked outside",
+                 "Stone staircase inside Ballygally Castle with 1625 inscription"
+             ],
+    "region":  "County Antrim",
+    "phenomena":  [
+                      "apparition",
+                      "footsteps"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "17th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Ballygally Castle was built in 1625 by James Shaw, a Scottish settler, and carries the inscription over its stair reading that God\u0027s providence is his inheritance. Local tradition names a ghost called Lady Isabella Shaw, said to have been locked in an upper room by her husband and to have died there, either by falling or by her own hand, the details lost to retelling. Guests report knocking at a sealed-off tower room and a woman\u0027s figure glimpsed on the stairs. The hotel that now occupies the castle keeps a visitors\u0027 book of ghost sightings at reception.",
+    "namedFigure":  "Lady Isabella Shaw",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Ballygally_Castle",
+                        "title":  "Ballygally Castle - Wikipedia"
+                    },
+                    {
+                        "url":  "https://spiritedisle.ie/explore/listing/ballygally-castle/",
+                        "title":  "Haunted Antrim - Spirited Isle"
+                    }
+                ]
+}
