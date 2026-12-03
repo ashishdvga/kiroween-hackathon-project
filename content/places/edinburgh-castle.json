@@ -6,23 +6,60 @@
   "city": "Edinburgh",
   "lat": 55.9487,
   "lng": -3.2007,
-  "status": "draft",
+  "status": "published",
   "legend": "Edinburgh Castle sits on an extinct volcanic plug that has carried a fortress since at least the 12th century. Tunnels beneath the rock are said to run toward Holyrood Palace. According to a recurring local story, a piper was sent into them playing his pipes so searchers above could track him; the music stopped partway along and the piper was never found. Visitors and guards report bagpipe music drifting up through the ground near the esplanade. A headless drummer and a dog said to wander the castle's old pet cemetery are also reported.",
   "images": [
-    { "src": "/uploads/places/edinburgh-castle/1.jpg", "alt": "Edinburgh Castle's buildings and ramparts seen from the esplanade", "credit": "Olliebailie", "licence": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_-_Edinburgh_Castle_-_20230412140249.jpg" },
-    { "src": "/uploads/places/edinburgh-castle/2.jpg", "alt": "Edinburgh Castle perched on its volcanic rock above the city", "credit": "Holger Uwe Schmitt", "licence": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:%2B1093_wurd_die_Burg_erstmals_urkundlich_erw%C3%A4hnt._14.jpg" },
-    { "src": "/uploads/places/edinburgh-castle/3.jpg", "alt": "Stone battery and gun emplacement at Edinburgh Castle overlooking the city", "credit": "Chabe01", "licence": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_%C3%89dimbourg_22.jpg" },
-    { "src": "/uploads/places/edinburgh-castle/4.jpg", "alt": "Argyle Tower's upper level viewed from the south within Edinburgh Castle", "credit": "Tom Parnell", "licence": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Argyle_Tower_-_view_of_upper_level_from_S.jpg" }
+    {
+      "src": "/uploads/places/edinburgh-castle/1.jpg",
+      "alt": "Edinburgh Castle's buildings and ramparts seen from the esplanade",
+      "credit": "Olliebailie",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_-_Edinburgh_Castle_-_20230412140249.jpg"
+    },
+    {
+      "src": "/uploads/places/edinburgh-castle/2.jpg",
+      "alt": "Edinburgh Castle perched on its volcanic rock above the city",
+      "credit": "Holger Uwe Schmitt",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%2B1093_wurd_die_Burg_erstmals_urkundlich_erw%C3%A4hnt._14.jpg"
+    },
+    {
+      "src": "/uploads/places/edinburgh-castle/3.jpg",
+      "alt": "Stone battery and gun emplacement at Edinburgh Castle overlooking the city",
+      "credit": "Chabe01",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_%C3%89dimbourg_22.jpg"
+    },
+    {
+      "src": "/uploads/places/edinburgh-castle/4.jpg",
+      "alt": "Argyle Tower's upper level viewed from the south within Edinburgh Castle",
+      "credit": "Tom Parnell",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Argyle_Tower_-_view_of_upper_level_from_S.jpg"
+    }
   ],
-  "chips": ["Apparition", "Vanishing"],
+  "chips": [
+    "Apparition",
+    "Vanishing"
+  ],
   "type": "castle",
   "era": "12th century",
-  "phenomena": ["music", "apparition", "shadow figures"],
+  "phenomena": [
+    "music",
+    "apparition",
+    "shadow figures"
+  ],
   "openToVisitors": "yes",
   "visiting": "Open daily year-round except for a small number of event closures each year.",
   "sources": [
-    { "title": "Edinburgh Castle - Wikipedia", "url": "https://en.wikipedia.org/wiki/Edinburgh_Castle" },
-    { "title": "A Ghostly History of Edinburgh Castle - Wilderness Scotland", "url": "https://www.wildernessscotland.com/blog/edinburgh-castle-ghosts/" }
+    {
+      "title": "Edinburgh Castle - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Edinburgh_Castle"
+    },
+    {
+      "title": "A Ghostly History of Edinburgh Castle - Wilderness Scotland",
+      "url": "https://www.wildernessscotland.com/blog/edinburgh-castle-ghosts/"
+    }
   ],
   "namedFigure": "The Phantom Piper"
 }
