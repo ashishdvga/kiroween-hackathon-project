@@ -1,0 +1,64 @@
+{
+  "name": "Bhangarh Fort",
+  "slug": "bhangarh-fort",
+  "country": "India",
+  "region": "Rajasthan",
+  "city": "Alwar",
+  "lat": 27.0958,
+  "lng": 76.2875,
+  "status": "draft",
+  "legend": "Bhangarh Fort was built in the 17th century by Raja Madho Singh and once held more than 9,000 houses before the settlement declined after about 1720, for reasons that remain unclear. Local legend blames a curse, most often attributed to a holy man or a tantric named Singhia who is said to have desired the local princess, Ratnavati, and been refused; no contemporary record confirms the story or even her existence. The Archaeological Survey of India bars visitors from entering between sunset and sunrise, and locals report whispers and cold drafts inside the ruined havelis after dark.",
+  "images": [
+    {
+      "src": "/uploads/places/bhangarh-fort/1.jpg",
+      "alt": "Bhangarh Fort ruins",
+      "credit": "IVinaySrivastava",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhangarh_-_Raw_and_Unfiltered.jpg"
+    },
+    {
+      "src": "/uploads/places/bhangarh-fort/2.jpg",
+      "alt": "Ruins at Bhangarh Fort",
+      "credit": "Chinky sharma",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruins_at_bhangarh.jpg"
+    },
+    {
+      "src": "/uploads/places/bhangarh-fort/3.jpg",
+      "alt": "Shadows cast among the Bhangarh ruins",
+      "credit": "Nidhish 98",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shadows_at_bhangarh.jpg"
+    },
+    {
+      "src": "/uploads/places/bhangarh-fort/4.jpg",
+      "alt": "Landscape near Bhangarh Fort, Rajasthan",
+      "credit": "Vikramdeep Sidhu from Jhajjar, India",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Landscape_near_Bhangarh,_Rajasthan_(9240373168).jpg"
+    }
+  ],
+  "chips": [
+    "Curse",
+    "Abandoned"
+  ],
+  "type": "fort",
+  "era": "17th century",
+  "phenomena": [
+    "voices",
+    "cold spots"
+  ],
+  "openToVisitors": "limited",
+  "visiting": "Open to visitors by day only; entry after sunset and before sunrise is prohibited by the ASI.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Bhangarh_Fort",
+      "title": "Bhangarh Fort - Wikipedia"
+    },
+    {
+      "url": "https://www.ancient-origins.net/myths-legends-asia/ghost-city-bhangarh-and-curse-holy-man-002380",
+      "title": "The ghost city of Bhangarh and the curse of the Holy Man - Ancient Origins"
+    }
+  ],
+  "namedFigure": "Princess Ratnavati"
+}

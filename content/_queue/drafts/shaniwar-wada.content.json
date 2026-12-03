@@ -1,0 +1,31 @@
+{
+    "visiting":  "Open to visitors daily; a sound and light show runs some evenings.",
+    "type":  "fort",
+    "alts":  [
+                 "Shaniwar Wada exterior wall",
+                 "Shaniwar Wada, Pune",
+                 "Shaniwar Wada grounds",
+                 "Entrance of Shaniwar Wada"
+             ],
+    "region":  "Maharashtra",
+    "phenomena":  [
+                      "voices"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "18th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Shaniwar Wada was built in 1732 as the fortified palace of the Peshwas, rulers of the Maratha Confederacy, in Pune. In 1773, the young Peshwa Narayanrao was killed inside the palace in a plot involving his own relatives, an event that shook the Maratha court. Local tradition holds that on full moon nights a voice can be heard from within the ruined walls crying out for help, words some locals interpret as his final cry. The wada itself was largely destroyed by an unexplained fire in 1828, leaving only its outer walls and gates standing today.",
+    "namedFigure":  "Narayanrao Peshwa",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Shaniwar_Wada",
+                        "title":  "Shaniwar Wada - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.ndtv.com/travel/punes-iconic-shaniwar-wada-is-a-grand-palace-turned-haunted-landmark-you-must-visit-11312440",
+                        "title":  "Pune\u0027s Iconic Shaniwar Wada - NDTV"
+                    }
+                ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "Topkapi Palace",
+  "slug": "topkapi-palace",
+  "country": "Turkey",
+  "region": "Istanbul",
+  "city": "Istanbul",
+  "lat": 41.013,
+  "lng": 28.984,
+  "status": "draft",
+  "legend": "Topkapi Palace served as the residence and seat of government for Ottoman sultans from the 1460s until 1856, housing as many as 4,000 people including the sultan's household and the women of the imperial harem. The harem operated as a strict, hierarchical institution rather than the idle luxury often imagined in later Orientalist paintings, and its highest-ranking women held real political influence over imperial succession. Visitors and guides report a heavy stillness in the harem's inner courtyards, and some describe a sense of being watched in the narrow corridors once used to move unseen between the women's quarters.",
+  "images": [
+    {
+      "src": "/uploads/places/topkapi-palace/1.jpg",
+      "alt": "Topkapi Palace view",
+      "credit": "JuliaDB",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace,_Istanbul_2.jpg"
+    },
+    {
+      "src": "/uploads/places/topkapi-palace/2.jpg",
+      "alt": "Topkapi Palace seen from the harem",
+      "credit": "Bjørn Christian Tørrissen",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace_Seen_From_Harem.JPG"
+    },
+    {
+      "src": "/uploads/places/topkapi-palace/3.jpg",
+      "alt": "Topkapi Palace courtyard",
+      "credit": "Slyronit",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace_3.jpg"
+    },
+    {
+      "src": "/uploads/places/topkapi-palace/4.jpg",
+      "alt": "Historical print of Topkapi Palace",
+      "credit": "Lewis Vulliamy",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lewis_Vulliamy_-_Topkapi_Palace,_Istanbul_-_B1975.2.739_-_Yale_Center_for_British_Art.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "palace",
+  "era": "15th century",
+  "phenomena": [
+    "shadow figures"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors most days as a museum; the Harem section requires a separate timed ticket.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace",
+      "title": "Topkapi Palace - Wikipedia"
+    },
+    {
+      "url": "https://www.topkapipalace-tickets.com/topkapi-palace-history/",
+      "title": "Topkapi Palace History"
+    }
+  ]
+}

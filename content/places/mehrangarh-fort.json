@@ -1,0 +1,62 @@
+{
+  "name": "Mehrangarh Fort",
+  "slug": "mehrangarh-fort",
+  "country": "India",
+  "region": "Rajasthan",
+  "city": "Jodhpur",
+  "lat": 26.2981,
+  "lng": 73.0189,
+  "status": "draft",
+  "legend": "Mehrangarh Fort was built from 1459 by Rao Jodha, founder of Jodhpur, on a hill known as Bhakurcheeria that was home to a hermit named Cheeria Nathji before construction began. Tradition holds the hermit, displaced against his wishes, cursed the site with perpetual water scarcity, and that a man named Raja Ram Meghwal volunteered to be buried alive in the foundation to lift the curse, in exchange for his family lasting support from the royal house. A shrine on the grounds marks the spot, and guides report a sudden chill there despite the desert heat outside.",
+  "images": [
+    {
+      "src": "/uploads/places/mehrangarh-fort/1.jpg",
+      "alt": "A view of Mehrangarh Fort, Jodhpur",
+      "credit": "কুমুদ ঘোষ",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_part_of_Mehrangarh_Fort,_Jodhpur_IMG_9952.jpg"
+    },
+    {
+      "src": "/uploads/places/mehrangarh-fort/2.jpg",
+      "alt": "Mehrangarh Fort walls",
+      "credit": "Kronnied",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_view_of_the_Mehrangarh_Fort,_Jodhpur,_Rajasthan.jpg"
+    },
+    {
+      "src": "/uploads/places/mehrangarh-fort/3.jpg",
+      "alt": "Inside the walls of Mehrangarh",
+      "credit": "Janos Vasko",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_the_walls_of_Mehrangarh.jpg"
+    },
+    {
+      "src": "/uploads/places/mehrangarh-fort/4.jpg",
+      "alt": "Mehrangarh Fort's advanced defensive wall",
+      "credit": "Daniel VILLAFRUELA",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jodhpur-Mehrangarh_Fort-03-Advanced_wall-20131011.jpg"
+    }
+  ],
+  "chips": [
+    "Curse"
+  ],
+  "type": "fort",
+  "era": "15th century",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily as a museum, with an audio guide tour available.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Mehrangarh",
+      "title": "Mehrangarh - Wikipedia"
+    },
+    {
+      "url": "https://timesofindia.indiatimes.com/travel/destinations/the-story-of-mehrangarh-fort-and-its-curse/articleshow/67977077.cms",
+      "title": "The story of Mehrangarh Fort and its curse - Times of India"
+    }
+  ],
+  "namedFigure": "Cheeria Nathji"
+}

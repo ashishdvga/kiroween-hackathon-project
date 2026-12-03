@@ -1,0 +1,62 @@
+{
+  "name": "Shaniwar Wada",
+  "slug": "shaniwar-wada",
+  "country": "India",
+  "region": "Maharashtra",
+  "city": "Pune",
+  "lat": 18.5192,
+  "lng": 73.8553,
+  "status": "draft",
+  "legend": "Shaniwar Wada was built in 1732 as the fortified palace of the Peshwas, rulers of the Maratha Confederacy, in Pune. In 1773, the young Peshwa Narayanrao was killed inside the palace in a plot involving his own relatives, an event that shook the Maratha court. Local tradition holds that on full moon nights a voice can be heard from within the ruined walls crying out for help, words some locals interpret as his final cry. The wada itself was largely destroyed by an unexplained fire in 1828, leaving only its outer walls and gates standing today.",
+  "images": [
+    {
+      "src": "/uploads/places/shaniwar-wada/1.jpg",
+      "alt": "Shaniwar Wada exterior wall",
+      "credit": "Chawla.nishant",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shaniwar_Wada_1.JPG"
+    },
+    {
+      "src": "/uploads/places/shaniwar-wada/2.jpg",
+      "alt": "Shaniwar Wada, Pune",
+      "credit": "DATTATRAY GAVHANE",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SHANIWAR_WADA_PUNE_MAHARASTRA_INDIA_07.jpg"
+    },
+    {
+      "src": "/uploads/places/shaniwar-wada/3.jpg",
+      "alt": "Shaniwar Wada grounds",
+      "credit": "Pragya Sharan",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shaniwar_Wada,_Poone_10.jpg"
+    },
+    {
+      "src": "/uploads/places/shaniwar-wada/4.jpg",
+      "alt": "Entrance of Shaniwar Wada",
+      "credit": "Aakash.gautam",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_entrance_of_Shaniwar_Wada..JPG"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "fort",
+  "era": "18th century",
+  "phenomena": [
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily; a sound and light show runs some evenings.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Shaniwar_Wada",
+      "title": "Shaniwar Wada - Wikipedia"
+    },
+    {
+      "url": "https://www.ndtv.com/travel/punes-iconic-shaniwar-wada-is-a-grand-palace-turned-haunted-landmark-you-must-visit-11312440",
+      "title": "Pune's Iconic Shaniwar Wada - NDTV"
+    }
+  ],
+  "namedFigure": "Narayanrao Peshwa"
+}

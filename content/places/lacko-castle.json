@@ -1,0 +1,61 @@
+{
+  "name": "Lacko Castle",
+  "slug": "lacko-castle",
+  "country": "Sweden",
+  "region": "Vastergotland",
+  "city": "Lidkoping",
+  "lat": 58.675,
+  "lng": 13.22,
+  "status": "draft",
+  "legend": "Lacko Castle began as a fortified bishop residence on Lake Vanern in 1298 and passed through the Reformation into royal hands before Count Magnus Gabriel De la Gardie rebuilt it into its present Baroque form in the 1650s. After his death the castle fell into disrepair for over two centuries, abandoned and left to decay before a 20th-century restoration returned it to its current state. Staff describe an unusual stillness in the rooms that stood empty longest, and the castle now runs an annual autumn Ghost Night built around that long abandonment.",
+  "images": [
+    {
+      "src": "/uploads/places/lacko-castle/1.jpg",
+      "alt": "Lacko Castle exterior",
+      "credit": "Bjoertvedt",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%C3%A4ck%C3%B6_slott_-_IMG_0730.jpg"
+    },
+    {
+      "src": "/uploads/places/lacko-castle/2.jpg",
+      "alt": "Garden at Lacko Castle",
+      "credit": "Cederskjold",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garden_of_L%C3%A4ck%C3%B6_Castle.jpg"
+    },
+    {
+      "src": "/uploads/places/lacko-castle/3.jpg",
+      "alt": "Lacko Castle facade detail",
+      "credit": "L.G.foto",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:0269L%C3%A4ck%C3%B6_slott.jpg"
+    },
+    {
+      "src": "/uploads/places/lacko-castle/4.jpg",
+      "alt": "Lacko Castle, summer view",
+      "credit": "Henny stokseth",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%C3%A4ck%C3%B6_slott_august_2014.jpg"
+    }
+  ],
+  "chips": [
+    "Abandoned"
+  ],
+  "type": "castle",
+  "era": "13th century",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors seasonally, typically May through September, with guided tours.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/L%C3%A4ck%C3%B6_Castle",
+      "title": "Lacko Castle - Wikipedia"
+    },
+    {
+      "url": "https://mastermindparis.com/features/lacko-slott-palace/",
+      "title": "The Story of Sweden's Lacko Castle - Mastermind Paris"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Kuldhara",
+  "slug": "kuldhara",
+  "country": "India",
+  "region": "Rajasthan",
+  "city": "Jaisalmer",
+  "lat": 26.81,
+  "lng": 70.8,
+  "status": "draft",
+  "legend": "Kuldhara was founded around the 13th century and grew into a prosperous village of Paliwal Brahmins before being abandoned by the early 19th century, for reasons still debated among historians, including dwindling water supply or an earthquake. The most repeated local legend holds that Salim Singh, a powerful minister of Jaisalmer, demanded marriage to the village chief's daughter, and that the Paliwals left overnight rather than comply, cursing the land behind them so no one could settle it again. The village has stood empty since, and visitors report a persistent, unexplained stillness within its ruined lanes.",
+  "images": [
+    {
+      "src": "/uploads/places/kuldhara/1.jpg",
+      "alt": "Evening light over the ruins of Kuldhara",
+      "credit": "Mohd. Ghanim Khan",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Evening_at_Kuldhara,_Rajasthan.jpg"
+    },
+    {
+      "src": "/uploads/places/kuldhara/2.jpg",
+      "alt": "Kuldhara village ruins",
+      "credit": "कृष्ण कान्त शर्मा",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuldhara_2.jpg"
+    },
+    {
+      "src": "/uploads/places/kuldhara/3.jpg",
+      "alt": "Kuldhara abandoned houses",
+      "credit": "Archan dave",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuldhara.JPG"
+    },
+    {
+      "src": "/uploads/places/kuldhara/4.jpg",
+      "alt": "Kuldhara, an abandoned Rajasthani village",
+      "credit": "Dinesh Valke from Thane, India",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuldhara,_an_abandoned_village_(44765041495).jpg"
+    }
+  ],
+  "chips": [
+    "Curse",
+    "Abandoned",
+    "Vanishing"
+  ],
+  "type": "village",
+  "era": "19th century",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors during daylight hours as a heritage site with an entry fee.",
+  "sources": [
+    {
+      "url": "https://www.wikiwand.com/en/Kuldhara",
+      "title": "Kuldhara - Wikipedia (Wikiwand)"
+    },
+    {
+      "url": "https://timesofindia.indiatimes.com/etimes/trending/why-this-village-is-called-ghost-village-of-india/articleshow/117493939.cms",
+      "title": "Why this village is called 'Ghost Village of India' - Times of India"
+    }
+  ],
+  "namedFigure": "Salim Singh"
+}

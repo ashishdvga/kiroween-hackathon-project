@@ -1,0 +1,63 @@
+{
+  "name": "Al Jazirah Al Hamra",
+  "slug": "al-jazirah-al-hamra",
+  "country": "United Arab Emirates",
+  "region": "Ras Al Khaimah",
+  "city": "Ras Al Khaimah",
+  "lat": 25.7089,
+  "lng": 55.7972,
+  "status": "draft",
+  "legend": "Al Jazirah Al Hamra was a thriving pearling town of around 450 buildings until the 1960s, when the decline of the pearl trade and the discovery of oil led most residents to relocate to modern housing nearby, leaving the town empty almost overnight. Locals in Ras Al Khaimah describe the abandoned houses, mosque and market as home to jinn, and many still avoid the ruins after dark. Visitors report a strong sense of unease walking the empty courtyards at dusk, and some say they have heard voices from within houses that have stood empty for more than fifty years.",
+  "images": [
+    {
+      "src": "/uploads/places/al-jazirah-al-hamra/1.jpg",
+      "alt": "Abandoned building in Al Jazirah Al Hamra",
+      "credit": "Karachun",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_Jazirah_Al_Hamra_2026-01.jpg"
+    },
+    {
+      "src": "/uploads/places/al-jazirah-al-hamra/2.jpg",
+      "alt": "Crumbling wall of an old house in Al Jazirah Al Hamra",
+      "credit": "Sanjana Biju",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_crumbled_down_wall_from_an_ancient_house_in_Jazirat_Al_Hamra.jpg"
+    },
+    {
+      "src": "/uploads/places/al-jazirah-al-hamra/3.jpg",
+      "alt": "Building in Al Jazirah Al Hamra",
+      "credit": "Slywire",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jazirat_al_Hamra_building.jpg"
+    },
+    {
+      "src": "/uploads/places/al-jazirah-al-hamra/4.jpg",
+      "alt": "Al Jazirah Al Hamra ghost town, Ras Al Khaimah",
+      "credit": "Saminathan Suresh",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_Jazirah_Al_Hamra_-_Ras_al_Khaimah_-_United_Arab_Emirates_-_panoramio.jpg"
+    }
+  ],
+  "chips": [
+    "Unknown Entity",
+    "Abandoned"
+  ],
+  "type": "village",
+  "era": "20th century",
+  "phenomena": [
+    "voices",
+    "shadow figures"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to the public with no fee; some buildings have restricted access for conservation.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Al_Jazirah_Al_Hamra",
+      "title": "Al Jazirah Al Hamra - Wikipedia"
+    },
+    {
+      "url": "https://www.cntraveller.com/article/ras-al-khaimahs-abandoned-ghost-village-al-jazeera-al-hamra",
+      "title": "The story behind Ras Al Khaimah's abandoned ghost village - Conde Nast Traveller"
+    }
+  ]
+}

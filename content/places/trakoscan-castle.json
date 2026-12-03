@@ -1,0 +1,62 @@
+{
+  "name": "Trakoscan Castle",
+  "slug": "trakoscan-castle",
+  "country": "Croatia",
+  "region": "Varazdin County",
+  "city": "Trakoscan",
+  "lat": 46.2592,
+  "lng": 15.95,
+  "status": "draft",
+  "legend": "Trakoscan Castle dates to the 13th century, when it guarded routes through what is now northern Croatia, and passed in 1584 to the Draskovic family, who held it for nearly four centuries. Local tradition describes a cold, watching presence in the older stone sections of the castle, which predate the romantic 19th-century renovation that gave Trakoscan its current fairy-tale towers, and visitors report a persistent chill in the original keep even in summer. No single named figure is consistently attached to these reports; locals describe it simply as the castle's old guardian.",
+  "images": [
+    {
+      "src": "/uploads/places/trakoscan-castle/1.jpg",
+      "alt": "Trakoscan Castle in spring",
+      "credit": "DaliaPhoto",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dvorac_Trako%C5%A1%C4%87an_u_prolje%C4%87e.jpg"
+    },
+    {
+      "src": "/uploads/places/trakoscan-castle/2.jpg",
+      "alt": "Trakoscan Castle exterior",
+      "credit": "Miroslav.vajdic",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dvorac_Trako%C5%A1%C4%87an.jpg"
+    },
+    {
+      "src": "/uploads/places/trakoscan-castle/3.jpg",
+      "alt": "Trakoscan Castle view",
+      "credit": "Miroslav Vajdic from Zagreb, Croatia",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trakoscan_Castle_(18590961095).jpg"
+    },
+    {
+      "src": "/uploads/places/trakoscan-castle/4.jpg",
+      "alt": "Trakoscan Castle seen from the lake side",
+      "credit": "Wykradt",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schloss_Trako%C5%A1%C4%87an,_Seeseite.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "castle",
+  "era": "13th century",
+  "phenomena": [
+    "cold spots",
+    "shadow figures"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors year-round as a museum with surrounding park and lake.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Trako%C5%A1%C4%87an_Castle",
+      "title": "Trakoscan Castle - Wikipedia"
+    },
+    {
+      "url": "https://www.castlesintheworld.com/croatia/trakoscan-castle/",
+      "title": "Trakoscan Castle - Castles in the World"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+    "visiting":  "Grounds open to the public daily; the castle and prison buildings have separate guided-tour hours.",
+    "type":  "fort",
+    "alts":  [
+                 "Akershus Fortress, Oslo",
+                 "Akershus Fortress aerial view",
+                 "Akershus Fortress in winter",
+                 "View of Akershus Fortress from the Oslofjord"
+             ],
+    "region":  "Oslo",
+    "phenomena":  [
+                      "apparition",
+                      "animals"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "13th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Akershus Fortress was built at the end of the 13th century to defend Oslo and has served since as a royal residence, garrison and prison, holding Norwegian prisoners through the 19th century, including survivors of the 1852 Sami uprising at Kautokeino. Local tradition names its best-known ghost Mantelgeisten, said to be a woman walled into the fortress alive during the medieval period and seen since gliding in a long cloak with no visible face. A second legend describes Malcanis, a black dog said to guard the grounds at night and startle guards on patrol.",
+    "namedFigure":  "Mantelgeisten",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Akershus_Fortress",
+                        "title":  "Akershus Fortress - Wikipedia"
+                    },
+                    {
+                        "url":  "https://occult-world.com/akershus-fortress/",
+                        "title":  "Akershus Fortress - Occult World"
+                    }
+                ]
+}

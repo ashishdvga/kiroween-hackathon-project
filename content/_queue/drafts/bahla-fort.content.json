@@ -1,0 +1,30 @@
+{
+    "visiting":  "Open to visitors as a UNESCO World Heritage site, with standard daytime opening hours.",
+    "type":  "fort",
+    "alts":  [
+                 "Bahla Fort walls, Oman",
+                 "View of Bahla from the fort",
+                 "Bahla Fort entrance",
+                 "Bahla Fort exterior view"
+             ],
+    "region":  "Ad Dakhiliyah",
+    "phenomena":  [
+                      "cold spots"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "12th century",
+    "chips":  [
+                  "Unknown Entity"
+              ],
+    "legend":  "Bahla Fort was built between the 12th and 15th centuries by the Banu Nebhan tribe, who controlled the frankincense trade from the oasis town below. Local tradition holds that the fort and the wider town of Bahla were protected or sometimes troubled by jinn, supernatural beings described in regional folklore, said to move freely through the old mud-brick walls at night. Some residents of Bahla still avoid the fort after dark, a reputation strong enough that UNESCO\u0027s own listing material references it. Visitors report cold drafts moving through the fort\u0027s passages despite the Omani desert heat outside.",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Bahla_Fort",
+                        "title":  "Bahla Fort - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.independent.co.uk/news/world/middle-east/unesco-bahla-oman-jinn-b2475624.html",
+                        "title":  "The Unesco world heritage site locals are too scared to visit - The Independent"
+                    }
+                ]
+}

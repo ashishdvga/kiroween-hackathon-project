@@ -1,0 +1,61 @@
+{
+  "name": "Bahla Fort",
+  "slug": "bahla-fort",
+  "country": "Oman",
+  "region": "Ad Dakhiliyah",
+  "city": "Bahla",
+  "lat": 22.9644,
+  "lng": 57.3007,
+  "status": "draft",
+  "legend": "Bahla Fort was built between the 12th and 15th centuries by the Banu Nebhan tribe, who controlled the frankincense trade from the oasis town below. Local tradition holds that the fort and the wider town of Bahla were protected or sometimes troubled by jinn, supernatural beings described in regional folklore, said to move freely through the old mud-brick walls at night. Some residents of Bahla still avoid the fort after dark, a reputation strong enough that UNESCO's own listing material references it. Visitors report cold drafts moving through the fort's passages despite the Omani desert heat outside.",
+  "images": [
+    {
+      "src": "/uploads/places/bahla-fort/1.jpg",
+      "alt": "Bahla Fort walls, Oman",
+      "credit": "Richard Mortel",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahla_Fort,_Oman,_12th-15th_centuries_(10).jpg"
+    },
+    {
+      "src": "/uploads/places/bahla-fort/2.jpg",
+      "alt": "View of Bahla from the fort",
+      "credit": "Christoph Strässler",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Bahla.jpg"
+    },
+    {
+      "src": "/uploads/places/bahla-fort/3.jpg",
+      "alt": "Bahla Fort entrance",
+      "credit": "Francesco Bini",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahla,_forte_02.jpg"
+    },
+    {
+      "src": "/uploads/places/bahla-fort/4.jpg",
+      "alt": "Bahla Fort exterior view",
+      "credit": "Davide Mauro",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahla_Fort_10.jpg"
+    }
+  ],
+  "chips": [
+    "Unknown Entity"
+  ],
+  "type": "fort",
+  "era": "12th century",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors as a UNESCO World Heritage site, with standard daytime opening hours.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Bahla_Fort",
+      "title": "Bahla Fort - Wikipedia"
+    },
+    {
+      "url": "https://www.independent.co.uk/news/world/middle-east/unesco-bahla-oman-jinn-b2475624.html",
+      "title": "The Unesco world heritage site locals are too scared to visit - The Independent"
+    }
+  ]
+}

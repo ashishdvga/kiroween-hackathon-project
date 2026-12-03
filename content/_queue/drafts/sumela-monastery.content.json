@@ -1,0 +1,31 @@
+{
+  "visiting": "Open to visitors with timed entry; a steep uphill walk from the car park is required.",
+  "type": "temple or church",
+  "alts": [
+    "Old oven inside Sumela Monastery",
+    "Sumela Monastery canyon view",
+    "Sumela Monastery seen from below",
+    "Sumela Monastery cliffside buildings"
+  ],
+  "region": "Trabzon",
+  "phenomena": [
+    "lights"
+  ],
+  "openToVisitors": "yes",
+  "era": "4th century",
+  "chips": [
+    "Religion",
+    "Abandoned"
+  ],
+  "legend": "Sumela Monastery was founded, by tradition, around 386 AD after two Athenian monks said a vision of the Virgin Mary led them to a cave on Mount Mela, where they found an icon believed painted by the Apostle Luke. Built into a sheer cliff in the Pontic Alps, it became a pilgrimage site for Pontic Greeks before most of its community left the region in the 1920s population exchanges, after which it stood empty for decades. Visitors report a heavy quiet in its frescoed rock chapel and describe flickers of light in upper windows with no resident monks.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Sumela_Monastery",
+      "title": "Sumela Monastery - Wikipedia"
+    },
+    {
+      "url": "https://www.ktb.gov.tr/EN-113781/sumela-monastry.html",
+      "title": "Sumela Monastery - Turkish Ministry of Culture and Tourism"
+    }
+  ]
+}
