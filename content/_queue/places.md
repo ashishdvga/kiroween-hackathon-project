@@ -55,22 +55,22 @@ Marks: `[x] <slug>` done · `[-] (excluded: reason)` · `(needs images)` left op
 - [ ] Bhangarh Fort, Alwar, India
 - [ ] Shaniwar Wada, Pune, India
 - [ ] Kuldhara, Jaisalmer, India
-- [ ] Dow Hill, Kurseong, India
+- [ ] Mehrangarh Fort, Jodhpur, India
 - [ ] Agrasen ki Baoli, New Delhi, India
 - [ ] Malcha Mahal, New Delhi, India
 - [ ] Himeji Castle, Himeji, Japan
 - [ ] Matsue Castle, Matsue, Japan
-- [ ] Kiyotaki Tunnel, Kyoto, Japan
+- [ ] Osorezan, Mutsu, Japan
 - [ ] Gyeongbokgung Palace, Seoul, South Korea
 - [ ] Changdeokgung Palace, Seoul, South Korea
 - [ ] Forbidden City, Beijing, China
 - [ ] Fengdu Ghost City, Chongqing, China
 - [ ] Murray House, Hong Kong, China
-- [ ] Fort San Domingo, Tamsui, Taiwan
+- [ ] Poenari Castle, Curtea de Arges, Romania
 - [ ] Balete Drive, Quezon City, Philippines
 - [ ] Bokor Hill Station, Kampot, Cambodia
 - [ ] Haw Par Villa, Singapore, Singapore
-- [ ] Mae Nak Shrine, Bangkok, Thailand
+- [ ] Malbork Castle, Malbork, Poland
 - [ ] Fort Cornwallis, George Town, Malaysia
 - [ ] Castle of Good Hope, Cape Town, South Africa
 - [ ] Cape Point (Flying Dutchman), Cape Town, South Africa
@@ -86,20 +86,20 @@ Marks: `[x] <slug>` done · `[-] (excluded: reason)` · `(needs images)` left op
 - [ ] Stanley Hotel, Estes Park, United States
 - [ ] Winchester Mystery House, San Jose, United States
 - [ ] Eastern State Penitentiary, Philadelphia, United States
-- [ ] Bell Witch Cave, Adams, United States
-- [ ] Queen Mary, Long Beach, United States
+- [ ] Old Dutch Church of Sleepy Hollow, Sleepy Hollow, United States
+- [ ] Alcatraz Island, San Francisco, United States
 - [ ] Whaley House, San Diego, United States
 - [ ] Hotel del Coronado, Coronado, United States
 - [ ] Sloss Furnaces, Birmingham, United States
-- [ ] Waverly Hills Sanatorium, Louisville, United States
-- [ ] Witch House, Salem, United States
+- [ ] Ohio State Reformatory, Mansfield, United States
+- [ ] Citadel Hill, Halifax, Canada
 - [ ] Banff Springs Hotel, Banff, Canada
-- [ ] Fairmont Chateau Frontenac, Quebec City, Canada
+- [ ] Blair Castle, Blair Atholl, Scotland
 - [ ] Mackenzie House, Toronto, Canada
 - [ ] Casa Loma, Toronto, Canada
-- [ ] Island of the Dolls, Xochimilco, Mexico
+- [ ] Castillo de San Marcos, St. Augustine, United States
 - [ ] Rose Hall Great House, Montego Bay, Jamaica
-- [ ] Chase Vault, Oistins, Barbados
+- [ ] Castillo San Cristobal, San Juan, Puerto Rico
 - [ ] Recoleta Cemetery, Buenos Aires, Argentina
 - [ ] Castillo San Felipe de Barajas, Cartagena, Colombia
 - [ ] Cementerio Presbitero Maestro, Lima, Peru

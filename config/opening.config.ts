@@ -71,7 +71,7 @@ export const openingAssets = {
     globe: "/textures/globe.png",
   },
   geometry: [] as readonly string[],
-  data: ["/places.json"],
+  data: ["/places.json", "/data/land-110m.json"],
   audio: {
     staticHiss: { ogg: "/audio/static-hiss.ogg", aac: "/audio/static-hiss.m4a" },
     crtClick: { ogg: "/audio/crt-click.ogg", aac: "/audio/crt-click.m4a" },
@@ -145,12 +145,93 @@ export const landingMeterConfig = {
 } as const;
 
 /**
- * Landing-to-preloader transition: a full-screen white noise GIF and the
- * white noise sound play after the landing click, then the Loading_Screen
- * appears. durationMs is 1650 ms; the sound is about 2.3 s, so it is cut off with a 60 ms fade. In reduced motion or
+ * White noise transition: a full-screen white noise GIF and the white
+ * noise sound play twice: after the landing click (then the Loading_Screen
+ * appears) and after the preloader counter (then the dashboard appears). durationMs is 1650 ms; the sound is about 2.3 s, so it is cut off with a 60 ms fade. In reduced motion or
  * Calm mode the transition is skipped and the cut is instant.
  */
 export const landingTransitionConfig = {
   imageSrc: "/images/white-noise.gif",
   durationMs: 1650,
+} as const;
+
+/**
+ * Atmosphere sequence (REQ-15 to REQ-22): one timer, four phases. All times
+ * are elapsed milliseconds since the dashboard appeared (active time only: a
+ * hidden tab pauses the timer).
+ */
+export const atmosphereConfig = {
+  warmStartMs: 0,
+  darkStartMs: 30_000,
+  glitchStartMs: 60_000,
+  recoveryStartMs: 90_000,
+  totalMs: 120_000,
+  /** REQ-21: colours restore to beige over this long when recovery begins. */
+  recoveryRestoreMs: 4_000,
+  /**
+   * Beige to dark happens like a flicker: dark and beige alternate for these
+   * durations (dark first), then the screen stays dark. Counted from
+   * darkStartMs. At most 3 flashes in any 1 s (WCAG 2.3.1), no saturated red.
+   */
+  flickerMs: [140, 260, 90, 300],
+} as const;
+
+/**
+ * Anomaly meter (REQ-23 to REQ-28). The percentage is a pure function of
+ * elapsed time: Detecting (no number), Flushing in irregular steps to exactly
+ * flushTargetPercent at glitchStartMs, Losing control (drops to lowPercent by
+ * lowReachedAtMs), Recovering (smooth rise to 100), then Stable.
+ */
+export const dashboardMeterConfig = {
+  detectingUntilMs: 10_000,
+  flushTargetPercent: 60,
+  lowPercent: 18,
+  lowReachedAtMs: 80_000,
+  stableAtMs: 100_000,
+  /** Number of irregular steps while flushing, and of random drops while losing control. */
+  flushSteps: 22,
+  dropSteps: 7,
+  /** Seed for the step schedule, so the schedule is the same on every load. */
+  seed: 4242,
+} as const;
+
+/** Globe (REQ-8 to REQ-14). Angles in radians unless named Deg. */
+export const globeConfig = {
+  /** Slow auto rotation, radians per second (about 150 s per turn). */
+  autoRotateSpeed: 0.042,
+  /** REQ-9: auto rotation resumes this long after the visitor lets go. */
+  idleResumeMs: 5_000,
+  /** Radians of rotation per pixel dragged. */
+  dragSensitivity: 0.0062,
+  /** Inertia time constant in ms (REQ-8: keeps spinning, then stops). */
+  inertiaMs: 650,
+  baseTilt: 0.38,
+  minTilt: -0.55,
+  maxTilt: 1.1,
+  /** REQ-12: the instruction advances after this much visitor rotation. */
+  promptAdvanceDeg: 45,
+  /** Pointer travel (px) under which a press counts as a click, not a drag. */
+  clickSlopPx: 6,
+  /** Camera distance that makes the sphere fill 96% of the stage. */
+  cameraZ: 4.02,
+  /** Longitude (degrees) facing the viewer at the start. */
+  startLongitudeDeg: 12,
+  /** REQ-13: jitter amplitude in radians during the glitch phase. */
+  glitchJitter: 0.035,
+  texture: { width: 2048, height: 1024 },
+} as const;
+
+/** Live data (REQ-29 to REQ-33). */
+export const liveDataConfig = {
+  heartbeatIntervalMs: 10_000,
+  activityWindowMs: 30_000,
+  requestTimeoutMs: 5_000,
+  /** Requests per IP per minute accepted by /api/presence. */
+  rateLimitPerMinute: 30,
+  rollDurationMs: 600,
+} as const;
+
+/** Remembered visitor choices (REQ-40). Calm mode keeps its own key in preloaderConfig. */
+export const comfortConfig = {
+  soundStorageKey: "soundOn",
 } as const;

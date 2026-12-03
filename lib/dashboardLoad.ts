@@ -16,6 +16,8 @@ export function startDashboardLoad(): Promise<void> {
     pending = Promise.all([
       loadAssets(buildManifest(), () => {}).catch(() => undefined),
       import("@/components/dashboard/DashboardShell").catch(() => undefined),
+      // The globe (three.js) loads while the counter runs, so the dashboard has it at once.
+      import("@/components/dashboard/Globe").catch(() => undefined),
     ]).then(() => undefined);
   }
   return pending;

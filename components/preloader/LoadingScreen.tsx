@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { preloaderConfig } from "@/config/opening.config";
 import { currentMessageIndex } from "@/lib/messageRotation";
 import { useReducedMotionMode } from "@/lib/reducedMotion";
+import CrtBackground from "./CrtBackground";
 
 export interface LoadingScreenProps {
   /** Progress_Value, 0-100. Clamped for display only. */
@@ -58,6 +59,7 @@ export default function LoadingScreen({ progress }: LoadingScreenProps) {
       className="preloader preloader-screen"
       data-reduced-motion={reduced ? "true" : "false"}
     >
+      <CrtBackground />
       <div className="preloader-column">
         <p
           className="preloader-counter tabular"

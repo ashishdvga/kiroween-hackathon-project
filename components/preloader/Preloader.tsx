@@ -19,8 +19,10 @@
  */
 
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { preloaderConfig } from "@/config/opening.config";
+import { landingTransitionConfig, preloaderConfig } from "@/config/opening.config";
 import { getSharedAudioEngine } from "@/lib/audioEngine";
+import { useReducedMotionMode } from "@/lib/reducedMotion";
+import WhiteNoiseTransition from "@/components/transition/WhiteNoiseTransition";
 import { startDashboardLoad } from "@/lib/dashboardLoad";
 import { createLoadKnots, loadProgressAt } from "@/lib/loadProgress";
 import {
@@ -139,12 +141,31 @@ export default function Preloader({ onEnterDashboard, onPhaseChange }: Preloader
   // No button: the screen cuts to the dashboard as soon as the counter is done
   // (or the safety cap fires). Replace this with navigation to /dashboard once
   // that route exists and is configured.
+  // After the counter, a white noise transition (GIF and sound) plays, then the
+  // dashboard appears and the Opening_Timer starts. With reduced motion or
+  // Calm mode the cut is instant.
+  const reduced = useReducedMotionMode();
+  const [noise, setNoise] = useState(false);
   const enteredRef = useRef(false);
   useEffect(() => {
     if (state.phase !== "ctaReady" || enteredRef.current) return;
     enteredRef.current = true;
-    handleActivate();
-  }, [state.phase, handleActivate]);
+    if (reduced) {
+      handleActivate();
+      return;
+    }
+    audio.stopLayer("preloaderMusic");
+    audio.playLayer("whiteNoise");
+    setNoise(true);
+  }, [state.phase, reduced, audio, handleActivate]);
+  useEffect(() => {
+    if (!noise) return;
+    const id = setTimeout(() => {
+      audio.stopLayer("whiteNoise");
+      handleActivate();
+    }, landingTransitionConfig.durationMs);
+    return () => clearTimeout(id);
+  }, [noise, audio, handleActivate]);
 
   const inDashboard = phaseState.phase !== "preloader";
 
@@ -163,5 +184,6 @@ export default function Preloader({ onEnterDashboard, onPhaseChange }: Preloader
   if (inDashboard) return <DashboardShell state={phaseState} />;
 
 
+  if (noise) return <WhiteNoiseTransition />;
   return <LoadingScreen progress={state.progress} />;
 }

@@ -95,6 +95,16 @@ export function useReducedMotionMode(): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
+/** True only when the visitor turned Calm mode on (the button state). */
+export function useCalmMode(): boolean {
+  return useSyncExternalStore(subscribe, readCalm, () => false);
+}
+
+/** True only when the operating system asks for reduced motion. */
+export function usePrefersReducedMotion(): boolean {
+  return useSyncExternalStore(subscribe, prefersReducedMotion, () => false);
+}
+
 /* ---------- Motion variants ---------- */
 
 export type MotionVariant =
