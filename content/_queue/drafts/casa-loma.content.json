@@ -1,0 +1,31 @@
+{
+  "visiting": "Open to visitors daily as a museum, with gardens and towers included on the standard ticket.",
+  "type": "house",
+  "alts": [
+    "Casa Loma exterior, 2016",
+    "Centaur statue at Casa Loma",
+    "Centennial cannon at Casa Loma",
+    "Sir Henry Mill Pellatt marker, Casa Loma"
+  ],
+  "region": "Ontario",
+  "phenomena": [
+    "apparition"
+  ],
+  "openToVisitors": "yes",
+  "era": "20th century",
+  "chips": [
+    "Apparition"
+  ],
+  "legend": "Casa Loma was built from 1911 to 1914 for financier Sir Henry Pellatt, a 98-room Gothic Revival mansion meant to display his wealth and host visiting royalty. Pellatt lived there only until 1923 before financial troubles forced his family out, and the city seized the house for unpaid taxes the next year; it stood empty until a local charity began running it as a tourist attraction in 1937. Visitors and staff report a stern, bald man in old-fashioned dress seen watching from upper-floor windows during tours, matching Pellatt own description and most often reported by children in the gardens below.",
+  "namedFigure": "Sir Henry Pellatt",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Casa_Loma",
+      "title": "Casa Loma - Wikipedia"
+    },
+    {
+      "url": "https://ghostwalks.com/articles/a-casa-loma-ghost-story",
+      "title": "Sir Henry Pellatt has Returned - Ghost Walks"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "visiting": "Open to visitors daily with guided tours; night tours focused on the legend are also offered.",
+  "type": "house",
+  "alts": [
+    "Rose Hall Great House front facade",
+    "Annie Palmer's tomb at Rose Hall",
+    "Rose Hall Great House view",
+    "Rose Hall Great House, Jamaica"
+  ],
+  "region": "Saint James Parish",
+  "phenomena": [
+    "apparition",
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "era": "18th century",
+  "chips": [
+    "Black Magic",
+    "Apparition"
+  ],
+  "legend": "Rose Hall Great House was built in the 1770s as the residence of a plantation estate near Montego Bay and had fallen into ruin by the 1960s before being restored as a museum. Its enduring legend centres on Annie Palmer, known as the White Witch, said to have practiced Obeah and brought about the deaths of three husbands before meeting a violent end at the hands of those she wronged. Historians note the legend grew largely from a 20th-century novel, but staff still report cold spots in the upstairs bedroom and a horse-riding figure seen on the grounds at night.",
+  "namedFigure": "Annie Palmer",
+  "sources": [
+    {
+      "title": "Annie Palmer (White Witch of Rose Hall) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Annie_Palmer_(White_Witch_of_Rose_Hall)"
+    },
+    {
+      "title": "Rose Hall, Montego Bay - CNN Travel",
+      "url": "https://www.cnn.com/travel/white-witch-rose-hall-jamaica-golf-spc/index.html"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "visiting": "Open to visitors daily; guided night tours of the cemetery's history and legends are offered separately.",
+  "type": "cemetery",
+  "alts": [
+    "Cementerio Presbitero Maestro mausoleums",
+    "A tomb in Cementerio Presbitero Maestro",
+    "Cementerio Presbitero Maestro pathway",
+    "Cementerio Presbitero Maestro, third view"
+  ],
+  "region": "Lima",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "era": "19th century",
+  "chips": [
+    "Ritual"
+  ],
+  "legend": "Cementerio Presbitero Maestro opened in 1808 in Barrios Altos as the first municipal cemetery in Latin America, replacing the church crypts that served colonial Lima. One older section, long known locally by a name tied to those whose deaths were not given full rites under older custom, is still visited by healers and curious visitors drawn to its particular atmosphere. A separate, retold story describes a wealthy man who built an elaborate empty mausoleum for a love he lost, and night-tour guides point out his tomb among the many legends told along the paths.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Cementerio_Presb%C3%ADtero_Mat%C3%ADas_Maestro",
+      "title": "Cementerio Presbitero Matias Maestro - Wikipedia"
+    },
+    {
+      "url": "https://www.infobae.com/america/peru/2022/11/01/cementerio-presbitero-maestro-misterios-en-el-primer-camposanto-municipal-de-latinoamerica/",
+      "title": "Cementerio Presbitero Maestro: misterios en el primer camposanto - Infobae"
+    }
+  ]
+}

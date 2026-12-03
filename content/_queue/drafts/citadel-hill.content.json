@@ -1,0 +1,32 @@
+{
+    "visiting":  "Open to visitors daily as a National Historic Site; evening ghost tours run on a separate booking.",
+    "type":  "fort",
+    "alts":  [
+                 "Halifax Citadel panorama",
+                 "Halifax Citadel exterior",
+                 "Interior of the Halifax Citadel",
+                 "Citadel Hill signal mast, Halifax"
+             ],
+    "region":  "Nova Scotia",
+    "phenomena":  [
+                      "apparition",
+                      "cold spots",
+                      "footsteps"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "18th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Citadel Hill has held a fort overlooking Halifax harbour since the city\u0027s founding in 1749, with the current star-shaped fort completed in 1856 to guard against naval attack. On 6 December 1917, the clock on the hill is said to have stopped at the moment of the Halifax Explosion, a catastrophic collision and detonation in the harbour below that devastated much of the city. Guides on the fort\u0027s night tours describe a lone soldier in 78th Highlander dress seen holding a lantern on the drawbridge, and visitors report sudden cold and footsteps in the old gun magazines.",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Citadel_Hill_(Fort_George)",
+                        "title":  "Citadel Hill (Fort George) - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.thestar.com/life/travel/nova-scotia-travel-halifax-s-haunted-citadel-draws-ghost-fans-after-dark/article_00fb96d3-581e-5649-bb99-7172a3c0b9af.html",
+                        "title":  "Halifax\u0027s haunted Citadel draws ghost fans after dark - Toronto Star"
+                    }
+                ]
+}

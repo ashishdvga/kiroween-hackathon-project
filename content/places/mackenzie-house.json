@@ -1,0 +1,64 @@
+{
+  "name": "Mackenzie House",
+  "slug": "mackenzie-house",
+  "country": "Canada",
+  "region": "Ontario",
+  "city": "Toronto",
+  "lat": 43.6557,
+  "lng": -79.3783,
+  "status": "draft",
+  "legend": "Mackenzie House was the final home of William Lyon Mackenzie, Toronto's first mayor and the leader of the 1837 Upper Canada Rebellion, who was given the house in 1859 after being pardoned and died there in 1861. The house became a museum in the 1950s, and live-in caretakers soon reported strange happenings, including a woman with long hair glimpsed in the rooms, footsteps on the stairs, and the sound of a printing press running when the building was empty. In 1960, a televised exorcism was carried out at the house, a broadcast that has since become difficult to find.",
+  "images": [
+    {
+      "src": "/uploads/places/mackenzie-house/1.jpg",
+      "alt": "Mackenzie House exterior",
+      "credit": "Ziko",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:201708_Mackenzie_House_02.jpg"
+    },
+    {
+      "src": "/uploads/places/mackenzie-house/2.jpg",
+      "alt": "Mackenzie House, Toronto",
+      "credit": "Can Pac Swire from Toronto, Canada",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mackenzie_House,_Toronto,_Canada_(3227235338).jpg"
+    },
+    {
+      "src": "/uploads/places/mackenzie-house/3.jpg",
+      "alt": "Mackenzie House, second exterior view",
+      "credit": "Ziko",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:201708_Mackenzie_House_01.jpg"
+    },
+    {
+      "src": "/uploads/places/mackenzie-house/4.jpg",
+      "alt": "Mackenzie House, third view",
+      "credit": "Ziko",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:201708_Mackenzie_House_03.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "house",
+  "era": "19th century",
+  "phenomena": [
+    "apparition",
+    "footsteps",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors as a City of Toronto museum, with seasonal hours.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Mackenzie_House",
+      "title": "Mackenzie House - Wikipedia"
+    },
+    {
+      "url": "https://www.thestar.com/news/gta/once-upon-a-city-toronto-s-original-firebrand-leaves-spirited-legacy/article_b09aa74b-7969-5021-a541-ebb4fe15ee26.html",
+      "title": "Once Upon A City: Toronto's original firebrand leaves 'spirited' legacy - Toronto Star"
+    }
+  ],
+  "namedFigure": "William Lyon Mackenzie"
+}

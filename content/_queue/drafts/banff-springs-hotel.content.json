@@ -1,0 +1,31 @@
+{
+    "visiting":  "Open as an operating hotel; public areas are accessible to visitors and guests.",
+    "type":  "hotel",
+    "alts":  [
+                 "Banff Springs Hotel after a 1920s fire, archival photo",
+                 "Fairmont Banff Springs Hotel, north view",
+                 "Banff Springs Hotel in autumn",
+                 "Bow River rapids and the Banff Springs Hotel"
+             ],
+    "region":  "Alberta",
+    "phenomena":  [
+                      "apparition"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "1920s",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Banff Springs Hotel was rebuilt by the Canadian Pacific Railway in the late 1920s into the grand stone chateau that stands today in the Rocky Mountains. Local tradition tells of a bride who, on her wedding day, fell on one of the hotel\u0027s marble staircases after her gown caught a candle or her own heel, and who is said to still be seen descending those same stairs. A second story involves room 873, said locally to have been the scene of a family tragedy decades ago, though hotel management maintains no such room number or incident exists in its records.",
+    "namedFigure":  "The Ghost Bride",
+    "sources":  [
+                    {
+                        "url":  "https://www.fairmont.com/en/hotels/banff/fairmont-banff-springs/ghost-stories.html",
+                        "title":  "Ghost Stories of Fairmont Banff Springs - Fairmont"
+                    },
+                    {
+                        "url":  "https://the-line-up.com/banff-springs-hotel-ghosts",
+                        "title":  "Beware the Ghosts of the Banff Springs Hotel - The Lineup"
+                    }
+                ]
+}

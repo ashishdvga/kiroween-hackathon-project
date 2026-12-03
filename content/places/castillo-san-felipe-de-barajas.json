@@ -1,0 +1,62 @@
+{
+  "name": "Castillo San Felipe de Barajas",
+  "slug": "castillo-san-felipe-de-barajas",
+  "country": "Colombia",
+  "region": "Cartagena",
+  "city": "Cartagena",
+  "lat": 10.4222,
+  "lng": -75.5381,
+  "status": "draft",
+  "legend": "Castillo San Felipe de Barajas was built from 1639 on the Hill of San Lazaro to guard Cartagena from attack by land or sea, later expanded into the largest fortification Spain built anywhere in the Americas. Beneath the fort runs a maze of acoustic tunnels, engineered so defenders could hear an enemy footsteps through solid rock before they reached the surface. Visitors exploring the dark, narrow passages report a sense of being followed and describe whispers carried along the tunnel walls, an effect locals attribute equally to the fort acoustic design and to its long military history.",
+  "images": [
+    {
+      "src": "/uploads/places/castillo-san-felipe-de-barajas/1.jpg",
+      "alt": "Castillo San Felipe de Barajas exterior",
+      "credit": "Burkhard Mücke",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Felipe_de_Barajas_10.jpg"
+    },
+    {
+      "src": "/uploads/places/castillo-san-felipe-de-barajas/2.jpg",
+      "alt": "Castillo San Felipe de Barajas, Cartagena",
+      "credit": "Bernard Gagnon",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_San_Felipe_de_Barajas,_Cartagena_20.jpg"
+    },
+    {
+      "src": "/uploads/places/castillo-san-felipe-de-barajas/3.jpg",
+      "alt": "Castillo San Felipe de Barajas walls",
+      "credit": "Samael Alejandro Zapata Ibarra",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_San_Felipe_de_Barajas_2014-08-19_3.JPG"
+    },
+    {
+      "src": "/uploads/places/castillo-san-felipe-de-barajas/4.jpg",
+      "alt": "Castillo San Felipe de Barajas panorama",
+      "credit": "Mariordo (Mario Roberto Durán Ortiz)",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_Castillo_San_Felipe_de_Barajas_CTG_11_2019_2864.jpg"
+    }
+  ],
+  "chips": [
+    "Unknown Entity"
+  ],
+  "type": "fort",
+  "era": "17th century",
+  "phenomena": [
+    "voices",
+    "footsteps"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily; the tunnel system is included on the standard entry ticket.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Castillo_San_Felipe_de_Barajas",
+      "title": "Castillo San Felipe de Barajas - Wikipedia"
+    },
+    {
+      "url": "https://www.exoticca.com/uk/blog/castillo-san-felipe-de-barajas/",
+      "title": "Castillo San Felipe de Barajas: visiting the largest Spanish fortress - Exoticca"
+    }
+  ]
+}

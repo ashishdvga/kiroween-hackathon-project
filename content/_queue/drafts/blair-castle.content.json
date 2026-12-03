@@ -1,0 +1,33 @@
+{
+    "visiting":  "Open to visitors seasonally, typically April through October, with grounds and gardens included.",
+    "type":  "castle",
+    "alts":  [
+                 "Blair Castle clock tower",
+                 "Picnic area near Blair Castle",
+                 "Blair Castle entrance avenue",
+                 "Blair Castle exterior"
+             ],
+    "region":  "Perth and Kinross",
+    "phenomena":  [
+                      "apparition",
+                      "shadow figures"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "13th century",
+    "chips":  [
+                  "Apparition",
+                  "Black Magic"
+              ],
+    "legend":  "Blair Castle has been the seat of the Atholl family for more than 750 years, with construction said to have begun around 1269. Local tradition tells of a witch who once lived in the hills above the castle and could shapeshift into an eagle, a deer or a raven, driving cattle into bogs and exhausting riders\u0027 horses before she was last reported seen in a snowstorm in 1733. Visitors and staff also describe a Grey Lady seen gliding silently through the castle\u0027s corridors, appearing and vanishing without acknowledging anyone present.",
+    "namedFigure":  "The Grey Lady",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Blair_Castle",
+                        "title":  "Blair Castle - Wikipedia"
+                    },
+                    {
+                        "url":  "https://atholl-estates.co.uk/strange-happenings-at-blair-castle/",
+                        "title":  "Strange happenings at Blair Castle - Atholl Estates"
+                    }
+                ]
+}

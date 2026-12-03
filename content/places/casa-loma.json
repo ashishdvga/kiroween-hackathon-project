@@ -1,0 +1,62 @@
+{
+  "name": "Casa Loma",
+  "slug": "casa-loma",
+  "country": "Canada",
+  "region": "Ontario",
+  "city": "Toronto",
+  "lat": 43.6781,
+  "lng": -79.4093,
+  "status": "draft",
+  "legend": "Casa Loma was built from 1911 to 1914 for financier Sir Henry Pellatt, a 98-room Gothic Revival mansion meant to display his wealth and host visiting royalty. Pellatt lived there only until 1923 before financial troubles forced his family out, and the city seized the house for unpaid taxes the next year; it stood empty until a local charity began running it as a tourist attraction in 1937. Visitors and staff report a stern, bald man in old-fashioned dress seen watching from upper-floor windows during tours, matching Pellatt own description and most often reported by children in the gardens below.",
+  "images": [
+    {
+      "src": "/uploads/places/casa-loma/1.jpg",
+      "alt": "Casa Loma exterior, 2016",
+      "credit": "Xander Ashburn",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_Loma_2016_(65_of_122)_(27655967032).jpg"
+    },
+    {
+      "src": "/uploads/places/casa-loma/2.jpg",
+      "alt": "Centaur statue at Casa Loma",
+      "credit": "Richie Diesterheft from Santa Barbara, CA, USA",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seated_Centaur_(9159950999).jpg"
+    },
+    {
+      "src": "/uploads/places/casa-loma/3.jpg",
+      "alt": "Centennial cannon at Casa Loma",
+      "credit": "Kanuk82",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centennial_Cannon.jpg"
+    },
+    {
+      "src": "/uploads/places/casa-loma/4.jpg",
+      "alt": "Sir Henry Mill Pellatt marker, Casa Loma",
+      "credit": "Ken Lund from Reno, Nevada, USA",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Henry_Mill_Pellatt_Marker,_Casa_Loma,_Toronto,_Ontario_(29889772502).jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "house",
+  "era": "20th century",
+  "phenomena": [
+    "apparition"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily as a museum, with gardens and towers included on the standard ticket.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Casa_Loma",
+      "title": "Casa Loma - Wikipedia"
+    },
+    {
+      "url": "https://ghostwalks.com/articles/a-casa-loma-ghost-story",
+      "title": "Sir Henry Pellatt has Returned - Ghost Walks"
+    }
+  ],
+  "namedFigure": "Sir Henry Pellatt"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Blair Castle",
+  "slug": "blair-castle",
+  "country": "Scotland",
+  "region": "Perth and Kinross",
+  "city": "Blair Atholl",
+  "lat": 56.7734,
+  "lng": -3.8575,
+  "status": "draft",
+  "legend": "Blair Castle has been the seat of the Atholl family for more than 750 years, with construction said to have begun around 1269. Local tradition tells of a witch who once lived in the hills above the castle and could shapeshift into an eagle, a deer or a raven, driving cattle into bogs and exhausting riders' horses before she was last reported seen in a snowstorm in 1733. Visitors and staff also describe a Grey Lady seen gliding silently through the castle's corridors, appearing and vanishing without acknowledging anyone present.",
+  "images": [
+    {
+      "src": "/uploads/places/blair-castle/1.jpg",
+      "alt": "Blair Castle clock tower",
+      "credit": "Eric Kilby from Somerville, MA, USA",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blair_Castle_Clock_Tower_(55093921015).jpg"
+    },
+    {
+      "src": "/uploads/places/blair-castle/2.jpg",
+      "alt": "Picnic area near Blair Castle",
+      "credit": "HARTLEPOOLMARINA2014",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BLAIR_ATHOLL_CASTLE_The_picnic_area_next_to_the_main_car_park.JPG"
+    },
+    {
+      "src": "/uploads/places/blair-castle/3.jpg",
+      "alt": "Blair Castle entrance avenue",
+      "credit": "August Schwerdfeger",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blair_Castle_entrance_avenue_2017-05-27.jpg"
+    },
+    {
+      "src": "/uploads/places/blair-castle/4.jpg",
+      "alt": "Blair Castle exterior",
+      "credit": "Balon Greyjoy",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20210820_Blair_Castle-9743.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Black Magic"
+  ],
+  "type": "castle",
+  "era": "13th century",
+  "phenomena": [
+    "apparition",
+    "shadow figures"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors seasonally, typically April through October, with grounds and gardens included.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Blair_Castle",
+      "title": "Blair Castle - Wikipedia"
+    },
+    {
+      "url": "https://atholl-estates.co.uk/strange-happenings-at-blair-castle/",
+      "title": "Strange happenings at Blair Castle - Atholl Estates"
+    }
+  ],
+  "namedFigure": "The Grey Lady"
+}

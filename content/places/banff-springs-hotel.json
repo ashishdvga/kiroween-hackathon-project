@@ -1,0 +1,62 @@
+{
+  "name": "Banff Springs Hotel",
+  "slug": "banff-springs-hotel",
+  "country": "Canada",
+  "region": "Alberta",
+  "city": "Banff",
+  "lat": 51.1642,
+  "lng": -115.5617,
+  "status": "draft",
+  "legend": "Banff Springs Hotel was rebuilt by the Canadian Pacific Railway in the late 1920s into the grand stone chateau that stands today in the Rocky Mountains. Local tradition tells of a bride who, on her wedding day, fell on one of the hotel's marble staircases after her gown caught a candle or her own heel, and who is said to still be seen descending those same stairs. A second story involves room 873, said locally to have been the scene of a family tragedy decades ago, though hotel management maintains no such room number or incident exists in its records.",
+  "images": [
+    {
+      "src": "/uploads/places/banff-springs-hotel/1.jpg",
+      "alt": "Banff Springs Hotel after a 1920s fire, archival photo",
+      "credit": "Agence Rol. Agence photographique (commanditaire)",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%27aile_nord_du_Banff_Springs_Hotel,_propri%C3%A9t%C3%A9_de_la_Canadian_Pacific_Railway,_qui_co%C3%BBta_1000000_livres_et_qui_vient_de_br%C3%BBler_(CNews)_-_btv1b53160972j.jpg"
+    },
+    {
+      "src": "/uploads/places/banff-springs-hotel/2.jpg",
+      "alt": "Fairmont Banff Springs Hotel, north view",
+      "credit": "DXR",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fairmont_Banff_Springs_Hotel,_north_view_20240821_1.jpg"
+    },
+    {
+      "src": "/uploads/places/banff-springs-hotel/3.jpg",
+      "alt": "Banff Springs Hotel in autumn",
+      "credit": "James Levy",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banff_Springs_Hotel_-_Fall_2013-2.jpg"
+    },
+    {
+      "src": "/uploads/places/banff-springs-hotel/4.jpg",
+      "alt": "Bow River rapids and the Banff Springs Hotel",
+      "credit": "Ron Cogswell from Arlington, Virginia, USA",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bow_River_Rapids_and_the_Banff_Springs_Fairmont_at_the_Surprise_Corner_Viewpoint_--_Banff,_Alberta_September_2019_(49396667192).jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "hotel",
+  "era": "1920s",
+  "phenomena": [
+    "apparition"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open as an operating hotel; public areas are accessible to visitors and guests.",
+  "sources": [
+    {
+      "url": "https://www.fairmont.com/en/hotels/banff/fairmont-banff-springs/ghost-stories.html",
+      "title": "Ghost Stories of Fairmont Banff Springs - Fairmont"
+    },
+    {
+      "url": "https://the-line-up.com/banff-springs-hotel-ghosts",
+      "title": "Beware the Ghosts of the Banff Springs Hotel - The Lineup"
+    }
+  ],
+  "namedFigure": "The Ghost Bride"
+}

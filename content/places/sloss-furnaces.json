@@ -1,0 +1,63 @@
+{
+  "name": "Sloss Furnaces",
+  "slug": "sloss-furnaces",
+  "country": "United States",
+  "region": "Alabama",
+  "city": "Birmingham",
+  "lat": 33.5207,
+  "lng": -86.7913,
+  "status": "draft",
+  "legend": "Sloss Furnaces operated as an iron-making plant in Birmingham from 1882 until 1971 and is now preserved as a National Historic Landmark and museum. Local legend names a foreman called James Wormwood, said to have driven workers through unsafe conditions until he fell to his death at the top of the tallest furnace in 1906; some tellings claim exhausted workers were responsible for his fall, though this is disputed and unproven. Visitors and staff report a shadowy figure matching his description near the furnace towers, along with unexplained heat and the sound of machinery long since gone quiet.",
+  "images": [
+    {
+      "src": "/uploads/places/sloss-furnaces/1.jpg",
+      "alt": "Sloss Furnaces, southwest view",
+      "credit": "DXR",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sloss_Furnaces,_Birmingham_AL,_Southwest_view_20160714_1.jpg"
+    },
+    {
+      "src": "/uploads/places/sloss-furnaces/2.jpg",
+      "alt": "Sloss Furnaces National Historic Landmark",
+      "credit": "Bjoertvedt",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birmingham_AL_IMG_2580_Sloss_Furnaces_National_Historic_Landmark.jpg"
+    },
+    {
+      "src": "/uploads/places/sloss-furnaces/3.jpg",
+      "alt": "Catwalk gridiron supports at Sloss Furnaces",
+      "credit": "MiltonPoint",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gridiron_supports_atop_a_catwalk_at_Sloss_Furnaces,_image_by_Marjorie_Kaufman.jpg"
+    },
+    {
+      "src": "/uploads/places/sloss-furnaces/4.jpg",
+      "alt": "Sloss Furnace tower",
+      "credit": "Cullen Steber",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sloss_Furnace_Tower.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "other",
+  "era": "19th century",
+  "phenomena": [
+    "shadow figures",
+    "touch"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors as a museum; a seasonal haunted house event runs each October.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Sloss_Furnaces",
+      "title": "Sloss Furnaces - Wikipedia"
+    },
+    {
+      "url": "https://www.hauntedrooms.com/alabama/birmingham/haunted-places/sloss-furnaces",
+      "title": "Haunted Sloss Furnaces, Birmingham - Haunted Rooms"
+    }
+  ],
+  "namedFigure": "James Wormwood"
+}
