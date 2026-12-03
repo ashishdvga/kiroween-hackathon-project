@@ -1,0 +1,33 @@
+{
+  "visiting": "Open to visitors daily except Mondays, with online ticket booking required in advance.",
+  "type": "palace",
+  "alts": [
+    "Hall of Supreme Harmony, Forbidden City",
+    "Hall of Military Eminence, Forbidden City",
+    "Meridian Gate, Forbidden City",
+    "Tiananmen Square and the Forbidden City"
+  ],
+  "region": "Beijing",
+  "phenomena": [
+    "apparition",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "era": "15th century",
+  "chips": [
+    "Apparition",
+    "Curse"
+  ],
+  "legend": "The Forbidden City served as the imperial palace of China from 1420 to 1924, home to twenty-four Ming and Qing emperors and the officials, eunuchs and consorts who lived within its walls under strict ceremony. In 1900, during the Boxer Rebellion, the Guangxu Emperor favoured consort Zhen Fei, known as the Pearl Concubine, died within the palace grounds amid the upheaval surrounding the court flight from the capital. Visitors and former staff report a woman in white seen walking the old concubine quarters at night, and crying heard in corridors long emptied of their original residents.",
+  "namedFigure": "Zhen Fei",
+  "sources": [
+    {
+      "title": "Forbidden City - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Forbidden_City"
+    },
+    {
+      "title": "The Secrets of Beijing Haunted Forbidden City - Moon Mausoleum",
+      "url": "https://moonmausoleum.com/the-secrets-of-beijings-haunted-forbidden-city/"
+    }
+  ]
+}

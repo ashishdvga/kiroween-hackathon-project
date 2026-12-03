@@ -1,0 +1,32 @@
+{
+  "visiting": "Open to visitors after a steep uphill climb of over 1,400 steps from the car park.",
+  "type": "castle",
+  "alts": [
+    "Poenari Castle seen from a distance",
+    "Poenari Castle ruins",
+    "Poenari Citadel on the ridge above the Arges valley",
+    "Poenari Castle interior ruins"
+  ],
+  "region": "Arges County",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "era": "15th century",
+  "chips": [
+    "On Screen",
+    "Curse"
+  ],
+  "legend": "Poenari Castle dates to the 13th century but is tied to Vlad III, ruler of Wallachia in the mid-15th century, who rebuilt it in 1457 using forced labour from noble families he had punished for an earlier betrayal. By tradition, Vlad is the figure behind Bram Stoker fictional Dracula, and some 20th-century researchers identified Poenari, not the more commonly pictured Bran Castle, as his true stronghold. Local legend holds that when Ottoman forces came for him in 1462, his wife fell from the tower into the Arges river rather than be taken, and visitors report unease near the tower today.",
+  "namedFigure": "Vlad III",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Poenari_Castle",
+      "title": "Poenari Castle - Wikipedia"
+    },
+    {
+      "url": "https://thedarkatlas.com/posts/poenari-castle-real-dracula-romania",
+      "title": "The Real Dracula's Castle - The Dark Atlas"
+    }
+  ]
+}

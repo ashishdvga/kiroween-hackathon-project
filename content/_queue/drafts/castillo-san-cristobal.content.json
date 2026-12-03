@@ -1,0 +1,33 @@
+{
+  "visiting": "Open to visitors daily as part of the San Juan National Historic Site.",
+  "type": "fort",
+  "alts": [
+    "San Cristobal fortress, San Juan",
+    "San Cristobal ramparts, San Juan",
+    "Castillo San Cristobal exterior",
+    "Castillo San Cristobal courtyard"
+  ],
+  "region": "Puerto Rico",
+  "phenomena": [
+    "apparition",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "era": "17th century",
+  "chips": [
+    "Unknown Entity",
+    "Vanishing"
+  ],
+  "legend": "Castillo San Cristobal was built up by Spain from the 1630s into the largest fortification Spain built anywhere in the New World, meant to defend San Juan from land attack. A remote outer post known as La Garita del Diablo carries a legend that soldiers posted there vanished overnight, with explanations ranging from the Devil to a deserter lured away or a soldier who ran off with a woman he loved. Visitors report seeing soldiers in 18th-century uniforms pass through the fortress walls, and an unnamed prisoner is said to have left five ship drawings on an underground chamber wall.",
+  "namedFigure": "La Garita del Diablo",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Castillo_San_Crist%C3%B3bal_(San_Juan)",
+      "title": "Castillo San Cristobal (San Juan) - Wikipedia"
+    },
+    {
+      "url": "https://www.americanghostwalks.com/articles/the-devils-sentry-box-puerto-rico",
+      "title": "The Devil's Sentry Box and The Vanished Soldier - American Ghost Walks"
+    }
+  ]
+}

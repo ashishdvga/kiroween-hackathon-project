@@ -1,0 +1,65 @@
+{
+  "name": "Stanley Hotel",
+  "slug": "stanley-hotel",
+  "country": "United States",
+  "region": "Colorado",
+  "city": "Estes Park",
+  "lat": 40.3829,
+  "lng": -105.5192,
+  "status": "draft",
+  "legend": "The Stanley Hotel opened in 1909 in Estes Park, built by inventor F.O. Stanley as a mountain retreat, and has carried a reputation for strange sounds and unexplained lights among locals since its early decades. In September 1974, novelist Stephen King and his wife stayed in room 217, the hotel's only guests as it prepared to close for the winter, and the visit gave him the idea that grew into The Shining, published in 1977. Staff and guests report phantom piano music drifting through empty ballrooms and describe children's laughter heard in corridors long after any children have checked out.",
+  "images": [
+    {
+      "src": "/uploads/places/stanley-hotel/1.jpg",
+      "alt": "The Stanley Hotel, Estes Park",
+      "credit": "Carol M. Highsmith",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Stanley_Hotel_in_Estes_Park,_a_town_on_the_eastern_edge_of_Rocky_Mountain_National_Park_in_north-central_Colorado_LCCN2015633407.jpg"
+    },
+    {
+      "src": "/uploads/places/stanley-hotel/2.jpg",
+      "alt": "Stanley Hotel exterior",
+      "credit": "Jscheele",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanley_Hotel1.jpg"
+    },
+    {
+      "src": "/uploads/places/stanley-hotel/3.jpg",
+      "alt": "Stanley Hotel front facade",
+      "credit": "Ontherocks108",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanley_Hotel_front.jpg"
+    },
+    {
+      "src": "/uploads/places/stanley-hotel/4.jpg",
+      "alt": "Stanley sculpture at the hotel grounds",
+      "credit": "Terryrustin",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanley_sculpture.jpg"
+    }
+  ],
+  "chips": [
+    "On Screen",
+    "Apparition"
+  ],
+  "type": "hotel",
+  "era": "20th century",
+  "phenomena": [
+    "music",
+    "voices",
+    "lights"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open as an operating hotel; guided history and ghost tours run daily for guests and visitors.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Stanley_Hotel",
+      "title": "The Stanley Hotel - Wikipedia"
+    },
+    {
+      "url": "https://www.bbc.com/travel/article/20140306-stephen-kings-hotel-of-horrors",
+      "title": "Stephen King's hotel of horrors - BBC"
+    }
+  ],
+  "namedFigure": "F.O. Stanley"
+}

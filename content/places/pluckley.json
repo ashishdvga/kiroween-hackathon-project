@@ -1,0 +1,62 @@
+{
+  "name": "Pluckley",
+  "slug": "pluckley",
+  "country": "United Kingdom",
+  "region": "Kent",
+  "city": "Ashford",
+  "lat": 51.1761,
+  "lng": 0.7578,
+  "status": "draft",
+  "legend": "Pluckley appears in the Domesday Book of 1086 and sits on the edge of the Kentish Weald, a quiet village that first earned a reputation as the most haunted in England through a mid-20th-century newspaper article, later repeated by a broadcaster. Guinness World Records once noted the claim, and the dozen or so named ghosts are said locally to trace back to figures from the village older history rather than any single event. Visitors seek out the Screaming Man of the clay pits and the Hanging Schoolmaster, names tied to local figures from the village 19th and 20th century past.",
+  "images": [
+    {
+      "src": "/uploads/places/pluckley/1.jpg",
+      "alt": "Cupola and weather vane, Sheerland Farm, Pluckley",
+      "credit": "Tim Sheerman-Chase",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cupola_and_weather_vane,_Sheerland_farm,_Pluckley.jpg"
+    },
+    {
+      "src": "/uploads/places/pluckley/2.jpg",
+      "alt": "Pluckley Station history noticeboard",
+      "credit": "David Hillas",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22The_History_of_Pluckley_Station%22_Noticeboard_-_geograph.org.uk_-_4875438.jpg"
+    },
+    {
+      "src": "/uploads/places/pluckley/3.jpg",
+      "alt": "Black Horse pub at Pluckley",
+      "credit": "David M Clark",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Horse_at_Pluckley_-_geograph.org.uk_-_7288035.jpg"
+    },
+    {
+      "src": "/uploads/places/pluckley/4.jpg",
+      "alt": "Countryside around Pluckley noticeboard",
+      "credit": "David Hillas",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22The_Countryside_Around_Pluckley%22_Noticeboard_-_geograph.org.uk_-_4878185.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "village",
+  "era": "19th century",
+  "phenomena": [
+    "apparition",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "A public village with no entry restrictions; please respect that residents live here.",
+  "sources": [
+    {
+      "url": "https://www.ancient-origins.net/news-history-archaeology/haunted-village-00102684",
+      "title": "Why is the Haunted Village of Pluckley Full of Ghosts? - Ancient Origins"
+    },
+    {
+      "url": "https://www.uwe.ac.uk/news/research-uncovers-truth-about-pluckleys-ghosts",
+      "title": "Laying Pluckley's ghosts to rest - UWE Bristol"
+    }
+  ]
+}

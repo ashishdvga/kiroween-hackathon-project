@@ -1,0 +1,31 @@
+{
+    "visiting":  "Open to visitors daily except Mondays; the Secret Garden requires a separate guided-tour booking.",
+    "type":  "palace",
+    "alts":  [
+                 "Changdeokgung Palace, constructed in 1405",
+                 "Changdeokgung Palace in snow",
+                 "Changdeokgung Palace grounds",
+                 "Changdeokgung Palace view"
+             ],
+    "region":  "Seoul",
+    "phenomena":  [
+                      "shadow figures",
+                      "cold spots"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "15th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Changdeokgung Palace was built in 1405 as a secondary royal residence and became the preferred home of most Joseon kings despite Gyeongbokgung\u0027s higher official status, in part for the wooded Huwon, or Secret Garden, landscaped behind its halls. The palace was burned during the Japanese invasion of 1592 and rebuilt by 1610, standing through more political upheaval than almost any other building in Seoul. Guides and visitors describe an unusual stillness in the garden\u0027s older pavilions after the grounds close, and some report a lingering sense of being watched near the Nakseonjae quarters added in the 19th century.",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Changdeokgung",
+                        "title":  "Changdeokgung - Wikipedia"
+                    },
+                    {
+                        "url":  "https://royal.khs.go.kr/ENG/contents/E102010000.do",
+                        "title":  "Changdeokgung Palace and Its History - Cultural Heritage Administration"
+                    }
+                ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "Castle of Good Hope",
+  "slug": "castle-of-good-hope",
+  "country": "South Africa",
+  "region": "Western Cape",
+  "city": "Cape Town",
+  "lat": -33.9259,
+  "lng": 18.4277,
+  "status": "draft",
+  "legend": "The Castle of Good Hope was built between 1666 and 1679 by slaves, soldiers and sailors under Dutch East India Company orders and is the oldest surviving colonial building in South Africa. Tradition holds Governor van Noodt died suddenly in 1728, the same day he ordered the execution of seven deserters, and that one of the condemned cursed him first, binding his spirit to the fortress. Visitors report a black dog appearing without warning in the courtyards, a bell ringing with no one near it, and the ghost of 18th-century hostess Lady Anne Barnard drifting through the old reception rooms.",
+  "images": [
+    {
+      "src": "/uploads/places/castle-of-good-hope/1.jpg",
+      "alt": "Castle of Good Hope exterior",
+      "credit": "Nkansahrexford",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_of_good_hope_cape_town_14.jpg"
+    },
+    {
+      "src": "/uploads/places/castle-of-good-hope/2.jpg",
+      "alt": "Castle of Good Hope grounds",
+      "credit": "lumoplank",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_of_Good_Hope,_Cape_Town_-_CastleGoodHope4174.jpg"
+    },
+    {
+      "src": "/uploads/places/castle-of-good-hope/3.jpg",
+      "alt": "Castle of Good Hope walls",
+      "credit": "Armineaghayan",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_of_Good_Hope_(3).jpg"
+    },
+    {
+      "src": "/uploads/places/castle-of-good-hope/4.jpg",
+      "alt": "Castle of Good Hope key ceremony",
+      "credit": "Martinvl",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castle_of_Good_Hope_key_ceremony.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Curse"
+  ],
+  "type": "fort",
+  "era": "17th century",
+  "phenomena": [
+    "apparition",
+    "animals",
+    "music"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily; a key ceremony and gun-firing display are held some mornings.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Castle_of_Good_Hope",
+      "title": "Castle of Good Hope - Wikipedia"
+    },
+    {
+      "url": "https://www.timeout.com/cape-town/city-life/cape-towns-myths-legends-and-ghost-stories",
+      "title": "Cape Town's myths, legends and ghost stories - Time Out"
+    }
+  ],
+  "namedFigure": "Governor van Noodt"
+}

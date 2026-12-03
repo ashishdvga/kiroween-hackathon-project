@@ -1,0 +1,33 @@
+{
+    "visiting":  "Open to visitors daily except for New Year holidays; the well associated with the legend is on the castle grounds.",
+    "type":  "castle",
+    "alts":  [
+                 "Himeji Castle exterior",
+                 "Himeji Castle grounds",
+                 "Himeji Castle, Hyogo Prefecture",
+                 "Himeji Castle, second exterior view"
+             ],
+    "region":  "Hyogo",
+    "phenomena":  [
+                      "voices",
+                      "apparition"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "17th century",
+    "chips":  [
+                  "Apparition",
+                  "On Screen"
+              ],
+    "legend":  "Himeji Castle, completed in its present form in 1609, is the best-preserved original castle in Japan and has never been destroyed by war, fire or earthquake. Its best-known ghost story tells of a servant named Okiku, said to have refused a samurai\u0027s advances and, in retaliation, to have been falsely accused of losing one of ten valuable plates before meeting a violent end and being left in a well on the grounds. Visitors report hearing a voice counting to nine near the well, always stopping before ten, the plate she was blamed for losing never recovered in the tale.",
+    "namedFigure":  "Okiku",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Banch%C5%8D_Sarayashiki",
+                        "title":  "Banchō Sarayashiki - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.artelino.com/articles/ghost_story_okiku.asp",
+                        "title":  "Okiku Ghost Story in Japanese Prints - Artelino"
+                    }
+                ]
+}

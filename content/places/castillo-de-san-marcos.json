@@ -1,0 +1,64 @@
+{
+  "name": "Castillo de San Marcos",
+  "slug": "castillo-de-san-marcos",
+  "country": "United States",
+  "region": "Florida",
+  "city": "St. Augustine",
+  "lat": 29.8978,
+  "lng": -81.3114,
+  "status": "draft",
+  "legend": "Castillo de San Marcos was built between 1672 and 1695 from native coquina stone to defend Spanish St. Augustine, and has since held Spanish, British, Confederate and United States forces. The Seminole leader Osceola was held prisoner there in 1837 during negotiations that led to his capture, and guides say his face has been reported in the stonework of one tower since. Visitors and staff describe a sentry seen on the walls at dawn and dusk, a cold persisting in the casemates despite the Florida heat, and a watchtower light that turns on with no working power supply.",
+  "images": [
+    {
+      "src": "/uploads/places/castillo-de-san-marcos/1.jpg",
+      "alt": "Tower at Castillo de San Marcos National Monument",
+      "credit": "Kiran891",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tower_at_Castillo_de_San_Marcos_National_Monument_(2023)_zoom.jpg"
+    },
+    {
+      "src": "/uploads/places/castillo-de-san-marcos/2.jpg",
+      "alt": "Castillo de San Marcos exterior",
+      "credit": "conboslice101",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Marcos_-_54030843043.jpg"
+    },
+    {
+      "src": "/uploads/places/castillo-de-san-marcos/3.jpg",
+      "alt": "Corner of Castillo de San Marcos",
+      "credit": "clembore",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Todd_and_Dad_Visit_St._Augustine_-_Castillo_San_Marcos_Corner.jpg"
+    },
+    {
+      "src": "/uploads/places/castillo-de-san-marcos/4.jpg",
+      "alt": "San Pablo Bastion, Castillo de San Marcos",
+      "credit": "Juliancolton",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Pablo_Bastion,_Castillo_de_San_Marcos.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "fort",
+  "era": "17th century",
+  "phenomena": [
+    "apparition",
+    "cold spots",
+    "lights"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily as a US National Monument, with ranger-led programs offered.",
+  "sources": [
+    {
+      "url": "https://visitstaugustine.com/article/ghost-stories-st-augustine",
+      "title": "Ghost Stories of St. Augustine - Visit St. Augustine"
+    },
+    {
+      "url": "https://ghostcitytours.com/st-augustine/haunted-st-augustine/castillo-de-san-marcos/",
+      "title": "The Ghosts of Haunted Castillo de San Marcos - Ghost City Tours"
+    }
+  ],
+  "namedFigure": "Osceola"
+}

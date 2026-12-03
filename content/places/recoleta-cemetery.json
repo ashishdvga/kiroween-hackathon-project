@@ -1,0 +1,62 @@
+{
+  "name": "Recoleta Cemetery",
+  "slug": "recoleta-cemetery",
+  "country": "Argentina",
+  "region": "Buenos Aires",
+  "city": "Buenos Aires",
+  "lat": -34.5881,
+  "lng": -58.3931,
+  "status": "draft",
+  "legend": "Recoleta Cemetery opened in 1822 in the gardens of a former convent and now holds the tombs of presidents, generals and the Duarte family vault housing Eva Peron. Its most retold legend concerns Rufina Cambaceres, a 19-year-old heiress who collapsed and was buried in 1902; cemetery tradition holds scratch marks were later found inside her tomb, feeding a belief she had briefly woken before her death was confirmed. Her grave, marked by a statue reaching for the door, remains one of the cemetery most visited, and visitors report a cold stillness around it unlike the rest of the grounds.",
+  "images": [
+    {
+      "src": "/uploads/places/recoleta-cemetery/1.jpg",
+      "alt": "Cementerio de la Recoleta, Buenos Aires",
+      "credit": "DerHexer",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018-10-19_Cementerio_de_la_Recoleta,_Buenos_Aires,_Argentina_(Martin_Rulsch)_05.jpg"
+    },
+    {
+      "src": "/uploads/places/recoleta-cemetery/2.jpg",
+      "alt": "Recoleta Cemetery mausoleums",
+      "credit": "Stéphanie Santos",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cemit%C3%A9rio_da_Recoleta_Buenos_Aires_Argentina.jpg"
+    },
+    {
+      "src": "/uploads/places/recoleta-cemetery/3.jpg",
+      "alt": "Recoleta Cemetery pathway",
+      "credit": "bullit",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cementerio_de_La_Recoleta_-_panoramio.jpg"
+    },
+    {
+      "src": "/uploads/places/recoleta-cemetery/4.jpg",
+      "alt": "Recoleta Cemetery detail",
+      "credit": "Sergio Moises Panei Pitrau",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cementerio_de_la_Recoleta_detalles_03.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "cemetery",
+  "era": "20th century",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily with free entry; guided tours are available for a fee.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Rufina_Cambaceres",
+      "title": "Rufina Cambaceres - Wikipedia"
+    },
+    {
+      "url": "https://www.atlasobscura.com/places/the-tomb-of-rufina-cambaceres-buenos-aires-argentina",
+      "title": "The Tomb of Rufina Cambaceres - Atlas Obscura"
+    }
+  ],
+  "namedFigure": "Rufina Cambaceres"
+}

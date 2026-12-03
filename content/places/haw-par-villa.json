@@ -1,0 +1,61 @@
+{
+  "name": "Haw Par Villa",
+  "slug": "haw-par-villa",
+  "country": "Singapore",
+  "region": "Pasir Panjang",
+  "city": "Singapore",
+  "lat": 1.2842,
+  "lng": 103.7822,
+  "status": "draft",
+  "legend": "Haw Par Villa was built in 1937 by the Aw brothers, creators of Tiger Balm, as a public park filled with more than a thousand statues drawn from Chinese folklore and religion. Its best-known feature, the Ten Courts of Hell, depicts the judgement and punishment of souls according to Buddhist, Taoist and Confucian belief, rendered in graphic painted scenes that have unsettled visitors since the park early years. Staff working after closing describe an unusual quiet around the carved figures, and the park reputation for an eerie atmosphere has persisted since its 1970s peak as a visited attraction.",
+  "images": [
+    {
+      "src": "/uploads/places/haw-par-villa/1.jpg",
+      "alt": "Statues at Haw Par Villa",
+      "credit": "Chainwit.",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_walk_in_Haw_Par_Villa_Singapore_(2025)_-_img_02.jpg"
+    },
+    {
+      "src": "/uploads/places/haw-par-villa/2.jpg",
+      "alt": "Antlers display, Haw Par Villa",
+      "credit": "Jnzl's Photos",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antlers,_Haw_Par_Villa_(14607171800).jpg"
+    },
+    {
+      "src": "/uploads/places/haw-par-villa/3.jpg",
+      "alt": "Large gorilla statue, Haw Par Villa",
+      "credit": "Dionisius Purba from Singapore, Singapore",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:7000_kg_Gorilla_@_Haw_Par_Villa_(3143834147).jpg"
+    },
+    {
+      "src": "/uploads/places/haw-par-villa/4.jpg",
+      "alt": "Haw Par Villa statue walk",
+      "credit": "Chainwit.",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_walk_in_Haw_Par_Villa_Singapore_(2025)_-_img_01.jpg"
+    }
+  ],
+  "chips": [
+    "Religion"
+  ],
+  "type": "other",
+  "era": "1930s",
+  "phenomena": [
+    "shadow figures"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to the public daily with no entry fee; the Ten Courts of Hell exhibit is included.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Haw_Par_Villa",
+      "title": "Haw Par Villa - Wikipedia"
+    },
+    {
+      "url": "https://www.theguardian.com/travel/2013/nov/24/haw-par-villa-theme-park-singapore",
+      "title": "Haw Par Villa, Singapore: the theme park made in hell - The Guardian"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+    "visiting":  "Open to visitors as a City of Toronto museum, with seasonal hours.",
+    "type":  "house",
+    "alts":  [
+                 "Mackenzie House exterior",
+                 "Mackenzie House, Toronto",
+                 "Mackenzie House, second exterior view",
+                 "Mackenzie House, third view"
+             ],
+    "region":  "Ontario",
+    "phenomena":  [
+                      "apparition",
+                      "footsteps",
+                      "voices"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "19th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Mackenzie House was the final home of William Lyon Mackenzie, Toronto\u0027s first mayor and the leader of the 1837 Upper Canada Rebellion, who was given the house in 1859 after being pardoned and died there in 1861. The house became a museum in the 1950s, and live-in caretakers soon reported strange happenings, including a woman with long hair glimpsed in the rooms, footsteps on the stairs, and the sound of a printing press running when the building was empty. In 1960, a televised exorcism was carried out at the house, a broadcast that has since become difficult to find.",
+    "namedFigure":  "William Lyon Mackenzie",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Mackenzie_House",
+                        "title":  "Mackenzie House - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.thestar.com/news/gta/once-upon-a-city-toronto-s-original-firebrand-leaves-spirited-legacy/article_b09aa74b-7969-5021-a541-ebb4fe15ee26.html",
+                        "title":  "Once Upon A City: Toronto\u0027s original firebrand leaves \u0027spirited\u0027 legacy - Toronto Star"
+                    }
+                ]
+}

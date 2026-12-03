@@ -1,0 +1,64 @@
+{
+  "name": "Ohio State Reformatory",
+  "slug": "ohio-state-reformatory",
+  "country": "United States",
+  "region": "Ohio",
+  "city": "Mansfield",
+  "lat": 40.7853,
+  "lng": -82.505,
+  "status": "draft",
+  "legend": "The Ohio State Reformatory opened in 1896 in Mansfield and operated for nearly a century under a Romanesque Revival design meant, in theory, to inspire reform in its younger inmates. It closed in 1990 after decades of overcrowding and poor conditions, and gained wider fame when it served as the primary filming location for the 1994 film The Shawshank Redemption. Former guards and visitors report shadows moving through the east cell block, unexplained cold spots near the old warden's quarters, and sounds attributed to inmates who spent long stretches in solitary confinement within its walls.",
+  "images": [
+    {
+      "src": "/uploads/places/ohio-state-reformatory/1.jpg",
+      "alt": "Ohio State Reformatory exterior",
+      "credit": "CreepyCatherine",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ohio_State_Reformatory_2018.jpg"
+    },
+    {
+      "src": "/uploads/places/ohio-state-reformatory/2.jpg",
+      "alt": "Ohio State Reformatory, 2022",
+      "credit": "Riis2602",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mansfield_-_Ohio_State_Reformatory_-_20220422112544.jpg"
+    },
+    {
+      "src": "/uploads/places/ohio-state-reformatory/3.jpg",
+      "alt": "Single cell inside Ohio State Reformatory",
+      "credit": "Brenda Gottsabend",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ohio_State_Reformatory_-_Interior,_Single_Cell.jpg"
+    },
+    {
+      "src": "/uploads/places/ohio-state-reformatory/4.jpg",
+      "alt": "Ohio State Reformatory interior",
+      "credit": "Llekocevic",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lekocevic_-_Ohio_State_Reformatory_1.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "On Screen"
+  ],
+  "type": "prison",
+  "era": "19th century",
+  "phenomena": [
+    "shadow figures",
+    "cold spots",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors with daytime and evening ghost-hunt tours; overnight investigations are available by booking.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Ohio_State_Reformatory",
+      "title": "Ohio State Reformatory - Wikipedia"
+    },
+    {
+      "url": "https://www.bbc.com/travel/article/20141028-inside-the-haunted-prison-of-the-shawshank-redemption",
+      "title": "Inside the Shawshank prison - BBC"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+    "visiting":  "Open to visitors with daytime and evening ghost-hunt tours; overnight investigations are available by booking.",
+    "type":  "prison",
+    "alts":  [
+                 "Ohio State Reformatory exterior",
+                 "Ohio State Reformatory, 2022",
+                 "Single cell inside Ohio State Reformatory",
+                 "Ohio State Reformatory interior"
+             ],
+    "region":  "Ohio",
+    "phenomena":  [
+                      "shadow figures",
+                      "cold spots",
+                      "voices"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "19th century",
+    "chips":  [
+                  "Apparition",
+                  "On Screen"
+              ],
+    "legend":  "The Ohio State Reformatory opened in 1896 in Mansfield and operated for nearly a century under a Romanesque Revival design meant, in theory, to inspire reform in its younger inmates. It closed in 1990 after decades of overcrowding and poor conditions, and gained wider fame when it served as the primary filming location for the 1994 film The Shawshank Redemption. Former guards and visitors report shadows moving through the east cell block, unexplained cold spots near the old warden\u0027s quarters, and sounds attributed to inmates who spent long stretches in solitary confinement within its walls.",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Ohio_State_Reformatory",
+                        "title":  "Ohio State Reformatory - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.bbc.com/travel/article/20141028-inside-the-haunted-prison-of-the-shawshank-redemption",
+                        "title":  "Inside the Shawshank prison - BBC"
+                    }
+                ]
+}

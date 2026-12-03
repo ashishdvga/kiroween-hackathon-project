@@ -1,0 +1,64 @@
+{
+  "name": "Castillo San Cristobal",
+  "slug": "castillo-san-cristobal",
+  "country": "Puerto Rico",
+  "region": "Puerto Rico",
+  "city": "San Juan",
+  "lat": 18.4672,
+  "lng": -66.1111,
+  "status": "draft",
+  "legend": "Castillo San Cristobal was built up by Spain from the 1630s into the largest fortification Spain built anywhere in the New World, meant to defend San Juan from land attack. A remote outer post known as La Garita del Diablo carries a legend that soldiers posted there vanished overnight, with explanations ranging from the Devil to a deserter lured away or a soldier who ran off with a woman he loved. Visitors report seeing soldiers in 18th-century uniforms pass through the fortress walls, and an unnamed prisoner is said to have left five ship drawings on an underground chamber wall.",
+  "images": [
+    {
+      "src": "/uploads/places/castillo-san-cristobal/1.jpg",
+      "alt": "San Cristobal fortress, San Juan",
+      "credit": "Андрей Бобровский",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Crist%C3%B3bal,_San_Juan,_00916,_Puerto_Rico_-_panoramio_(3).jpg"
+    },
+    {
+      "src": "/uploads/places/castillo-san-cristobal/2.jpg",
+      "alt": "San Cristobal ramparts, San Juan",
+      "credit": "P. Hughes",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Juan_-_View_of_San_Cristobal_ramparts.jpg"
+    },
+    {
+      "src": "/uploads/places/castillo-san-cristobal/3.jpg",
+      "alt": "Castillo San Cristobal exterior",
+      "credit": "Thank You (23 Millions+) views",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Cristobal.jpg"
+    },
+    {
+      "src": "/uploads/places/castillo-san-cristobal/4.jpg",
+      "alt": "Castillo San Cristobal courtyard",
+      "credit": "Christopher David Heinmiller",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_San_Cristobal_-_Courtyard.jpg"
+    }
+  ],
+  "chips": [
+    "Unknown Entity",
+    "Vanishing"
+  ],
+  "type": "fort",
+  "era": "17th century",
+  "phenomena": [
+    "apparition",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily as part of the San Juan National Historic Site.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Castillo_San_Crist%C3%B3bal_(San_Juan)",
+      "title": "Castillo San Cristobal (San Juan) - Wikipedia"
+    },
+    {
+      "url": "https://www.americanghostwalks.com/articles/the-devils-sentry-box-puerto-rico",
+      "title": "The Devil's Sentry Box and The Vanished Soldier - American Ghost Walks"
+    }
+  ],
+  "namedFigure": "La Garita del Diablo"
+}

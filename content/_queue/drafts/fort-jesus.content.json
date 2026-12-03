@@ -1,0 +1,32 @@
+{
+    "visiting":  "Open to visitors daily as a UNESCO World Heritage museum.",
+    "type":  "fort",
+    "alts":  [
+                 "Fort Jesus exterior, Mombasa",
+                 "Portuguese wall paintings inside Fort Jesus",
+                 "Fort Jesus overlooking the Indian Ocean",
+                 "Fort Jesus, Mombasa"
+             ],
+    "region":  "Mombasa County",
+    "phenomena":  [
+                      "voices",
+                      "footsteps",
+                      "cold spots"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "16th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Fort Jesus was built by the Portuguese between 1593 and 1596 to secure control of the Indian Ocean trade along the Swahili coast, and changed hands at least nine times between Portuguese, Omani, Swahili and British forces over the following three centuries. A prolonged siege ended with the fort falling to Omani forces on 13 December 1698, just seven days before a Portuguese relief fleet arrived to find it already lost. Guides and visitors describe cold spots in the old dungeons and report hearing voices and footsteps in passages that once held prisoners from the fort\u0027s many changes of command.",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Fort_Jesus",
+                        "title":  "Fort Jesus - Wikipedia"
+                    },
+                    {
+                        "url":  "https://mad-traveller.com/famous-places/fort-jesus-mombasa/",
+                        "title":  "Fort Jesus Mombasa - mad-traveller"
+                    }
+                ]
+}

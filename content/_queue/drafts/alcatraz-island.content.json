@@ -1,0 +1,33 @@
+{
+    "visiting":  "Open to visitors daily by ferry booking from San Francisco; night tours are available separately.",
+    "type":  "prison",
+    "alts":  [
+                 "Alcatraz Island aerial view",
+                 "Alcatraz Island panorama",
+                 "Fence at Alcatraz Island",
+                 "Alcatraz Island, 2025"
+             ],
+    "region":  "California",
+    "phenomena":  [
+                      "voices",
+                      "cold spots",
+                      "shadow figures"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "20th century",
+    "chips":  [
+                  "Apparition",
+                  "Unknown Entity"
+              ],
+    "legend":  "Alcatraz Island served as a military fort, then a military prison, before becoming the maximum-security federal penitentiary that held Al Capone, George Machine Gun Kelly and Robert Stroud between 1934 and 1963. Its isolation in the cold, fast-moving waters of San Francisco Bay made it one of the most secure prisons of its era. Former guards reported sobbing and moaning in the empty cellblocks after the prison closed, along with cold spots, locked cell doors shutting on their own, and an entity some called simply The Thing, said to appear with glowing eyes in the old isolation unit.",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Alcatraz_Island",
+                        "title":  "Alcatraz Island - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.legendsofamerica.com/ca-alcatrazghosts/",
+                        "title":  "Ghosts of Alcatraz Island, California - Legends of America"
+                    }
+                ]
+}

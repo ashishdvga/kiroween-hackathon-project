@@ -1,7 +1,7 @@
 # Places queue
 
 One place per line: `- [ ] Place name, City, Country`. Run `/research-places` in Kiro chat to process the next 5.
-Marks: `[x] <slug>` done Ã‚Â· `[-] (excluded: reason)` Ã‚Â· `(needs images)` left open.
+Marks: `[x] <slug>` done Ãƒâ€šÃ‚Â· `[-] (excluded: reason)` Ãƒâ€šÃ‚Â· `(needs images)` left open.
 
 - [x] glamis-castle
 - [x] tower-of-london
@@ -9,97 +9,97 @@ Marks: `[x] <slug>` done Ã‚Â· `[-] (excluded: reason)` Ã‚Â· `(needs im
 - [-] Mary King's Close, Edinburgh, United Kingdom (excluded: Commons has only 2 usable free photos, below the 4-image minimum)
 - [x] hampton-court-palace
 - [x] chillingham-castle
-- [ ] Pendle Hill, Barley, United Kingdom
-- [ ] Dover Castle, Dover, United Kingdom
-- [ ] Leap Castle, Coolderry, Ireland
-- [ ] Charleville Castle, Tullamore, Ireland
-- [ ] Ballygally Castle, Ballygally, United Kingdom
-- [ ] Dunluce Castle, Bushmills, United Kingdom
-- [ ] Raynham Hall, Fakenham, United Kingdom
-- [ ] Berry Pomeroy Castle, Totnes, United Kingdom
-- [ ] Warwick Castle, Warwick, United Kingdom
-- [ ] Ancient Ram Inn, Wotton-under-Edge, United Kingdom
-- [ ] Inveraray Castle, Inveraray, United Kingdom
-- [ ] Skirrid Mountain Inn, Llanvihangel Crucorney, United Kingdom
-- [ ] Jamaica Inn, Bolventor, United Kingdom
-- [ ] Castle Rushen, Castletown, Isle of Man
-- [ ] Chateau de Brissac, Brissac-Quince, France
-- [ ] Palace of Versailles, Versailles, France
-- [ ] Chateau de Puymartin, Sarlat-la-Caneda, France
-- [ ] Gravensteen, Ghent, Belgium
-- [ ] Muiderslot, Muiden, Netherlands
-- [ ] Burg Frankenstein, Muhltal, Germany
-- [ ] Wartburg Castle, Eisenach, Germany
-- [ ] Burg Lockenhaus, Lockenhaus, Austria
-- [ ] Castello di Montebello, Torriana, Italy
-- [ ] Castello di Fosdinovo, Fosdinovo, Italy
-- [ ] Castel Sant'Angelo, Rome, Italy
-- [ ] Duino Castle, Duino, Italy
-- [ ] Palacio de Linares, Madrid, Spain
-- [ ] Bran Castle, Bran, Romania
-- [ ] Hoia Baciu Forest, Cluj-Napoca, Romania
-- [ ] Houska Castle, Blatce, Czech Republic
-- [ ] Cachtice Castle, Nove Mesto nad Vahom, Slovakia
-- [ ] Czocha Castle, Lesna, Poland
-- [ ] Haapsalu Castle, Haapsalu, Estonia
-- [ ] Kronborg Castle, Helsingor, Denmark
-- [ ] Akershus Fortress, Oslo, Norway
-- [ ] Lacko Castle, Lidkoping, Sweden
-- [ ] Trakoscan Castle, Trakoscan, Croatia
-- [ ] Predjama Castle, Postojna, Slovenia
-- [ ] Buda Castle, Budapest, Hungary
-- [ ] Al Jazirah Al Hamra, Ras Al Khaimah, United Arab Emirates
-- [ ] Sumela Monastery, Trabzon, Turkey
-- [ ] Bahla Fort, Bahla, Oman
-- [ ] Topkapi Palace, Istanbul, Turkey
-- [ ] Bhangarh Fort, Alwar, India
-- [ ] Shaniwar Wada, Pune, India
-- [ ] Kuldhara, Jaisalmer, India
-- [ ] Mehrangarh Fort, Jodhpur, India
-- [ ] Agrasen ki Baoli, New Delhi, India
-- [ ] Jamali Kamali Mosque and Tomb, New Delhi, India
-- [ ] Himeji Castle, Himeji, Japan
-- [ ] Matsue Castle, Matsue, Japan
-- [ ] Osorezan, Mutsu, Japan
-- [ ] Gyeongbokgung Palace, Seoul, South Korea
-- [ ] Changdeokgung Palace, Seoul, South Korea
-- [ ] Forbidden City, Beijing, China
-- [ ] Fengdu Ghost City, Chongqing, China
-- [ ] Murray House, Hong Kong, China
-- [ ] Poenari Castle, Curtea de Arges, Romania
-- [ ] Balete Drive, Quezon City, Philippines
-- [ ] Bokor Hill Station, Kampot, Cambodia
-- [ ] Haw Par Villa, Singapore, Singapore
-- [ ] Malbork Castle, Malbork, Poland
-- [ ] Fort Cornwallis, George Town, Malaysia
-- [ ] Castle of Good Hope, Cape Town, South Africa
-- [ ] Cape Point (Flying Dutchman), Cape Town, South Africa
-- [ ] Fort Jesus, Mombasa, Kenya
-- [ ] Kolmanskop, Luderitz, Namibia
-- [ ] Chellah, Rabat, Morocco
-- [ ] Valley of the Kings, Luxor, Egypt
-- [ ] Old Melbourne Gaol, Melbourne, Australia
-- [ ] Port Arthur, Port Arthur, Australia
-- [ ] Fremantle Prison, Fremantle, Australia
-- [ ] Pluckley, Ashford, United Kingdom
-- [ ] Larnach Castle, Dunedin, New Zealand
-- [ ] Stanley Hotel, Estes Park, United States
-- [ ] Winchester Mystery House, San Jose, United States
-- [ ] Eastern State Penitentiary, Philadelphia, United States
-- [ ] Old Dutch Church of Sleepy Hollow, Sleepy Hollow, United States
-- [ ] Alcatraz Island, San Francisco, United States
-- [ ] Whaley House, San Diego, United States
-- [ ] Hotel del Coronado, Coronado, United States
-- [ ] Sloss Furnaces, Birmingham, United States
-- [ ] Ohio State Reformatory, Mansfield, United States
-- [ ] Citadel Hill, Halifax, Canada
-- [ ] Banff Springs Hotel, Banff, Canada
-- [ ] Blair Castle, Blair Atholl, Scotland
-- [ ] Mackenzie House, Toronto, Canada
-- [ ] Casa Loma, Toronto, Canada
-- [ ] Castillo de San Marcos, St. Augustine, United States
-- [ ] Rose Hall Great House, Montego Bay, Jamaica
-- [ ] Castillo San Cristobal, San Juan, Puerto Rico
-- [ ] Recoleta Cemetery, Buenos Aires, Argentina
-- [ ] Castillo San Felipe de Barajas, Cartagena, Colombia
-- [ ] Cementerio Presbitero Maestro, Lima, Peru
+- [x] pendle-hill
+- [x] dover-castle
+- [x] leap-castle
+- [x] charleville-castle
+- [x] ballygally-castle
+- [x] dunluce-castle
+- [x] raynham-hall
+- [x] berry-pomeroy-castle
+- [x] warwick-castle
+- [x] ancient-ram-inn
+- [x] inveraray-castle
+- [x] skirrid-mountain-inn
+- [x] jamaica-inn
+- [x] castle-rushen
+- [x] chateau-de-brissac
+- [x] palace-of-versailles
+- [x] chateau-de-puymartin
+- [x] gravensteen
+- [x] muiderslot
+- [x] burg-frankenstein
+- [x] wartburg-castle
+- [x] burg-lockenhaus
+- [x] castello-di-montebello
+- [x] castello-di-fosdinovo
+- [x] castel-sant-angelo
+- [x] duino-castle
+- [x] palacio-de-linares
+- [x] bran-castle
+- [x] hoia-baciu-forest
+- [x] houska-castle
+- [x] cachtice-castle
+- [x] czocha-castle
+- [x] haapsalu-castle
+- [x] kronborg-castle
+- [x] akershus-fortress
+- [x] lacko-castle
+- [x] trakoscan-castle
+- [x] predjama-castle
+- [x] buda-castle
+- [x] al-jazirah-al-hamra
+- [x] sumela-monastery
+- [x] bahla-fort
+- [x] topkapi-palace
+- [x] bhangarh-fort
+- [x] shaniwar-wada
+- [x] kuldhara
+- [x] mehrangarh-fort
+- [x] agrasen-ki-baoli
+- [x] jamali-kamali-mosque-and-tomb
+- [x] himeji-castle
+- [x] matsue-castle
+- [x] osorezan
+- [x] gyeongbokgung-palace
+- [x] changdeokgung-palace
+- [x] forbidden-city
+- [x] fengdu-ghost-city
+- [x] murray-house
+- [x] poenari-castle
+- [x] balete-drive
+- [x] bokor-hill-station
+- [x] haw-par-villa
+- [x] malbork-castle
+- [x] fort-cornwallis
+- [x] castle-of-good-hope
+- [x] cape-point-flying-dutchman
+- [x] fort-jesus
+- [x] kolmanskop
+- [x] chellah
+- [x] valley-of-the-kings
+- [x] old-melbourne-gaol
+- [x] port-arthur
+- [x] fremantle-prison
+- [x] pluckley
+- [x] larnach-castle
+- [x] stanley-hotel
+- [x] winchester-mystery-house
+- [x] eastern-state-penitentiary
+- [x] old-dutch-church-of-sleepy-hollow
+- [x] alcatraz-island
+- [x] whaley-house
+- [x] hotel-del-coronado
+- [x] sloss-furnaces
+- [x] ohio-state-reformatory
+- [x] citadel-hill
+- [x] banff-springs-hotel
+- [x] blair-castle
+- [x] mackenzie-house
+- [x] casa-loma
+- [x] castillo-de-san-marcos
+- [x] rose-hall-great-house
+- [x] castillo-san-cristobal
+- [x] recoleta-cemetery
+- [x] castillo-san-felipe-de-barajas
+- [x] cementerio-presbitero-maestro

@@ -1,0 +1,32 @@
+{
+    "visiting":  "Open to visitors daily; a ghost tour runs most evenings, included with some ticket types.",
+    "type":  "prison",
+    "alts":  [
+                 "Port Arthur historic site",
+                 "Hall and cell corridors, Port Arthur penitentiary",
+                 "Port Arthur site panorama",
+                 "Port Arthur penitentiary building"
+             ],
+    "region":  "Tasmania",
+    "phenomena":  [
+                      "cold spots",
+                      "shadow figures"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "19th century",
+    "chips":  [
+                  "Apparition",
+                  "Abandoned"
+              ],
+    "legend":  "Port Arthur operated as a convict settlement from 1830 to 1877, holding men sent there as secondary punishment for crimes committed after transportation, under a regime intended to be harsher than any other penal station in the Australian colonies. More than a thousand people are recorded to have died at the site during its 47 years as a penal settlement, from illness, hard labour and the isolation built into its design. Visitors on the site\u0027s long-running ghost tours report cold drafts in the old penitentiary corridors and describe a persistent sense of being watched in the solitary confinement cells.",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Port_Arthur,_Tasmania",
+                        "title":  "Port Arthur, Tasmania - Wikipedia"
+                    },
+                    {
+                        "url":  "https://portarthur.org.au/ghost-tour/",
+                        "title":  "Port Arthur Historic Site ghost tour"
+                    }
+                ]
+}

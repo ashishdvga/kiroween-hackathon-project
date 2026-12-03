@@ -1,0 +1,32 @@
+{
+  "visiting": "Open as a public dining and retail building in Stanley Plaza, with standard shopping-centre hours.",
+  "type": "house",
+  "alts": [
+    "Murray House, Stanley",
+    "Blake Pier and Murray House, Stanley",
+    "Exterior of Murray House",
+    "Murray House and Tung Cheung Pawn Shop, Stanley Plaza"
+  ],
+  "region": "Hong Kong Island",
+  "phenomena": [
+    "voices",
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "era": "19th century",
+  "chips": [
+    "Apparition",
+    "Ritual"
+  ],
+  "legend": "Murray House was built in 1846 as officers quarters for the Murray Barracks in central Hong Kong, later serving during the Japanese occupation of the 1940s as a command post for the military police, with reports linking it to wartime interrogations. Hong Kong government staff who worked there in the 1960s and 1970s described persistent unease and unexplained sounds, and the building was formally exorcised twice, once in 1963 and again in a televised 1974 ceremony with dozens of Buddhist monks. It was later dismantled and rebuilt stone by stone in Stanley, where it now stands as a dining landmark.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Murray_House",
+      "title": "Murray House - Wikipedia"
+    },
+    {
+      "url": "https://www.scmp.com/magazines/post-magazine/short-reads/article/3010485/haunted-hong-kong-murray-house-and-its-ghostly",
+      "title": "Haunted Hong Kong: Murray House and its ghostly goings-on in the 1960s - South China Morning Post"
+    }
+  ]
+}

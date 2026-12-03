@@ -1,0 +1,33 @@
+{
+  "visiting": "The churchyard is open to the public; the adjacent Sleepy Hollow Cemetery is a separate, larger site.",
+  "type": "temple or church",
+  "alts": [
+    "Old Dutch Church of Sleepy Hollow, historic view",
+    "Old Dutch Church of Sleepy Hollow",
+    "Broadway at the Old Dutch Church of Sleepy Hollow",
+    "Old Dutch Church of Sleepy Hollow, rear view"
+  ],
+  "region": "New York",
+  "phenomena": [
+    "apparition",
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "era": "17th century",
+  "chips": [
+    "Apparition",
+    "On Screen"
+  ],
+  "legend": "The Old Dutch Church of Sleepy Hollow was built around 1685 and still stands beside the burying ground that inspired Washington Irving 1820 story The Legend of Sleepy Hollow. Irving described its best-known figure, the Headless Horseman, as the ghost of a Hessian soldier who lost his head to a cannonball during the Revolutionary War, a detail with some basis in real wartime accounts of headless soldiers in the area. Visitors to the burying ground, resting place of colonial-era families said to have inspired Irving characters, report cold drafts and a hoofbeat sound along the old road at dusk.",
+  "namedFigure": "The Headless Horseman",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Sleepy_Hollow",
+      "title": "The Legend of Sleepy Hollow - Wikipedia"
+    },
+    {
+      "url": "https://visitsleepyhollow.com/places/old-dutch-church/",
+      "title": "Old Dutch Church - Visit Sleepy Hollow"
+    }
+  ]
+}

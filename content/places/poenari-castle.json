@@ -1,0 +1,63 @@
+{
+  "name": "Poenari Castle",
+  "slug": "poenari-castle",
+  "country": "Romania",
+  "region": "Arges County",
+  "city": "Curtea de Arges",
+  "lat": 45.3539,
+  "lng": 24.6352,
+  "status": "draft",
+  "legend": "Poenari Castle dates to the 13th century but is tied to Vlad III, ruler of Wallachia in the mid-15th century, who rebuilt it in 1457 using forced labour from noble families he had punished for an earlier betrayal. By tradition, Vlad is the figure behind Bram Stoker fictional Dracula, and some 20th-century researchers identified Poenari, not the more commonly pictured Bran Castle, as his true stronghold. Local legend holds that when Ottoman forces came for him in 1462, his wife fell from the tower into the Arges river rather than be taken, and visitors report unease near the tower today.",
+  "images": [
+    {
+      "src": "/uploads/places/poenari-castle/1.jpg",
+      "alt": "Poenari Castle seen from a distance",
+      "credit": "Kvmgz",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cetatea_Poenari_din_distanta.jpg"
+    },
+    {
+      "src": "/uploads/places/poenari-castle/2.jpg",
+      "alt": "Poenari Castle ruins",
+      "credit": "Levente Nuber",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cetatea_Poenari_7.jpg"
+    },
+    {
+      "src": "/uploads/places/poenari-castle/3.jpg",
+      "alt": "Poenari Citadel on the ridge above the Arges valley",
+      "credit": "Tomasz Chralowicz",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poenari_Citadel_on_the_ridge_above_the_Arge%C8%99_valley_(IMG_4120).jpg"
+    },
+    {
+      "src": "/uploads/places/poenari-castle/4.jpg",
+      "alt": "Poenari Castle interior ruins",
+      "credit": "Ciprian Samihaian",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cetatea_Poenari,_din_interor.jpg"
+    }
+  ],
+  "chips": [
+    "On Screen",
+    "Curse"
+  ],
+  "type": "castle",
+  "era": "15th century",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors after a steep uphill climb of over 1,400 steps from the car park.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Poenari_Castle",
+      "title": "Poenari Castle - Wikipedia"
+    },
+    {
+      "url": "https://thedarkatlas.com/posts/poenari-castle-real-dracula-romania",
+      "title": "The Real Dracula's Castle - The Dark Atlas"
+    }
+  ],
+  "namedFigure": "Vlad III"
+}

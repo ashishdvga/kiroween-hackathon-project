@@ -1,0 +1,30 @@
+{
+    "visiting":  "Open to visitors daily; the keep and surrounding park are both accessible.",
+    "type":  "castle",
+    "alts":  [
+                 "Matsue Castle exterior",
+                 "Matsue Castle, second view",
+                 "Matsue Castle gate",
+                 "Matsue Castle keep"
+             ],
+    "region":  "Shimane",
+    "phenomena":  [
+                      "voices"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "17th century",
+    "chips":  [
+                  "Curse"
+              ],
+    "legend":  "Matsue Castle was built between 1607 and 1611 by Horio Yoshiharu and is one of only twelve original castle keeps surviving in Japan today. Local tradition holds that the stone foundation collapsed repeatedly during construction, and that builders resolved the problem through a hitobashira, a now-outlawed custom of entombing a person within a structure\u0027s foundation to stabilise it, in this case said to be a young dancer chosen for her skill. An old city ordinance once banned girls from dancing in the streets near the castle, over fear it would shake the foundation and endanger the tower.",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Matsue_Castle",
+                        "title":  "Matsue Castle - Wikipedia"
+                    },
+                    {
+                        "url":  "https://pinktentacle.com/2010/03/human-pillars/",
+                        "title":  "Human pillars - Pink Tentacle"
+                    }
+                ]
+}

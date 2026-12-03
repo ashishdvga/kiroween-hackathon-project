@@ -1,0 +1,64 @@
+{
+  "name": "Hotel del Coronado",
+  "slug": "hotel-del-coronado",
+  "country": "United States",
+  "region": "California",
+  "city": "Coronado",
+  "lat": 32.681,
+  "lng": -117.1784,
+  "status": "draft",
+  "legend": "The Hotel del Coronado opened in 1888 as one of the largest resort hotels in the world. In November 1892, a woman using a false name checked in alone, telling staff she was waiting for her brother, and was found dead five days later on an exterior staircase leading to the beach, her death ruled a gunshot wound from her own hand. Local newspapers dubbed her the Beautiful Stranger before she was later identified as Kate Morgan. Staff and guests report flickering lights, moved objects and a woman in Victorian dress glimpsed in the corridor near her former room.",
+  "images": [
+    {
+      "src": "/uploads/places/hotel-del-coronado/1.jpg",
+      "alt": "Banquet at Hotel del Coronado, archival photo",
+      "credit": "Unknown authorUnknown author or not provided",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Commissions_-_Japan_-_The_banquet_given_in_honor_of_Vice_Admiral_Kantaro_Suzuki_of_the_Imperial_Japanese_Navy_by_Rear_Admiral_and_Mrs._Wm._F._Fullam_at_Hotel_Del_Coronado_-_NARA_-_26432317_(page_1).jpg"
+    },
+    {
+      "src": "/uploads/places/hotel-del-coronado/2.jpg",
+      "alt": "Hotel del Coronado tower at dusk",
+      "credit": "Beyond My Ken",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Hotel_del_Coronado_tower_at_dusk.jpg"
+    },
+    {
+      "src": "/uploads/places/hotel-del-coronado/3.jpg",
+      "alt": "Coronado Beach near the hotel",
+      "credit": "Antony-22",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coronado_Beach_2018.jpg"
+    },
+    {
+      "src": "/uploads/places/hotel-del-coronado/4.jpg",
+      "alt": "Hotel del Coronado, Coronado, California",
+      "credit": "Roman Eugeniusz",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coronado,_CA,_USA_-_panoramio_(80).jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "hotel",
+  "era": "19th century",
+  "phenomena": [
+    "apparition",
+    "lights",
+    "objects moving"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open as an operating hotel; public areas and the beachfront are accessible to visitors.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Kate_Morgan",
+      "title": "Kate Morgan - Wikipedia"
+    },
+    {
+      "url": "https://www.hoteldel.com/press/haunted-hotel-del-coronado/",
+      "title": "Hotel Del Coronado's Famous Ghost Story"
+    }
+  ],
+  "namedFigure": "Kate Morgan"
+}

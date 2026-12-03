@@ -1,0 +1,61 @@
+{
+  "name": "Cementerio Presbitero Maestro",
+  "slug": "cementerio-presbitero-maestro",
+  "country": "Peru",
+  "region": "Lima",
+  "city": "Lima",
+  "lat": -12.041,
+  "lng": -77.008,
+  "status": "draft",
+  "legend": "Cementerio Presbitero Maestro opened in 1808 in Barrios Altos as the first municipal cemetery in Latin America, replacing the church crypts that served colonial Lima. One older section, long known locally by a name tied to those whose deaths were not given full rites under older custom, is still visited by healers and curious visitors drawn to its particular atmosphere. A separate, retold story describes a wealthy man who built an elaborate empty mausoleum for a love he lost, and night-tour guides point out his tomb among the many legends told along the paths.",
+  "images": [
+    {
+      "src": "/uploads/places/cementerio-presbitero-maestro/1.jpg",
+      "alt": "Cementerio Presbitero Maestro mausoleums",
+      "credit": "FotosATP-Pe",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Presb%C3%ADtero_Maestro_2_-_(LIM_%E2%80%93_247)_-_2503207.jpg"
+    },
+    {
+      "src": "/uploads/places/cementerio-presbitero-maestro/2.jpg",
+      "alt": "A tomb in Cementerio Presbitero Maestro",
+      "credit": "Alberto Valderrama",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tumba_en_Presbitero_Maestro.jpg"
+    },
+    {
+      "src": "/uploads/places/cementerio-presbitero-maestro/3.jpg",
+      "alt": "Cementerio Presbitero Maestro pathway",
+      "credit": "FotosATP-Pe",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Presb%C3%ADtero_Maestro_4_-_(LIM_%E2%80%93_247)_-_2503207.jpg"
+    },
+    {
+      "src": "/uploads/places/cementerio-presbitero-maestro/4.jpg",
+      "alt": "Cementerio Presbitero Maestro, third view",
+      "credit": "FotosATP-Pe",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Presb%C3%ADtero_Maestro_3_-_(LIM_%E2%80%93_247)_-_2503207.jpg"
+    }
+  ],
+  "chips": [
+    "Ritual"
+  ],
+  "type": "cemetery",
+  "era": "19th century",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily; guided night tours of the cemetery's history and legends are offered separately.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Cementerio_Presb%C3%ADtero_Mat%C3%ADas_Maestro",
+      "title": "Cementerio Presbitero Matias Maestro - Wikipedia"
+    },
+    {
+      "url": "https://www.infobae.com/america/peru/2022/11/01/cementerio-presbitero-maestro-misterios-en-el-primer-camposanto-municipal-de-latinoamerica/",
+      "title": "Cementerio Presbitero Maestro: misterios en el primer camposanto - Infobae"
+    }
+  ]
+}

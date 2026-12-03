@@ -1,0 +1,64 @@
+{
+  "name": "Balete Drive",
+  "slug": "balete-drive",
+  "country": "Philippines",
+  "region": "Quezon City",
+  "city": "Quezon City",
+  "lat": 14.6203,
+  "lng": 121.0375,
+  "status": "draft",
+  "legend": "Balete Drive takes its name from the large balete trees that once lined the road before it was paved into a main thoroughfare in the early 1970s, a species long linked in Filipino folklore to spirits. Since the early 1950s, taxi drivers in the New Manila district have told of a woman in white who flags down cars and asks for a ride, only to vanish from the back seat before arrival. Some accounts describe her face changing in the rearview mirror; researchers trace part of the story to a 1950s newspaper report, though sightings have continued for decades since.",
+  "images": [
+    {
+      "src": "/uploads/places/balete-drive/1.jpg",
+      "alt": "Balete Drive roadside scene",
+      "credit": "Judgefloro",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:0367jfAurora_Boulevard_Immaaculate_Mariana_Kaunlaran_Balete_Drive_Quezon_Cityfvf_03.jpg"
+    },
+    {
+      "src": "/uploads/places/balete-drive/2.jpg",
+      "alt": "Balete Drive street view",
+      "credit": "Judgefloro",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:0367jfAurora_Boulevard_Immaaculate_Mariana_Kaunlaran_Balete_Drive_Quezon_Cityfvf_02.jpg"
+    },
+    {
+      "src": "/uploads/places/balete-drive/3.jpg",
+      "alt": "Balete Drive, Quezon City",
+      "credit": "Judgefloro",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:0367jfAurora_Boulevard_Immaaculate_Mariana_Kaunlaran_Balete_Drive_Quezon_Cityfvf_04.jpg"
+    },
+    {
+      "src": "/uploads/places/balete-drive/4.jpg",
+      "alt": "Balete Drive signage area",
+      "credit": "Judgefloro",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:0367jfAurora_Boulevard_Immaaculate_Mariana_Kaunlaran_Balete_Drive_Quezon_Cityfvf_05.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Vanishing"
+  ],
+  "type": "bridge or road",
+  "era": "1950s",
+  "phenomena": [
+    "apparition",
+    "shadow figures"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "A public residential road in New Romana district, Quezon City; no entry restrictions.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Balete_Drive",
+      "title": "Balete Drive - Wikipedia"
+    },
+    {
+      "url": "https://www.abs-cbn.com/blogs/opinions/05/27/21/from-ghost-story-to-urban-legend-authenticating-the-lady-in-white-of-balete-drive",
+      "title": "From ghost story to urban legend - ABS-CBN"
+    }
+  ],
+  "namedFigure": "The White Lady of Balete Drive"
+}

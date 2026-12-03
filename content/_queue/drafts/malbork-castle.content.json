@@ -1,0 +1,31 @@
+{
+  "visiting": "Open to visitors year-round as a UNESCO World Heritage museum, with an annual siege re-enactment event.",
+  "type": "castle",
+  "alts": [
+    "Malbork Castle exterior",
+    "Malbork Castle siege reenactment grounds",
+    "Malbork Castle view",
+    "Malbork Castle, view 4"
+  ],
+  "region": "Pomerania",
+  "phenomena": [
+    "footsteps",
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "era": "13th century",
+  "chips": [
+    "Religion"
+  ],
+  "legend": "Malbork Castle was founded around 1274 by the Teutonic Knights and expanded into the largest brick castle in the world, serving from 1309 as the seat of the order Grand Master before passing to Polish kings in 1457. One local legend claims the Knights carried bricks from the Cenacle in Jerusalem, the traditional site of the Last Supper, into the castle foundations when they arrived from the Holy Land. Guides and visitors report a heaviness in the older vaulted chambers and describe footsteps in corridors long emptied of the order monk-knights, who lived under strict vows within these walls.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Malbork_Castle",
+      "title": "Malbork Castle - Wikipedia"
+    },
+    {
+      "url": "https://www.ancient-origins.net/ancient-places-europe/malbork-castle-searching-treasure-and-legends-shadows-teutonic-order-006500",
+      "title": "Malbork Castle: Searching for Treasure and Legends - Ancient Origins"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+    "visiting":  "Open to visitors daily with a guided tour included in the entry fee.",
+    "type":  "village",
+    "alts":  [
+                 "Kolmanskop ghost town building",
+                 "Kolmanskop abandoned house interior",
+                 "Kolmanskop near Luderitz, Namibia",
+                 "Kolmanskop ghost town exterior"
+             ],
+    "region":  "Karas Region",
+    "phenomena":  [
+                      "objects moving"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "20th century",
+    "chips":  [
+                  "Abandoned"
+              ],
+    "legend":  "Kolmanskop grew rapidly after a railway worker named Zacharias Lewala found a diamond in the sand in 1908, drawing prospectors into the Namib Desert and briefly making the town one of the wealthiest in Africa, complete with the southern hemisphere\u0027s first X-ray unit. It takes its name from a transport driver named Johnny Coleman, who abandoned his ox wagon nearby during a sandstorm and did not survive being lost in it. When richer deposits were found further south, the town was abandoned by the 1950s, and the desert has since reclaimed its buildings, filling rooms with drifts of sand.",
+    "namedFigure":  "Johnny Coleman",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Kolmanskop",
+                        "title":  "Kolmanskop - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.bbc.com/future/article/20170104-the-diamond-rush-ghost-town-buried-in-the-desert",
+                        "title":  "The ghost town that was abandoned when the diamonds ran out - BBC"
+                    }
+                ]
+}

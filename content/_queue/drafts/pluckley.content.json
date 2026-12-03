@@ -1,0 +1,31 @@
+{
+  "visiting": "A public village with no entry restrictions; please respect that residents live here.",
+  "type": "village",
+  "alts": [
+    "Cupola and weather vane, Sheerland Farm, Pluckley",
+    "Pluckley Station history noticeboard",
+    "Black Horse pub at Pluckley",
+    "Countryside around Pluckley noticeboard"
+  ],
+  "region": "Kent",
+  "phenomena": [
+    "apparition",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "era": "19th century",
+  "chips": [
+    "Apparition"
+  ],
+  "legend": "Pluckley appears in the Domesday Book of 1086 and sits on the edge of the Kentish Weald, a quiet village that first earned a reputation as the most haunted in England through a mid-20th-century newspaper article, later repeated by a broadcaster. Guinness World Records once noted the claim, and the dozen or so named ghosts are said locally to trace back to figures from the village older history rather than any single event. Visitors seek out the Screaming Man of the clay pits and the Hanging Schoolmaster, names tied to local figures from the village 19th and 20th century past.",
+  "sources": [
+    {
+      "url": "https://www.ancient-origins.net/news-history-archaeology/haunted-village-00102684",
+      "title": "Why is the Haunted Village of Pluckley Full of Ghosts? - Ancient Origins"
+    },
+    {
+      "url": "https://www.uwe.ac.uk/news/research-uncovers-truth-about-pluckleys-ghosts",
+      "title": "Laying Pluckley's ghosts to rest - UWE Bristol"
+    }
+  ]
+}

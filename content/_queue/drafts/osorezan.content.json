@@ -1,0 +1,32 @@
+{
+  "visiting": "Open seasonally, typically May through October; the itako gather during a summer festival.",
+  "type": "forest or lake",
+  "alts": [
+    "Osorezan volcanic terrain",
+    "Osorezan's sulfurous hot springs area",
+    "Osorezan landscape",
+    "Arbor by the lake at Osorezan"
+  ],
+  "region": "Aomori Prefecture",
+  "phenomena": [
+    "voices",
+    "smells"
+  ],
+  "openToVisitors": "yes",
+  "era": "9th century",
+  "chips": [
+    "Religion",
+    "Unknown Entity"
+  ],
+  "legend": "Osorezan, or Mount Osore, is a volcanic peak on the remote Shimokita Peninsula, founded as a Buddhist pilgrimage site in 862 AD by the priest Ennin. Its sulfurous, barren slopes and acidic crater lake have long been described in Japanese folk belief as a physical gateway between the living world and the Buddhist underworld. Each summer, blind female mediums called itako gather at the mountain's Bodai-ji temple to channel messages from the dead for visiting pilgrims, a practice that continues to draw thousands seeking to speak with lost relatives.",
+  "sources": [
+    {
+      "title": "Mount Osore - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mount_Osore"
+    },
+    {
+      "title": "Osorezan - Japan Travel",
+      "url": "https://www.japan.travel/en/de/story/osorezan-in-tohoku/"
+    }
+  ]
+}

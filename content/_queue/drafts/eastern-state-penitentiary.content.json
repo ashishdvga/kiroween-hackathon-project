@@ -1,0 +1,33 @@
+{
+    "visiting":  "Open to visitors daily with self-guided and guided tours; a seasonal Halloween event runs separately.",
+    "type":  "prison",
+    "alts":  [
+                 "Eastern State Penitentiary exterior",
+                 "Eastern State Penitentiary cell blocks",
+                 "Eastern State Penitentiary cell blocks, second view",
+                 "Eastern State Penitentiary, Philadelphia"
+             ],
+    "region":  "Pennsylvania",
+    "phenomena":  [
+                      "voices",
+                      "shadow figures"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "19th century",
+    "chips":  [
+                  "Apparition",
+                  "Abandoned"
+              ],
+    "legend":  "Eastern State Penitentiary opened in 1829 as the first true penitentiary in the world, built around solitary confinement in heated, sky-lit cells meant to encourage genuine remorse rather than punishment alone. Its most famous inmate, the gangster Al Capone, served time there in a relatively comfortable cell after a 1929 conviction, while most other prisoners endured the isolation the building was designed to enforce. Staff and visitors describe cackling heard in one cellblock, shadow figures in another, and faces reported on the walls of a third, though the museum itself makes no official claim about the building being haunted.",
+    "namedFigure":  "Al Capone",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Eastern_State_Penitentiary",
+                        "title":  "Eastern State Penitentiary - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.hauntedrooms.com/pennsylvania/philadelphia/haunted-places/eastern-state-penitentiary",
+                        "title":  "Haunted Eastern State Penitentiary - Haunted Rooms"
+                    }
+                ]
+}

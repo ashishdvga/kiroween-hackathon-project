@@ -1,0 +1,31 @@
+{
+  "visiting": "Open to visitors daily; the tunnel system is included on the standard entry ticket.",
+  "type": "fort",
+  "alts": [
+    "Castillo San Felipe de Barajas exterior",
+    "Castillo San Felipe de Barajas, Cartagena",
+    "Castillo San Felipe de Barajas walls",
+    "Castillo San Felipe de Barajas panorama"
+  ],
+  "region": "Cartagena",
+  "phenomena": [
+    "voices",
+    "footsteps"
+  ],
+  "openToVisitors": "yes",
+  "era": "17th century",
+  "chips": [
+    "Unknown Entity"
+  ],
+  "legend": "Castillo San Felipe de Barajas was built from 1639 on the Hill of San Lazaro to guard Cartagena from attack by land or sea, later expanded into the largest fortification Spain built anywhere in the Americas. Beneath the fort runs a maze of acoustic tunnels, engineered so defenders could hear an enemy footsteps through solid rock before they reached the surface. Visitors exploring the dark, narrow passages report a sense of being followed and describe whispers carried along the tunnel walls, an effect locals attribute equally to the fort acoustic design and to its long military history.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Castillo_San_Felipe_de_Barajas",
+      "title": "Castillo San Felipe de Barajas - Wikipedia"
+    },
+    {
+      "url": "https://www.exoticca.com/uk/blog/castillo-san-felipe-de-barajas/",
+      "title": "Castillo San Felipe de Barajas: visiting the largest Spanish fortress - Exoticca"
+    }
+  ]
+}

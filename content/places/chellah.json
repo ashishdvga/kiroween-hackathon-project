@@ -1,0 +1,62 @@
+{
+  "name": "Chellah",
+  "slug": "chellah",
+  "country": "Morocco",
+  "region": "Rabat-Sale",
+  "city": "Rabat",
+  "lat": 34.0067,
+  "lng": -6.8203,
+  "status": "draft",
+  "legend": "Chellah began as the Roman settlement of Sala Colonia before being abandoned and later rebuilt as a fortified royal necropolis by the Marinid sultans in the 13th and 14th centuries. Within its walls lies the Bassin aux Anguilles, a pool where eels are said locally to grant fertility and an easy birth to women who feed them boiled eggs, a practice still observed by some visitors today. Guides describe an unusual stillness among the ruined tombs and minaret, and storks that nest atop the old walls each spring are locally regarded as guardians of the site's dead.",
+  "images": [
+    {
+      "src": "/uploads/places/chellah/1.jpg",
+      "alt": "Roman ruins near the Chellah necropolis",
+      "credit": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would m",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roman_Ruins_Zawiya_Chellah_Rabat_Nov25_A7CR_08989.jpg"
+    },
+    {
+      "src": "/uploads/places/chellah/2.jpg",
+      "alt": "Chellah, Rabat, view with gates",
+      "credit": "JopkeB",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chellah_Rabat_view_with_gates_1989.jpg"
+    },
+    {
+      "src": "/uploads/places/chellah/3.jpg",
+      "alt": "Chellah mosque ruins",
+      "credit": "JasmineartGallery",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chellah_Mosque.jpg"
+    },
+    {
+      "src": "/uploads/places/chellah/4.jpg",
+      "alt": "Chellah necropolis grounds",
+      "credit": "Rob Dozier",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chellah_(20819811164).jpg"
+    }
+  ],
+  "chips": [
+    "Ritual",
+    "Religion"
+  ],
+  "type": "cemetery",
+  "era": "13th century",
+  "phenomena": [
+    "animals"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily with an entry fee; gardens and ruins are both accessible.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Chellah",
+      "title": "Chellah - Wikipedia"
+    },
+    {
+      "url": "https://www.barcelo.com/guia-turismo/en/morocco/rabat/things-to-do/chellah/",
+      "title": "Chellah, a site that traces Rabat's history - Barcelo"
+    }
+  ]
+}

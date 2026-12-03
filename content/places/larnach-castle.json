@@ -1,0 +1,62 @@
+{
+  "name": "Larnach Castle",
+  "slug": "larnach-castle",
+  "country": "New Zealand",
+  "region": "Otago Peninsula",
+  "city": "Dunedin",
+  "lat": -45.8617,
+  "lng": 170.6272,
+  "status": "draft",
+  "legend": "Larnach Castle was built from 1871 by William Larnach, a wealthy merchant and politician, as a home for his first wife Eliza, who died before the house was finished. His later life was marked by a second and third marriage, financial setbacks, and public scandal, and in 1898 he died inside the New Zealand Parliament buildings, under circumstances the Dictionary of New Zealand Biography attributes to the pressure of maintaining an appearance of success. Visitors report a figure matching his description walking the castle parapets on cold, windy nights, long after the family fortune and the man himself were gone.",
+  "images": [
+    {
+      "src": "/uploads/places/larnach-castle/1.jpg",
+      "alt": "Larnach Castle exterior",
+      "credit": "lumoplank",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Larnach_Castle_-_LarnachCastle8792.jpg"
+    },
+    {
+      "src": "/uploads/places/larnach-castle/2.jpg",
+      "alt": "Larnach Castle, Dunedin",
+      "credit": "Christoph Strässler",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Larnach_Castle,_Dunedin.jpg"
+    },
+    {
+      "src": "/uploads/places/larnach-castle/3.jpg",
+      "alt": "In front of Larnach Castle",
+      "credit": "August Dominus",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ispred_Larnachovog_dvorca.jpg"
+    },
+    {
+      "src": "/uploads/places/larnach-castle/4.jpg",
+      "alt": "Larnach Castle and fountain",
+      "credit": "Pseudopanax at English Wikipedia",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Larnach_Castle_and_fountain.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "house",
+  "era": "19th century",
+  "phenomena": [
+    "apparition"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily; privately owned by the Barker family since 1967.",
+  "sources": [
+    {
+      "title": "Larnach Castle - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Larnach_Castle"
+    },
+    {
+      "title": "Larnach Castle, Dunedin - Haunted Auckland",
+      "url": "https://hauntedauckland.com/larnach-castle-dunedin/"
+    }
+  ],
+  "namedFigure": "William Larnach"
+}

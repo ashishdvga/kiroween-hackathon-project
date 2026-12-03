@@ -1,0 +1,32 @@
+{
+  "visiting": "Open to visitors as part of Bokor National Park; a paved road leads to the plateau.",
+  "type": "hotel",
+  "alts": [
+    "Statue at Bokor Hill Station",
+    "Bokor town hall building",
+    "View from Bokor Hill Station",
+    "Bokor Hill Station construction site"
+  ],
+  "region": "Kampot Province",
+  "phenomena": [
+    "cold spots",
+    "footsteps"
+  ],
+  "openToVisitors": "yes",
+  "era": "1920s",
+  "chips": [
+    "Abandoned",
+    "On Screen"
+  ],
+  "legend": "Bokor Hill Station was built in the 1920s by the French colonial administration as a mountain retreat from the lowland heat, using forced local labour to build its hotel, church and casino on the Elephant Mountains plateau. The French abandoned it in the late 1940s amid local uprisings, and it was used and abandoned again during the First Indochina War and the Khmer Rouge period, leaving its buildings mist-shrouded and empty for decades. Visitors to the ruined Bokor Palace Hotel report a persistent chill in its upper floors and the sound of footsteps in corridors with no guests in generations.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Bokor_Hill_Station",
+      "title": "Bokor Hill Station - Wikipedia"
+    },
+    {
+      "url": "https://allthatsinteresting.com/bokor-hill-station",
+      "title": "The Many Ghosts Of Bokor Hill Station - All That's Interesting"
+    }
+  ]
+}

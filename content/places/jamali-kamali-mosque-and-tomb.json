@@ -1,0 +1,63 @@
+{
+  "name": "Jamali Kamali Mosque and Tomb",
+  "slug": "jamali-kamali-mosque-and-tomb",
+  "country": "India",
+  "region": "Mehrauli",
+  "city": "New Delhi",
+  "lat": 28.5196,
+  "lng": 77.1871,
+  "status": "draft",
+  "legend": "The Jamali Kamali Mosque and Tomb was built around the 1520s for Shaikh Fazlullah, a Sufi poet known by his pen name Jamali, who served at the courts of three Delhi Sultanate and Mughal rulers. He is buried beside a second, lesser-documented figure named Kamali, whose exact relationship to Jamali remains debated by historians, with some folklore reading the shared tomb as evidence of a close companionship. Visitors to the site, now within Mehrauli Archaeological Park, describe sudden cold spots and a sense of being watched inside the empty mosque, especially near dusk when the park is otherwise quiet.",
+  "images": [
+    {
+      "src": "/uploads/places/jamali-kamali-mosque-and-tomb/1.jpg",
+      "alt": "Jamali Kamali Mosque and Tomb, Mehrauli",
+      "credit": "Pawan.kamrani",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_Mosque_and_Tomb_(Q4292384)-_Mehrauli_-_Delhi_-N-DL-95_4.jpg"
+    },
+    {
+      "src": "/uploads/places/jamali-kamali-mosque-and-tomb/2.jpg",
+      "alt": "Jamali Kamali Mosque exterior",
+      "credit": "Anupamg",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_Mosque_181.jpg"
+    },
+    {
+      "src": "/uploads/places/jamali-kamali-mosque-and-tomb/3.jpg",
+      "alt": "Ceiling of Jamali Kamali mosque",
+      "credit": "Mahi zahidi",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ceiling_of_jamali_kamali_mosque.jpg"
+    },
+    {
+      "src": "/uploads/places/jamali-kamali-mosque-and-tomb/4.jpg",
+      "alt": "Rear view of Jamali Kamali Mosque and Tomb",
+      "credit": "Harvinder Chandigarh",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Back_side_ofJamali_Kamali_Mosque_and_Tomb,_New_Delhi,_India.jpg"
+    }
+  ],
+  "chips": [
+    "Unknown Entity"
+  ],
+  "type": "temple or church",
+  "era": "16th century",
+  "phenomena": [
+    "cold spots",
+    "shadow figures"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to the public during daylight hours within Mehrauli Archaeological Park; no entry fee.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Jamali_Kamali_Mosque_and_Tomb",
+      "title": "Jamali Kamali Mosque and Tomb - Wikipedia"
+    },
+    {
+      "url": "https://www.atlasobscura.com/places/jamali-kamali-mosque-and-tomb",
+      "title": "Jamali Kamali Mosque and Tomb - Atlas Obscura"
+    }
+  ],
+  "namedFigure": "Jamali"
+}
