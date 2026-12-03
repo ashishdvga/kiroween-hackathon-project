@@ -1,0 +1,31 @@
+{
+  "visiting": "Open to visitors daily, often visited as a stop on Yangtze River cruises.",
+  "type": "temple or church",
+  "alts": [
+    "City of Ghosts, Fengdu",
+    "Fengdu Ghost City grounds",
+    "Gates of Hell at Fengdu Ghost City",
+    "Temple at Fengdu"
+  ],
+  "region": "Chongqing",
+  "phenomena": [
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "era": "1st century",
+  "chips": [
+    "Religion",
+    "Unknown Entity"
+  ],
+  "legend": "Fengdu Ghost City is a complex of temples on Ming Mountain above the Yangtze River, built up over two thousand years starting in the Eastern Han dynasty around Taoist beliefs about the underworld. Tradition holds two officials, Yin Changsheng and Wang Fangping, came to the mountain seeking immortality and became gods of the underworld themselves, giving Fengdu its reputation as a gateway where souls are tested on bridges and passes before judgement. One legend tells of a girl punished after death for stealing flower wreaths from Buddha statues, said to be allowed to feed only on flowers rather than offerings.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Fengdu_Ghost_City",
+      "title": "Fengdu Ghost City - Wikipedia"
+    },
+    {
+      "url": "https://www.ancient-origins.net/ancient-places-asia/fengdu-ghost-city-testing-your-soul-domain-chinese-king-hell-009083",
+      "title": "Fengdu Ghost City: Testing Your Soul - Ancient Origins"
+    }
+  ]
+}

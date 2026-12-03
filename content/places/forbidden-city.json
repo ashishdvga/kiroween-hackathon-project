@@ -1,0 +1,64 @@
+{
+  "name": "Forbidden City",
+  "slug": "forbidden-city",
+  "country": "China",
+  "region": "Beijing",
+  "city": "Beijing",
+  "lat": 39.9158,
+  "lng": 116.3908,
+  "status": "draft",
+  "legend": "The Forbidden City served as the imperial palace of China from 1420 to 1924, home to twenty-four Ming and Qing emperors and the officials, eunuchs and consorts who lived within its walls under strict ceremony. In 1900, during the Boxer Rebellion, the Guangxu Emperor favoured consort Zhen Fei, known as the Pearl Concubine, died within the palace grounds amid the upheaval surrounding the court flight from the capital. Visitors and former staff report a woman in white seen walking the old concubine quarters at night, and crying heard in corridors long emptied of their original residents.",
+  "images": [
+    {
+      "src": "/uploads/places/forbidden-city/1.jpg",
+      "alt": "Hall of Supreme Harmony, Forbidden City",
+      "credit": "N509FZ",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hall_of_Supreme_Harmony_(20241127120000).jpg"
+    },
+    {
+      "src": "/uploads/places/forbidden-city/2.jpg",
+      "alt": "Hall of Military Eminence, Forbidden City",
+      "credit": "Balon Greyjoy",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200110_Hall_of_Military_Eminence-1.jpg"
+    },
+    {
+      "src": "/uploads/places/forbidden-city/3.jpg",
+      "alt": "Meridian Gate, Forbidden City",
+      "credit": "Chinese Wikipedia contributor",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meridian_Gate_and_flying_pigeons.jpg"
+    },
+    {
+      "src": "/uploads/places/forbidden-city/4.jpg",
+      "alt": "Tiananmen Square and the Forbidden City",
+      "credit": "Kyla Duhamel from Saskatoon, Canada",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiananmen_Square_%26_Forbidden_City-_Beijing,_China,_Sept_28_2017_(38089895276).jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Curse"
+  ],
+  "type": "palace",
+  "era": "15th century",
+  "phenomena": [
+    "apparition",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily except Mondays, with online ticket booking required in advance.",
+  "sources": [
+    {
+      "title": "Forbidden City - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Forbidden_City"
+    },
+    {
+      "title": "The Secrets of Beijing Haunted Forbidden City - Moon Mausoleum",
+      "url": "https://moonmausoleum.com/the-secrets-of-beijings-haunted-forbidden-city/"
+    }
+  ],
+  "namedFigure": "Zhen Fei"
+}

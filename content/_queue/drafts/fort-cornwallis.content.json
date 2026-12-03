@@ -1,0 +1,31 @@
+{
+  "visiting": "Open to visitors daily as part of the George Town UNESCO World Heritage Site.",
+  "type": "fort",
+  "alts": [
+    "Fort Cornwallis exterior, renovated",
+    "Fort Cornwallis, Penang",
+    "Fort Cornwallis walls",
+    "Fort Cornwallis, Penang, 2023"
+  ],
+  "region": "Penang",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "era": "18th century",
+  "chips": [
+    "Ritual"
+  ],
+  "legend": "Fort Cornwallis was built by the British East India Company in the late 18th century on the spot where Captain Francis Light is said to have first landed and claimed Penang, making it the largest standing fort in Malaysia. Its best-known feature is the Seri Rambai, a 17th-century Dutch bronze cannon seized by pirates and later captured, long regarded locally as a fertility symbol, with visitors said to leave offerings at its muzzle. Staff describe a stillness around the cannon at dusk, and guides tell of a presence tied to the long use as a garrison and prison.",
+  "namedFigure": "Seri Rambai",
+  "sources": [
+    {
+      "title": "Fort Cornwallis - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fort_Cornwallis"
+    },
+    {
+      "title": "Seri Rambai - Wikipedia (Wikiwand)",
+      "url": "https://www.wikiwand.com/en/Seri_Rambai"
+    }
+  ]
+}

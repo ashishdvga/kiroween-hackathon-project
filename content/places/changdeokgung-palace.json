@@ -1,0 +1,62 @@
+{
+  "name": "Changdeokgung Palace",
+  "slug": "changdeokgung-palace",
+  "country": "South Korea",
+  "region": "Seoul",
+  "city": "Seoul",
+  "lat": 37.5794,
+  "lng": 126.9917,
+  "status": "draft",
+  "legend": "Changdeokgung Palace was built in 1405 as a secondary royal residence and became the preferred home of most Joseon kings despite Gyeongbokgung's higher official status, in part for the wooded Huwon, or Secret Garden, landscaped behind its halls. The palace was burned during the Japanese invasion of 1592 and rebuilt by 1610, standing through more political upheaval than almost any other building in Seoul. Guides and visitors describe an unusual stillness in the garden's older pavilions after the grounds close, and some report a lingering sense of being watched near the Nakseonjae quarters added in the 19th century.",
+  "images": [
+    {
+      "src": "/uploads/places/changdeokgung-palace/1.jpg",
+      "alt": "Changdeokgung Palace, constructed in 1405",
+      "credit": "Richard Mortel from Riyadh, Saudi Arabia",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace,_Seoul,_constructd_in_1405_(112)_(41071243292).jpg"
+    },
+    {
+      "src": "/uploads/places/changdeokgung-palace/2.jpg",
+      "alt": "Changdeokgung Palace in snow",
+      "credit": "Republic of Korea from Seoul, Republic of Korea",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace_Snow_14_(15455275124).jpg"
+    },
+    {
+      "src": "/uploads/places/changdeokgung-palace/3.jpg",
+      "alt": "Changdeokgung Palace grounds",
+      "credit": "lumoplank",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Changdeokgung,_Seoul_-_Changdeokgung3136.jpg"
+    },
+    {
+      "src": "/uploads/places/changdeokgung-palace/4.jpg",
+      "alt": "Changdeokgung Palace view",
+      "credit": "Alexey Komarov",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Changdeokgung_-_panoramio_(3).jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "palace",
+  "era": "15th century",
+  "phenomena": [
+    "shadow figures",
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily except Mondays; the Secret Garden requires a separate guided-tour booking.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Changdeokgung",
+      "title": "Changdeokgung - Wikipedia"
+    },
+    {
+      "url": "https://royal.khs.go.kr/ENG/contents/E102010000.do",
+      "title": "Changdeokgung Palace and Its History - Cultural Heritage Administration"
+    }
+  ]
+}

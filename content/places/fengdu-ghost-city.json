@@ -1,0 +1,62 @@
+{
+  "name": "Fengdu Ghost City",
+  "slug": "fengdu-ghost-city",
+  "country": "China",
+  "region": "Chongqing",
+  "city": "Chongqing",
+  "lat": 29.8895,
+  "lng": 107.722,
+  "status": "draft",
+  "legend": "Fengdu Ghost City is a complex of temples on Ming Mountain above the Yangtze River, built up over two thousand years starting in the Eastern Han dynasty around Taoist beliefs about the underworld. Tradition holds two officials, Yin Changsheng and Wang Fangping, came to the mountain seeking immortality and became gods of the underworld themselves, giving Fengdu its reputation as a gateway where souls are tested on bridges and passes before judgement. One legend tells of a girl punished after death for stealing flower wreaths from Buddha statues, said to be allowed to feed only on flowers rather than offerings.",
+  "images": [
+    {
+      "src": "/uploads/places/fengdu-ghost-city/1.jpg",
+      "alt": "City of Ghosts, Fengdu",
+      "credit": "Hugh Llewelyn from Keynsham, UK",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_of_Ghosts,_Fengdu_(50629020662).jpg"
+    },
+    {
+      "src": "/uploads/places/fengdu-ghost-city/2.jpg",
+      "alt": "Fengdu Ghost City grounds",
+      "credit": "Gwydion M. Williams from Coventry, Great Britain",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fengdu_2016_04_16_399_(27469616216).jpg"
+    },
+    {
+      "src": "/uploads/places/fengdu-ghost-city/3.jpg",
+      "alt": "Gates of Hell at Fengdu Ghost City",
+      "credit": "Jpbowen",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gates_of_Hell_at_Fengdu_Ghost_City.JPG"
+    },
+    {
+      "src": "/uploads/places/fengdu-ghost-city/4.jpg",
+      "alt": "Temple at Fengdu",
+      "credit": "Georg Denda",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tempel,_Fengdu_-_panoramio.jpg"
+    }
+  ],
+  "chips": [
+    "Religion",
+    "Unknown Entity"
+  ],
+  "type": "temple or church",
+  "era": "1st century",
+  "phenomena": [
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily, often visited as a stop on Yangtze River cruises.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Fengdu_Ghost_City",
+      "title": "Fengdu Ghost City - Wikipedia"
+    },
+    {
+      "url": "https://www.ancient-origins.net/ancient-places-asia/fengdu-ghost-city-testing-your-soul-domain-chinese-king-hell-009083",
+      "title": "Fengdu Ghost City: Testing Your Soul - Ancient Origins"
+    }
+  ]
+}

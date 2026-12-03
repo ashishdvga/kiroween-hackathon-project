@@ -1,0 +1,62 @@
+{
+  "name": "Gyeongbokgung Palace",
+  "slug": "gyeongbokgung-palace",
+  "country": "South Korea",
+  "region": "Seoul",
+  "city": "Seoul",
+  "lat": 37.5799,
+  "lng": 126.9768,
+  "status": "draft",
+  "legend": "Gyeongbokgung Palace was established in 1395 as the first and primary royal palace of the Joseon dynasty, and was largely destroyed during the Japanese invasions of the 1590s before a 19th-century reconstruction. In October 1895, Empress Myeongseong, better known as Queen Min, was killed within the palace grounds by a group linked to the Japanese legation, an assassination that shocked the Korean court. Guards and visitors near the palace's rear pavilions describe pale figures seen at night, which local tradition links to the empress and to other women who served and died within the palace walls.",
+  "images": [
+    {
+      "src": "/uploads/places/gyeongbokgung-palace/1.jpg",
+      "alt": "Gyeongbokgung Palace exterior",
+      "credit": "chsyang",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EB%B3%B5%EA%B6%81%EF%BC%8F%E6%99%AF%E7%A6%8F%E5%AE%AE_Gyeongbokgung%EF%BC%8CSeoul_(53657745557).jpg"
+    },
+    {
+      "src": "/uploads/places/gyeongbokgung-palace/2.jpg",
+      "alt": "Gyeongbokgung Palace grounds",
+      "credit": "bryan...",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%99%AF%E7%A6%8F%E5%AE%AE,_%E9%A6%96%E7%88%BE,_%E6%BC%A2%E5%9F%8E,_%E9%9F%93%E5%9C%8B,_%E5%8D%97%E9%9F%93,_%E5%A4%A7%E9%9F%93%E6%B0%91%E5%9C%8B,_Gyeongbokgung,_Gyeongbokgung_Palace,_Gyeongbok_Palace,_Seoul,_South_Korea,_Republic_of_Korea,_ROK,_Daehan_Minguk,_%EA%B2%BD%EB%B3%B5%EA%B6%81,_%EC%84%9C%EC%9A%B8,_%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_(44835514485).jpg"
+    },
+    {
+      "src": "/uploads/places/gyeongbokgung-palace/3.jpg",
+      "alt": "Gyeongbokgung Palace, 1395 founding",
+      "credit": "Richard Mortel from Riyadh, Saudi Arabia",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gyeongbokgung_Palace,_Seoul,_1395_(51)_(40418968684).jpg"
+    },
+    {
+      "src": "/uploads/places/gyeongbokgung-palace/4.jpg",
+      "alt": "Wall at Gyeongbokgung Palace",
+      "credit": "HeungSoon",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wall_in_Gyeongbokgung.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "palace",
+  "era": "14th century",
+  "phenomena": [
+    "apparition"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily except Tuesdays; a changing-of-the-guard ceremony is held outside the main gate.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Gyeongbokgung",
+      "title": "Gyeongbokgung - Wikipedia"
+    },
+    {
+      "url": "https://www.npr.org/2010/10/31/130959218/visiting-some-haunted-south-korean-sites",
+      "title": "Visiting Some Haunted South Korean Sites - NPR"
+    }
+  ],
+  "namedFigure": "Empress Myeongseong"
+}

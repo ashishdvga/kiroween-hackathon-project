@@ -1,0 +1,63 @@
+{
+  "name": "Osorezan",
+  "slug": "osorezan",
+  "country": "Japan",
+  "region": "Aomori Prefecture",
+  "city": "Mutsu",
+  "lat": 41.279,
+  "lng": 141.12,
+  "status": "draft",
+  "legend": "Osorezan, or Mount Osore, is a volcanic peak on the remote Shimokita Peninsula, founded as a Buddhist pilgrimage site in 862 AD by the priest Ennin. Its sulfurous, barren slopes and acidic crater lake have long been described in Japanese folk belief as a physical gateway between the living world and the Buddhist underworld. Each summer, blind female mediums called itako gather at the mountain's Bodai-ji temple to channel messages from the dead for visiting pilgrims, a practice that continues to draw thousands seeking to speak with lost relatives.",
+  "images": [
+    {
+      "src": "/uploads/places/osorezan/1.jpg",
+      "alt": "Osorezan volcanic terrain",
+      "credit": "Olegushka",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1008_ShimokitaKotsu_Osorezan_20200827.jpg"
+    },
+    {
+      "src": "/uploads/places/osorezan/2.jpg",
+      "alt": "Osorezan's sulfurous hot springs area",
+      "credit": "あおもりくま",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osorezan_Juzaijigoku_20190915_P9151232_stitch_x16.jpg"
+    },
+    {
+      "src": "/uploads/places/osorezan/3.jpg",
+      "alt": "Osorezan landscape",
+      "credit": "lumoplank",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osorezan_-_Osorezan6979.jpg"
+    },
+    {
+      "src": "/uploads/places/osorezan/4.jpg",
+      "alt": "Arbor by the lake at Osorezan",
+      "credit": "ウィキ太郎(Wiki Taro)",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arbor_by_the_lake_of_Mount_Osore_Osorezan.jpg"
+    }
+  ],
+  "chips": [
+    "Religion",
+    "Unknown Entity"
+  ],
+  "type": "forest or lake",
+  "era": "9th century",
+  "phenomena": [
+    "voices",
+    "smells"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open seasonally, typically May through October; the itako gather during a summer festival.",
+  "sources": [
+    {
+      "title": "Mount Osore - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mount_Osore"
+    },
+    {
+      "title": "Osorezan - Japan Travel",
+      "url": "https://www.japan.travel/en/de/story/osorezan-in-tohoku/"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Himeji Castle",
+  "slug": "himeji-castle",
+  "country": "Japan",
+  "region": "Hyogo",
+  "city": "Himeji",
+  "lat": 34.8394,
+  "lng": 134.6936,
+  "status": "draft",
+  "legend": "Himeji Castle, completed in its present form in 1609, is the best-preserved original castle in Japan and has never been destroyed by war, fire or earthquake. Its best-known ghost story tells of a servant named Okiku, said to have refused a samurai's advances and, in retaliation, to have been falsely accused of losing one of ten valuable plates before meeting a violent end and being left in a well on the grounds. Visitors report hearing a voice counting to nine near the well, always stopping before ten, the plate she was blamed for losing never recovered in the tale.",
+  "images": [
+    {
+      "src": "/uploads/places/himeji-castle/1.jpg",
+      "alt": "Himeji Castle exterior",
+      "credit": "Anagoria",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260429_Burg_Himeji_03,_Hy%C5%8Dgo,_Japan_anagoria.jpg"
+    },
+    {
+      "src": "/uploads/places/himeji-castle/2.jpg",
+      "alt": "Himeji Castle grounds",
+      "credit": "lumoplank",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Himeji_-_Himeji364.jpg"
+    },
+    {
+      "src": "/uploads/places/himeji-castle/3.jpg",
+      "alt": "Himeji Castle, Hyogo Prefecture",
+      "credit": "_steffen",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Himeji_Castle,_Hy%C5%8Dgo_Prefecture;_August_2018_(04).jpg"
+    },
+    {
+      "src": "/uploads/places/himeji-castle/4.jpg",
+      "alt": "Himeji Castle, second exterior view",
+      "credit": "Anagoria",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260429_Burg_Himeji_04,_Hy%C5%8Dgo,_Japan_anagoria.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "On Screen"
+  ],
+  "type": "castle",
+  "era": "17th century",
+  "phenomena": [
+    "voices",
+    "apparition"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily except for New Year holidays; the well associated with the legend is on the castle grounds.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Banch%C5%8D_Sarayashiki",
+      "title": "Banchō Sarayashiki - Wikipedia"
+    },
+    {
+      "url": "https://www.artelino.com/articles/ghost_story_okiku.asp",
+      "title": "Okiku Ghost Story in Japanese Prints - Artelino"
+    }
+  ],
+  "namedFigure": "Okiku"
+}

@@ -1,0 +1,31 @@
+{
+    "visiting":  "Open to visitors daily except Tuesdays; a changing-of-the-guard ceremony is held outside the main gate.",
+    "type":  "palace",
+    "alts":  [
+                 "Gyeongbokgung Palace exterior",
+                 "Gyeongbokgung Palace grounds",
+                 "Gyeongbokgung Palace, 1395 founding",
+                 "Wall at Gyeongbokgung Palace"
+             ],
+    "region":  "Seoul",
+    "phenomena":  [
+                      "apparition"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "14th century",
+    "chips":  [
+                  "Apparition"
+              ],
+    "legend":  "Gyeongbokgung Palace was established in 1395 as the first and primary royal palace of the Joseon dynasty, and was largely destroyed during the Japanese invasions of the 1590s before a 19th-century reconstruction. In October 1895, Empress Myeongseong, better known as Queen Min, was killed within the palace grounds by a group linked to the Japanese legation, an assassination that shocked the Korean court. Guards and visitors near the palace\u0027s rear pavilions describe pale figures seen at night, which local tradition links to the empress and to other women who served and died within the palace walls.",
+    "namedFigure":  "Empress Myeongseong",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Gyeongbokgung",
+                        "title":  "Gyeongbokgung - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.npr.org/2010/10/31/130959218/visiting-some-haunted-south-korean-sites",
+                        "title":  "Visiting Some Haunted South Korean Sites - NPR"
+                    }
+                ]
+}

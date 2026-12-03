@@ -1,0 +1,63 @@
+{
+  "name": "Bokor Hill Station",
+  "slug": "bokor-hill-station",
+  "country": "Cambodia",
+  "region": "Kampot Province",
+  "city": "Kampot",
+  "lat": 10.6304,
+  "lng": 104.0173,
+  "status": "draft",
+  "legend": "Bokor Hill Station was built in the 1920s by the French colonial administration as a mountain retreat from the lowland heat, using forced local labour to build its hotel, church and casino on the Elephant Mountains plateau. The French abandoned it in the late 1940s amid local uprisings, and it was used and abandoned again during the First Indochina War and the Khmer Rouge period, leaving its buildings mist-shrouded and empty for decades. Visitors to the ruined Bokor Palace Hotel report a persistent chill in its upper floors and the sound of footsteps in corridors with no guests in generations.",
+  "images": [
+    {
+      "src": "/uploads/places/bokor-hill-station/1.jpg",
+      "alt": "Statue at Bokor Hill Station",
+      "credit": "Adam Jones from Kelowna, BC, Canada",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sculpture_of_Buddhist_Goddess_Lok_Yeay_Mao_-_Bokor_Hill_Station_-_Near_Kampot_-_Cambodia_(48528860671).jpg"
+    },
+    {
+      "src": "/uploads/places/bokor-hill-station/2.jpg",
+      "alt": "Bokor town hall building",
+      "credit": "Oobmak",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mairie_du_Bokor.jpg"
+    },
+    {
+      "src": "/uploads/places/bokor-hill-station/3.jpg",
+      "alt": "View from Bokor Hill Station",
+      "credit": "Petr Ruzicka from Prague, CZ",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bokor_view.jpg"
+    },
+    {
+      "src": "/uploads/places/bokor-hill-station/4.jpg",
+      "alt": "Bokor Hill Station construction site",
+      "credit": "Trendy64",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bokor_Baustelle.jpg"
+    }
+  ],
+  "chips": [
+    "Abandoned",
+    "On Screen"
+  ],
+  "type": "hotel",
+  "era": "1920s",
+  "phenomena": [
+    "cold spots",
+    "footsteps"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors as part of Bokor National Park; a paved road leads to the plateau.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Bokor_Hill_Station",
+      "title": "Bokor Hill Station - Wikipedia"
+    },
+    {
+      "url": "https://allthatsinteresting.com/bokor-hill-station",
+      "title": "The Many Ghosts Of Bokor Hill Station - All That's Interesting"
+    }
+  ]
+}

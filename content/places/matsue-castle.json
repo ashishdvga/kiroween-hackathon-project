@@ -1,0 +1,61 @@
+{
+  "name": "Matsue Castle",
+  "slug": "matsue-castle",
+  "country": "Japan",
+  "region": "Shimane",
+  "city": "Matsue",
+  "lat": 35.475,
+  "lng": 133.0506,
+  "status": "draft",
+  "legend": "Matsue Castle was built between 1607 and 1611 by Horio Yoshiharu and is one of only twelve original castle keeps surviving in Japan today. Local tradition holds that the stone foundation collapsed repeatedly during construction, and that builders resolved the problem through a hitobashira, a now-outlawed custom of entombing a person within a structure's foundation to stabilise it, in this case said to be a young dancer chosen for her skill. An old city ordinance once banned girls from dancing in the streets near the castle, over fear it would shake the foundation and endanger the tower.",
+  "images": [
+    {
+      "src": "/uploads/places/matsue-castle/1.jpg",
+      "alt": "Matsue Castle exterior",
+      "credit": "663highland",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matsue_castle01bs4592.jpg"
+    },
+    {
+      "src": "/uploads/places/matsue-castle/2.jpg",
+      "alt": "Matsue Castle, second view",
+      "credit": "G41rn8",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matsue_Castle_IMG_20161021_104643.jpg"
+    },
+    {
+      "src": "/uploads/places/matsue-castle/3.jpg",
+      "alt": "Matsue Castle gate",
+      "credit": "by Monado",
+      "licence": "CC BY-SA 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matsue_Castle_Mizunotemon_Koguchi.jpg"
+    },
+    {
+      "src": "/uploads/places/matsue-castle/4.jpg",
+      "alt": "Matsue Castle keep",
+      "credit": "Peter Broster",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matsue_Castle_(8061865623).jpg"
+    }
+  ],
+  "chips": [
+    "Curse"
+  ],
+  "type": "castle",
+  "era": "17th century",
+  "phenomena": [
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily; the keep and surrounding park are both accessible.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Matsue_Castle",
+      "title": "Matsue Castle - Wikipedia"
+    },
+    {
+      "url": "https://pinktentacle.com/2010/03/human-pillars/",
+      "title": "Human pillars - Pink Tentacle"
+    }
+  ]
+}

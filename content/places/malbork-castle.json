@@ -1,0 +1,62 @@
+{
+  "name": "Malbork Castle",
+  "slug": "malbork-castle",
+  "country": "Poland",
+  "region": "Pomerania",
+  "city": "Malbork",
+  "lat": 54.0397,
+  "lng": 19.0278,
+  "status": "draft",
+  "legend": "Malbork Castle was founded around 1274 by the Teutonic Knights and expanded into the largest brick castle in the world, serving from 1309 as the seat of the order Grand Master before passing to Polish kings in 1457. One local legend claims the Knights carried bricks from the Cenacle in Jerusalem, the traditional site of the Last Supper, into the castle foundations when they arrived from the Holy Land. Guides and visitors report a heaviness in the older vaulted chambers and describe footsteps in corridors long emptied of the order monk-knights, who lived under strict vows within these walls.",
+  "images": [
+    {
+      "src": "/uploads/places/malbork-castle/1.jpg",
+      "alt": "Malbork Castle exterior",
+      "credit": "Krzysztof Kordowski",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zamek_w_Malborku_(Q71279).jpg"
+    },
+    {
+      "src": "/uploads/places/malbork-castle/2.jpg",
+      "alt": "Malbork Castle siege reenactment grounds",
+      "credit": "Jakub T. Jankiewicz",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Obl%C4%99%C5%BCenie_Malborka_2020_46.jpg"
+    },
+    {
+      "src": "/uploads/places/malbork-castle/3.jpg",
+      "alt": "Malbork Castle view",
+      "credit": "Lukaszmt",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zamek_w_Malborku_(16).jpg"
+    },
+    {
+      "src": "/uploads/places/malbork-castle/4.jpg",
+      "alt": "Malbork Castle, view 4",
+      "credit": "Agata.p14",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malbork_castle_005.jpg"
+    }
+  ],
+  "chips": [
+    "Religion"
+  ],
+  "type": "castle",
+  "era": "13th century",
+  "phenomena": [
+    "footsteps",
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors year-round as a UNESCO World Heritage museum, with an annual siege re-enactment event.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Malbork_Castle",
+      "title": "Malbork Castle - Wikipedia"
+    },
+    {
+      "url": "https://www.ancient-origins.net/ancient-places-europe/malbork-castle-searching-treasure-and-legends-shadows-teutonic-order-006500",
+      "title": "Malbork Castle: Searching for Treasure and Legends - Ancient Origins"
+    }
+  ]
+}
