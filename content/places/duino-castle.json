@@ -1,0 +1,63 @@
+{
+  "name": "Duino Castle",
+  "slug": "duino-castle",
+  "country": "Italy",
+  "region": "Friuli-Venezia Giulia",
+  "city": "Duino",
+  "lat": 45.7718,
+  "lng": 13.6039,
+  "status": "draft",
+  "legend": "Duino Castle has stood on cliffs above the Adriatic since the 14th century and was later home to the Thurn und Taxis family, who hosted the poet Rainer Maria Rilke there in 1912, when he began his Duino Elegies. Local tradition names a White Lady, said to be a princess who waits each night at a castle window for a lover lost at sea centuries ago. Staff and visitors report a sense of being watched near that same window and describe hearing a woman's voice carried on the wind along the cliff path below.",
+  "images": [
+    {
+      "src": "/uploads/places/duino-castle/1.jpg",
+      "alt": "Duino Castle on the cliffs above the Adriatic",
+      "credit": "Giorgio Galeotti",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Duino_-_Duino,_Trieste,_Italia_-_17_Aprile_2022.jpg"
+    },
+    {
+      "src": "/uploads/places/duino-castle/2.jpg",
+      "alt": "Duino Castle seen from a different angle",
+      "credit": "GiorgioGaleotti",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Duino_-_Duino_Aurisina,_Trieste_-_17_Aprile_2022.jpg"
+    },
+    {
+      "src": "/uploads/places/duino-castle/3.jpg",
+      "alt": "Staircase inside Duino Castle",
+      "credit": "Maddy16869",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_di_Duino_-_la_scala.jpg"
+    },
+    {
+      "src": "/uploads/places/duino-castle/4.jpg",
+      "alt": "View from Duino, painted in the late 19th century",
+      "credit": "Emilie Mediz-Pelikan",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emilie_Mediz-Pelikan_Blick_von_Duino.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "castle",
+  "era": "14th century",
+  "phenomena": [
+    "apparition",
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open for guided tours seasonally, with a clifftop path (Rilke Trail) open to the public.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Duino_Castle",
+      "title": "Duino Castle - Wikipedia"
+    },
+    {
+      "url": "https://www.castellodiduino.it/",
+      "title": "Castello di Duino official site"
+    }
+  ],
+  "namedFigure": "The White Lady"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Castello di Fosdinovo",
+  "slug": "castello-di-fosdinovo",
+  "country": "Italy",
+  "region": "Tuscany",
+  "city": "Fosdinovo",
+  "lat": 44.1355,
+  "lng": 10.0211,
+  "status": "draft",
+  "legend": "Castello di Fosdinovo has belonged to the Malaspina family since the 14th century and overlooks the Lunigiana valley from a hilltop near the Tuscan-Ligurian border. Local tradition names its ghost Bianca Maria Malaspina, said to have been locked in a tower room after her family disapproved of a relationship, and to have died there of grief. Visitors report a cold, grieving presence in the tower and lights seen flickering in its window at night, reported most often by residents of the surrounding village rather than by the castle's own staff.",
+  "images": [
+    {
+      "src": "/uploads/places/castello-di-fosdinovo/1.jpg",
+      "alt": "Castello di Fosdinovo (Castello Malaspina) and the village below",
+      "credit": "LuiRossini",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castello_Malaspina_e_paese.jpg"
+    },
+    {
+      "src": "/uploads/places/castello-di-fosdinovo/2.jpg",
+      "alt": "Castello di Fosdinovo exterior",
+      "credit": "Jwslubbock",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fosdinovo_3.jpg"
+    },
+    {
+      "src": "/uploads/places/castello-di-fosdinovo/3.jpg",
+      "alt": "Castello di Fosdinovo's walls",
+      "credit": "Davide Papalini",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fosdinovo-castello_Malaspina3.JPG"
+    },
+    {
+      "src": "/uploads/places/castello-di-fosdinovo/4.jpg",
+      "alt": "Historical photograph of Castello di Fosdinovo",
+      "credit": "Gebrüder Alinari",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gebr%C3%BCder_Alinari_-_Die_Burg_von_Fosdinovo_(Zeno_Fotografie).jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Curse"
+  ],
+  "type": "castle",
+  "era": "14th century",
+  "phenomena": [
+    "apparition",
+    "lights"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open for guided tours on a seasonal schedule; private events are also held on site.",
+  "sources": [
+    {
+      "url": "https://www.comune.fosdinovo.ms.it/",
+      "title": "Castello Malaspina di Fosdinovo - Comune di Fosdinovo"
+    },
+    {
+      "url": "https://www.visittuscany.com/en/",
+      "title": "I castelli della Lunigiana - Visit Tuscany"
+    }
+  ],
+  "namedFigure": "Bianca Maria Malaspina"
+}

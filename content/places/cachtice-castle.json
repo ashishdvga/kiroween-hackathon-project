@@ -1,0 +1,63 @@
+{
+  "name": "Cachtice Castle",
+  "slug": "cachtice-castle",
+  "country": "Slovakia",
+  "region": "Trencin Region",
+  "city": "Nove Mesto nad Vahom",
+  "lat": 48.7247,
+  "lng": 17.7608,
+  "status": "draft",
+  "legend": "Cachtice Castle, now a ruin above the village of the same name, was the seat of the Bathory family and, by the early 17th century, the home of Countess Elizabeth Bathory. She was accused in 1610 of cruelty toward servant girls in her household and was confined to rooms in the castle for the rest of her life rather than tried openly, a sentence that has fuelled four centuries of retelling and exaggeration. Visitors to the ruins report cold spots near the keep and an oppressive stillness in the rooms said to have been hers.",
+  "images": [
+    {
+      "src": "/uploads/places/cachtice-castle/1.jpg",
+      "alt": "Cachtice Castle ruins, Slovakia",
+      "credit": "LMih",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C4%8Cachtice,_hrad,_Slovensko.jpg"
+    },
+    {
+      "src": "/uploads/places/cachtice-castle/2.jpg",
+      "alt": "Cachtice Castle exterior",
+      "credit": "Lukáš Perný",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cachtice_castle.jpg"
+    },
+    {
+      "src": "/uploads/places/cachtice-castle/3.jpg",
+      "alt": "Gate of the Cachtice Castle fortification",
+      "credit": "Miro Svorc",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brana_opevnenia_cachtice.JPG"
+    },
+    {
+      "src": "/uploads/places/cachtice-castle/4.jpg",
+      "alt": "Cachtice Castle, Slovakia",
+      "credit": "Radovan Bahna",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Slovakia_Cachtice_hrad_1.JPG"
+    }
+  ],
+  "chips": [
+    "Curse",
+    "Abandoned"
+  ],
+  "type": "castle",
+  "era": "17th century",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open ruin accessible by a walking trail from the village; no fixed opening hours.",
+  "sources": [
+    {
+      "title": "Cachtice Castle - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/%C4%8Cachtice_Castle"
+    },
+    {
+      "title": "The Blood Countess - Smithsonian Magazine",
+      "url": "https://www.smithsonianmag.com/history/truth-behind-blood-countess-180978836/"
+    }
+  ],
+  "namedFigure": "Elizabeth Bathory"
+}

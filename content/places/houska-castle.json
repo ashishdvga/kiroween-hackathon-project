@@ -1,0 +1,63 @@
+{
+  "name": "Houska Castle",
+  "slug": "houska-castle",
+  "country": "Czech Republic",
+  "region": "Bohemia",
+  "city": "Blatce",
+  "lat": 50.491,
+  "lng": 14.6242,
+  "status": "draft",
+  "legend": "Houska Castle was built in the second half of the 13th century, likely under Ottokar II of Bohemia, in a spot with no water source, trade route, or settlement to defend, a choice that has puzzled historians since. Local folklore holds the castle chapel sits over a bottomless chasm believed to be a gateway to hell, and that a ruler lowered a condemned prisoner into the opening to learn its depth, only for the man to be hauled back up screaming before the pit was sealed beneath the chapel floor. Visitors report unease that lifts once they leave.",
+  "images": [
+    {
+      "src": "/uploads/places/houska-castle/1.jpg",
+      "alt": "Houska Castle exterior",
+      "credit": "Ben Skála, Benfoto",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houska-hrad2018.jpg"
+    },
+    {
+      "src": "/uploads/places/houska-castle/2.jpg",
+      "alt": "Houska Castle seen from below",
+      "credit": "MartinVeselka",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hrad_Houska_-_pohled_zdola_(1).jpg"
+    },
+    {
+      "src": "/uploads/places/houska-castle/3.jpg",
+      "alt": "Houska Castle front view",
+      "credit": "Vlach Pavel",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hrad_Houska.jpg"
+    },
+    {
+      "src": "/uploads/places/houska-castle/4.jpg",
+      "alt": "Houska Castle grounds",
+      "credit": "Palickap",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houska,_hrad_(1).jpg"
+    }
+  ],
+  "chips": [
+    "Unknown Entity",
+    "Black Magic"
+  ],
+  "type": "castle",
+  "era": "13th century",
+  "phenomena": [
+    "voices",
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open for guided tours on a seasonal schedule; check ahead for winter closures.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Houska_Castle",
+      "title": "Houska Castle - Wikipedia"
+    },
+    {
+      "url": "https://www.history.co.uk/articles/houska-castle-gateway-to-hell",
+      "title": "The gateway to hell: Why was Houska Castle built? - History Hit / History UK"
+    }
+  ]
+}

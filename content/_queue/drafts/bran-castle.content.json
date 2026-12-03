@@ -1,0 +1,32 @@
+{
+    "visiting":  "Open to visitors year-round as a museum, with extended hours around Halloween.",
+    "type":  "castle",
+    "alts":  [
+                 "Bran Castle exterior",
+                 "Bran Castle, Transylvania",
+                 "Cross at Bran Castle",
+                 "Bran Castle viewed from below"
+             ],
+    "region":  "Transylvania",
+    "phenomena":  [
+                      "cold spots"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "14th century",
+    "chips":  [
+                  "On Screen",
+                  "Curse"
+              ],
+    "legend":  "Bran Castle was built in the 14th century on a defensive route between Transylvania and Wallachia and later became a residence of Queen Marie of Romania. It has only a tangential historical link to Vlad III, the Wallachian ruler known as Vlad the Impaler, whose epithet Draculea inspired the name of Bram Stoker\u0027s fictional count; by Stoker\u0027s own account, he never visited Romania and had no documented connection to the castle. Romania\u0027s tourism authorities began marketing it as Dracula\u0027s Castle in the 1960s, and visitors today report cold drafts and a heavy atmosphere in its older passages.",
+    "namedFigure":  "Vlad the Impaler",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Bran_Castle",
+                        "title":  "Bran Castle - Wikipedia"
+                    },
+                    {
+                        "url":  "https://allthatsinteresting.com/bran-castle",
+                        "title":  "How Bran Castle Became Better Known As Dracula\u0027s Castle - All That\u0027s Interesting"
+                    }
+                ]
+}

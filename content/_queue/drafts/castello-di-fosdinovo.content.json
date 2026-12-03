@@ -1,0 +1,33 @@
+{
+    "visiting":  "Open for guided tours on a seasonal schedule; private events are also held on site.",
+    "type":  "castle",
+    "alts":  [
+                 "Castello di Fosdinovo (Castello Malaspina) and the village below",
+                 "Castello di Fosdinovo exterior",
+                 "Castello di Fosdinovo\u0027s walls",
+                 "Historical photograph of Castello di Fosdinovo"
+             ],
+    "region":  "Tuscany",
+    "phenomena":  [
+                      "apparition",
+                      "lights"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "14th century",
+    "chips":  [
+                  "Apparition",
+                  "Curse"
+              ],
+    "legend":  "Castello di Fosdinovo has belonged to the Malaspina family since the 14th century and overlooks the Lunigiana valley from a hilltop near the Tuscan-Ligurian border. Local tradition names its ghost Bianca Maria Malaspina, said to have been locked in a tower room after her family disapproved of a relationship, and to have died there of grief. Visitors report a cold, grieving presence in the tower and lights seen flickering in its window at night, reported most often by residents of the surrounding village rather than by the castle\u0027s own staff.",
+    "namedFigure":  "Bianca Maria Malaspina",
+    "sources":  [
+                    {
+                        "url":  "https://www.comune.fosdinovo.ms.it/",
+                        "title":  "Castello Malaspina di Fosdinovo - Comune di Fosdinovo"
+                    },
+                    {
+                        "url":  "https://www.visittuscany.com/en/",
+                        "title":  "I castelli della Lunigiana - Visit Tuscany"
+                    }
+                ]
+}

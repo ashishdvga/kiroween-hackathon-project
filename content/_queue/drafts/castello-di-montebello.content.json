@@ -1,0 +1,33 @@
+{
+    "visiting":  "Open for guided tours on specific dates, with special tours around the Azzurrina legend in June.",
+    "type":  "castle",
+    "alts":  [
+                 "Castello di Montebello on its hilltop",
+                 "Castello di Montebello\u0027s stone wall",
+                 "Castello di Montebello seen from the base of the hill",
+                 "Corridor inside Castello di Montebello linked to the Azzurrina legend"
+             ],
+    "region":  "Emilia-Romagna",
+    "phenomena":  [
+                      "voices",
+                      "apparition"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "14th century",
+    "chips":  [
+                  "Vanishing",
+                  "Curse"
+              ],
+    "legend":  "Castello di Montebello sits on a ridge above Torriana in Emilia-Romagna and has belonged in turn to the Malatesta and Guidi families since the Middle Ages. Local tradition names its ghost Azzurrina, a young girl with pale blue-tinted skin, reportedly a condition caused by illness, who is said to have vanished inside the castle during a storm in 1375 and never been found. Every June 21st, local legend holds that her voice can still be heard calling from the walls. The castle now offers themed tours built around her story.",
+    "namedFigure":  "Azzurrina",
+    "sources":  [
+                    {
+                        "url":  "https://www.comune.poggiotorriana.rn.it/",
+                        "title":  "Castello di Montebello (Torriana) - Comune di Poggio Torriana"
+                    },
+                    {
+                        "url":  "https://www.emiliaromagnaturismo.it/",
+                        "title":  "La leggenda di Azzurrina - Emilia Romagna Turismo"
+                    }
+                ]
+}

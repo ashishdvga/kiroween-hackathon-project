@@ -1,0 +1,32 @@
+{
+    "visiting":  "Open to visitors year-round; Luther\u0027s study is included on the standard guided tour.",
+    "type":  "castle",
+    "alts":  [
+                 "Wartburg Castle exterior",
+                 "Historical depiction of Wartburg Castle",
+                 "Wartburg Castle seen from a distance",
+                 "Wartburg Castle, Thuringia"
+             ],
+    "region":  "Thuringia",
+    "phenomena":  [
+                      "cold spots"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "11th century",
+    "chips":  [
+                  "Black Magic",
+                  "Religion"
+              ],
+    "legend":  "Wartburg Castle sheltered the reformer Martin Luther from May 1521 to March 1522, after his excommunication, while he translated the New Testament from Greek into German. Tradition holds that during his stay the Devil appeared to disturb his work, and that Luther drove the visitor off by hurling an inkpot at him; visitors are shown a stain on the study wall said to mark the spot. Staff and guides report cold drafts in Luther\u0027s study and a sense of unease that some attribute to the long isolation he reportedly endured there.",
+    "namedFigure":  "Martin Luther",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/Wartburg",
+                        "title":  "Wartburg - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.dw.com/en/wartburg-castle-the-most-visited-reformation-site/a-36162981",
+                        "title":  "Wartburg Castle, the most visited Reformation site - DW"
+                    }
+                ]
+}

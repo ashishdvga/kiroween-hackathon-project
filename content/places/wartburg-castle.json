@@ -1,0 +1,63 @@
+{
+  "name": "Wartburg Castle",
+  "slug": "wartburg-castle",
+  "country": "Germany",
+  "region": "Thuringia",
+  "city": "Eisenach",
+  "lat": 50.9661,
+  "lng": 10.3064,
+  "status": "draft",
+  "legend": "Wartburg Castle sheltered the reformer Martin Luther from May 1521 to March 1522, after his excommunication, while he translated the New Testament from Greek into German. Tradition holds that during his stay the Devil appeared to disturb his work, and that Luther drove the visitor off by hurling an inkpot at him; visitors are shown a stain on the study wall said to mark the spot. Staff and guides report cold drafts in Luther's study and a sense of unease that some attribute to the long isolation he reportedly endured there.",
+  "images": [
+    {
+      "src": "/uploads/places/wartburg-castle/1.jpg",
+      "alt": "Wartburg Castle exterior",
+      "credit": "FrDr",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wartburg_Eisenach_02.jpg"
+    },
+    {
+      "src": "/uploads/places/wartburg-castle/2.jpg",
+      "alt": "Historical depiction of Wartburg Castle",
+      "credit": "Johann Rudolf Rahn",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_-_Wartburg_-_991122041029705501.jpg"
+    },
+    {
+      "src": "/uploads/places/wartburg-castle/3.jpg",
+      "alt": "Wartburg Castle seen from a distance",
+      "credit": "Magnus Hagdorn from UK",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wartburg_(36070574586).jpg"
+    },
+    {
+      "src": "/uploads/places/wartburg-castle/4.jpg",
+      "alt": "Wartburg Castle, Thuringia",
+      "credit": "GodeNehler",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:MEK_3.0-6619.jpg"
+    }
+  ],
+  "chips": [
+    "Black Magic",
+    "Religion"
+  ],
+  "type": "castle",
+  "era": "11th century",
+  "phenomena": [
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors year-round; Luther's study is included on the standard guided tour.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Wartburg",
+      "title": "Wartburg - Wikipedia"
+    },
+    {
+      "url": "https://www.dw.com/en/wartburg-castle-the-most-visited-reformation-site/a-36162981",
+      "title": "Wartburg Castle, the most visited Reformation site - DW"
+    }
+  ],
+  "namedFigure": "Martin Luther"
+}
