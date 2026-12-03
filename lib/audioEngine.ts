@@ -223,6 +223,17 @@ export class AudioEngine {
     }
   }
 
+  /** Sound off silences everything by suspending the AudioContext (REQ-36). */
+  setMuted(muted: boolean): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    try {
+      void (muted ? ctx.suspend() : ctx.resume());
+    } catch {
+      // Silent.
+    }
+  }
+
   stopLayer(id: string): void {
     this.wanted.delete(id);
     const ctx = this.ctx;

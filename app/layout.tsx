@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
+import "./dashboard.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,6 +13,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["500"] });
+const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], weight: ["400"] });
+
 export const metadata: Metadata = {
   title: "Haunted Places",
   description: "A globe of haunted locations, as reported.",
@@ -21,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} phase-landing h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${dmSans.variable} phase-landing h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

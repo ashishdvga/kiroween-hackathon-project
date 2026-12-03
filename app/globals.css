@@ -411,17 +411,8 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  /* Average colour of the texture with the Figma exposure of -0.35, shown until the image is ready. */
-  background-color: #8f0306;
+  background-color: #b00000;
   color: #fff;
-}
-/* The texture is dimmed on its own layer so the text is not. brightness(0.785) = exposure -0.35. */
-.preloader-screen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("/images/preloader-bg.jpg") center / cover no-repeat;
-  filter: brightness(0.785);
 }
 .preloader-column {
   position: relative;
@@ -478,4 +469,106 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* ===== Loading_Screen background: red CRT (from video/preloader-background.html) ===== */
+.crt-bg {
+  --sweep-speed: 6s;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  background-color: #b00000;
+  background-image:
+    repeating-linear-gradient(90deg, #ff2118 0 1px, #c90000 1px 3px, #790000 3px 4px, #e10a00 4px 6px, #a00000 6px 7px),
+    repeating-linear-gradient(0deg, rgba(30,0,0,.28) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, #f0180d 0%, #bd0000 66%, #520000 130%);
+  background-blend-mode: screen, multiply, normal;
+}
+.crt-raster {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: repeating-linear-gradient(0deg, rgba(15,0,0,.58) 0 2px, rgba(255,55,35,.13) 2px 3px, transparent 3px 5px);
+  opacity: .9;
+  mix-blend-mode: multiply;
+}
+.crt-sweep {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: -55%;
+  width: 55%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,55,35,.04) 18%, rgba(255,100,75,.25) 48%, rgba(35,0,0,.30) 52%, rgba(255,35,20,.13) 66%, transparent 100%);
+  filter: contrast(190%);
+  animation: crt-sweep var(--sweep-speed) steps(48, end) infinite;
+}
+.crt-tear {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: repeating-linear-gradient(0deg, transparent 0 37px, rgba(30,0,0,.22) 37px 39px, transparent 39px 83px);
+  animation: crt-tear 1.7s steps(7, end) infinite;
+  opacity: .7;
+}
+.crt-noise {
+  position: absolute;
+  inset: -20%;
+  z-index: 4;
+  opacity: .20;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: screen;
+  animation: crt-grain .22s steps(2, end) infinite;
+}
+.crt-flicker {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: rgba(255,35,15,.08);
+  animation: crt-flicker .11s steps(2, end) infinite;
+}
+.crt-edge-wear {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background:
+    radial-gradient(ellipse at center, transparent 43%, rgba(20,0,0,.12) 78%, rgba(5,0,0,.42) 130%),
+    linear-gradient(90deg, rgba(0,0,0,.13), transparent 4%, transparent 96%, rgba(0,0,0,.13));
+}
+@keyframes crt-sweep {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(282%); }
+}
+@keyframes crt-tear {
+  0%, 82%, 100% { transform: translateX(0); clip-path: inset(0); }
+  84% { transform: translateX(-7px); clip-path: inset(18% 0 76% 0); }
+  86% { transform: translateX(5px); clip-path: inset(53% 0 39% 0); }
+  88% { transform: translateX(-3px); clip-path: inset(79% 0 14% 0); }
+  90% { transform: translateX(0); clip-path: inset(0); }
+}
+@keyframes crt-grain {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(-2%,1%); }
+  50% { transform: translate(1%,-2%); }
+  75% { transform: translate(2%,1%); }
+  100% { transform: translate(-1%,-1%); }
+}
+@keyframes crt-flicker {
+  0%, 100% { opacity: .16; }
+  30% { opacity: .04; }
+  55% { opacity: .24; }
+  78% { opacity: .08; }
+}
+/* Reduced motion and Calm mode: a still background. */
+[data-reduced-motion="true"] .crt-sweep,
+[data-reduced-motion="true"] .crt-tear,
+[data-reduced-motion="true"] .crt-noise,
+[data-reduced-motion="true"] .crt-flicker {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .crt-sweep, .crt-tear, .crt-noise, .crt-flicker { animation: none; }
 }

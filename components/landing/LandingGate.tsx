@@ -16,6 +16,7 @@ import { getSharedAudioEngine } from "@/lib/audioEngine";
 import { useReducedMotionMode } from "@/lib/reducedMotion";
 import { startDashboardLoad } from "@/lib/dashboardLoad";
 import { hasActivatedCta } from "@/lib/visitStorage";
+import WhiteNoiseTransition from "@/components/transition/WhiteNoiseTransition";
 import PreloaderRoot from "@/components/preloader/PreloaderRoot";
 import Landing from "./Landing";
 
@@ -38,8 +39,6 @@ export default function LandingGate() {
     // Everything the Loading_Screen needs is fetched while the visitor looks
     // at the room, so the cut to it is instant and has no loading gap.
     void startDashboardLoad();
-    const bg = new Image();
-    bg.src = "/images/preloader-bg.jpg";
     void document.fonts?.load('150px "VCR OSD Mono"').catch(() => {});
     // The white noise GIF is decoded before the click, so it shows at once.
     const noise = new Image();
@@ -69,18 +68,6 @@ export default function LandingGate() {
   }, [screen]);
 
   if (screen === "preloader") return <PreloaderRoot />;
-  if (screen === "transition") {
-    return (
-      <div className="landing-transition" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={landingTransitionConfig.imageSrc}
-          alt=""
-          decoding="sync"
-          draggable={false}
-        />
-      </div>
-    );
-  }
+  if (screen === "transition") return <WhiteNoiseTransition />;
   return <Landing onActivate={handleActivate} />;
 }

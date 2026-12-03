@@ -1,7 +1,50 @@
 {
+  "siteName": "Ōma Gate Archive",
   "landing": {
     "promptLabel": "TURN SYSTEM ON",
     "promptAriaLabel": "Turn system on. Starts sound.",
     "imageSrc": "/images/landing.gif"
+  },
+  "dashboard": {
+    "logoAlt": "Red torii gate",
+    "byLabel": "BY",
+    "kalvecAlt": "Kalvec",
+    "kalvecUrl": "",
+    "locationsLabel": "HAUNTED LOCATIONS LIVE",
+    "usersLabel": "USERS LIVE NOW",
+    "unavailable": "—",
+    "soundOn": "SOUND ON",
+    "soundOff": "SOUND OFF",
+    "calmMode": "CALM MODE",
+    "instructions": {
+      "drag": "Drag to rotate the globe.",
+      "lights": "Each light is a haunted place.",
+      "flushing": "Flushing anomalies out"
+    },
+    "meter": {
+      "detecting": "Detecting anomalies…",
+      "flushing": "Flushing anomalies",
+      "failing": "Flush failing",
+      "restoring": "Restoring…",
+      "flushed": "Anomalies flushed"
+    },
+    "overlay": {
+      "close": "CLOSE ✕",
+      "esc": "ESC",
+      "account": "ACCOUNT",
+      "type": "TYPE",
+      "era": "ERA",
+      "reported": "REPORTED",
+      "namedFigure": "NAMED FIGURE",
+      "sources": "SOURCES",
+      "disclaimer": "Accounts are reported, not verified.",
+      "imageCredits": "Image credits",
+      "open": {
+        "yes": "OPEN TO VISITORS",
+        "limited": "LIMITED ACCESS",
+        "exterior-only": "EXTERIOR ONLY",
+        "no": "NOT OPEN TO VISITORS"
+      }
+    }
   }
 }
