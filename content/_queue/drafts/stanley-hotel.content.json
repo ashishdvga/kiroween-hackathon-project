@@ -1,0 +1,34 @@
+{
+    "visiting":  "Open as an operating hotel; guided history and ghost tours run daily for guests and visitors.",
+    "type":  "hotel",
+    "alts":  [
+                 "The Stanley Hotel, Estes Park",
+                 "Stanley Hotel exterior",
+                 "Stanley Hotel front facade",
+                 "Stanley sculpture at the hotel grounds"
+             ],
+    "region":  "Colorado",
+    "phenomena":  [
+                      "music",
+                      "voices",
+                      "lights"
+                  ],
+    "openToVisitors":  "yes",
+    "era":  "20th century",
+    "chips":  [
+                  "On Screen",
+                  "Apparition"
+              ],
+    "legend":  "The Stanley Hotel opened in 1909 in Estes Park, built by inventor F.O. Stanley as a mountain retreat, and has carried a reputation for strange sounds and unexplained lights among locals since its early decades. In September 1974, novelist Stephen King and his wife stayed in room 217, the hotel\u0027s only guests as it prepared to close for the winter, and the visit gave him the idea that grew into The Shining, published in 1977. Staff and guests report phantom piano music drifting through empty ballrooms and describe children\u0027s laughter heard in corridors long after any children have checked out.",
+    "namedFigure":  "F.O. Stanley",
+    "sources":  [
+                    {
+                        "url":  "https://en.wikipedia.org/wiki/The_Stanley_Hotel",
+                        "title":  "The Stanley Hotel - Wikipedia"
+                    },
+                    {
+                        "url":  "https://www.bbc.com/travel/article/20140306-stephen-kings-hotel-of-horrors",
+                        "title":  "Stephen King\u0027s hotel of horrors - BBC"
+                    }
+                ]
+}

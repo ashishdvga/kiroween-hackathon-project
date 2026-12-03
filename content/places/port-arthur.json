@@ -1,0 +1,63 @@
+{
+  "name": "Port Arthur",
+  "slug": "port-arthur",
+  "country": "Australia",
+  "region": "Tasmania",
+  "city": "Port Arthur",
+  "lat": -43.1564,
+  "lng": 147.8472,
+  "status": "draft",
+  "legend": "Port Arthur operated as a convict settlement from 1830 to 1877, holding men sent there as secondary punishment for crimes committed after transportation, under a regime intended to be harsher than any other penal station in the Australian colonies. More than a thousand people are recorded to have died at the site during its 47 years as a penal settlement, from illness, hard labour and the isolation built into its design. Visitors on the site's long-running ghost tours report cold drafts in the old penitentiary corridors and describe a persistent sense of being watched in the solitary confinement cells.",
+  "images": [
+    {
+      "src": "/uploads/places/port-arthur/1.jpg",
+      "alt": "Port Arthur historic site",
+      "credit": "Jami430",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_historic_site,_May_2018_2.jpg"
+    },
+    {
+      "src": "/uploads/places/port-arthur/2.jpg",
+      "alt": "Hall and cell corridors, Port Arthur penitentiary",
+      "credit": "Anson Brothers",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hall_and_Cell_Corridors,_Penitentiary_Port_Arthur_Anson_Brothers.jpg"
+    },
+    {
+      "src": "/uploads/places/port-arthur/3.jpg",
+      "alt": "Port Arthur site panorama",
+      "credit": "Thennicke",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_site_frontal_panorama.jpg"
+    },
+    {
+      "src": "/uploads/places/port-arthur/4.jpg",
+      "alt": "Port Arthur penitentiary building",
+      "credit": "Rakesh Vyas",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_Penitentiary,_Darwin.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Abandoned"
+  ],
+  "type": "prison",
+  "era": "19th century",
+  "phenomena": [
+    "cold spots",
+    "shadow figures"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily; a ghost tour runs most evenings, included with some ticket types.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Port_Arthur,_Tasmania",
+      "title": "Port Arthur, Tasmania - Wikipedia"
+    },
+    {
+      "url": "https://portarthur.org.au/ghost-tour/",
+      "title": "Port Arthur Historic Site ghost tour"
+    }
+  ]
+}

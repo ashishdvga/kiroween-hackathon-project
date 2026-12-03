@@ -2474,28 +2474,24 @@
     "description": "small town and former convict settlement on the Tasman Peninsula, in Tasmania, Australia",
     "images": [
       {
-        "credit": "United Kingdom Hydrographic Office",
-        "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_1475_Tasmania_-_South_Coast._Port_Arthur,_Published_1893.jpg",
-        "file": "File:Admiralty Chart No 1475 Tasmania - South Coast. Port Arthur, Published 1893.jpg"
-      },
-      {
-        "credit": "Copperflopper",
-        "licence": "CC0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_Rosella_at_Port_Arthur.jpg",
-        "file": "File:Green Rosella at Port Arthur.jpg"
-      },
-      {
         "credit": "Jami430",
         "licence": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_historic_site,_May_2018_2.jpg",
-        "file": "File:Port Arthur historic site, May 2018 2.jpg"
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_historic_site,_May_2018_2.jpg"
       },
       {
         "credit": "Anson Brothers",
         "licence": "Public domain",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hall_and_Cell_Corridors,_Penitentiary_Port_Arthur_Anson_Brothers.jpg",
-        "file": "File:Hall and Cell Corridors, Penitentiary Port Arthur Anson Brothers.jpg"
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hall_and_Cell_Corridors,_Penitentiary_Port_Arthur_Anson_Brothers.jpg"
+      },
+      {
+        "credit": "Thennicke",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_site_frontal_panorama.jpg"
+      },
+      {
+        "credit": "Rakesh Vyas",
+        "licence": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Arthur_Penitentiary,_Darwin.jpg"
       }
     ]
   },

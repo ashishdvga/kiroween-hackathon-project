@@ -1,0 +1,63 @@
+{
+  "name": "Old Melbourne Gaol",
+  "slug": "old-melbourne-gaol",
+  "country": "Australia",
+  "region": "Victoria",
+  "city": "Melbourne",
+  "lat": -37.8081,
+  "lng": 144.9653,
+  "status": "draft",
+  "legend": "Old Melbourne Gaol operated from 1845 to 1924 and held 133 hangings, most famously that of the bushranger Ned Kelly, hanged in November 1880 after a two-day trial for killing a police officer. Executed prisoners were buried in unmarked graves within the gaol grounds under the law of the time, a practice that adds weight to the ghost stories told by guides today. Visitors and former staff report cold spots and a sense of being watched near the gallows and condemned cells, and the gaol now runs evening ghost tours built on its long history of executions.",
+  "images": [
+    {
+      "src": "/uploads/places/old-melbourne-gaol/1.jpg",
+      "alt": "Old Melbourne Gaol exterior",
+      "credit": "Joyofmuseums",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Melbourne_Gaol_by_Joy_of_Museum.jpg"
+    },
+    {
+      "src": "/uploads/places/old-melbourne-gaol/2.jpg",
+      "alt": "Gallows at Old Melbourne Gaol",
+      "credit": "Kelisi",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GallowsAtOldMelbourneGaol.jpg"
+    },
+    {
+      "src": "/uploads/places/old-melbourne-gaol/3.jpg",
+      "alt": "Old Melbourne Gaol cell block",
+      "credit": "Hideki Saito from Bellevue, WA, USA",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Melbourne_Gaol_(214923673).jpg"
+    },
+    {
+      "src": "/uploads/places/old-melbourne-gaol/4.jpg",
+      "alt": "Old Melbourne Gaol, second view",
+      "credit": "User: (WT-shared) Onyo at wts wikivoyage",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Melbourne_Gaol_2.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "prison",
+  "era": "19th century",
+  "phenomena": [
+    "apparition",
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily; evening ghost tours run on a separate schedule.",
+  "sources": [
+    {
+      "title": "Old Melbourne Gaol - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Old_Melbourne_Gaol"
+    },
+    {
+      "title": "Old Melbourne Gaol Ghost Investigation - Castle of Spirits",
+      "url": "https://web.archive.org/web/20110727012903/http://www.castleofspirits.com/website/old/Australianghosthunters/oldmelbgaol.html"
+    }
+  ],
+  "namedFigure": "Ned Kelly"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Alcatraz Island",
+  "slug": "alcatraz-island",
+  "country": "United States",
+  "region": "California",
+  "city": "San Francisco",
+  "lat": 37.8267,
+  "lng": -122.4228,
+  "status": "draft",
+  "legend": "Alcatraz Island served as a military fort, then a military prison, before becoming the maximum-security federal penitentiary that held Al Capone, George Machine Gun Kelly and Robert Stroud between 1934 and 1963. Its isolation in the cold, fast-moving waters of San Francisco Bay made it one of the most secure prisons of its era. Former guards reported sobbing and moaning in the empty cellblocks after the prison closed, along with cold spots, locked cell doors shutting on their own, and an entity some called simply The Thing, said to appear with glowing eyes in the old isolation unit.",
+  "images": [
+    {
+      "src": "/uploads/places/alcatraz-island/1.jpg",
+      "alt": "Alcatraz Island aerial view",
+      "credit": "Unknown authorUnknown author or not provided",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alcatraz_Island,_California_-_NARA_-_103396518_(page_1).jpg"
+    },
+    {
+      "src": "/uploads/places/alcatraz-island/2.jpg",
+      "alt": "Alcatraz Island panorama",
+      "credit": "Benson Kua",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alcatraz_Island_Panorama_01.jpg"
+    },
+    {
+      "src": "/uploads/places/alcatraz-island/3.jpg",
+      "alt": "Fence at Alcatraz Island",
+      "credit": "Dietmar Rabich",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Alcatraz,_Zaun_--_2022_--_3107.jpg"
+    },
+    {
+      "src": "/uploads/places/alcatraz-island/4.jpg",
+      "alt": "Alcatraz Island, 2025",
+      "credit": "Yelderberry (talk)",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alcatraz_Island_2025-07-12_2.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Unknown Entity"
+  ],
+  "type": "prison",
+  "era": "20th century",
+  "phenomena": [
+    "voices",
+    "cold spots",
+    "shadow figures"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily by ferry booking from San Francisco; night tours are available separately.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Alcatraz_Island",
+      "title": "Alcatraz Island - Wikipedia"
+    },
+    {
+      "url": "https://www.legendsofamerica.com/ca-alcatrazghosts/",
+      "title": "Ghosts of Alcatraz Island, California - Legends of America"
+    }
+  ]
+}

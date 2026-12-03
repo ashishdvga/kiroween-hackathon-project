@@ -1,0 +1,32 @@
+{
+  "visiting": "Open to visitors daily; evening ghost tours run on a separate schedule.",
+  "type": "prison",
+  "alts": [
+    "Old Melbourne Gaol exterior",
+    "Gallows at Old Melbourne Gaol",
+    "Old Melbourne Gaol cell block",
+    "Old Melbourne Gaol, second view"
+  ],
+  "region": "Victoria",
+  "phenomena": [
+    "apparition",
+    "cold spots"
+  ],
+  "openToVisitors": "yes",
+  "era": "19th century",
+  "chips": [
+    "Apparition"
+  ],
+  "legend": "Old Melbourne Gaol operated from 1845 to 1924 and held 133 hangings, most famously that of the bushranger Ned Kelly, hanged in November 1880 after a two-day trial for killing a police officer. Executed prisoners were buried in unmarked graves within the gaol grounds under the law of the time, a practice that adds weight to the ghost stories told by guides today. Visitors and former staff report cold spots and a sense of being watched near the gallows and condemned cells, and the gaol now runs evening ghost tours built on its long history of executions.",
+  "namedFigure": "Ned Kelly",
+  "sources": [
+    {
+      "title": "Old Melbourne Gaol - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Old_Melbourne_Gaol"
+    },
+    {
+      "title": "Old Melbourne Gaol Ghost Investigation - Castle of Spirits",
+      "url": "https://web.archive.org/web/20110727012903/http://www.castleofspirits.com/website/old/Australianghosthunters/oldmelbgaol.html"
+    }
+  ]
+}

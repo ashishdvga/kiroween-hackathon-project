@@ -1,0 +1,64 @@
+{
+  "name": "Whaley House",
+  "slug": "whaley-house",
+  "country": "United States",
+  "region": "California",
+  "city": "San Diego",
+  "lat": 32.7528,
+  "lng": -117.194,
+  "status": "draft",
+  "legend": "The Whaley House was completed in 1857 by Thomas Whaley on the former site of San Diego's public execution grounds, where a man known as Yankee Jim Robinson had been hanged for theft five years earlier after a notoriously botched execution. The Whaley family later experienced a string of personal losses connected to the house across the following decades. Staff and visitors since the house opened as a museum in 1960 report unexplained footsteps, a child's crying, the smell of cigar smoke in empty rooms, and figures matching the Whaleys themselves seen moving through the halls.",
+  "images": [
+    {
+      "src": "/uploads/places/whaley-house/1.jpg",
+      "alt": "Whaley House in Old Town San Diego",
+      "credit": "Racemanryan",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Whaley_House_in_Old_Town_San_Diego.JPG"
+    },
+    {
+      "src": "/uploads/places/whaley-house/2.jpg",
+      "alt": "Whaley House, Old Town San Diego",
+      "credit": "Andrek02",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Town_San_Diego_024_-_Whaley_House.jpg"
+    },
+    {
+      "src": "/uploads/places/whaley-house/3.jpg",
+      "alt": "Whaley House exterior",
+      "credit": "Joe Mabel",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Diego_-_Whaley_House_01.jpg"
+    },
+    {
+      "src": "/uploads/places/whaley-house/4.jpg",
+      "alt": "Whaley House, second exterior view",
+      "credit": "Andrek02",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Town_San_Diego_025_-_Whaley_House.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition"
+  ],
+  "type": "house",
+  "era": "19th century",
+  "phenomena": [
+    "footsteps",
+    "voices",
+    "smells"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors as a museum in Old Town San Diego, with daytime and evening tour options.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Whaley_House_(San_Diego,_California)",
+      "title": "Whaley House - Wikipedia"
+    },
+    {
+      "url": "https://www.whaleyhousesandiego.com/haunted-house-ghost-tour/",
+      "title": "Whaley House Haunted Night Tour"
+    }
+  ],
+  "namedFigure": "Yankee Jim Robinson"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Eastern State Penitentiary",
+  "slug": "eastern-state-penitentiary",
+  "country": "United States",
+  "region": "Pennsylvania",
+  "city": "Philadelphia",
+  "lat": 39.9683,
+  "lng": -75.1725,
+  "status": "draft",
+  "legend": "Eastern State Penitentiary opened in 1829 as the first true penitentiary in the world, built around solitary confinement in heated, sky-lit cells meant to encourage genuine remorse rather than punishment alone. Its most famous inmate, the gangster Al Capone, served time there in a relatively comfortable cell after a 1929 conviction, while most other prisoners endured the isolation the building was designed to enforce. Staff and visitors describe cackling heard in one cellblock, shadow figures in another, and faces reported on the walls of a third, though the museum itself makes no official claim about the building being haunted.",
+  "images": [
+    {
+      "src": "/uploads/places/eastern-state-penitentiary/1.jpg",
+      "alt": "Eastern State Penitentiary exterior",
+      "credit": "ajay_suresh",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastern_State_Penitentiary_(53574639765).jpg"
+    },
+    {
+      "src": "/uploads/places/eastern-state-penitentiary/2.jpg",
+      "alt": "Eastern State Penitentiary cell blocks",
+      "credit": "David",
+      "licence": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastern_state_peniteniary,_3_(14271483886).jpg"
+    },
+    {
+      "src": "/uploads/places/eastern-state-penitentiary/3.jpg",
+      "alt": "Eastern State Penitentiary cell blocks, second view",
+      "credit": "Dudva",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastern_State_Penitentiary_-_Cell_blocks_2..jpg"
+    },
+    {
+      "src": "/uploads/places/eastern-state-penitentiary/4.jpg",
+      "alt": "Eastern State Penitentiary, Philadelphia",
+      "credit": "Themurph2",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastern_State_Penitentiary,_Philadelphia_Pa.jpg"
+    }
+  ],
+  "chips": [
+    "Apparition",
+    "Abandoned"
+  ],
+  "type": "prison",
+  "era": "19th century",
+  "phenomena": [
+    "voices",
+    "shadow figures"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily with self-guided and guided tours; a seasonal Halloween event runs separately.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Eastern_State_Penitentiary",
+      "title": "Eastern State Penitentiary - Wikipedia"
+    },
+    {
+      "url": "https://www.hauntedrooms.com/pennsylvania/philadelphia/haunted-places/eastern-state-penitentiary",
+      "title": "Haunted Eastern State Penitentiary - Haunted Rooms"
+    }
+  ],
+  "namedFigure": "Al Capone"
+}

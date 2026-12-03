@@ -1,0 +1,62 @@
+{
+  "name": "Valley of the Kings",
+  "slug": "valley-of-the-kings",
+  "country": "Egypt",
+  "region": "Luxor",
+  "city": "Luxor",
+  "lat": 25.7403,
+  "lng": 32.6024,
+  "status": "draft",
+  "legend": "The Valley of the Kings served as the royal burial ground for Egypt New Kingdom pharaohs for nearly 500 years, holding more than sixty tombs cut into desert rock across the Nile from Thebes. When Howard Carter and his sponsor Lord Carnarvon opened the nearly intact tomb of Tutankhamun, newspapers seized on Carnarvon later death from an infected mosquito bite to popularise a so-called pharaoh curse, a story traced partly to a 19th-century stage act rather than any inscription in the tomb. Guides today note how many of the original excavation team in fact lived on for decades.",
+  "images": [
+    {
+      "src": "/uploads/places/valley-of-the-kings/1.jpg",
+      "alt": "Valley of the Kings, Egypt",
+      "credit": "Mustang Joe",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valley_of_the_Kings,_Egypt_(55049316557).jpg"
+    },
+    {
+      "src": "/uploads/places/valley-of-the-kings/2.jpg",
+      "alt": "Valley of the Kings tomb entrances",
+      "credit": "Marc Ryckaert",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxor_Valley_of_the_Kings_R01.jpg"
+    },
+    {
+      "src": "/uploads/places/valley-of-the-kings/3.jpg",
+      "alt": "Valley of the Kings landscape",
+      "credit": "Wouter Hagens",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxor_Valley_of_the_Kings_C.jpg"
+    },
+    {
+      "src": "/uploads/places/valley-of-the-kings/4.jpg",
+      "alt": "Valley of the Kings, wider view",
+      "credit": "Dmitri tissot",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:King_valley.jpg"
+    }
+  ],
+  "chips": [
+    "Curse"
+  ],
+  "type": "cemetery",
+  "era": "14th century BC",
+  "phenomena": [
+    "voices"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily; separate tickets are required for some individual tombs including Tutankhamun's.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Valley_of_the_Kings",
+      "title": "Valley of the Kings - Wikipedia"
+    },
+    {
+      "url": "https://www.history.com/articles/is-the-curse-of-king-tut-real",
+      "title": "Is the curse of King Tut real? - History.com"
+    }
+  ],
+  "namedFigure": "Tutankhamun"
+}

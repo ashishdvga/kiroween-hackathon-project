@@ -1,0 +1,33 @@
+{
+  "visiting": "Open to visitors daily as part of Table Mountain National Park; a funicular runs to the lighthouse viewpoint.",
+  "type": "forest or lake",
+  "alts": [
+    "Cape Point headland",
+    "Cape Point panorama",
+    "Atlantic Ocean at Cape Point",
+    "Meeting point of the Atlantic and Indian oceans at Cape Point"
+  ],
+  "region": "Western Cape",
+  "phenomena": [
+    "lights",
+    "apparition"
+  ],
+  "openToVisitors": "yes",
+  "era": "18th century",
+  "chips": [
+    "Curse",
+    "Unknown Entity"
+  ],
+  "legend": "Cape Point marks the rocky southern tip of the Cape Peninsula, long feared by sailors for its storms and strong currents where two ocean currents meet. The Flying Dutchman, a ghost ship said to be commanded by a captain named Van der Decken, is the best-known maritime legend tied to these waters; tradition holds he swore to round the Cape despite a violent storm and was cursed to sail on without making port. Sightings of a glowing, storm-lit ship have been reported by sailors since the 18th century, regarded as an omen of disaster to any who see it.",
+  "namedFigure": "Captain Van der Decken",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Flying_Dutchman",
+      "title": "Flying Dutchman - Wikipedia"
+    },
+    {
+      "url": "https://www.theguardian.com/environment/2021/may/22/storm-sailors-fear-flying-dutchman-ghost-ship-cape-good-hope",
+      "title": "Storm-stricken sailors haunted by fear of the Flying Dutchman - The Guardian"
+    }
+  ]
+}

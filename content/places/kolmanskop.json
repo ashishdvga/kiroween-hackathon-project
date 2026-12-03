@@ -1,0 +1,62 @@
+{
+  "name": "Kolmanskop",
+  "slug": "kolmanskop",
+  "country": "Namibia",
+  "region": "Karas Region",
+  "city": "Luderitz",
+  "lat": -26.7042,
+  "lng": 15.2317,
+  "status": "draft",
+  "legend": "Kolmanskop grew rapidly after a railway worker named Zacharias Lewala found a diamond in the sand in 1908, drawing prospectors into the Namib Desert and briefly making the town one of the wealthiest in Africa, complete with the southern hemisphere's first X-ray unit. It takes its name from a transport driver named Johnny Coleman, who abandoned his ox wagon nearby during a sandstorm and did not survive being lost in it. When richer deposits were found further south, the town was abandoned by the 1950s, and the desert has since reclaimed its buildings, filling rooms with drifts of sand.",
+  "images": [
+    {
+      "src": "/uploads/places/kolmanskop/1.jpg",
+      "alt": "Kolmanskop ghost town building",
+      "credit": "Martin Cígler",
+      "licence": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kolmanskop,_m%C4%9Bsto_duch%C5%AF_-_panoramio_(1).jpg"
+    },
+    {
+      "src": "/uploads/places/kolmanskop/2.jpg",
+      "alt": "Kolmanskop abandoned house interior",
+      "credit": "Johan Jönsson (Julle)",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kolmanskop_2018-07-28_11.jpg"
+    },
+    {
+      "src": "/uploads/places/kolmanskop/3.jpg",
+      "alt": "Kolmanskop near Luderitz, Namibia",
+      "credit": "Olga Ernst & Hp.Baumeler",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kolmanskop_near_L%C3%BCderitz,_Namibia_(2017).jpg"
+    },
+    {
+      "src": "/uploads/places/kolmanskop/4.jpg",
+      "alt": "Kolmanskop ghost town exterior",
+      "credit": "SkyPixels",
+      "licence": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kolmanskop_Ghost_Town.jpg"
+    }
+  ],
+  "chips": [
+    "Abandoned"
+  ],
+  "type": "village",
+  "era": "20th century",
+  "phenomena": [
+    "objects moving"
+  ],
+  "openToVisitors": "yes",
+  "visiting": "Open to visitors daily with a guided tour included in the entry fee.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Kolmanskop",
+      "title": "Kolmanskop - Wikipedia"
+    },
+    {
+      "url": "https://www.bbc.com/future/article/20170104-the-diamond-rush-ghost-town-buried-in-the-desert",
+      "title": "The ghost town that was abandoned when the diamonds ran out - BBC"
+    }
+  ],
+  "namedFigure": "Johnny Coleman"
+}
