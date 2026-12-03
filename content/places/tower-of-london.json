@@ -1,0 +1,28 @@
+{
+  "name": "Tower of London",
+  "slug": "tower-of-london",
+  "country": "United Kingdom",
+  "region": "Greater London",
+  "city": "London",
+  "lat": 51.5082,
+  "lng": -0.0762,
+  "status": "draft",
+  "legend": "Founded by William the Conqueror in 1078, the Tower has served as fortress, royal mint, armoury and prison. Anne Boleyn was beheaded on Tower Green in May 1536, three years after her coronation procession passed through the same walls. Guards and visitors have long reported a figure matching her description near the chapel and the Green, sometimes said to carry her head. Yeoman Warders also describe sudden cold on the stairs once used by condemned prisoners, and footsteps in empty corridors after the gates close for the night.",
+  "images": [
+    { "src": "/uploads/places/tower-of-london/1.jpg", "alt": "Beauchamp Tower's stone wall and tower seen from within the Tower of London complex", "credit": "Charles from Port Chester, New York", "licence": "CC BY 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beuchamp_Tower,_part_of_the_Tower_of_London_complex,_London,_England_(U.K.)_(53337384492).jpg" },
+    { "src": "/uploads/places/tower-of-london/2.jpg", "alt": "Tower of London's eastern outer wall along the moat", "credit": "Anthony O'Neil", "licence": "CC BY-SA 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastern_outer_wall_-_geograph.org.uk_-_4537930.jpg" },
+    { "src": "/uploads/places/tower-of-london/3.jpg", "alt": "Tower of London's White Tower with the City of London skyline behind it", "credit": "cogdogblog", "licence": "CC BY 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glass_Egg_and_London_Tower_(4902728475).jpg" },
+    { "src": "/uploads/places/tower-of-london/4.jpg", "alt": "A Tudor timber-framed building and flag tower within the Tower of London grounds", "credit": "Colin Smith", "licence": "CC BY-SA 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gable_and_Tower_-_geograph.org.uk_-_2940397.jpg" }
+  ],
+  "chips": ["Apparition"],
+  "type": "castle",
+  "era": "11th century",
+  "phenomena": ["apparition", "cold spots", "footsteps"],
+  "openToVisitors": "yes",
+  "visiting": "Open year-round except for selected closures; the Crown Jewels and towers are on a timed route.",
+  "sources": [
+    { "title": "Tower of London - Wikipedia", "url": "https://en.wikipedia.org/wiki/Tower_of_London" },
+    { "title": "Famous ghost stories of the Tower of London - Historic Royal Palaces", "url": "https://www.hrp.org.uk/blog/famous-ghost-stories-of-the-tower-of-london/" }
+  ],
+  "namedFigure": "Anne Boleyn"
+}

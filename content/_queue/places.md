@@ -1,14 +1,14 @@
 # Places queue
 
 One place per line: `- [ ] Place name, City, Country`. Run `/research-places` in Kiro chat to process the next 5.
-Marks: `[x] <slug>` done · `[-] (excluded: reason)` · `(needs images)` left open.
+Marks: `[x] <slug>` done Â· `[-] (excluded: reason)` Â· `(needs images)` left open.
 
-- [ ] Glamis Castle, Glamis, Scotland
-- [ ] Tower of London, London, United Kingdom
-- [ ] Edinburgh Castle, Edinburgh, United Kingdom
-- [ ] Mary King's Close, Edinburgh, United Kingdom
-- [ ] Hampton Court Palace, London, United Kingdom
-- [ ] Chillingham Castle, Chillingham, United Kingdom
+- [x] glamis-castle
+- [x] tower-of-london
+- [x] edinburgh-castle
+- [-] Mary King's Close, Edinburgh, United Kingdom (excluded: Commons has only 2 usable free photos, below the 4-image minimum)
+- [x] hampton-court-palace
+- [x] chillingham-castle
 - [ ] Pendle Hill, Barley, United Kingdom
 - [ ] Dover Castle, Dover, United Kingdom
 - [ ] Leap Castle, Coolderry, Ireland
