@@ -252,6 +252,17 @@ export const globeConfig = {
   zoomPinchSensitivity: 0.01,
   /** Camera-distance change per Zoom_In/Zoom_Out button press (REQ-109.3). */
   zoomButtonStep: 0.35,
+  /**
+   * Radius (sphere is 1) the vertical field of view must fit at every zoom
+   * level, so the whole globe stays visible even at Max_Zoom instead of the
+   * camera frustum clipping its silhouette. Slightly over 1 to clear the dot
+   * halos drawn just above the surface (see Globe.tsx's point radius 1.004).
+   */
+  sphereFitRadius: 1.05,
+  /** Base vertical FOV (degrees) at Min_Zoom (cameraZ): the sphere fills 96% of the stage. */
+  baseFovDeg: 30,
+  /** Hard cap on vertical FOV (degrees) so Max_Zoom never turns into a fisheye distortion. */
+  maxFovDeg: 100,
 } as const;
 
 /** Live data (REQ-29 to REQ-33). */
