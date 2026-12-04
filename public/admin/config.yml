@@ -10,10 +10,10 @@
 backend:
   name: github
   # PLACEHOLDER: replace with the real "owner/repo" before deploying (checklist task 11.1).
-  repo: "ashishdvga/kiroween-hackathon-project"
+  repo: "ashishdvga/omagatearchives"
   branch: main
   # PLACEHOLDER: replace with the deployed site origin, e.g. the Vercel URL (checklist task 11.1).
-  base_url: "https://kiroween-hackathon-project.vercel.app/"
+  base_url: "https://omagatearchives.vercel.app/"
   auth_endpoint: api/auth
 
 publish_mode: editorial_workflow
