@@ -3,7 +3,7 @@ inclusion: fileMatch
 fileMatchPattern: ["content/places/**", "content/_queue/**", "public/uploads/places/**"]
 ---
 
-# Place data rules (Erebos Archive)
+# Place data rules (Ōma Gate Archive)
 
 Every haunted place is one JSON file at `content/places/<slug>.json`. Its images live in `public/uploads/places/<slug>/`. Decap CMS edits the same files, so field names must match `public/admin/config.yml` exactly. `scripts/validate-places.mjs` checks every rule marked **(checked)**. A hook runs it after each save. If it reports errors, fix the file before doing anything else.
 

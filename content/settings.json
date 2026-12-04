@@ -20,9 +20,9 @@
       "locked": "You are no longer in control."
     },
     "meter": {
-      "detecting": "Detecting anomalies…",
-      "flushing": "Flushing anomalies",
-      "failing": "Flush failing",
+      "detecting": "System warming up",
+      "flushing": "Anomalies detected...",
+      "failing": "Text Scrambling",
       "restoring": "Restoring…",
       "flushed": "Anomalies flushed"
     },

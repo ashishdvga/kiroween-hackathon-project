@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Atmosphere Sequence extends the existing `preloader` → `warm` handoff in `lib/phaseMachine.ts` into the full 120 s opening: `warm` (0-30 s) → `dark` (30-60 s) → `glitch` (60-90 s) → `recovery` (90-120 s) → `beige` (120 s+, terminal). One `Opening_Timer`, started when the Dashboard_Shell enters `warm`, drives every phase boundary. The phase is always a pure function of elapsed active time (time while the tab is visible), so the same timer that paints the palette also gates audio crossfades, the screen overlay and whether the dashboard responds to input.
+The Atmosphere Sequence extends the existing `preloader` → `warm` handoff in `lib/phaseMachine.ts` into the full 30 s opening: `warm` (0-10 s) → `dark` (10-15 s) → `glitch` (15-25 s) → `recovery` (25-30 s) → `beige` (30 s+, terminal). These numbers come from the table in `docs/Ōma Gate Archive — Animation flow map.md`; two earlier readings of a garbled copy of that document (120 s, then 105 s) were wrong. One `Opening_Timer`, started when the Dashboard_Shell enters `warm`, drives every phase boundary. The phase is always a pure function of elapsed active time (time while the tab is visible), so the same timer that paints the palette also gates audio crossfades, the screen overlay and whether the dashboard responds to input.
 
 Design goals, in priority order:
 
@@ -66,12 +66,12 @@ Read entirely from `Opening_Config`; no component or `lib` file hardcodes a numb
 ```typescript
 // config/opening.config.ts (extended)
 export const atmosphereConfig = {
-  totalDurationMs: 105_000,
-  phaseStarts: { warm: 0, dark: 30_000, glitch: 60_000, recovery: 75_000 },
+  totalDurationMs: 30_000,
+  phaseStarts: { warm: 0, dark: 10_000, glitch: 15_000, recovery: 25_000 },
   darkTransitionMs: 4_000,
   recoveryRestoreMs: 4_000,
   returnToResponsiveMs: 1_000,
-  glitchDurationMs: 15_000,
+  glitchDurationMs: 10_000,
   audioCrossfadeMs: 3_000, // within audioConfig.crossfadeMinMs/MaxMs
 } as const;
 ```
@@ -206,7 +206,7 @@ export function usePhaseState(): {
 
 ### Session storage (REQ-22.4-22.8)
 
-`lib/visitStorage.ts` gains `hasCompletedOpening()` / `markOpeningCompleted()`, following the exact `readFlag`/`writeFlag` pattern already used for `turnOnPlayed`/`ctaActivated` (in-memory `Map` fallback, try/catch around every `sessionStorage` call). `resolveMountRoute` is extended: if `openingCompleted` is set, the mount route is `dashboard` with `phaseMountState` returning `beigeEndState` regardless of `ctaActivated` (this subsumes the existing reload-after-CTA case, since completion is always recorded together with or after CTA activation). The reducer calls `markOpeningCompleted()` exactly once, at the moment `phase` becomes `beige` (whether by reaching 105 s or by `SKIP_INTRO`).
+`lib/visitStorage.ts` gains `hasCompletedOpening()` / `markOpeningCompleted()`, following the exact `readFlag`/`writeFlag` pattern already used for `turnOnPlayed`/`ctaActivated` (in-memory `Map` fallback, try/catch around every `sessionStorage` call). `resolveMountRoute` is extended: if `openingCompleted` is set, the mount route is `dashboard` with `phaseMountState` returning `beigeEndState` regardless of `ctaActivated` (this subsumes the existing reload-after-CTA case, since completion is always recorded together with or after CTA activation). The reducer calls `markOpeningCompleted()` exactly once, at the moment `phase` becomes `beige` (whether by reaching 30 s or by `SKIP_INTRO`).
 
 ### Reduced motion (REQ-35)
 

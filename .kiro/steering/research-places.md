@@ -4,7 +4,7 @@ inclusion: manual
 
 # Research places (run with `/research-places`)
 
-You are collecting entries for Erebos Archive. Follow #[[file:.kiro/steering/place-data.md]] for every field. This file only describes the workflow.
+You are collecting entries for Ōma Gate Archive. Follow #[[file:.kiro/steering/place-data.md]] for every field. This file only describes the workflow.
 
 ## Input
 
@@ -38,7 +38,7 @@ You are collecting entries for Erebos Archive. Follow #[[file:.kiro/steering/pla
    - Download the `thumburl` (1600 px) with a descriptive User-Agent, e.g.:
 
      ```
-     curl -L -A "ErebosArchive/0.1 (contact: ashish@kalvec.com)" -o public/uploads/places/<slug>/1.jpg "<thumburl>"
+     curl -L -A "ŌmaGateArchive/0.1 (contact: ashish@kalvec.com)" -o public/uploads/places/<slug>/1.jpg "<thumburl>"
      ```
 
    - Name the files 1.jpg to 4.jpg. Use .png only if the original is a PNG.

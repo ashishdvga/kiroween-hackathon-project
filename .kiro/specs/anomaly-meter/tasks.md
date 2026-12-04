@@ -1,4 +1,4 @@
-﻿# Implementation Plan: Anomaly Meter
+# Implementation Plan: Anomaly Meter
 
 ## Overview
 
@@ -27,10 +27,10 @@ Dependencies on the atmosphere-sequence spec (not built here): `usePhaseState()`
 
 - [ ] 1. Add meter configuration
   - [ ] 1.1 Add the `SchedulePoint` and `AnomalyMeterConfig` types and the raw `anomalyMeterConfig` data to `config/opening.config.ts`, next to `landingMeterConfig` (do not change `landingMeterConfig`)
-    - Fields: `detectingEndMs` (10 000), `flushingEndMs` (60 000, equal to `atmosphereConfig.phaseStarts.glitch`), `losingControlEndMs` (90 000, equal to `phaseStarts.recovery`), `recoveringEndMs` (100 000), `lowPointPercent` (18), `lowPointReachMs` (80 000), `losingControlFlickerMs` (500, never below 400)
+    - Fields: `detectingEndMs` (10 000), `flushingEndMs` (15 000, equal to `atmosphereConfig.phaseStarts.glitch`), `losingControlEndMs` (25 000, equal to `phaseStarts.recovery`), `recoveringEndMs` (30 000, equal to `atmosphereConfig.totalMs`), `lowPointPercent` (18), `lowPointReachMs` (20 000), `losingControlFlickerMs` (500, never below 400)
     - `flushSchedule`: fixed uneven `{ atMs, percent }` points, first 0% at 10 000 ms, last 60% at the glitch start
-    - `dropSchedule`: fixed erratic points from 60% at the glitch start to 18% at 80 000 ms, with at least one adjacent rise
-    - `labels`: `detecting`, `flushing`, `losingControlFailing`, `losingControlReduced`, `recovering`, `stable`
+    - `dropSchedule`: fixed erratic points from 60% at the glitch start to 18% at 20 000 ms, with at least one adjacent rise
+    - `labels`: `detecting` ("System warming up"), `flushing` ("Anomalies detected..."), `losingControlFailing` ("Text Scrambling"), `losingControlReduced` ("Text Scrambling"), `recovering` ("Restoring…"), `stable` ("Anomalies flushed")
     - _Requirements: REQ-23.5, REQ-24.5, REQ-25.3, REQ-25.7, REQ-26.8, REQ-29.5, REQ-30.5_
 
 - [ ] 2. Implement the pure meter logic in `lib/anomalyMeterState.ts`
@@ -62,7 +62,7 @@ Dependencies on the atmosphere-sequence spec (not built here): `usePhaseState()`
 
   - [ ]* 2.6 Write property test for Property 5
     - Create `lib/__tests__/meterLowPointHold.property.test.ts`
-    - **Property 5: The percentage is held at exactly 18 from 67.5 s to the end of Losing_Control**
+    - **Property 5: The percentage is held at exactly 18 from 20 s to the end of Losing_Control**
     - **Validates: Requirements 25.4, 25.5, 25.9**
 
   - [ ]* 2.7 Write property test for Property 6
@@ -106,7 +106,7 @@ Dependencies on the atmosphere-sequence spec (not built here): `usePhaseState()`
 
 - [ ] 4. Schedule validation, load-time fallback and config-save hook
   - [ ] 4.1 Add `ScheduleCheckFailure` and `validateMeterSchedule(config, atmosphere)` to `lib/anomalyMeterState.ts`
-    - Rules: `flush-ends-at-60-on-glitch`, `glitch-duration-30s`, `low-point-18-at-80s`, `flush-schedule-non-decreasing`
+    - Rules: `flush-ends-at-60-on-glitch`, `glitch-duration-10s`, `low-point-18-at-20s`, `flush-schedule-non-decreasing`
     - Returns a list of `{ rule, detail }`; an empty list means pass. Read the glitch start and `glitchDurationMs` from `atmosphereConfig`
     - _Requirements: REQ-24.5, REQ-31.2, REQ-31.3, REQ-31.4, REQ-31.5, REQ-31.6_
 
@@ -134,7 +134,7 @@ Dependencies on the atmosphere-sequence spec (not built here): `usePhaseState()`
 
   - [ ]* 4.6 Write unit tests for the config and the check
     - Create `lib/__tests__/anomalyMeterConfig.test.ts`
-    - Boundaries are 10 s, 60 s, 75 s, 85 s; low point is 18% at 67.5 s; the Flush_Schedule starts at 0% at 10 s and ends at 60% at the glitch start; the Drop_Schedule has at least one adjacent rise; `validateMeterSchedule` on the checked-in config returns no failures; a glitch duration of 25 000 ms reports `glitch-duration-15s`
+    - Boundaries are 10 s, 15 s, 25 s, 30 s; low point is 18% at 20 s; the Flush_Schedule starts at 0% at 10 s and ends at 60% at the glitch start; the Drop_Schedule has at least one adjacent rise; `validateMeterSchedule` on the checked-in config returns no failures; a glitch duration of 25 000 ms reports `glitch-duration-10s`
     - _Requirements: REQ-24.5, REQ-25.3, REQ-31.2, REQ-31.3, REQ-31.7_
 
 - [ ] 5. Extract the dial
@@ -204,7 +204,7 @@ Dependencies on the atmosphere-sequence spec (not built here): `usePhaseState()`
 - Tasks marked with `*` are optional and can be skipped for faster MVP.
 - Property numbers and titles match the 17 Correctness Properties in design.md. Each property test lives in its own file under `lib/__tests__/` and follows the fast-check style of `lib/__tests__/anomalyMeter.property.test.ts`, with at least 100 iterations and the tag `Feature: anomaly-meter, Property {n}: {title}`.
 - Requirement numbers are the dev-spec REQ numbers (REQ-23 to REQ-28) plus REQ-29 to REQ-31 added in requirements.md.
-- Hook note: the hook runs the schedule check on saving `config/opening.config.ts`. It fails unless the meter is exactly 60% at glitch start and the glitch lasts 15 s.
+- Hook note: the hook runs the schedule check on saving `config/opening.config.ts`. It fails unless the meter is exactly 60% at glitch start and the glitch lasts 10 s.
 
 ## Task Dependency Graph
 

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 /**
  * The dashboard (Figma "Main Dashboard"). It owns the atmosphere timer view:
  * phase class, flicker, glitch, meter and the instruction text. The Opening
@@ -73,6 +73,19 @@ export function DashboardShell({ state }: DashboardShellProps) {
   useEffect(() => {
     getSharedAudioEngine().setMuted(!soundOn);
   }, [soundOn]);
+
+  // REQ-17.1: anomalyAudio is a post-opening layer (excluded from the
+  // preloader's eager preload/budget), so it has never been fetched or
+  // decoded by the time the dashboard mounts. Kick that off once here,
+  // well before the glitch phase starts, instead of waiting for the
+  // crossfade at glitch start to request it cold - with the glitch window
+  // now short, a cold fetch+decode can still be in flight when the window
+  // closes, so the crossfade back to warmHum removes it from the engine's
+  // wanted set before it ever starts playing, and the layer is silently
+  // skipped for that entire glitch.
+  useEffect(() => {
+    getSharedAudioEngine().preloadLayer("anomalyAudio");
+  }, []);
 
   const glitch = atm.phase === "glitch";
   const dark = atm.visual === "dark" || atm.visual === "glitch";
