@@ -148,11 +148,7 @@
   z-index: 1;
   min-height: 0;
 }
-.globe-box {
-  position: relative;
-  width: min(73.3dvh, 62vw, 760px);
-  height: min(73.3dvh, 62vw, 760px);
-}
+
 .globe-surface {
   position: absolute;
   inset: 0;
@@ -162,17 +158,9 @@
   -webkit-user-select: none;
 }
 .globe-surface:active { cursor: grabbing; }
-.globe-rim {
-  position: absolute;
-  inset: 2%;
-  border-radius: 50%;
-  border: 1px solid var(--d-rim);
-  box-shadow: 0 6px 24px -10px var(--d-shadow);
-  pointer-events: none;
-}
 
 /* ---------- Logo ---------- */
-.d-logo { display: flex; align-items: flex-start; gap: 12px; }
+.d-logo { display: flex; align-items: center; gap: 12px; }
 .d-logo-gate { display: block; width: 68px; height: 41px; }
 .d-logo-name { font-size: 16px; line-height: 19px; letter-spacing: 1.6px; color: var(--d-ink); white-space: nowrap; }
 
@@ -197,12 +185,12 @@
 .d-panel::before { left: 3px; }
 .d-panel::after { right: 3px; }
 
-.d-readouts { display: flex; gap: 5px; padding: 5px 7px; }
+.d-readouts { display: flex; gap: 10px; padding: 10px 14px; }
 .d-well {
   position: relative;
-  min-width: 95px;
-  height: 33px;
-  padding: 4px 7px;
+  min-width: 190px;
+  height: 66px;
+  padding: 8px 14px;
   background: linear-gradient(180deg, var(--d-well-a), var(--d-well-b));
   border: 0.65px solid var(--d-well-stroke);
   border-radius: 3px;
@@ -211,15 +199,15 @@
   flex-direction: column;
   justify-content: space-between;
 }
-.d-well:first-child { min-width: 145px; }
-.d-well-label { font-family: var(--font-inter), Inter, system-ui, sans-serif; font-weight: 500; font-size: 6.5px; line-height: 8px; color: var(--d-well-label); white-space: nowrap; }
-.d-well-value { font-size: 18px; line-height: 18px; color: var(--d-orange); text-shadow: 0 0 6px color-mix(in srgb, var(--d-orange) 60%, transparent); }
+.d-well:first-child { min-width: 290px; }
+.d-well-label { font-family: var(--font-inter), Inter, system-ui, sans-serif; font-weight: 500; font-size: 13px; line-height: 16px; color: var(--d-well-label); white-space: nowrap; }
+.d-well-value { font-size: 36px; line-height: 36px; color: var(--d-orange); text-shadow: 0 0 6px color-mix(in srgb, var(--d-orange) 60%, transparent); }
 .d-live-dot { position: absolute; right: 6px; bottom: 7px; width: 3px; height: 3px; border-radius: 50%; background: var(--d-orange); box-shadow: 0 0 3px var(--d-orange); }
 
-.d-clock { padding: 3px 7px; }
+.d-clock { padding: 6px 14px; }
 .d-clock-glass {
-  padding: 0 8px;
-  height: 15px;
+  padding: 0 16px;
+  height: 30px;
   display: flex;
   align-items: center;
   background: linear-gradient(180deg, var(--d-well-a), var(--d-well-b));
@@ -227,16 +215,16 @@
   border-radius: 3px;
   box-shadow: inset 0 2px 2px rgba(0,0,0,0.5);
   color: var(--d-orange);
-  font-size: 12px;
-  line-height: 14px;
+  font-size: 24px;
+  line-height: 28px;
   white-space: nowrap;
   text-shadow: 0 0 5px color-mix(in srgb, var(--d-orange) 55%, transparent);
 }
 
-.d-meter { width: 224px; padding: 4px 9px 5px; }
+.d-meter { width: 448px; padding: 8px 18px 10px; }
 .d-meter-row { display: flex; justify-content: space-between; align-items: baseline; }
-.d-meter-label { font-family: var(--font-inter), Inter, system-ui, sans-serif; font-weight: 500; font-size: 8px; line-height: 10px; color: var(--d-meter-label); }
-.d-meter-pct { font-size: 10px; line-height: 12px; color: var(--d-meter-pct); }
+.d-meter-label { font-family: var(--font-inter), Inter, system-ui, sans-serif; font-weight: 500; font-size: 16px; line-height: 20px; color: var(--d-meter-label); }
+.d-meter-pct { font-size: 20px; line-height: 24px; color: var(--d-meter-pct); }
 .d-meter-track {
   position: relative;
   height: 6px;
@@ -438,7 +426,7 @@
   .d-area-meter { grid-area: meter; justify-self: end; align-self: end; }
   .d-area-controls { justify-self: center; }
   .d-btn { height: 43px; min-width: 96px; }
-  .d-meter { width: 223px; }
+  .d-meter { width: 446px; }
 }
 
 /* ---------- Place overlay, tablet/mobile (clipped before this: fixed px
@@ -471,19 +459,19 @@
     grid-template-areas: "logo" "readouts" "globe" "controls" "instr" "meter" "clock";
   }
   .d-area-readouts, .d-area-meter, .d-area-clock, .d-area-controls { justify-self: stretch; }
-  .d-readouts { padding: 6px 9px; }
-  .d-well { flex: 1 1 0; min-width: 0; height: 40px; padding: 5px 9px; }
+  .d-readouts { padding: 12px 18px; }
+  .d-well { flex: 1 1 0; min-width: 0; height: 80px; padding: 10px 18px; }
   .d-well:first-child { min-width: 0; flex: 1.55 1 0; }
-  .d-well-label { font-size: 7.8px; line-height: 9px; }
-  .d-well-value { font-size: 21.7px; line-height: 21px; }
+  .d-well-label { font-size: 15.6px; line-height: 18px; }
+  .d-well-value { font-size: 43.4px; line-height: 42px; }
   .globe-box { width: min(100cqw, 100cqh, 89vw); height: min(100cqw, 100cqh, 89vw); }
   .d-controls { width: 100%; }
   .d-btn { flex: 1 1 0; height: 44px; }
-  .d-meter { width: 100%; padding: 6px 13px 7px; }
-  .d-meter-label { font-size: 11px; line-height: 13px; }
-  .d-meter-pct { font-size: 14px; line-height: 17px; }
+  .d-meter { width: 100%; padding: 12px 26px 14px; }
+  .d-meter-label { font-size: 22px; line-height: 26px; }
+  .d-meter-pct { font-size: 28px; line-height: 34px; }
   .d-meter-track { height: 8px; }
-  .d-clock { padding: 3px 9px; }
-  .d-clock-glass { height: 18px; font-size: 14.4px; line-height: 17px; }
+  .d-clock { padding: 6px 18px; }
+  .d-clock-glass { height: 36px; font-size: 28.8px; line-height: 34px; }
   .globe-hover-label { font-size: 10.9px; height: 21px; top: -33px; padding: 0 7px; }
 }

@@ -1,4 +1,4 @@
-/** Pure globe geometry. Matches three.js SphereGeometry texture mapping. */
+﻿/** Pure globe geometry. Matches three.js SphereGeometry texture mapping. */
 
 export interface Vec3 {
   x: number;
@@ -62,21 +62,4 @@ export function spinDegrees(deltaRad: number): number {
  */
 export function clampZoom(current: number, deltaCameraZ: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, current + deltaCameraZ));
-}
-/**
- * Vertical field of view (degrees) that fits a sphere of `fitRadius` within
- * the camera frustum at distance `cameraZ`, clamped to `maxFovDeg`. Keeps the
- * whole globe visible even at Max_Zoom, where the camera sits close enough
- * to the sphere that a fixed FOV would clip its silhouette.
- *
- * Geometry: the half-angle subtended by a sphere of radius r viewed from
- * distance d is asin(r / d); doubling and padding by a small margin gives a
- * FOV that comfortably contains the sphere's outline rather than touching it
- * exactly at the frame edge.
- */
-export function fovForZoom(cameraZ: number, fitRadius: number, maxFovDeg: number): number {
-  const d = Math.max(cameraZ, fitRadius + 1e-6);
-  const halfAngleRad = Math.asin(Math.min(1, fitRadius / d));
-  const fovDeg = 2 * halfAngleRad * (180 / Math.PI) * 1.08;
-  return Math.min(maxFovDeg, Math.max(1, fovDeg));
 }
