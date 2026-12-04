@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 /**
  * The dashboard (Figma "Main Dashboard"). It owns the atmosphere timer view:
  * phase class, flicker, glitch, meter and the instruction text. The Opening
@@ -27,6 +27,7 @@ import ScrambleText from "./ScrambleText";
 import { useAtmosphere, usePlaces } from "./hooks";
 
 const instructions = settings.dashboard.instructions;
+const lockedMessage = settings.dashboard.instructions.locked;
 
 export interface DashboardShellProps {
   state: PhaseState;
@@ -50,6 +51,11 @@ export function DashboardShell({ state }: DashboardShellProps) {
   const [advanced, setAdvanced] = useState(false);
   const globeRef = useRef<GlobeHandle>(null);
   const [zoomBounds, setZoomBounds] = useState({ atMin: true, atMax: false });
+  // REQ-19 (revised per product owner): every dashboard control locks out during
+  // the glitch phase, with no exemptions. Any attempted click/key/pointer anywhere
+  // on the dashboard while locked swaps the instruction text to lockedMessage until
+  // the glitch phase ends, when it resets.
+  const [lockedAttempt, setLockedAttempt] = useState(false);
 
   // REQ-109.12: poll the globe's current zoom (a ref, not React state, inside
   // Globe itself) at a light interval so the Zoom_In/Zoom_Out buttons disable
@@ -71,6 +77,13 @@ export function DashboardShell({ state }: DashboardShellProps) {
   const glitch = atm.phase === "glitch";
   const dark = atm.visual === "dark" || atm.visual === "glitch";
   const flushing = atm.phase === "dark" || atm.phase === "glitch";
+
+  // Reset the locked-attempt message once the glitch phase ends.
+  useEffect(() => {
+    if (!glitch) setLockedAttempt(false);
+  }, [glitch]);
+
+  const onLockedAttempt = useCallback(() => setLockedAttempt(true), []);
 
   // REQ-17.1, REQ-17.3: the glitch phase gets its own looping audio layer,
   // crossfaded in from the warm hum when the glitch starts and crossfaded
@@ -103,7 +116,14 @@ export function DashboardShell({ state }: DashboardShellProps) {
   const onRotatedEnough = useCallback(() => setAdvanced(true), []);
   const closeOverlay = useCallback(() => setSelected(null), []);
 
-  const instruction = flushing ? instructions.flushing : advanced ? instructions.lights : instructions.drag;
+  const instruction =
+    glitch && lockedAttempt
+      ? lockedMessage
+      : flushing
+        ? instructions.flushing
+        : advanced
+          ? instructions.lights
+          : instructions.drag;
 
   return (
     <div
@@ -134,6 +154,7 @@ export function DashboardShell({ state }: DashboardShellProps) {
             <ZoomControls
               atMin={zoomBounds.atMin}
               atMax={zoomBounds.atMax}
+              locked={glitch}
               onZoomIn={() => globeRef.current?.zoomIn()}
               onZoomOut={() => globeRef.current?.zoomOut()}
             />
@@ -143,6 +164,7 @@ export function DashboardShell({ state }: DashboardShellProps) {
           <Controls
             soundOn={soundOn}
             calm={calm}
+            locked={glitch}
             onSound={() => setSoundOn(!soundOn)}
             onCalm={() => setCalmMode(!calm)}
           />
@@ -159,6 +181,18 @@ export function DashboardShell({ state }: DashboardShellProps) {
           </div>
         </div>
       </div>
+      {glitch && (
+        // Catches any attempted click/tap/keypress anywhere on the dashboard while
+        // locked - including on now-disabled buttons, which fire no click event of
+        // their own - and swaps the instruction text to lockedMessage (REQ-19, revised).
+        // Sits above every control so the attempt is caught before it reaches one.
+        <div
+          className="glitch-lock-capture"
+          aria-hidden="true"
+          onPointerDown={onLockedAttempt}
+          onKeyDown={onLockedAttempt}
+        />
+      )}
       {glitch && (
         <div className="glitch-overlay" aria-hidden="true">
           <i /><i /><i />

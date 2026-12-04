@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 /** Corner furniture of the dashboard, built from the Figma "Main Dashboard" frames. */
 import settings from "@/content/settings.json";
 import { meterAt, type MeterState } from "@/lib/meter";
@@ -96,21 +96,24 @@ export function MeterPanel({ elapsedMs, scramble }: { elapsedMs: number; scrambl
 export function Controls({
   soundOn,
   calm,
+  locked,
   onSound,
   onCalm,
 }: {
   soundOn: boolean;
   calm: boolean;
+  /** True during the glitch phase: every dashboard control locks out, including Sound and Calm mode. */
+  locked: boolean;
   onSound: () => void;
   onCalm: () => void;
 }) {
   return (
     <div className="d-controls">
-      <button type="button" className="d-btn" aria-pressed={soundOn} data-on={soundOn} onClick={onSound}>
+      <button type="button" className="d-btn" aria-pressed={soundOn} data-on={soundOn} disabled={locked} onClick={onSound}>
         {soundOn && <span className="d-btn-dot" aria-hidden="true" />}
         {soundOn ? d.soundOn : d.soundOff}
       </button>
-      <button type="button" className="d-btn" aria-pressed={calm} data-on={calm} onClick={onCalm}>
+      <button type="button" className="d-btn" aria-pressed={calm} data-on={calm} disabled={locked} onClick={onCalm}>
         {d.calmMode}
       </button>
     </div>
@@ -126,6 +129,7 @@ export function Controls({
 export function ZoomControls({
   atMin,
   atMax,
+  locked,
   onZoomIn,
   onZoomOut,
 }: {
@@ -133,15 +137,17 @@ export function ZoomControls({
   atMin: boolean;
   /** True when the globe is at Max_Zoom (closest in; Zoom_In has nothing left to do). */
   atMax: boolean;
+  /** True during the glitch phase: the zoom controls lock out like every other control. */
+  locked: boolean;
   onZoomIn: () => void;
   onZoomOut: () => void;
 }) {
   return (
     <div className="d-zoom" aria-label="Globe zoom">
-      <button type="button" className="d-btn d-zoom-btn" onClick={onZoomOut} disabled={atMin} aria-label="Zoom out">
+      <button type="button" className="d-btn d-zoom-btn" onClick={onZoomOut} disabled={atMin || locked} aria-label="Zoom out">
         -
       </button>
-      <button type="button" className="d-btn d-zoom-btn" onClick={onZoomIn} disabled={atMax} aria-label="Zoom in">
+      <button type="button" className="d-btn d-zoom-btn" onClick={onZoomIn} disabled={atMax || locked} aria-label="Zoom in">
         +
       </button>
     </div>

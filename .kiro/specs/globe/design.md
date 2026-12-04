@@ -1,4 +1,4 @@
-# Design Document
+﻿# Design Document
 
 ## Overview
 
@@ -72,11 +72,11 @@ export const globeConfig = {
   /** REQ-13: jitter amplitude in radians during the glitch phase. */
   glitchJitter: 0.035,
   texture: { width: 2048, height: 1024 },
-  // --- Part B additions for Requirement 109 (zoom) ---
-  minCameraZ: 2.1,
-  zoomWheelStep: 0.12,
-  zoomPinchSensitivity: 0.012,
-  zoomButtonStep: 0.3,
+  // --- Part B additions for Requirement 109 (zoom), now implemented ---
+  minCameraZ: 1.3,
+  zoomWheelStep: 0.18,
+  zoomPinchSensitivity: 0.01,
+  zoomButtonStep: 0.35,
 } as const;
 
 export type GlobeConfig = typeof globeConfig;
@@ -213,6 +213,10 @@ interface Control {
 `useFrame` runs the per-frame update: while not dragging, it applies inertia (`vSpin`/`vTilt` decayed by `Math.exp((-dt * 1000) / globeConfig.inertiaMs)` each frame, snapped to exactly `0` once their magnitude drops below `1e-4`), applies idle auto-rotation once `now - lastInteract > globeConfig.idleResumeMs` (skipped entirely when `osReduced`), accumulates `accumDeg` via `spinDegrees()`, and fires `onRotatedEnough()` the first time `accumDeg >= globeConfig.promptAdvanceDeg`. A second effect (gated on `glitch && !osReduced`) randomizes a `jitterRef` group's position/rotation on a roughly-70ms cadence, reset to zero whenever that condition is false.
 
 `Scene` renders one `<group>` per place at `latLngToVector(place.lat, place.lng, 1)`, scaled out slightly (`* 1.004`) to sit above the sphere surface, oriented via a quaternion so a flat circle mesh faces outward. Each place is three overlapping meshes: a soft, partly-transparent glow circle, a small solid dot circle, and a larger fully-transparent hit-area circle carrying the actual `onPointerOver`/`onPointerOut`/`onClick` handlers (the hit-area is intentionally bigger than the visible dot for an easier-to-hit target). The hover label is a DOM `<div ref={labelRef}>` sibling of the `<Canvas>`, not text rendered inside WebGL; its screen position is recomputed every frame by projecting the hovered object's world position through the active `camera`, and its opacity is driven by `isFrontFacing`'s threshold check (replicated inline as `tmp.z / (tmp.length() || 1) > 0.08`) combined with `flags.current.interactive`.
+
+**Dot scale follows zoom (Part B, now implemented).** Each place's `<group>` is additionally keyed into a `pointGroups` ref map via a callback ref, and every frame `useFrame` sets `group.scale.setScalar(c.zoom / globeConfig.cameraZ)` on all of them (including the hit-area mesh, since it is a child of the same group). Without this, the three fixed-radius `circleGeometry` meshes would grow on screen as the camera got closer, defeating the purpose of zooming in on a dense cluster. Scaling down by the same ratio the camera distance shrinks by keeps each dot a roughly constant screen size while the *gap* between two dots in a cluster still grows with zoom, since that gap is governed by the sphere's surface curvature, not by dot size.
+
+**Pinch direction (Part B, fixed).** The pinch handler originally added the raw inter-pointer-distance delta to `zoom` with no sign flip, which zoomed *out* on a spreading pinch - backwards from the wheel convention just above (scrolling toward the globe zooms in, i.e. decreases `zoom`) and from standard pinch-to-zoom on touch devices. The delta passed to `zoomBy` is now negated: a spreading pinch (distance increasing) decreases `zoom` (zooms in); a closing pinch increases it (zooms out).
 
 Dragging is handled by `down()` on the `.globe-surface` div's `onPointerDown`, which attaches `pointermove`/`pointerup`/`pointercancel` listeners to `window` for the duration of the drag (see the `setPointerCapture` rationale above) and detaches them on release or unmount. Keyboard rotation (`key()`, bound to the same div's `onKeyDown`) handles `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown` with a fixed 10-degree step, clamped the same way drag tilt is. A click on a place's hit-area mesh only fires `onSelect` when the r3f-tracked pointer-travel-since-down (`e.delta`) is at or under `globeConfig.clickSlopPx` — this is also how a tap is distinguished from a drag on touch, since both go through the same pointer-event path.
 
