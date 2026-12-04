@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Audio_Engine: Web Audio wrapper with one GainNode per layer.
  * REQ-5.1, 5.2: pre-click static hiss via a looping HTMLAudioElement; a blocked play() is swallowed.
  * REQ-5.3, 7.5: unlock() creates or resumes the AudioContext; call it synchronously in the CTA handler.
@@ -206,6 +206,22 @@ export class AudioEngine {
     });
     this.loading.set(id, p);
     return p;
+  }
+
+  /**
+   * Starts fetching and decoding a layer in the background without playing
+   * it. For a post-opening layer like anomalyAudio (REQ-17.1), the crossfade
+   * into it on the glitch phase start cannot afford to wait on a cold
+   * fetch+decode: with a short glitch window, the decode can still be in
+   * flight when the window closes, so the crossfade back out removes the
+   * layer from `wanted` before `startSource` ever runs, and the layer never
+   * plays at all. Calling this once, well before the glitch phase, lets the
+   * buffer be ready by the time crossfade() actually needs it. A no-op if
+   * the engine is not yet unlocked or the id is unknown.
+   */
+  preloadLayer(id: string): void {
+    if (!this.enabled || !this.ctx || !settingsFor(id)) return;
+    void this.ensureLayer(id);
   }
 
   /** REQ-6.3: a missing or failed layer is a silent no-op. */

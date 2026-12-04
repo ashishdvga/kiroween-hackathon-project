@@ -2,7 +2,7 @@
 
 ## Overview
 
-Extend the existing `lib/phaseMachine.ts` from the `preloader` → `warm` handoff to the full 120 s sequence (`warm` → `dark` → `glitch` → `recovery` → `beige`). Language: TypeScript (strict). Pure logic lands first (config, reducer, storage, audio mapping, overlay and scramble helpers), then the React/CSS layer and the `DashboardShell` wiring. Each property test is its own file under `lib/__tests__/`, named `<name>.property.test.ts` to match the existing tests. All timings come from `config/opening.config.ts`. Requirement numbers follow `docs/dev-spec.md` (REQ-15 to REQ-22, REQ-34, REQ-35).
+Extend the existing `lib/phaseMachine.ts` from the `preloader` → `warm` handoff to the full 30 s sequence (`warm` → `dark` → `glitch` → `recovery` → `beige`). Language: TypeScript (strict). Pure logic lands first (config, reducer, storage, audio mapping, overlay and scramble helpers), then the React/CSS layer and the `DashboardShell` wiring. Each property test is its own file under `lib/__tests__/`, named `<name>.property.test.ts` to match the existing tests. All timings come from `config/opening.config.ts`. Requirement numbers follow `docs/dev-spec.md` (REQ-15 to REQ-22, REQ-34, REQ-35).
 
 ## Tasks
 
@@ -224,7 +224,7 @@ Extend the existing `lib/phaseMachine.ts` from the `preloader` → `warm` handof
 - Tasks marked with `*` are optional and can be skipped for a faster MVP.
 - Property tests each live in their own file under `lib/__tests__/` and run at least 100 iterations, tagged `Feature: atmosphere-sequence, Property {n}: {title}`.
 - Task 4.1 puts the phase-to-layer mapping in `lib/atmosphereAudio.ts` rather than inline in `DashboardShell`, so Property 14 can test it without React.
-- The config consistency hook was left out on purpose. The "glitch lasts 30 s" half is already enforced by `validateAtmosphereConfig` (REQ-15.9) and covered by Property 3. The "meter reaches 60% at glitch start" half belongs to the Anomaly_Meter spec (REQ-23 to REQ-28), which this spec excludes. Add the hook there.
+- The config consistency hook was left out on purpose. The "glitch lasts 10 s" half is already enforced by `validateAtmosphereConfig` (REQ-15.9) and covered by Property 3. The "meter reaches 60% at glitch start" half belongs to the Anomaly_Meter spec (REQ-23 to REQ-28), which this spec excludes. Add the hook there.
 - Task 9 needs a human to choose and download or record the audio. A coding agent can create `CREDITS.md` and wire the paths.
 
 ## Task Dependency Graph

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Opening experience configuration.
  * All timings, thresholds, messages and labels for the preloader live here.
  * Do not hardcode these values in components or lib code.
@@ -175,18 +175,17 @@ export const landingTransitionConfig = {
  */
 export const atmosphereConfig = {
   warmStartMs: 0,
-  darkStartMs: 30_000,
-  glitchStartMs: 60_000,
+  darkStartMs: 10_000,
+  glitchStartMs: 15_000,
   /**
-   * REQ-20: the glitch phase lasts 30 s (60-90 s), so recovery starts at 90 s
-   * and the whole opening is a 120 s (two-minute) timer, matching the
-   * original dev spec and the live-site walkthrough in
-   * docs/_pdf_extracted_text.txt. (An earlier revision had shortened the
-   * glitch to 15 s / totalMs 105_000; that revision did not match what the
-   * PDF walkthrough observed on the live site, so it is reverted here.)
+   * REQ-20: a 30 s total opening - Warm 0-10 s, Dark 10-15 s, Glitch 15-25 s,
+   * Recovery 25-30 s, Stable from 30 s - matching the exact table in
+   * docs/Ōma Gate Archive — Animation flow map.md (the real, clean source;
+   * an earlier reading of a garbled OCR extraction of the same document
+   * wrongly produced a 120 s/30 s-glitch timing, which this corrects).
    */
-  recoveryStartMs: 90_000,
-  totalMs: 120_000,
+  recoveryStartMs: 25_000,
+  totalMs: 30_000,
   /** REQ-21: colours restore to beige over this long when recovery begins. */
   recoveryRestoreMs: 4_000,
   /**
@@ -207,14 +206,17 @@ export const dashboardMeterConfig = {
   detectingUntilMs: 10_000,
   flushTargetPercent: 60,
   lowPercent: 18,
-  /** Reached halfway through the 30 s glitch phase (60-90 s): matches the
-   * original dev spec and the PDF walkthrough, not the shortened-glitch
-   * revision this was temporarily rescaled for (was 67_500 / 85_000). */
-  lowReachedAtMs: 75_000,
-  stableAtMs: 120_000,
-  /** Number of irregular steps while flushing, and of random drops while losing control. */
-  flushSteps: 22,
-  dropSteps: 7,
+  /** Reached halfway through the 10 s glitch phase (15-25 s): matches the
+   * animation flow map's table, not the longer windows this was tuned for
+   * before (was 75_000 / 120_000). */
+  lowReachedAtMs: 20_000,
+  stableAtMs: 30_000,
+  /** Number of irregular steps while flushing, and of random drops while
+   * losing control - scaled down to roughly the original step density
+   * (about one step every 2 s) now that both windows are 5 s (was 22 / 7,
+   * tuned for 50 s/15 s windows). */
+  flushSteps: 3,
+  dropSteps: 3,
   /** Seed for the step schedule, so the schedule is the same on every load. */
   seed: 4242,
 } as const;

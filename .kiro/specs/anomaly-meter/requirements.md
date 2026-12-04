@@ -1,4 +1,4 @@
-﻿# Requirements Document
+# Requirements Document
 
 ## Introduction
 
@@ -6,23 +6,23 @@ The Anomaly_Meter sits at the bottom right of the dashboard, under the instructi
 
 This spec covers REQ-23 to REQ-28 of `docs/dev-spec.md`. Requirement numbers match the dev spec. Acceptance criteria are numbered under their requirement (for example 24.1).
 
-The dev-spec state table is the default:
+The state table below follows `docs/Ōma Gate Archive — Animation flow map.md`, the clean extraction of the source PDF. Earlier passes of this spec used a 120 s and then a 105 s opening taken from a garbled extraction; both were wrong, and the real opening is 30 s long. The first row of the source table ("Start", 0-10 s, "System warming up") is modelled here as the Detecting state, with no percentage shown:
 
 | Meter_State | Time | Label | Percentage |
 | --- | --- | --- | --- |
-| Detecting | 0 to 10 s | "Detecting anomalies…" | None; a scanning bar sweeps back and forth |
-| Flushing | 10 to 60 s | "Flushing anomalies" | Climbs from 0% to 60% in small uneven steps |
-| Losing_Control | 60 to 75 s | Label flickers between "Flushing anomalies" and "Flush failing" | Drops from 60% to 18% by 67.5 s in erratic jumps, then holds |
-| Recovering | 75 to 85 s | "Restoring…" | Climbs smoothly from 18% to 100% |
-| Stable | from 85 s | "Anomalies flushed" | Holds at 100% |
+| Detecting | 0 to 10 s | "System warming up" | None; a scanning bar sweeps back and forth |
+| Flushing | 10 to 15 s | "Anomalies detected..." | Climbs from 0% to 60% in small uneven steps |
+| Losing_Control | 15 to 25 s | Label flickers between "Anomalies detected..." and "Text Scrambling" | Drops from 60% to 18% by 20 s in erratic jumps, then holds; digits scramble |
+| Recovering | 25 to 30 s | "Restoring…" | Climbs smoothly from 18% to 100% |
+| Stable | from 30 s | "Anomalies flushed" | Holds at 100% |
 
 Decisions and assumptions for this spec:
 
 - **Source of time.** The Anomaly_Meter reads the Phase and Elapsed_Time from the atmosphere-sequence state (`Phase_State_Hook`). It has no timer of its own.
 - **Dial.** The Anomaly_Meter reuses the built dial: `components/landing/AnomalyMeter.tsx`, the artwork `public/images/anomaly-meter.svg`, and the helpers in `lib/anomalyMeter.ts`. The dial gains a way to be driven by a given percentage instead of the landing wander.
-- **Assumption A (label timing).** REQ-26 says the label changes to "Anomalies flushed" when recovery begins (75 s, after the glitch duration was shortened from 30 s to 15 s), but the dev-spec table shows "Restoring…" from 75 to 85 s and "Anomalies flushed" from 85 s. This spec follows the table: "Restoring…" from 75 s to 85 s, "Anomalies flushed" from 85 s. The label-timing question stays open for the spec owner. Changing it means editing one value in the Opening_Config.
-- **Assumption B (recovery end).** The meter reaches Stable at 85 s, matching the atmosphere-sequence Recovery phase, which now also ends at 85 s (revised from 120 s when the glitch was shortened from 30 s to 15 s). The meter and the palette restore now finish at the same time.
-- The Flushing and Losing_Control percentages use fixed random-looking step schedules defined in the Opening_Config, so the values at 60 s and 67.5 s are exact and testable.
+- **Assumption A (label timing).** REQ-26 says the label changes to "Anomalies flushed" when recovery begins (25 s), but the animation flow map shows "Restoring…" from 25 to 30 s and "Anomalies flushed" from 30 s. This spec follows the table: "Restoring…" from 25 s to 30 s, "Anomalies flushed" from 30 s. The label-timing question stays open for the spec owner. Changing it means editing one value in the Opening_Config.
+- **Assumption B (recovery end).** The meter reaches Stable at 30 s, matching the atmosphere-sequence Recovery phase, which also ends at 30 s. The meter and the palette restore now finish at the same time.
+- The Flushing and Losing_Control percentages use fixed random-looking step schedules defined in the Opening_Config, so the values at the glitch start (15 s) and the low point time (20 s) are exact and testable.
 - All meter times, percentages, labels and step settings live in `config/opening.config.ts`.
 
 Out of scope: the Atmosphere_System itself (REQ-15 to REQ-22), the Sound, Calm mode and Skip intro controls (REQ-36, REQ-40), and the instruction prompt above the meter.
@@ -40,10 +40,10 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 - **Opening_Config**: The module `config/opening.config.ts`, the only place meter timings, percentages and labels are defined.
 - **Meter_State**: One of Detecting, Flushing, Losing_Control, Recovering or Stable.
 - **Detecting**: The Meter_State from Elapsed_Time 0 s up to 10 s.
-- **Flushing**: The Meter_State from 10 s up to 60 s.
-- **Losing_Control**: The Meter_State from 60 s up to 75 s.
-- **Recovering**: The Meter_State from 75 s up to 85 s.
-- **Stable**: The Meter_State from 85 s onward.
+- **Flushing**: The Meter_State from 10 s up to 15 s.
+- **Losing_Control**: The Meter_State from 15 s up to 25 s.
+- **Recovering**: The Meter_State from 25 s up to 30 s.
+- **Stable**: The Meter_State from 30 s onward.
 - **Meter_Percentage**: The number from 0 to 100 that the Dial needle and reading show.
 - **Flush_Schedule**: The ordered list of time and percentage points in the Opening_Config that defines the uneven steps of Flushing.
 - **Drop_Schedule**: The ordered list of time and percentage points in the Opening_Config that defines the erratic jumps of Losing_Control.
@@ -62,7 +62,7 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 
 #### Acceptance Criteria
 
-1. WHILE the Elapsed_Time is at least 0 s and below 10 s, THE Anomaly_Meter SHALL show the Detecting state with the label "Detecting anomalies…".
+1. WHILE the Elapsed_Time is at least 0 s and below 10 s, THE Anomaly_Meter SHALL show the Detecting state with the label "System warming up".
 2. WHILE the Anomaly_Meter is in Detecting, THE Anomaly_Meter SHALL show no percentage.
 3. WHILE the Anomaly_Meter is in Detecting, THE Anomaly_Meter SHALL animate the Scanning_Bar back and forth.
 4. WHERE Reduced_Motion_Mode is on, THE Anomaly_Meter SHALL show the Scanning_Bar as a static bar in place of the sweep.
@@ -75,10 +75,10 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 
 #### Acceptance Criteria
 
-1. WHILE the Elapsed_Time is at least 10 s and below 60 s, THE Anomaly_Meter SHALL show the Flushing state with the label "Flushing anomalies".
+1. WHILE the Elapsed_Time is at least 10 s and below 15 s, THE Anomaly_Meter SHALL show the Flushing state with the label "Anomalies detected...".
 2. WHILE the Anomaly_Meter is in Flushing, THE Anomaly_Meter SHALL set the Meter_Percentage from the Flush_Schedule, rising from 0% at 10 s in irregular steps of unequal size and unequal duration.
 3. WHILE the Anomaly_Meter is in Flushing, THE Anomaly_Meter SHALL keep the Meter_Percentage non-decreasing as the Elapsed_Time increases.
-4. WHEN the Elapsed_Time reaches 60 s, THE Anomaly_Meter SHALL show a Meter_Percentage of exactly 60%.
+4. WHEN the Elapsed_Time reaches 15 s, THE Anomaly_Meter SHALL show a Meter_Percentage of exactly 60%.
 5. THE Opening_Config SHALL define the Flush_Schedule so that its first point is 0% at 10 s and its last point is 60% at the glitch start time of the atmosphere-sequence timings.
 6. IF the Flush_Schedule last point differs from 60% or its time differs from the glitch start time, THEN THE Anomaly_Meter SHALL log a configuration error and fall back to a straight line from 0% at 10 s to 60% at the glitch start time.
 
@@ -89,14 +89,14 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 #### Acceptance Criteria
 
 1. WHEN the Phase changes to `glitch`, THE Anomaly_Meter SHALL enter the Losing_Control state at the same Elapsed_Time as the glitch start.
-2. WHILE the Anomaly_Meter is in Losing_Control, THE Anomaly_Meter SHALL flicker the label between "Flushing anomalies" and "Flush failing".
-3. WHILE the Anomaly_Meter is in Losing_Control and the Elapsed_Time is below 67.5 s, THE Anomaly_Meter SHALL set the Meter_Percentage from the Drop_Schedule, falling from 60% in erratic jumps that include at least one rise of the Meter_Percentage between two points.
-4. WHEN the Elapsed_Time reaches 67.5 s, THE Anomaly_Meter SHALL show a Meter_Percentage of exactly 18%.
-5. WHILE the Anomaly_Meter is in Losing_Control and the Elapsed_Time is at least 67.5 s, THE Anomaly_Meter SHALL hold the Meter_Percentage at 18%.
+2. WHILE the Anomaly_Meter is in Losing_Control, THE Anomaly_Meter SHALL flicker the label between "Anomalies detected..." and "Text Scrambling".
+3. WHILE the Anomaly_Meter is in Losing_Control and the Elapsed_Time is below 20 s, THE Anomaly_Meter SHALL set the Meter_Percentage from the Drop_Schedule, falling from 60% in erratic jumps that include at least one rise of the Meter_Percentage between two points.
+4. WHEN the Elapsed_Time reaches 20 s, THE Anomaly_Meter SHALL show a Meter_Percentage of exactly 18%.
+5. WHILE the Anomaly_Meter is in Losing_Control and the Elapsed_Time is at least 20 s, THE Anomaly_Meter SHALL hold the Meter_Percentage at 18%.
 6. WHILE the Anomaly_Meter is in Losing_Control and Reduced_Motion_Mode is off, THE Anomaly_Meter SHALL render the reading digits and the label as Scramble_Text.
-7. THE Opening_Config SHALL define the low point as 18%, the low point reach time as 67.5 s, the Drop_Schedule and the label flicker interval.
+7. THE Opening_Config SHALL define the low point as 18%, the low point reach time as 20 s, the Drop_Schedule and the label flicker interval.
 8. THE Anomaly_Meter label flicker SHALL change the label no more than 3 times in any 1 second (REQ-34).
-9. WHERE Reduced_Motion_Mode is on, THE Anomaly_Meter SHALL show the label "Flush failing" for the whole Losing_Control state and SHALL show the Meter_Percentage without flicker, jumps or scrambling, moving directly to 18% at 67.5 s.
+9. WHERE Reduced_Motion_Mode is on, THE Anomaly_Meter SHALL show the label "Text Scrambling" for the whole Losing_Control state and SHALL show the Meter_Percentage without flicker, jumps or scrambling, moving directly to 18% at 20 s.
 
 ### Requirement 26: Recovering and Stable states
 
@@ -104,14 +104,14 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 
 #### Acceptance Criteria
 
-1. WHILE the Elapsed_Time is at least 75 s and below 85 s, THE Anomaly_Meter SHALL show the Recovering state with the label "Restoring…".
-2. WHILE the Anomaly_Meter is in Recovering, THE Anomaly_Meter SHALL raise the Meter_Percentage smoothly and continuously from 18% at 75 s to 100% at 85 s.
-3. WHEN the Elapsed_Time reaches 85 s, THE Anomaly_Meter SHALL enter the Stable state, show the label "Anomalies flushed" and show a Meter_Percentage of exactly 100%.
+1. WHILE the Elapsed_Time is at least 25 s and below 30 s, THE Anomaly_Meter SHALL show the Recovering state with the label "Restoring…".
+2. WHILE the Anomaly_Meter is in Recovering, THE Anomaly_Meter SHALL raise the Meter_Percentage smoothly and continuously from 18% at 25 s to 100% at 30 s.
+3. WHEN the Elapsed_Time reaches 30 s, THE Anomaly_Meter SHALL enter the Stable state, show the label "Anomalies flushed" and show a Meter_Percentage of exactly 100%.
 4. WHILE the Anomaly_Meter is in Stable, THE Anomaly_Meter SHALL hold the Meter_Percentage at 100%.
 5. WHEN the Phase is `beige`, THE Anomaly_Meter SHALL show the Stable state.
 6. WHEN the atmosphere-sequence Skip_Intro event sets the Phase to `beige`, THE Anomaly_Meter SHALL show the Stable state within 1 second.
 7. WHEN the dashboard loads in the `beige` Phase because the opening already completed in this Visit, THE Anomaly_Meter SHALL show the Stable state from the first frame, without replaying the story.
-8. THE Opening_Config SHALL define the Recovering end time as 85 s and the labels "Restoring…" and "Anomalies flushed".
+8. THE Opening_Config SHALL define the Recovering end time as 30 s and the labels "Restoring…" and "Anomalies flushed".
 9. WHERE Reduced_Motion_Mode is on, THE Anomaly_Meter SHALL replace the smooth climb with a fade between 18% and 100% no longer than 400 ms.
 
 ### Requirement 27: Tabular figures
@@ -179,9 +179,9 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 
 1. THE project SHALL provide a check function in `lib/` that evaluates the meter schedule against the phase timings in the Opening_Config.
 2. WHEN the check runs, THE check function SHALL report a failure unless the Meter_Percentage at the glitch start time is exactly 60%.
-3. WHEN the check runs, THE check function SHALL report a failure unless the glitch duration is 15 s.
-4. WHEN the check runs, THE check function SHALL report a failure unless the Meter_Percentage is exactly 18% from 67.5 s until the end of Losing_Control.
-5. WHEN the check runs, THE check function SHALL report a failure unless the Meter_Percentage is exactly 100% from 85 s.
+3. WHEN the check runs, THE check function SHALL report a failure unless the glitch duration is 10 s.
+4. WHEN the check runs, THE check function SHALL report a failure unless the Meter_Percentage is exactly 18% from 20 s until the end of Losing_Control.
+5. WHEN the check runs, THE check function SHALL report a failure unless the Meter_Percentage is exactly 100% from 30 s.
 6. WHEN the check runs, THE check function SHALL report a failure if the Flush_Schedule decreases at any point.
 7. WHEN `config/opening.config.ts` is saved, THE Meter_Check_Hook SHALL run the check function and report each failure with the name of the failing rule.
-8. THE project SHALL include property-based tests that, for any Elapsed_Time from 0 s to 105 s, check that the Meter_Percentage lies between 0 and 100, that Flushing is non-decreasing, and that the value at the glitch start is exactly 60%.
+8. THE project SHALL include property-based tests that, for any Elapsed_Time from 0 s to 30 s, check that the Meter_Percentage lies between 0 and 100, that Flushing is non-decreasing, and that the value at the glitch start is exactly 60%.

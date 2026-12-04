@@ -1,4 +1,4 @@
-﻿# Design Document
+# Design Document
 
 ## Overview
 
@@ -129,11 +129,11 @@ export function validateMeterSchedule(config: AnomalyMeterConfig, atmosphere: At
   if (last.percent !== 60 || last.atMs !== atmosphere.phaseStarts.glitch) {
     failures.push({ rule: "flush-ends-at-60-on-glitch", detail: `got ${last.percent}% at ${last.atMs}ms` });
   }
-  if (atmosphere.glitchDurationMs !== 15_000) {
-    failures.push({ rule: "glitch-duration-15s", detail: `got ${atmosphere.glitchDurationMs}ms` });
+  if (atmosphere.glitchDurationMs !== 10_000) {
+    failures.push({ rule: "glitch-duration-10s", detail: `got ${atmosphere.glitchDurationMs}ms` });
   }
   if (config.lowPointPercent !== 18 || percentFromSchedule(config.lowPointReachMs, config.dropSchedule) !== 18) {
-    failures.push({ rule: "low-point-18-at-80s", detail: "drop schedule does not reach 18% at the configured time" });
+    failures.push({ rule: "low-point-18-at-20s", detail: "drop schedule does not reach 18% at the configured time" });
   }
   for (let i = 1; i < config.flushSchedule.length; i++) {
     if (config.flushSchedule[i].percent < config.flushSchedule[i - 1].percent) {
@@ -236,12 +236,12 @@ The effect's dependency array is keyed on `reading.state` alone: a percent chang
 interface SchedulePoint { atMs: number; percent: number }
 
 interface AnomalyMeterConfig {
-  detectingEndMs: number;      // 10_000
-  flushingEndMs: number;       // 60_000 (== atmosphereConfig.phaseStarts.glitch)
-  losingControlEndMs: number;  // 75_000 (== atmosphereConfig.phaseStarts.recovery)
-  recoveringEndMs: number;     // 85_000
+  detectingEndMs: number;      // 10_000 (end of the "Start" row, 0-10 s)
+  flushingEndMs: number;       // 15_000 (== atmosphereConfig.phaseStarts.glitch)
+  losingControlEndMs: number;  // 25_000 (== atmosphereConfig.phaseStarts.recovery)
+  recoveringEndMs: number;     // 30_000 (== atmosphereConfig.totalMs)
   lowPointPercent: number;     // 18
-  lowPointReachMs: number;     // 67_500
+  lowPointReachMs: number;     // 20_000 (halfway through the 10 s glitch)
   losingControlFlickerMs: number; // e.g. 500
   flushSchedule: readonly SchedulePoint[];
   dropSchedule: readonly SchedulePoint[];
@@ -272,15 +272,15 @@ interface ScheduleCheckFailure { rule: string; detail: string }
 
 - **Non-increasing meter boundaries:** `isValidMeterConfig` returns `false`; `meterStateForElapsed` returns the `stable` reading for every `elapsedMs`, same branch as `phase === "beige"` (REQ-29.6).
 - **Flush_Schedule's last point wrong (not 60%, or not at glitch start):** caught by `validateMeterSchedule` at module load inside `buildAnomalyMeterConfig`; logs via `console.error` once and substitutes the two-point straight-line fallback described above (REQ-24.6).
-- **Drop_Schedule not reaching 18% at 67.5 s, or glitch duration not 15 s:** same load-time check, logged; these do not have a defined fallback transform (the dev spec does not specify one), so they surface as a logged `ScheduleCheckFailure` for the developer/hook to fix, while the meter still renders using whatever schedule it has (percent is clamped into `[0, 100]` by the shared `clampPercent`, so a bad schedule cannot render a nonsensical value, only an inaccurate one until fixed).
+- **Drop_Schedule not reaching 18% at 20 s, or glitch duration not 10 s:** same load-time check, logged; these do not have a defined fallback transform (the dev spec does not specify one), so they surface as a logged `ScheduleCheckFailure` for the developer/hook to fix, while the meter still renders using whatever schedule it has (percent is clamped into `[0, 100]` by the shared `clampPercent`, so a bad schedule cannot render a nonsensical value, only an inaccurate one until fixed).
 - **`usePhaseState()` reports an elapsed time before `detectingEndMs` because the opening hasn't started (`phase === "preloader"`):** falls through to the `detecting` branch naturally, no special-case needed (REQ-23.6).
 - **Reduced motion while config is otherwise invalid:** the `stable`/fallback branches run before the `reduced` flag is consulted, so an invalid config degrades to Stable identically in both motion modes.
 
 ## Testing Strategy
 
-**Unit tests** cover the fixed, finite facts: `anomalyMeterConfig`'s boundaries match the dev-spec table exactly (10s/60s/75s/85s, low point 18%@67.5s); the Flush_Schedule's first/last points are `0%@10s`/`60%@glitchStart`; the Drop_Schedule contains at least one adjacent rise; `ScanningBar` renders a static bar under `reduced`; the Live_Region DOM has `aria-live="polite"`; the dial `img`/needle/pivot are `aria-hidden`; `AnomalyMeterDial` renders the same SVG whether driven by the landing wander or the dashboard panel; `validateMeterSchedule` against the real, checked-in config returns no failures.
+**Unit tests** cover the fixed, finite facts: `anomalyMeterConfig`'s boundaries match the dev-spec table exactly (10 s/15 s/25 s/30 s, low point 18% at 20 s); the Flush_Schedule's first/last points are `0%@10s`/`60%@glitchStart`; the Drop_Schedule contains at least one adjacent rise; `ScanningBar` renders a static bar under `reduced`; the Live_Region DOM has `aria-live="polite"`; the dial `img`/needle/pivot are `aria-hidden`; `AnomalyMeterDial` renders the same SVG whether driven by the landing wander or the dashboard panel; `validateMeterSchedule` against the real, checked-in config returns no failures.
 
-**Property tests** (minimum 100 iterations each, tagged `Feature: anomaly-meter, Property {n}: {title}`) cover the properties below, generating random elapsed times across `[0, 105_000]` ms, random valid and deliberately-invalid configs, and random schedule candidates.
+**Property tests** (minimum 100 iterations each, tagged `Feature: anomaly-meter, Property {n}: {title}`) cover the properties below, generating random elapsed times across `[0, 30_000]` ms, random valid and deliberately-invalid configs, and random schedule candidates.
 
 ## Correctness Properties
 
@@ -294,7 +294,7 @@ For any elapsed time, phase, config and reduced-motion flag, calling `meterState
 
 ### Property 2: Meter percentage always lies within 0 and 100
 
-For any elapsed time from 0 to 120 000 ms and any valid config, `meterStateForElapsed(...).percent` is either `null` (only while `state === "detecting"`) or a number between 0 and 100 inclusive.
+For any elapsed time from 0 to 30 000 ms and any valid config, `meterStateForElapsed(...).percent` is either `null` (only while `state === "detecting"`) or a number between 0 and 100 inclusive.
 
 **Validates: Requirements 23.2, 31.8**
 
@@ -310,7 +310,7 @@ For any valid config and any two elapsed times `t1 <= t2` both within the Flushi
 
 **Validates: Requirements 24.3, 31.8**
 
-### Property 5: The percentage is held at exactly 18 from 67.5 s to the end of Losing_Control
+### Property 5: The percentage is held at exactly 18 from 20 s to the end of Losing_Control
 
 For any valid config and any elapsed time `t` with `lowPointReachMs <= t < losingControlEndMs`, `meterStateForElapsed(t, "glitch", config, reduced).percent` equals exactly `18`, for both values of `reduced`.
 
@@ -348,7 +348,7 @@ For any valid config and any two elapsed times `t1, t2` both within `[flushingEn
 
 ### Property 11: An invalid configuration always yields the Stable reading
 
-For any config whose boundary times are not strictly increasing (`detectingEndMs < flushingEndMs < losingControlEndMs < recoveringEndMs` violated in any way), `meterStateForElapsed` returns `{ state: "stable", percent: 100, label: labels.stable }` for every elapsed time from 0 to 120 000 ms.
+For any config whose boundary times are not strictly increasing (`detectingEndMs < flushingEndMs < losingControlEndMs < recoveringEndMs` violated in any way), `meterStateForElapsed` returns `{ state: "stable", percent: 100, label: labels.stable }` for every elapsed time from 0 to 30 000 ms.
 
 **Validates: Requirements 29.6**
 
