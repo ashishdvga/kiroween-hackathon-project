@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { atmosphereConfig, dashboardMeterConfig } from "@/config/opening.config";
-import { flickerIsDark, maxFlashesInWindow, phaseForElapsed, visualPhase } from "@/lib/atmosphere";
+import { phaseForElapsed, visualPhase } from "@/lib/atmosphere";
 import { clampZoom, latLngToVector, longitudeForSpin, spinForLongitude, vectorToLatLng } from "@/lib/globeMath";
 import { fileNumber, formatClock, formatCoordinates, nextPresenceDisplay } from "@/lib/liveData";
 import { meterAt } from "@/lib/meter";
@@ -25,12 +25,10 @@ describe("atmosphere", () => {
     expect(phaseForElapsed(atmosphereConfig.totalMs)).toBe("beige");
   });
 
-  it("the flicker never exceeds 3 flashes in any second and ends dark", () => {
-    expect(maxFlashesInWindow(atmosphereConfig.flickerMs)).toBeLessThanOrEqual(3);
-    expect(flickerIsDark(0, atmosphereConfig.flickerMs)).toBe(true);
-    expect(flickerIsDark(10_000, atmosphereConfig.flickerMs)).toBe(true);
-    expect(visualPhase("glitch", 65_000)).toBe("glitch");
-    expect(visualPhase("warm", 10_000)).toBe("warm");
+  it("the visual phase always equals the real phase (REQ-16.3: a literal 4 s fade, not a flicker)", () => {
+    expect(visualPhase("glitch")).toBe("glitch");
+    expect(visualPhase("warm")).toBe("warm");
+    expect(visualPhase("dark")).toBe("dark");
   });
 });
 

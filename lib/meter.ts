@@ -6,7 +6,8 @@
  */
 import { atmosphereConfig, dashboardMeterConfig } from "@/config/opening.config";
 
-export type MeterState = "detecting" | "flushing" | "losing" | "recovering" | "stable";
+/** Names match the rows of the animation flow map doc's anomaly-meter table: Start, Detecting, Losing control, Recovering, Stable. */
+export type MeterState = "start" | "detecting" | "losing" | "recovering" | "stable";
 
 export interface MeterReading {
   state: MeterState;
@@ -89,9 +90,9 @@ export function meterAt(
   recoveryStartMs: number = atmosphereConfig.recoveryStartMs,
 ): MeterReading {
   const t = Number.isFinite(elapsedMs) ? Math.max(0, elapsedMs) : 0;
-  if (t < cfg.detectingUntilMs) return { state: "detecting", percent: null };
+  if (t < cfg.detectingUntilMs) return { state: "start", percent: null };
   if (t < glitchStartMs) {
-    return { state: "flushing", percent: Math.round(valueAt(schedule.flush, t, 0)) };
+    return { state: "detecting", percent: Math.round(valueAt(schedule.flush, t, 0)) };
   }
   if (t < recoveryStartMs) {
     return {

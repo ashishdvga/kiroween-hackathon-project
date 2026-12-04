@@ -31,7 +31,7 @@ export function usePlaces(): Place[] {
 export interface Atmosphere {
   /** The real phase for the elapsed time. */
   phase: AtmospherePhase;
-  /** The palette phase (the flicker swaps warm and dark while the dark phase is young). */
+  /** The palette phase. Equal to phase (REQ-16.3: warm-to-dark is a literal 4 s CSS transition, not a flicker). */
   visual: AtmospherePhase;
   elapsedMs: number;
 }
@@ -65,15 +65,12 @@ export function useAtmosphere(state: PhaseState, off: boolean): Atmosphere {
       const hidden = p.hiddenAt !== null ? Date.now() - p.hiddenAt : 0;
       return Date.now() - startedAt - p.total - hidden;
     };
-    const flickerEnd =
-      atmosphereConfig.darkStartMs + atmosphereConfig.flickerMs.reduce((a, b) => a + b, 0);
     const tick = () => {
       if (stopped) return;
       const t = now();
       setElapsed(t);
       if (t >= atmosphereConfig.totalMs) return;
-      const fast = t >= atmosphereConfig.darkStartMs - 100 && t <= flickerEnd + 100;
-      timer = setTimeout(tick, fast ? 30 : 100);
+      timer = setTimeout(tick, 100);
     };
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {
@@ -97,7 +94,7 @@ export function useAtmosphere(state: PhaseState, off: boolean): Atmosphere {
       return { phase: "beige", visual: "beige", elapsedMs: atmosphereConfig.totalMs };
     }
     const phase = phaseForElapsed(elapsed);
-    return { phase, visual: visualPhase(phase, elapsed), elapsedMs: elapsed };
+    return { phase, visual: visualPhase(phase), elapsedMs: elapsed };
   }, [startedAt, off, elapsed]);
 }
 

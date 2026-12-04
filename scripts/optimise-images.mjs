@@ -12,13 +12,16 @@ const manifestPath = "public/places-images.json";
 
 function loadPublished() {
   const places = [];
-  for (const e of readdirSync(placesDir, { withFileTypes: true })) {
-    if (!e.isFile() || !e.name.endsWith(".json") || e.name.startsWith("_")) continue;
+  // Plain names, not `{ withFileTypes: true }`: see scripts/build-places.mjs
+  // for why Dirent.isFile() is unreliable on this filesystem and silently
+  // drops nearly every real file.
+  for (const name of readdirSync(placesDir)) {
+    if (!name.endsWith(".json") || name.startsWith("_")) continue;
     let data;
     try {
-      data = JSON.parse(readFileSync(`${placesDir}/${e.name}`, "utf8"));
+      data = JSON.parse(readFileSync(`${placesDir}/${name}`, "utf8"));
     } catch (err) {
-      console.error(`${placesDir}/${e.name}: invalid JSON (${err.message})`);
+      console.error(`${placesDir}/${name}: invalid JSON (${err.message})`);
       process.exit(1);
     }
     if (data && data.status === "published" && typeof data.slug === "string") places.push(data);

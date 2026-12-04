@@ -80,7 +80,7 @@ export const openingAssets = {
     preloaderMusic: { ogg: "/audio/preloader-music.mp3", aac: "/audio/preloader-music.mp3" },
     /** Plays during the landing-to-preloader white noise transition. */
     whiteNoise: { ogg: "/audio/white-noise.mp3", aac: "/audio/white-noise.mp3" },
-    /** REQ-17.1: plays while the glitch phase runs. One MP3 plays in every browser, so both slots point to it. */
+    /** REQ-16.3/17.1: plays through the dark and glitch phases ("low drone and distant thuds" per the animation flow map), crossfaded in at dark start and back out at recovery. One MP3 plays in every browser, so both slots point to it. */
     anomalyAudio: { ogg: "/audio/anomaly-audio.mp3", aac: "/audio/anomaly-audio.mp3" },
   },
 } as const;
@@ -116,7 +116,7 @@ export const audioConfig = {
     warmHum: { loop: true, gain: 0.3 },
     preloaderMusic: { loop: true, gain: 0.3 },
     whiteNoise: { loop: false, gain: 0.4 },
-    /** Loops for the whole glitch phase (REQ-17.1), stopped when recovery begins. */
+    /** Loops through dark and glitch (REQ-16.3, REQ-17.1), crossfaded in from warmHum at dark start and back out at recovery. */
     anomalyAudio: { loop: true, gain: 0.35 },
   },
 } as const;
@@ -189,11 +189,13 @@ export const atmosphereConfig = {
   /** REQ-21: colours restore to beige over this long when recovery begins. */
   recoveryRestoreMs: 4_000,
   /**
-   * Beige to dark happens like a flicker: dark and beige alternate for these
-   * durations (dark first), then the screen stays dark. Counted from
-   * darkStartMs. At most 3 flashes in any 1 s (WCAG 2.3.1), no saturated red.
+   * REQ-16.3: Dark "fades to near-black over 4 s" (matching the animation
+   * flow map doc exactly) - a literal CSS custom-property transition
+   * (".dash.phase-dark { --dt: 4s }" in app/dashboard.css), not a flicker.
+   * An earlier build used a rapid dark/beige alternation here instead,
+   * which was drift from both this doc and REQ-16.3; corrected.
    */
-  flickerMs: [140, 260, 90, 300],
+  darkTransitionMs: 4_000,
 } as const;
 
 /**

@@ -25,6 +25,8 @@ Decisions and assumptions for this spec:
 - The Flushing and Losing_Control percentages use fixed random-looking step schedules defined in the Opening_Config, so the values at the glitch start (15 s) and the low point time (20 s) are exact and testable.
 - All meter times, percentages, labels and step settings live in `config/opening.config.ts`.
 
+**Implementation note (what shipped).** The decisions above describe the original plan. The shipped meter is smaller: the logic is `meterAt` and `buildMeterSchedule` in `lib/meter.ts`, the UI is `MeterPanel` in `components/dashboard/Hud.tsx` (a bar, not the Dial), the timings are in `dashboardMeterConfig`, and the labels are in `content/settings.json` under `dashboard.meter`. In code the states are named `start`, `detecting`, `losing`, `recovering` and `stable`, after the animation flow map table; they correspond to the Detecting, Flushing, Losing_Control, Recovering and Stable states below. The terms "Dial", "Scanning_Bar", "Meter_Check_Hook", "Phase_State_Hook" and the Flush_Schedule and Drop_Schedule lists name things that were not built. Per-requirement implementation notes follow each affected requirement. Assumptions A and B hold as written. See `design.md` for the full architecture and the list of gaps.
+
 Out of scope: the Atmosphere_System itself (REQ-15 to REQ-22), the Sound, Calm mode and Skip intro controls (REQ-36, REQ-40), and the instruction prompt above the meter.
 
 
@@ -69,6 +71,8 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 5. THE Opening_Config SHALL define the Detecting end time as 10 s and the Detecting label.
 6. WHILE the Phase is `preloader`, THE Anomaly_Meter SHALL show the Detecting state, because the Elapsed_Time has not started.
 
+**Implementation note (Requirement 23).** Criteria 1, 2, 5 and 6 are met by `meterAt` in `lib/meter.ts`, where this state is named `start`, and by `dashboardMeterConfig`. The label "System warming up" is in `content/settings.json`, not in the Opening_Config. Criteria 3 and 4 are not built: there is no Scanning_Bar. Detecting shows the text from `dashboard.unavailable` in place of the percentage and an empty bar fill.
+
 ### Requirement 24: Flushing state
 
 **User Story:** As a visitor, I want the percentage to climb in small uneven steps, so that the system seems to be doing real work.
@@ -81,6 +85,8 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 4. WHEN the Elapsed_Time reaches 15 s, THE Anomaly_Meter SHALL show a Meter_Percentage of exactly 60%.
 5. THE Opening_Config SHALL define the Flush_Schedule so that its first point is 0% at 10 s and its last point is 60% at the glitch start time of the atmosphere-sequence timings.
 6. IF the Flush_Schedule last point differs from 60% or its time differs from the glitch start time, THEN THE Anomaly_Meter SHALL log a configuration error and fall back to a straight line from 0% at 10 s to 60% at the glitch start time.
+
+**Implementation note (Requirement 24).** Criteria 1 to 4 are met. In code this state is named `detecting`. The Flush_Schedule is not a hand-written list: `buildMeterSchedule` generates 3 uneven steps from the seed in `dashboardMeterConfig`, and the percentage holds each step (it does not interpolate). The reading is exactly 60 at 15 s because the `losing` branch starts from `flushTargetPercent`. Criterion 5 holds by construction rather than by a stored schedule whose first and last points can be read. Criterion 6 cannot be satisfied: no schedule validation, logging or straight-line fallback was built, so nothing detects a config that disagrees with the glitch start time.
 
 ### Requirement 25: Losing control state
 
@@ -98,6 +104,8 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 8. THE Anomaly_Meter label flicker SHALL change the label no more than 3 times in any 1 second (REQ-34).
 9. WHERE Reduced_Motion_Mode is on, THE Anomaly_Meter SHALL show the label "Text Scrambling" for the whole Losing_Control state and SHALL show the Meter_Percentage without flicker, jumps or scrambling, moving directly to 18% at 20 s.
 
+**Implementation note (Requirement 25).** Criteria 1, 4, 5, 6 and 8 are met. In code this state is named `losing`, and scrambling is the shared `ScrambleText` switched on by the dashboard's `glitch` flag, which covers exactly the same 15 s to 25 s window. Criterion 2 is not met as written: the label is the single string "Text Scrambling" (scrambled), with no flicker to "Anomalies detected...". Criterion 3 is partly met: the drop is 3 seeded steps from 60% to 18% by 20 s, but every step goes down, so the "at least one rise" part is not met. Criterion 7: the low point, the reach time and the step count are in `dashboardMeterConfig`; there is no flicker interval and no Drop_Schedule list. Criterion 9 does not apply as written: Calm mode and reduced motion skip the opening entirely, so no Losing_Control state is ever shown in those modes.
+
 ### Requirement 26: Recovering and Stable states
 
 **User Story:** As a visitor, I want the meter to climb back smoothly and end at 100%, so that the system seems repaired.
@@ -114,6 +122,8 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 8. THE Opening_Config SHALL define the Recovering end time as 30 s and the labels "Restoring…" and "Anomalies flushed".
 9. WHERE Reduced_Motion_Mode is on, THE Anomaly_Meter SHALL replace the smooth climb with a fade between 18% and 100% no longer than 400 ms.
 
+**Implementation note (Requirement 26).** Criteria 1 to 5, 7 and 8 are met. Criterion 5 and the beige end state come from `useAtmosphere`, which returns `elapsedMs` equal to `totalMs` in `beige`, so `meterAt` returns Stable. The label text is in `content/settings.json`. Criterion 6 does not apply because no Skip intro control was built. Criterion 9 does not apply as written: Calm mode and reduced motion jump straight to Stable at 100% with no climb and no fade, and the only reduced-motion rule is `.d-meter-fill { transition: none }`.
+
 ### Requirement 27: Tabular figures
 
 **User Story:** As a visitor, I want the meter digits to hold their position, so that the layout does not shift as numbers change.
@@ -124,6 +134,8 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 2. THE Anomaly_Meter SHALL keep the reading element at a fixed width for the values 0% to 100%, so that its changing digits do not move any other element.
 3. WHILE the Anomaly_Meter is in Detecting, THE Anomaly_Meter SHALL reserve the space of the reading so that the layout does not shift when the first percentage appears.
 4. THE Anomaly_Meter SHALL keep text contrast at or above 4.5:1 against its background in the warm and dark palettes, except during the glitch phase.
+
+**Implementation note (Requirement 27).** Criteria 1 and 3 are met: the percentage uses the shared `tabular` class and the `dashboard.unavailable` text holds its place in Detecting. Criterion 2 is met by the fixed panel width and the flex row, not by a fixed-width reading element. Criterion 4 (contrast) has not been measured for `--d-meter-label` and `--d-meter-pct`.
 
 ### Requirement 28: Screen reader announcements
 
@@ -138,6 +150,8 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 5. WHILE the Anomaly_Meter is in Detecting, THE Live_Region SHALL announce the label without a percentage.
 6. THE Anomaly_Meter SHALL hide the Dial artwork and the animated needle from assistive technology.
 7. WHILE the Phase is `glitch`, THE Anomaly_Meter SHALL keep the true Meter_State label available to screen readers.
+
+**Implementation note (Requirement 28).** The live region is a `sr-only` span with `role="status"` and `aria-live="polite"` in `MeterPanel`. It contains only the label, which is constant within a state, so criteria 1, 3, 4, 5 and 7 are met and it does not re-announce on percentage ticks (checked by reading the code; no test yet). Criterion 2 is partly met: the label is announced on each state change, the percentage is not. Criterion 6 has nothing to apply to, because the bar is `aria-hidden` and there is no dial.
 
 ### Requirement 29: Atmosphere state as the only time source
 
@@ -155,6 +169,8 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 6. IF the Opening_Config meter times are not strictly increasing, THEN THE Anomaly_Meter SHALL log a configuration error and show the Stable state.
 7. WHEN the dashboard shows the Anomaly_Meter, THE Anomaly_Meter SHALL animate only the Dial needle, the reading and the Scanning_Bar, and SHALL leave the existing landing wander behaviour of `components/landing/AnomalyMeter.tsx` unchanged for the landing page.
 
+**Implementation note (Requirement 29).** Criteria 1 to 5 are met: `MeterPanel` receives `atm.elapsedMs` from `useAtmosphere`, `meterAt` is a pure function of it, and pause and resume come from that hook. It takes no Phase argument; Stable under `beige` follows from `elapsedMs` being `totalMs`. For criterion 5, the labels are in `content/settings.json` and the weight floor and the final 100% are literals in `lib/meter.ts`. Criterion 6 cannot be satisfied: there is no config validation and no Stable fallback. Criterion 7 holds, but the dashboard meter animates a bar, not the Dial needle.
+
 ### Requirement 30: Reuse of the built Dial
 
 **User Story:** As a developer, I want the meter to reuse the existing dial, so that the dashboard matches the Figma design and no artwork is redrawn.
@@ -168,6 +184,8 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 3. THE Dial SHALL accept a Meter_Percentage value from its parent and SHALL NOT pick its own random target while a value is supplied.
 4. THE Anomaly_Meter SHALL show the Meter_Percentage rounded to the same decimal places as the existing reading.
 5. WHILE the Anomaly_Meter is in Detecting, THE Dial SHALL show the needle at its 0% position and a placeholder in place of the digits.
+
+**Implementation note (Requirement 30).** Not satisfiable by the shipped architecture. The dashboard meter does not reuse the Dial. It is a bar (`.d-meter-track` and `.d-meter-fill` in `app/dashboard.css`) that matches the Figma dashboard frame, and `components/landing/AnomalyMeter.tsx` was never refactored or extracted into `AnomalyMeterDial`. The dashboard does not call `percentToNeedleDeg`, `formatReading` or `clampPercent`; the percentage is shown as `{pct}%` from the integer returned by `meterAt`. Only the Detecting placeholder (criterion 5, last clause) has an equivalent: the percentage slot shows `dashboard.unavailable`. The Assumption "Dial" in the Introduction does not describe the shipped design.
 
 ### Requirement 31: Meter schedule check (hook-worthy)
 
@@ -185,3 +203,5 @@ Visual design (dial artwork, dashboard placement) follows the Figma dashboard fr
 6. WHEN the check runs, THE check function SHALL report a failure if the Flush_Schedule decreases at any point.
 7. WHEN `config/opening.config.ts` is saved, THE Meter_Check_Hook SHALL run the check function and report each failure with the name of the failing rule.
 8. THE project SHALL include property-based tests that, for any Elapsed_Time from 0 s to 30 s, check that the Meter_Percentage lies between 0 and 100, that Flushing is non-decreasing, and that the value at the glitch start is exactly 60%.
+
+**Implementation note (Requirement 31).** Criteria 1 to 7 cannot be satisfied: no check function, no `scripts/check-anomaly-meter-schedule.ts` and no Meter_Check_Hook were built. The 60% at the glitch start holds by construction, but nothing guards a config edit that breaks it. Criterion 8 is partly met by inline tests in `lib/__tests__/dashboard.property.test.ts` (flush non-decreasing, exactly 60 at the glitch start, 18 at the low point, 100 when stable); the 0 to 100 range property has no test. The follow-up is `tasks.md` tasks 9.1 and 9.2, which add property tests and a config-consistency unit test, not a hook.

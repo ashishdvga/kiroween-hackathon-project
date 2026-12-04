@@ -15,6 +15,8 @@ Decisions for this spec:
 - All four audio layers (warm hum, dark drone, glitch bursts, recovery hum) are wired now. A missing audio file fails silently. Sourcing the files is a follow-up task.
 - All phase timings live in `config/opening.config.ts`.
 
+**Implementation note (what shipped).** The decisions above describe the original plan. The shipped code is smaller: the phase is a pure function in `lib/atmosphere.ts`, the timer is the `useAtmosphere` hook in `components/dashboard/hooks.ts`, the glitch is CSS only, and there is one extra audio layer, `anomalyAudio`, not four: it crossfades in at the dark phase and keeps playing unchanged through the glitch phase (a `darkDrone` layer was briefly built as a separate layer, then removed once it became clear the existing `anomalyAudio` file already covered both phases). The "Phase_Machine", "Screen_Overlay", "Phase_State_Hook" and "Phase_Change_Event" glossary terms name responsibilities, not files; where no file exists, `design.md` says so under "Known gaps and not built". Acceptance criteria that name an interface that does not exist carry their own implementation note below. Criterion numbers are unchanged.
+
 Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the Sound, Calm mode and Skip intro controls (REQ-36, REQ-40). This spec only exposes phase and timer state and the hooks those specs need. The preloader spec already hands off from `preloader` to `warm` in `lib/phaseMachine.ts`; this spec extends that machine.
 
 ## Glossary
@@ -64,6 +66,8 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 9. IF the Opening_Config defines phase start times that are not strictly increasing, or a glitch start plus glitch duration that differs from the recovery start, THEN THE Atmosphere_System SHALL log a configuration error and fall back to the beige end state.
 10. THE Atmosphere_System SHALL expose the Phase_Change_Event subscription, the Skip intro event, the Phase_State_Hook and the Audio_Engine hooks as the only integration points for the Anomaly_Meter and the Exempt_Controls, and SHALL NOT render those features.
 
+**Implementation note (Requirement 15).** Criteria 3 to 5 and 20.2 to 20.3 are met by `phaseForElapsed` and `useAtmosphere`, not a reducer. The glitch duration (criterion 1) is derived as `recoveryStartMs - glitchStartMs`; `glitchDurationMs` and `returnToResponsiveMs` are not config fields, and controls re-enable on the render where the phase leaves glitch. Criteria 7, 8, 9 and 10 name interfaces that were not built (`Phase_State_Hook`, `Phase_Change_Event`, config validation, the Skip intro event). Their intent is partly met: `useAtmosphere` returns phase and elapsed time to `DashboardShell`, and `MeterPanel` reads `elapsedMs` from it. They are recorded as gaps in `design.md`, and the Skip intro control is not built anywhere.
+
 ### Requirement 16: Warm to dark palette transition
 
 **User Story:** As a visitor, I want the colours to shift gradually from warm to dark, so that the room seems to dim rather than switch off.
@@ -77,6 +81,8 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 5. WHILE the Phase is warm, THE Screen_Overlay SHALL draw light grain and scanlines.
 6. WHILE the Phase is warm or dark, THE Atmosphere_System SHALL keep text contrast at or above 4.5:1 against its background.
 7. WHERE Reduced_Motion_Mode is on, THE Atmosphere_System SHALL replace the animated Palette transition with a fade of the same duration or shorter, and SHALL keep the Screen_Overlay grain static.
+
+**Implementation note (Requirement 16).** Criteria 1 to 3 and 6 are met by the `--d-*` custom properties and the `phase-*` class in `app/dashboard.css`. The 4 s fade is a CSS transition (`--dt`). Criteria 4 and 5 (heavier grain and vignette in dark, light grain and scanlines in warm) are not built on the dashboard: there is no Screen_Overlay, and the palette change is the only texture difference. Criterion 7 is met by Calm mode and reduced motion skipping to beige (see the note under Requirement 35).
 
 ### Requirement 17: Per-phase audio layers
 
@@ -97,6 +103,8 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 11. THE spec task list SHALL include a follow-up task to source the four Audio_Layer files as original, CC0 or licensed audio within the 3 MB audio budget and the shared loudness level.
 12. WHEN an Audio_Layer file is added, THE project SHALL record its source and licence in `public/CREDITS.md`.
 
+**Implementation note (Requirement 17).** The shipped layers are `warmHum` (warm, recovery, beige) and `anomalyAudio` (dark and glitch, the same file for both). "Four layers" in criteria 1, 2, 10 and 11 was reduced to these two; there is no `glitchBursts` or `recoveryHum`, and recovery crossfades back to `warmHum`, which also covers criterion 4. Criterion 7 does not apply because no atmosphere layer is a one-shot. Criterion 8 and the Skip crossfade do not apply because Skip intro is not built. Criterion 5 (silent skip on a missing file) is not in effect today: `anomaly-audio.mp3` is a real, shipped file, and a separate `darkDrone` layer that briefly pointed at a never-generated file was removed rather than left failing. Criterion 9 is met by `setMuted` on the shared engine. Criterion 12 is met for `anomaly-audio.mp3`. The crossfade wiring is an inline effect in `DashboardShell.tsx`.
+
 ### Requirement 18: Glitch visuals and text scramble
 
 **User Story:** As a visitor, I want the text and numbers to break apart during the glitch, so that the system feels like it is failing.
@@ -113,6 +121,8 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 8. THE Signal_Lost_Frame SHALL display the text "SIGNAL LOST" in OSD monospace type at a contrast of at least 4.5:1 against its background.
 9. WHEN the Phase changes to recovery, THE Atmosphere_System SHALL remove the Signal_Lost_Frame.
 
+**Implementation note (Requirement 18).** The Glitch_Effect (criterion 2) is the CSS `.glitch-overlay` and `.d-jit` rules, not a canvas; it moves position only and never changes brightness, so criterion 6 holds without a flash timeline. Scramble_Text (criteria 1, 3, 4, 5) is the `ScrambleText` component and `useScrambled` hook, driven by an `active` prop, using `scrambleText(text, rand)`; the real text stays available through a visually-hidden span. Criteria 7 to 9 (Signal_Lost_Frame) are not built: under reduced motion or Calm mode the atmosphere phases are skipped (see the note under Requirement 35), so no glitch window exists to fill with a static frame.
+
 ### Requirement 19: Interface unresponsive during glitch (REVISED: no exemptions)
 
 **User Story:** As a visitor, I want the interface to stop responding completely during the glitch, so that the breakdown feels total, with nothing left clickable.
@@ -127,6 +137,8 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 4. WHILE the Phase is glitch, THE Atmosphere_System SHALL disable every dashboard button (so a disabled control is skipped in keyboard tab order per standard `disabled` semantics) rather than keeping any of them focusable or operable.
 5. WHILE the Phase is glitch, THE Atmosphere_System SHALL expose the disabled state of Interactive_Elements to assistive technology.
 
+**Implementation note (Requirement 19).** The lockout is owned by `DashboardShell.tsx`: `glitch = atm.phase === "glitch"` sets the native `disabled` attribute on `Controls` and `ZoomControls`, which covers criteria 1, 4 and 5, and gives the globe `interactive={!glitch}`. A `.glitch-lock-capture` div catches pointer attempts and swaps the instruction to the Locked_Attempt_Message (criterion 2). Criterion 3 names an `isInteractive` value on the Phase_State_Hook; that hook does not exist, and the boolean is computed locally in `DashboardShell`. Keyboard presses are not yet caught by the capture div because it has no `tabIndex`; this is tracked as `dashboard-layout/tasks.md` task 6 and `tasks.md` here records it as a cross-reference.
+
 ### Requirement 20: Glitch duration
 
 **User Story:** As a visitor, I want the glitch to last a fixed, limited time, so that the disruption has a clear end.
@@ -137,6 +149,8 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 2. WHEN Elapsed_Time reaches the glitch start time, THE Phase_Machine SHALL set the Phase to glitch.
 3. WHEN Elapsed_Time reaches the glitch start time plus the glitch duration, THE Phase_Machine SHALL set the Phase to recovery.
 4. WHILE the Phase is glitch, THE Phase_Machine SHALL ignore events that would change the Phase, other than the Skip intro event, the tab visibility events and the timer tick.
+
+**Implementation note (Requirement 20).** Criteria 1 to 3 hold through `atmosphereConfig` and `phaseForElapsed` (the glitch lasts from `glitchStartMs` to `recoveryStartMs`, 10 s). Criterion 4 has no reducer to apply to: the phase is derived from elapsed time, so no event can change it.
 
 ### Requirement 21: Recovery and beige end state
 
@@ -149,6 +163,8 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 3. WHEN the Phase changes to `beige`, THE Atmosphere_System SHALL hold the Warm_Palette and keep the Opening_Timer stopped.
 4. WHILE the Phase is `beige`, THE Atmosphere_System SHALL NOT start the dark, glitch or recovery Phases again.
 5. WHERE Reduced_Motion_Mode is on, THE Atmosphere_System SHALL replace the animated restore with a fade no longer than the recovery restore duration.
+
+**Implementation note (Requirement 21).** Criterion 1 holds because controls re-enable on the render where the phase leaves glitch (well inside 1 s). Criterion 2 is the `.dash.phase-recovery { --dt: 4s }` transition (the literal is not read from config; see `tasks.md`). Criteria 3 and 4 hold because `phaseForElapsed` is monotonic and the polling loop stops at `totalMs`. Criterion 5 is met by the `off` collapse to beige described under Requirement 35.
 
 ### Requirement 22: Tab pause and once per visit
 
@@ -166,6 +182,8 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 8. WHEN the Skip intro event is received, THE Phase_Machine SHALL set the Phase to `beige`, stop the Opening_Timer and record completion in session storage.
 9. THE Phase_Machine SHALL accept the Skip intro event from a hook without defining the Skip intro control.
 
+**Implementation note (Requirement 22).** Criteria 1 and 2 are met inside `useAtmosphere`, which subtracts hidden-tab time from elapsed time. Criterion 3 (pausing the audio layer) is not built; see `tasks.md`. Criteria 4 to 7 use the preloader's `ctaActivated` session flag instead of an `openingCompleted` flag: a reload mounts the `dashboard` route with a stopped timer, and `useAtmosphere` returns beige. The visible result of criteria 5 and 6 is the same; no flag records completion itself, and the once-per-page-load fallback of criterion 7 comes from the preloader flag's in-memory fallback. Criteria 8 and 9 (Skip intro) are not built.
+
 ### Requirement 35: Reduced motion for atmosphere
 
 **User Story:** As a visitor sensitive to motion, I want the atmosphere to respect reduced motion, so that the opening is safe for me.
@@ -176,3 +194,5 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 2. WHERE Reduced_Motion_Mode is on, THE Atmosphere_System SHALL keep the phase timing and the Phase_Change_Events identical to full motion.
 3. WHEN the visitor's `prefers-reduced-motion` setting or the Calm mode state changes during the opening, THE Atmosphere_System SHALL apply the new mode within 1 second.
 4. THE Atmosphere_System SHALL provide a reduced-motion alternative for every animation it defines.
+
+**Implementation note (Requirement 35).** Reduced motion and Calm mode are handled by `useAtmosphere(state, off)`, which collapses straight to the beige end state, so the dark fade, glitch, scrambling and lockout never run. This satisfies criteria 1 and 4 by not rendering the effects. It does not satisfy criterion 2 as written: phase timing and Phase_Change_Events are not kept identical to full motion, because the sequence is skipped. This is an accepted decision, not an open task. Criterion 3 holds because `off` is re-read on every render, so a change applies on the next render (the timer keeps running underneath, so turning Calm mode off mid-opening resumes at the elapsed phase). A `@media (prefers-reduced-motion: reduce)` block in `app/dashboard.css` also removes the glitch animations as a second safeguard.

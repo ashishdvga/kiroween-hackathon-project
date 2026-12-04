@@ -1,4 +1,4 @@
-﻿/* Dashboard (Figma Main Dashboard + Overlay). Tokens are registered colours, so the 4 s recovery restore animates. */
+/* Dashboard (Figma Main Dashboard + Overlay). Tokens are registered colours, so the 4 s recovery restore animates. */
 @property --d-bg { syntax: '<color>'; inherits: true; initial-value: #e6dcc3; }
 @property --d-ink { syntax: '<color>'; inherits: true; initial-value: #2a251e; }
 @property --d-muted { syntax: '<color>'; inherits: true; initial-value: #2a251e; }
@@ -98,6 +98,7 @@
   --d-shadow: rgba(0,0,0,0.5);
 }
 .dash { transition-property: --d-bg, --d-ink, --d-muted, --d-orange, --d-panel-a, --d-panel-b, --d-panel-stroke, --d-well-a, --d-well-b, --d-well-stroke, --d-well-label, --d-meter-label, --d-meter-pct, --d-track-a, --d-track-b, --d-fill-a, --d-fill-b, --d-seg, --d-on-a, --d-on-b, --d-on-stroke, --d-on-dot, --d-off-a, --d-off-b, --d-off-stroke, --d-label-bg, --d-label-stroke, --d-accent, --d-rim, --d-fastener, --d-shadow; transition-duration: var(--dt, 0s); transition-timing-function: ease-in-out; }
+.dash.phase-dark { --dt: 4s; }
 .dash.phase-recovery { --dt: 4s; }
 
 /* ---------- Base ---------- */

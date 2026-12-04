@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 /** Corner furniture of the dashboard, built from the Figma "Main Dashboard" frames. */
 import settings from "@/content/settings.json";
 import { meterAt, type MeterState } from "@/lib/meter";
@@ -64,8 +64,8 @@ export function ClockPanel({ scramble }: { scramble: boolean }) {
 }
 
 const METER_LABEL: Record<MeterState, keyof typeof d.meter> = {
-  detecting: "detecting",
-  flushing: "flushing",
+  start: "detecting",
+  detecting: "flushing",
   losing: "failing",
   recovering: "restoring",
   stable: "flushed",

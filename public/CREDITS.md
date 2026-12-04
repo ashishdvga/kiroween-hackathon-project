@@ -11,7 +11,7 @@ All opening assets below are placeholders generated from scratch by scripts in t
 | `audio/crt-click.ogg`, `.m4a` | Synthesised (noise burst plus 70 Hz thump), same script | Original, repository licence |
 | `audio/warm-hum.ogg`, `.m4a` | Synthesised (60 Hz plus harmonics), same script | Original, repository licence |
 | `audio/preloader-music.mp3` | Supplied by the project owner (sound/preloader-music.mp3.mpeg). Source and licence to be confirmed by the owner before release | To be confirmed |
-| `audio/anomaly-audio.mp3` | "Creepy choir music" by crumblingstatue, supplied by the project owner (sound/anomaly-audio.mp3.mpeg). Loops for the glitch phase (REQ-17.1) | CC0 |
+| `audio/anomaly-audio.mp3` | "Creepy choir music" by crumblingstatue, supplied by the project owner (sound/anomaly-audio.mp3.mpeg). Loops through the dark and glitch phases (REQ-16.3, REQ-17.1) | CC0 |
 | `data/land-110m.json` | Natural Earth 110m land outline, from the `world-atlas` npm package (ISC); the data is public domain | Public domain (Natural Earth) |
 | `images/dashboard/logo-gate.png`, `by-kalvec.png`, `by-kalvec-dark.png` | Exported from the project Figma file (dashboard frames). Artwork supplied by the project owner | Owner-supplied, confirm before release |
 | `places.json` | Compiled by `scripts/build-places.mjs` from `content/places/*.json` (sample text, invented) | Original, repository licence |

@@ -2,388 +2,318 @@
 
 ## Overview
 
-The Anomaly_Meter is a pure, stateless rendering of `{ phase, elapsedMs }` from the atmosphere-sequence `Phase_State_Hook` (`usePhaseState()`) into a `Meter_State`, a label, a `Meter_Percentage`, and an accessible announcement. It owns no timer: every value it shows is recomputed on each render from the Elapsed_Time it is handed, and from `Opening_Config`.
+The Anomaly_Meter is the bottom-right panel of the dashboard. It tells the story of the 30 s opening: a label and a percentage that start empty, climb to 60%, collapse to 18% during the glitch, then recover to 100%. It is a pure rendering of `atm.elapsedMs`, the single value that `useAtmosphere` in `components/dashboard/hooks.ts` already produces for the whole dashboard. It owns no timer.
 
-Design goals, in priority order:
+This document describes the code as it actually ships today. An earlier version of this design described a larger architecture that was never built: `lib/anomalyMeterState.ts` (`meterStateForElapsed`, `percentFromSchedule`, `flickerLabel`, `isValidMeterConfig`, `validateMeterSchedule`), `components/dashboard/AnomalyMeterPanel.tsx` with a `useAnnouncedReading` hook, `components/dashboard/ScanningBar.tsx`, an extracted `components/landing/AnomalyMeterDial.tsx`, an `anomalyMeterConfig` / `buildAnomalyMeterConfig()` in `config/opening.config.ts`, `scripts/check-anomaly-meter-schedule.ts`, and a `.kiro/hooks/meter-check.json` save hook. None of those files or names exist in the repository. The real implementation is smaller. The sections below describe it, and "Known gaps and not built" lists every item from the old design that has no shipped equivalent.
 
-1. **One pure function, no local clock.** `meterStateForElapsed(elapsedMs, phase, config)` is the single entry point. Given the same `(elapsedMs, phase, config)` it always returns the same `{ state, label, percent }`, matching REQ-29.1 and letting pause/resume, tab-hide, and Skip_Intro all fall out of the existing atmosphere-sequence timer with no extra code here (REQ-29.3, REQ-29.4, REQ-26.6, REQ-26.7).
-2. **The dial is reused, not redrawn.** `components/landing/AnomalyMeter.tsx`'s needle math (`percentToNeedleDeg`) and reading format (`formatReading`) move to a shared, percent-driven presentation; the landing page's own random-wander behaviour is untouched (REQ-29.7, REQ-30).
-3. **Config is the only place numbers live.** Detecting/Flushing/Losing_Control/Recovering/Stable boundaries, the Flush_Schedule, the Drop_Schedule, the low point, and all labels live in `config/opening.config.ts`, read by both the meter and a Node-runnable check function used by a save hook (REQ-29.5, REQ-31).
-4. **Fail toward Stable, not toward broken.** An invalid schedule or a non-increasing boundary logs once and degrades to a safe fallback (straight line, or the Stable end state) rather than rendering NaN or a frozen Detecting screen (REQ-24.6, REQ-29.6).
-5. **One state change, one announcement.** The Live_Region only speaks when `Meter_State` changes, never on every percent tick, label flicker, or scramble frame (REQ-28).
+The shipped design goals, in priority order:
+
+1. **The reading is a pure function of elapsed time.** `meterAt(elapsedMs, schedule, cfg, glitchStartMs, recoveryStartMs)` in `lib/meter.ts` returns `{ state, percent }`. It reads no clock and no phase. Pause on a hidden tab, resume, and the collapse to the finished state under Calm mode all come from `useAtmosphere`, with no code in the meter.
+2. **The step schedule is generated once, from a seed.** `buildMeterSchedule` uses a seeded `mulberry32` generator and `dashboardMeterConfig.seed`, so the "random-looking" steps are identical on every load and testable.
+3. **The 60% at glitch start is true by construction.** The `losing` branch of `meterAt` starts from `flushTargetPercent` and the glitch start is the same `glitchStartMs` that bounds the flush, so the reading at the glitch start is 60 whatever the seed. The last point that `randomSteps` produces is also forced to exactly `(glitchStartMs, flushTargetPercent)`.
+4. **Numbers live in config, labels live in content.** Timings, percentages and step counts are in `dashboardMeterConfig` in `config/opening.config.ts`. The label strings are in `content/settings.json` under `dashboard.meter`.
+5. **Scrambling is shared, not meter-specific.** The label and the percentage go through the same `ScrambleText` component as the rest of the dashboard, switched on by the `glitch` flag.
+6. **A bar, not a dial.** The dashboard meter is a CSS bar (`.d-meter-track` / `.d-meter-fill`) that matches the Figma dashboard frame. It does not use the landing page's analog dial.
+
+This spec covers REQ-23 to REQ-31. REQ-29 to REQ-31 are not in the dev spec; they were added in `requirements.md`.
 
 ## Architecture
 
+This is the real file layout. There is no `AnomalyMeterPanel.tsx`, `ScanningBar.tsx`, `AnomalyMeterDial.tsx` or `lib/anomalyMeterState.ts`.
+
 ```
-components/dashboard/AnomalyMeterPanel.tsx   (new: dashboard-mounted meter; consumes usePhaseState())
- ├─ lib/anomalyMeterState.ts                 (new: pure meterStateForElapsed + schedule interpolation + validation)
- ├─ lib/anomalyMeter.ts                       (existing: percentToNeedleDeg, formatReading, clampPercent — reused unchanged)
- ├─ components/landing/AnomalyMeterDial.tsx  (new: dial SVG factored out of landing AnomalyMeter.tsx, driven by a `percent` prop)
- ├─ components/dashboard/ScanningBar.tsx      (new: Detecting-only sweep, reduced-motion static variant)
- ├─ lib/scrambleText.ts                       (existing, atmosphere-sequence spec: reused for reading + label scrambling in Losing_Control)
- ├─ lib/reducedMotion.ts                       (existing: useReducedMotionMode reused unchanged)
- ├─ lib/flashSafety.ts                         (existing: maxFlashesInAnyWindow reused to cap the label flicker rate)
- ├─ lib/phaseState.ts                          (existing, atmosphere-sequence spec: usePhaseState() is the only time source)
- └─ config/opening.config.ts                   (extended: anomalyMeterConfig)
+components/dashboard/
+ ├─ DashboardShell.tsx   (calls useAtmosphere; derives glitch = atm.phase === "glitch";
+ │                         renders <MeterPanel elapsedMs={atm.elapsedMs} scramble={glitch} /> in .d-area-meter)
+ ├─ Hud.tsx              (MeterPanel and the METER_LABEL record, next to Controls, ClockPanel, LiveReadouts)
+ └─ ScrambleText.tsx     (wraps useScrambled; the true text stays available to screen readers)
 
-scripts/check-anomaly-meter-schedule.ts        (new: Node script wrapping validateMeterSchedule(), run by the Meter_Check_Hook)
-.kiro/hooks/meter-check.json                   (new: PostFileSave hook on config/opening.config.ts)
+lib/meter.ts             (pure: MeterState, MeterReading, MeterSchedule, buildMeterSchedule, meterAt)
+config/opening.config.ts (dashboardMeterConfig, atmosphereConfig)
+content/settings.json    (dashboard.meter: detecting, flushing, failing, restoring, flushed; dashboard.unavailable)
+app/dashboard.css        (.d-meter, .d-meter-row, .d-meter-label, .d-meter-pct, .d-meter-track,
+                           .d-meter-fill, .d-meter-segments; --d-meter-label and --d-meter-pct per phase)
+
+lib/anomalyMeter.ts      (landing page only: percentToNeedleDeg, formatReading, clampPercent. Not used by the dashboard meter.)
+components/landing/AnomalyMeter.tsx (landing page only: the analog dial and its random wander. Unrelated to this meter.)
 ```
 
-**Why a new `lib/anomalyMeterState.ts` instead of extending `lib/anomalyMeter.ts`.** `lib/anomalyMeter.ts` is the landing page's wander engine (`nextTarget`, `follow`, `jitterPercent`) — a different algorithm with a different purpose (idle animation vs. a scripted story). The dashboard meter needs a deterministic schedule lookup, not a random walk. Keeping them in separate modules means the landing page's behaviour (REQ-29.7) cannot regress when the dashboard meter's schedule logic changes, and vice versa. `percentToNeedleDeg`, `formatReading`, and `clampPercent` are genuinely shared (pure, percent-to-presentation) and are imported by both.
+**Why `lib/meter.ts` and not `lib/anomalyMeter.ts`.** `lib/anomalyMeter.ts` is the landing page's wander engine and is covered by `lib/__tests__/anomalyMeter.property.test.ts`. The dashboard meter shares no code with it. The two features have different algorithms (a scripted story against a random walk) and different visuals (a bar against a dial), and they were never unified.
 
-**Why the dial becomes `AnomalyMeterDial.tsx`.** REQ-30 requires reusing the built dial artwork and rotation math without duplicating the SVG markup. The existing `components/landing/AnomalyMeter.tsx` is refactored to extract its SVG body (needle, shadow, pivot, reading text) into `AnomalyMeterDial`, taking `percent: number` as a prop. The landing component keeps its wander `useEffect` and calls `<AnomalyMeterDial percent={shown} />`; the new dashboard panel computes `percent` from `meterStateForElapsed` and calls the same component. Neither caller changes the other's behaviour (REQ-30.3).
+**State names.** The `MeterState` names match the row names of the table in `docs/Ōma Gate Archive — Animation flow map.md`. They differ from the names used in `requirements.md`, and the names in the old design (`"detecting" | "flushing" | "losing-control" | ...`) are stale.
 
-### Core pure function
+| `MeterState` in code | Requirements name | Time | Label key in `dashboard.meter` | Label text | Percentage |
+| --- | --- | --- | --- | --- | --- |
+| `start` | Detecting | 0 to 10 s | `detecting` | "System warming up" | `null`, shown as `dashboard.unavailable` |
+| `detecting` | Flushing | 10 to 15 s | `flushing` | "Anomalies detected..." | 0 up to 60 in 3 uneven steps, exactly 60 at 15 s |
+| `losing` | Losing_Control | 15 to 25 s | `failing` | "Text Scrambling" | 60 down to 18 in 3 uneven steps by 20 s, then held at 18 |
+| `recovering` | Recovering | 25 to 30 s | `restoring` | "Restoring…" | Linear from 18 to 100 |
+| `stable` | Stable | 30 s onward | `flushed` | "Anomalies flushed" | 100 |
+
+These timings match the animation flow map table exactly and are read from `atmosphereConfig` (`glitchStartMs` 15 000, `recoveryStartMs` 25 000) and `dashboardMeterConfig`.
+
+### Config: `dashboardMeterConfig` (real block in `config/opening.config.ts`)
 
 ```typescript
-// lib/anomalyMeterState.ts
-export type MeterState = "detecting" | "flushing" | "losing-control" | "recovering" | "stable";
+export const dashboardMeterConfig = {
+  detectingUntilMs: 10_000,   // end of the "start" row; no percentage before this
+  flushTargetPercent: 60,     // exact value at atmosphereConfig.glitchStartMs
+  lowPercent: 18,
+  lowReachedAtMs: 20_000,     // halfway through the 10 s glitch
+  stableAtMs: 30_000,
+  flushSteps: 3,              // irregular steps while flushing
+  dropSteps: 3,               // irregular drops while losing control
+  seed: 4242,                 // same schedule on every load
+} as const;
+```
+
+This is a flatter shape than the old design's `AnomalyMeterConfig`. There are no `flushSchedule` / `dropSchedule` arrays of hand-written points and no `labels` object. The step points are derived from `seed` and the step counts by `buildMeterSchedule`.
+
+### Pure logic: `lib/meter.ts`
+
+```typescript
+export type MeterState = "start" | "detecting" | "losing" | "recovering" | "stable";
 
 export interface MeterReading {
   state: MeterState;
-  /** null only in "detecting" (REQ-23.2). */
+  /** Integer 0-100, or null while in "start" (no number is shown). */
   percent: number | null;
-  /** The true, unscrambled label — always what assistive tech receives (REQ-25.6, REQ-28.7). */
-  label: string;
 }
 
-export function meterStateForElapsed(
-  elapsedMs: number,
-  phase: Phase,
-  config: AnomalyMeterConfig,
-  reduced: boolean,
-): MeterReading {
-  if (phase === "beige" || !isValidMeterConfig(config)) {
-    return { state: "stable", percent: 100, label: config.labels.stable };
-  }
-  const { detectingEndMs, flushingEndMs, losingControlEndMs, recoveringEndMs } = config;
+interface Step { t: number; p: number }
 
-  if (elapsedMs < detectingEndMs) {
-    return { state: "detecting", percent: null, label: config.labels.detecting };
+export interface MeterSchedule { flush: Step[]; drop: Step[] }
+
+/** Sorted random times in (from, to], the last one exactly `to`, with random positive weights. */
+function randomSteps(rand, count, from, to, startP, endP): Step[] {
+  const times = Array.from({ length: count - 1 }, () => from + rand() * (to - from)).sort((a, b) => a - b);
+  times.push(to);
+  const weights = times.map(() => 0.3 + rand());
+  const total = weights.reduce((a, b) => a + b, 0);
+  const steps: Step[] = [];
+  let p = startP;
+  for (let i = 0; i < times.length; i++) {
+    p += ((endP - startP) * weights[i]) / total;
+    steps.push({ t: times[i], p: i === times.length - 1 ? endP : p });  // last point forced to endP
   }
-  if (elapsedMs < flushingEndMs) {
-    return { state: "flushing", percent: percentFromSchedule(elapsedMs, config.flushSchedule), label: config.labels.flushing };
-  }
-  if (elapsedMs < losingControlEndMs) {
-    const percent = elapsedMs < config.lowPointReachMs
-      ? percentFromSchedule(elapsedMs, config.dropSchedule)
-      : config.lowPointPercent;
-    return {
-      state: "losing-control",
-      percent,
-      label: reduced ? config.labels.losingControlReduced : flickerLabel(elapsedMs, config),
-    };
-  }
-  if (elapsedMs < recoveringEndMs) {
-    return { state: "recovering", percent: percentOnRecoveryCurve(elapsedMs, config), label: config.labels.recovering };
-  }
-  return { state: "stable", percent: 100, label: config.labels.stable };
+  return steps;
 }
-```
 
-`phase` is read only to catch the `beige`/Skip_Intro/already-completed shortcut (REQ-26.5, REQ-26.6, REQ-26.7) and the `preloader` shortcut is implied because `elapsedMs` is `0` before `warm` starts, which already falls into `detecting` (REQ-23.6) — no separate branch is needed. Every other branch depends on `elapsedMs` and `config` alone, which is what makes the function pure and makes "paused timer" and "resume" free: `usePhaseState()` simply reports a frozen or jumping `elapsedMs`, and `meterStateForElapsed` reacts the same way it would to any other input (REQ-29.1, REQ-29.3, REQ-29.4).
+export function buildMeterSchedule(cfg = dashboardMeterConfig, glitchStartMs = atmosphereConfig.glitchStartMs): MeterSchedule {
+  const rand = mulberry32(cfg.seed);
+  return {
+    flush: randomSteps(rand, cfg.flushSteps, cfg.detectingUntilMs, glitchStartMs, 0, cfg.flushTargetPercent),
+    drop: randomSteps(rand, cfg.dropSteps, glitchStartMs, cfg.lowReachedAtMs, cfg.flushTargetPercent, cfg.lowPercent),
+  };
+}
 
-### Schedule interpolation (Flushing and Losing_Control climbs/drops)
+const defaultSchedule = buildMeterSchedule();   // built once at module load
 
-```typescript
-export interface SchedulePoint { atMs: number; percent: number }
+/** Holds the last step whose time has passed; a step function, not an interpolation. */
+function valueAt(steps: Step[], t: number, before: number): number { /* ... */ }
 
-/** Linear interpolation between the two schedule points bracketing `elapsedMs`. */
-export function percentFromSchedule(elapsedMs: number, schedule: readonly SchedulePoint[]): number {
-  if (elapsedMs <= schedule[0].atMs) return schedule[0].percent;
-  for (let i = 1; i < schedule.length; i++) {
-    if (elapsedMs <= schedule[i].atMs) {
-      const a = schedule[i - 1];
-      const b = schedule[i];
-      const t = (elapsedMs - a.atMs) / (b.atMs - a.atMs);
-      return a.percent + t * (b.percent - a.percent);
-    }
+export function meterAt(elapsedMs, schedule = defaultSchedule, cfg = dashboardMeterConfig,
+                        glitchStartMs = atmosphereConfig.glitchStartMs,
+                        recoveryStartMs = atmosphereConfig.recoveryStartMs): MeterReading {
+  const t = Number.isFinite(elapsedMs) ? Math.max(0, elapsedMs) : 0;
+  if (t < cfg.detectingUntilMs) return { state: "start", percent: null };
+  if (t < glitchStartMs)        return { state: "detecting", percent: Math.round(valueAt(schedule.flush, t, 0)) };
+  if (t < recoveryStartMs)      return { state: "losing", percent: Math.round(valueAt(schedule.drop, t, cfg.flushTargetPercent)) };
+  if (t < cfg.stableAtMs) {
+    const k = (t - recoveryStartMs) / (cfg.stableAtMs - recoveryStartMs);
+    return { state: "recovering", percent: Math.round(cfg.lowPercent + (100 - cfg.lowPercent) * k) };
   }
-  return schedule[schedule.length - 1].percent;
+  return { state: "stable", percent: 100 };
 }
 ```
 
-The "uneven steps" and "erratic jumps" the requirements describe are a property of the *schedule data* (irregular spacing of `atMs` and `percent` between points), not of the interpolation function, which stays a single simple linear lookup. This keeps `percentFromSchedule` trivially testable (round-trips through its own control points) while `anomalyMeterConfig.flushSchedule` / `.dropSchedule` carry the hand-authored irregularity.
+Properties of this design that hold in the shipped code:
 
-`percentOnRecoveryCurve` uses the same shape but as a two-point schedule `[{ atMs: recoveringStartMs, percent: lowPointPercent }, { atMs: recoveringEndMs, percent: 100 }]` — "smooth and continuous" (REQ-26.2) is exactly what linear interpolation between two points already guarantees, so no separate easing function is introduced.
+- **Steps hold, they do not interpolate.** While flushing or losing control, the percentage jumps to each step's value when that step's time passes and holds until the next. This is what makes the flush "small uneven steps" and the drop "erratic jumps". Only the recovery is a continuous (linear, then rounded) climb.
+- **The flush is non-decreasing.** `randomSteps` adds positive weights, so each flush step is at or above the one before.
+- **The drop is monotone, not erratic in direction.** The drop weights are also positive and the target is below the start, so every drop step goes down. The old design (REQ-25.3) asked for at least one rise between two points. The shipped schedule never rises.
+- **The exact anchors.** `meterAt(glitchStartMs)` is exactly 60. The last flush step has `t = glitchStartMs`, so `valueAt` never reaches it while `t < glitchStartMs`: the flush's visible values stop at its second-to-last step, below 60. At `glitchStartMs` the state is already `losing`, and `valueAt` returns its `before` value, `flushTargetPercent`, because every drop step falls after `glitchStartMs`. So the percentage reads exactly 60 from the glitch start, by way of the drop's starting value. The forced last flush point therefore matters for the schedule's shape rather than for what is displayed. `meterAt(lowReachedAtMs)` is exactly 18, and it stays 18 until `recoveryStartMs`. `meterAt(stableAtMs)` and later is exactly 100.
+- **Input is clamped.** A negative or non-finite `elapsedMs` is treated as 0, which gives the `start` state.
 
-### Config validation and fallback (REQ-24.6, REQ-29.6, REQ-31)
+### Component: `MeterPanel` in `components/dashboard/Hud.tsx`
 
-```typescript
-// lib/anomalyMeterState.ts
-export function isValidMeterConfig(config: AnomalyMeterConfig): boolean {
-  const { detectingEndMs, flushingEndMs, losingControlEndMs, recoveringEndMs } = config;
-  if (!(0 < detectingEndMs && detectingEndMs < flushingEndMs && flushingEndMs < losingControlEndMs && losingControlEndMs < recoveringEndMs)) {
-    return false;
-  }
-  return true;
-}
+```tsx
+const METER_LABEL: Record<MeterState, keyof typeof d.meter> = {
+  start: "detecting",
+  detecting: "flushing",
+  losing: "failing",
+  recovering: "restoring",
+  stable: "flushed",
+};
 
-export interface ScheduleCheckFailure { rule: string; detail: string }
-
-/** Used by both the Meter_Check_Hook and the component's own fallback decision. */
-export function validateMeterSchedule(config: AnomalyMeterConfig, atmosphere: AtmosphereConfig): ScheduleCheckFailure[] {
-  const failures: ScheduleCheckFailure[] = [];
-  const last = config.flushSchedule[config.flushSchedule.length - 1];
-  if (last.percent !== 60 || last.atMs !== atmosphere.phaseStarts.glitch) {
-    failures.push({ rule: "flush-ends-at-60-on-glitch", detail: `got ${last.percent}% at ${last.atMs}ms` });
-  }
-  if (atmosphere.glitchDurationMs !== 10_000) {
-    failures.push({ rule: "glitch-duration-10s", detail: `got ${atmosphere.glitchDurationMs}ms` });
-  }
-  if (config.lowPointPercent !== 18 || percentFromSchedule(config.lowPointReachMs, config.dropSchedule) !== 18) {
-    failures.push({ rule: "low-point-18-at-20s", detail: "drop schedule does not reach 18% at the configured time" });
-  }
-  for (let i = 1; i < config.flushSchedule.length; i++) {
-    if (config.flushSchedule[i].percent < config.flushSchedule[i - 1].percent) {
-      failures.push({ rule: "flush-schedule-non-decreasing", detail: `drop between points ${i - 1} and ${i}` });
-    }
-  }
-  return failures;
-}
-```
-
-If `isValidMeterConfig` fails (boundaries not strictly increasing), `meterStateForElapsed` falls back to `stable` at every elapsed time (REQ-29.6) — the same branch that handles `phase === "beige"`. REQ-24.6's narrower fallback (a straight line from 0%@10s to 60%@glitch-start, used only when the *Flush_Schedule's last point* is wrong but the boundaries are otherwise fine) is handled one level down: `AnomalyMeterConfig` is built once at module load by `buildAnomalyMeterConfig()`, which runs `validateMeterSchedule` against the real `atmosphereConfig`, logs each failure with `console.error`, and — if the `flush-ends-at-60-on-glitch` rule failed — replaces `flushSchedule` with `[{ atMs: detectingEndMs, percent: 0 }, { atMs: atmosphere.phaseStarts.glitch, percent: 60 }]` before freezing the exported config. Components therefore only ever see an already-corrected `anomalyMeterConfig`.
-
-`scripts/check-anomaly-meter-schedule.ts` is a thin CLI: import `anomalyMeterConfig`, `atmosphereConfig`, call `validateMeterSchedule`, print each `{ rule, detail }`, exit non-zero on any failure. `.kiro/hooks/meter-check.json` is a `PostFileSave` hook matching `config/opening.config.ts` that runs `npx tsx scripts/check-anomaly-meter-schedule.ts` (REQ-31.7).
-
-### Label flicker (Losing_Control, full motion)
-
-```typescript
-export function flickerLabel(elapsedMs: number, config: AnomalyMeterConfig): string {
-  const { labels, losingControlFlickerMs } = config;
-  const tick = Math.floor((elapsedMs - config.flushingEndMs) / losingControlFlickerMs);
-  return tick % 2 === 0 ? labels.flushing : labels.losingControlFailing;
-}
-```
-
-`losingControlFlickerMs` in `anomalyMeterConfig` is constrained (by convention, enforced in `buildAnomalyMeterConfig`) to be `>= 400ms`, which keeps label changes to at most 2-3 per second — the same budget `lib/flashSafety.ts` already enforces for visual flashes (REQ-25.8, REQ-34). `flickerLabel` is deterministic in `elapsedMs`, so it needs no seed and stays a pure function like the rest of the module. Under reduced motion, `meterStateForElapsed` never calls it, using the fixed `labels.losingControlFailing` string for the whole state instead (REQ-25.9).
-
-### Component layer
-
-```typescript
-// components/dashboard/AnomalyMeterPanel.tsx
-export default function AnomalyMeterPanel() {
-  const { phase, elapsedMs } = usePhaseState();
-  const reduced = useReducedMotionMode();
-  const reading = meterStateForElapsed(elapsedMs, phase, anomalyMeterConfig, reduced);
-  const announced = useAnnouncedReading(reading); // see below
-
-  const displayPercent = reading.percent;
-  const displayLabel = reading.state === "losing-control" && !reduced
-    ? scrambleText(reading.label, true, elapsedMs)
-    : reading.label;
-  const displayValue = displayPercent === null
-    ? null
-    : reading.state === "losing-control" && !reduced
-      ? scrambleText(formatReading(displayPercent), true, elapsedMs)
-      : formatReading(displayPercent);
-
+export function MeterPanel({ elapsedMs, scramble }: { elapsedMs: number; scramble: boolean }) {
+  const reading = meterAt(elapsedMs);
+  const label = d.meter[METER_LABEL[reading.state]];
+  const pct = reading.percent;
   return (
-    <div className="anomaly-meter-panel">
-      <AnomalyMeterDial percent={displayPercent ?? 0} readingText={displayValue ?? "— —"} ariaHidden />
-      {reading.state === "detecting" && <ScanningBar reduced={reduced} />}
-      <span aria-hidden="true" className="anomaly-meter-label">{displayLabel}</span>
-      <p className="sr-only" aria-live="polite">{announced}</p>
+    <div className="d-panel d-meter">
+      <div className="d-meter-row">
+        <span className="d-meter-label"><ScrambleText text={label} active={scramble} /></span>
+        <span className="d-meter-pct tabular">
+          <ScrambleText text={pct === null ? d.unavailable : `${pct}%`} active={scramble} />
+        </span>
+      </div>
+      <div className="d-meter-track" aria-hidden="true">
+        <div className="d-meter-fill" style={{ width: `${pct ?? 0}%` }} />
+        <div className="d-meter-segments" />
+      </div>
+      {/* One announcement per state change, not per digit (REQ-28). */}
+      <span className="sr-only" role="status" aria-live="polite">{label}</span>
     </div>
   );
 }
 ```
 
-`scrambleText` and the real `reading.label`/`formatReading(displayPercent)` feeding the live region (via `announced`, not `displayLabel`/`displayValue`) is what satisfies REQ-25.6 (visible scrambling) together with REQ-28.7 (screen readers always get the true label) without two parallel implementations of scrambling.
+- **Mounting.** `DashboardShell` renders `<MeterPanel elapsedMs={atm.elapsedMs} scramble={glitch} />` inside `.d-area-side > .d-area-meter`, below the instruction prompt. The panel is stateless and has no hooks.
+- **Re-render rate.** `useAtmosphere` ticks every 100 ms until `totalMs`, so `MeterPanel` re-renders about ten times a second during the opening. This is fine: the render is a table lookup and a few strings.
+- **The bar.** The fill is `width: {pct ?? 0}%`. `.d-meter-fill` has `transition: width 0.35s steps(6, end)`, which gives the bar a stepped, segment-by-segment feel. Under `prefers-reduced-motion: reduce` the transition is `none`. `.d-meter-segments` overlays a repeating tick pattern.
+- **Detecting (`start`).** There is no percentage and no scanning bar. The text slot shows `dashboard.unavailable`, so the layout does not shift when the first number appears, and the fill is 0% wide.
+- **Tabular figures.** The percentage span has the shared `tabular` class. The panel has a fixed width in CSS (448 px desktop, 446 px tablet, 100% mobile), and the label and the percentage sit on opposite ends of a flex row with `justify-content: space-between`, so changing digits do not move the label.
+- **Colours.** `--d-meter-label` and `--d-meter-pct` are per-phase custom properties, so a phase change is one class change on `.dash`.
 
-### Live region announcement (REQ-28)
+### Scrambling and the `glitch` flag
 
-```typescript
-// components/dashboard/AnomalyMeterPanel.tsx (co-located hook)
-function useAnnouncedReading(reading: MeterReading): string {
-  const lastState = useRef<MeterState | null>(null);
-  const [announced, setAnnounced] = useState("");
-  useEffect(() => {
-    if (reading.state === lastState.current) return;
-    lastState.current = reading.state;
-    setAnnounced(
-      reading.percent === null
-        ? reading.label
-        : `${reading.label}, ${formatReading(reading.percent)}`,
-    );
-  }, [reading.state]); // intentionally not reading.percent/.label
-  return announced;
-}
-```
+`DashboardShell` sets `const glitch = atm.phase === "glitch"` and passes it as `scramble`. `phaseForElapsed` makes the glitch phase exactly `[glitchStartMs, recoveryStartMs)`, which is the same window in which `meterAt` returns `losing`. So `scramble` is true only while the meter is in `losing`, and the label and percentage scramble then and never otherwise. The scrambling is not gated on the meter state inside `MeterPanel`; it relies on this coincidence. If the glitch window and the `losing` window were ever configured differently, the scrambling would follow the phase, not the meter state.
 
-The effect's dependency array is keyed on `reading.state` alone: a percent change within the same state (every Flushing tick, every Losing_Control jump) or a label flicker/scramble frame does not re-run the effect, so the live region speaks exactly once per `Meter_State` transition (REQ-28.2, REQ-28.3, REQ-28.4). Because `reading.label` inside the effect is always the true, unscrambled label coming out of `meterStateForElapsed`, the announcement is correct even while the visible text is scrambled (REQ-28.7). Detecting's announcement omits the percent because `reading.percent` is `null` (REQ-28.5).
+`ScrambleText` renders, while `active`, a scrambled `aria-hidden` span plus an `sr-only` span holding the true text. Outside the glitch it renders the plain text.
+
+Calm mode and reduced motion call `useAtmosphere(state, true)`, which returns `{ phase: "beige", elapsedMs: totalMs }`. `meterAt(30_000)` is `stable` at 100, so under Calm mode the meter shows "Anomalies flushed" at 100% from the first frame and nothing scrambles. The same happens on a reload after the opening has run.
+
+### Screen-reader announcement: investigated
+
+The old design (Property 15) required the live region to speak once per `Meter_State` change and not on every percent tick. The shipped code has no `useAnnouncedReading` hook, so this was checked directly.
+
+- **What is inside the live region.** The `<span className="sr-only" role="status" aria-live="polite">` contains only `{label}`. It never contains the percentage and never contains a `ScrambleText` output.
+- **What changes within a state.** `label` is looked up from `METER_LABEL[reading.state]`, so it is the same string for every render while the state is unchanged. Percent ticks (about ten renders a second) re-render `MeterPanel`, but React leaves the live region's text node untouched when the string is identical, and a live region only announces when its content actually changes.
+- **Scrambling.** The scrambled text is in `ScrambleText`'s `aria-hidden` span, in the label and percentage rows, outside the live region. The live region's own text is the true label, so it never announces scrambled characters.
+- **Result.** There is no re-announcement on every tick. The live region announces once per `MeterState` change, which is the behaviour Property 15 asked for. No de-duplication hook is needed, and none was added.
+
+Two minor differences from the requirements remain (both are listed under Known gaps): the announcement contains the label but not the percentage (REQ-28.2), and a live region that is already present with its text on first render is typically not announced by screen readers, so the opening state "System warming up" (or "Anomalies flushed" under Calm mode) may not be spoken at all.
 
 ## Components and Interfaces
 
 | Component / Module | Responsibility | Key exports |
 |---|---|---|
-| `lib/anomalyMeterState.ts` (new) | Pure state/label/percent derivation, schedule interpolation, config validation, the flicker function. No DOM, no timers. | `MeterState`, `MeterReading`, `meterStateForElapsed`, `percentFromSchedule`, `flickerLabel`, `isValidMeterConfig`, `validateMeterSchedule` |
-| `lib/anomalyMeter.ts` (existing, unchanged) | Presentation-only helpers shared by landing and dashboard dials. | `percentToNeedleDeg`, `formatReading`, `clampPercent` |
-| `components/landing/AnomalyMeterDial.tsx` (new) | The dial SVG (artwork `img`, needle, shadow, pivot, reading text), extracted from the current `AnomalyMeter.tsx`, driven purely by a `percent` prop. | `<AnomalyMeterDial percent readingText ariaHidden />` |
-| `components/landing/AnomalyMeter.tsx` (modified) | Unchanged wander behaviour; now renders `<AnomalyMeterDial>` instead of inlining the SVG. | `AnomalyMeter` (landing page only) |
-| `components/dashboard/AnomalyMeterPanel.tsx` (new) | Dashboard-mounted meter: reads `usePhaseState()`, computes the reading, renders the dial, the Scanning_Bar, the visible label, and the Live_Region. | `<AnomalyMeterPanel />` |
-| `components/dashboard/ScanningBar.tsx` (new) | Detecting-only sweep; a static bar under `reduced`. | `<ScanningBar reduced />` |
-| `scripts/check-anomaly-meter-schedule.ts` (new) | CLI wrapper around `validateMeterSchedule`, used by the save hook. | `main()` |
-| `config/opening.config.ts` (extended) | Adds `anomalyMeterConfig` (boundaries, schedules, low point, labels, flicker interval) and `buildAnomalyMeterConfig`. | `anomalyMeterConfig` |
+| `lib/meter.ts` | Pure reading derivation from elapsed time; seeded step schedule. No DOM, no timers. | `MeterState`, `MeterReading`, `MeterSchedule`, `buildMeterSchedule`, `meterAt` |
+| `config/opening.config.ts` | Meter timings, percentages, step counts, seed. | `dashboardMeterConfig`, `atmosphereConfig` |
+| `content/settings.json` | Label strings under `dashboard.meter`, and `dashboard.unavailable`. | |
+| `components/dashboard/Hud.tsx` | Maps state to label, renders the bar, the text, and the live region. | `MeterPanel` |
+| `components/dashboard/ScrambleText.tsx` | Shared scrambled display with true text for assistive technology. | `ScrambleText` (default) |
+| `components/dashboard/DashboardShell.tsx` | Supplies `elapsedMs` and `scramble`. | |
 
-**Integration point consumed from the atmosphere-sequence spec:** `usePhaseState()` (`{ phase, elapsedMs }`) is the only external input; this spec adds nothing to that hook's contract and dispatches no events back into `phaseMachine.ts` (REQ-29.1, REQ-29.2).
+**Integration with the atmosphere-sequence spec.** The meter consumes `atm.elapsedMs` and the `glitch` boolean from `DashboardShell`. It does not use a `usePhaseState()` hook (that hook was never built; see the atmosphere-sequence spec). The meter never dispatches anything back.
 
 ## Data Models
 
 ```typescript
-interface SchedulePoint { atMs: number; percent: number }
-
-interface AnomalyMeterConfig {
-  detectingEndMs: number;      // 10_000 (end of the "Start" row, 0-10 s)
-  flushingEndMs: number;       // 15_000 (== atmosphereConfig.phaseStarts.glitch)
-  losingControlEndMs: number;  // 25_000 (== atmosphereConfig.phaseStarts.recovery)
-  recoveringEndMs: number;     // 30_000 (== atmosphereConfig.totalMs)
-  lowPointPercent: number;     // 18
-  lowPointReachMs: number;     // 20_000 (halfway through the 10 s glitch)
-  losingControlFlickerMs: number; // e.g. 500
-  flushSchedule: readonly SchedulePoint[];
-  dropSchedule: readonly SchedulePoint[];
-  labels: {
-    detecting: string;
-    flushing: string;
-    losingControlFailing: string;
-    losingControlReduced: string;
-    recovering: string;
-    stable: string;
-  };
-}
-
-type MeterState = "detecting" | "flushing" | "losing-control" | "recovering" | "stable";
-
-interface MeterReading {
-  state: MeterState;
-  percent: number | null;
-  label: string;
-}
-
-interface ScheduleCheckFailure { rule: string; detail: string }
+interface MeterReading { state: MeterState; percent: number | null }
+interface Step { t: number; p: number }                 // module-private
+interface MeterSchedule { flush: Step[]; drop: Step[] } // exported, returned by buildMeterSchedule
 ```
 
-`AnomalyMeterConfig`'s boundary fields are deliberately independent numbers rather than references into `atmosphereConfig`, even though `flushingEndMs` and `losingControlEndMs` are *supposed* to equal `atmosphereConfig.phaseStarts.glitch`/`.recovery`. `buildAnomalyMeterConfig()` asserts that equality once at load (feeding `validateMeterSchedule`'s `flush-ends-at-60-on-glitch` rule) so a drift between the two configs is caught as a logged, correctable failure instead of silently compiling two sources of truth together.
+There is no `SchedulePoint`, `AnomalyMeterConfig`, `ScheduleCheckFailure` or `labels` object type.
 
 ## Error Handling
 
-- **Non-increasing meter boundaries:** `isValidMeterConfig` returns `false`; `meterStateForElapsed` returns the `stable` reading for every `elapsedMs`, same branch as `phase === "beige"` (REQ-29.6).
-- **Flush_Schedule's last point wrong (not 60%, or not at glitch start):** caught by `validateMeterSchedule` at module load inside `buildAnomalyMeterConfig`; logs via `console.error` once and substitutes the two-point straight-line fallback described above (REQ-24.6).
-- **Drop_Schedule not reaching 18% at 20 s, or glitch duration not 10 s:** same load-time check, logged; these do not have a defined fallback transform (the dev spec does not specify one), so they surface as a logged `ScheduleCheckFailure` for the developer/hook to fix, while the meter still renders using whatever schedule it has (percent is clamped into `[0, 100]` by the shared `clampPercent`, so a bad schedule cannot render a nonsensical value, only an inaccurate one until fixed).
-- **`usePhaseState()` reports an elapsed time before `detectingEndMs` because the opening hasn't started (`phase === "preloader"`):** falls through to the `detecting` branch naturally, no special-case needed (REQ-23.6).
-- **Reduced motion while config is otherwise invalid:** the `stable`/fallback branches run before the `reduced` flag is consulted, so an invalid config degrades to Stable identically in both motion modes.
+- **Non-finite or negative elapsed time.** `meterAt` clamps to 0 and returns the `start` state.
+- **Elapsed time past the end.** Any `t >= stableAtMs` returns `stable` at 100.
+- **Mismatched config.** `buildMeterSchedule` and `meterAt` do no validation. If `dashboardMeterConfig` and `atmosphereConfig` were edited out of step (for example `lowReachedAtMs` at or before `glitchStartMs`), the meter would produce an odd but finite schedule, with no log and no fallback. See Known gaps.
+- **Missing label.** The labels come from `content/settings.json`, which is typed and read at build time. There is no runtime fallback for a missing key.
 
 ## Testing Strategy
 
-**Unit tests** cover the fixed, finite facts: `anomalyMeterConfig`'s boundaries match the dev-spec table exactly (10 s/15 s/25 s/30 s, low point 18% at 20 s); the Flush_Schedule's first/last points are `0%@10s`/`60%@glitchStart`; the Drop_Schedule contains at least one adjacent rise; `ScanningBar` renders a static bar under `reduced`; the Live_Region DOM has `aria-live="polite"`; the dial `img`/needle/pivot are `aria-hidden`; `AnomalyMeterDial` renders the same SVG whether driven by the landing wander or the dashboard panel; `validateMeterSchedule` against the real, checked-in config returns no failures.
+Coverage today is inline, in `lib/__tests__/dashboard.property.test.ts`, in the `describe("meter")` block:
 
-**Property tests** (minimum 100 iterations each, tagged `Feature: anomaly-meter, Property {n}: {title}`) cover the properties below, generating random elapsed times across `[0, 30_000]` ms, random valid and deliberately-invalid configs, and random schedule candidates.
+- `meterAt(0).percent` is `null`.
+- `meterAt(glitchStartMs).percent` is exactly `flushTargetPercent`.
+- A fast-check property: for random `t` and `d`, the flush percentage never decreases while flushing (`meterAt(later) >= meterAt(t)`, with `later` kept below `glitchStartMs`).
+- `meterAt(lowReachedAtMs).percent` is `lowPercent`, `meterAt(recoveryStartMs - 1).percent` is `lowPercent`, `meterAt(stableAtMs).percent` is 100, and `meterAt(500_000).state` is `stable`.
+
+`lib/__tests__/anomalyMeter.property.test.ts` tests the landing page's wander meter, a different feature, and says nothing about the dashboard meter.
+
+There are no dedicated test files for `meterAt` or `buildMeterSchedule`, no test for the `METER_LABEL` mapping, no rendered-component test for `MeterPanel`, and no test that the live region does not change within a state (the behaviour above was checked by reading the code).
 
 ## Correctness Properties
 
-*A property is a characteristic or behavior that should hold true across all valid executions of a system — essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
+*A property is a characteristic or behavior that should hold true across all valid executions of a system, essentially a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
 
-### Property 1: The reading is a pure, deterministic function of elapsed time, phase and config
+The seventeen properties in the earlier design were written for `meterStateForElapsed`, `validateMeterSchedule`, `flickerLabel` and `useAnnouncedReading`, none of which exist. The properties below are the ones that apply to the shipped `lib/meter.ts` and `MeterPanel`. Properties 1 to 4 have partial inline coverage today; the rest have none.
 
-For any elapsed time, phase, config and reduced-motion flag, calling `meterStateForElapsed` twice with the same four arguments returns two deeply-equal `MeterReading` values, and no call mutates its `config` argument or any module-level state.
+### Property 1: The reading is a pure function of elapsed time
 
-**Validates: Requirements 29.1, 29.3, 29.4**
+For any elapsed time and the default schedule, two calls to `meterAt` with the same arguments return deeply equal readings, and no call mutates the schedule.
 
-### Property 2: Meter percentage always lies within 0 and 100
+**Validates: Requirements 29.1, 29.2**
 
-For any elapsed time from 0 to 30 000 ms and any valid config, `meterStateForElapsed(...).percent` is either `null` (only while `state === "detecting"`) or a number between 0 and 100 inclusive.
+### Property 2: The percentage is null only before 10 s and otherwise within 0 to 100
 
-**Validates: Requirements 23.2, 31.8**
+For any elapsed time, `meterAt(t).percent` is `null` exactly when `t < detectingUntilMs` (the `start` state), and otherwise an integer from 0 to 100 inclusive.
 
-### Property 3: Percentage is exactly 60 at the glitch start
+**Validates: Requirements 23.1, 23.2, 31.8**
 
-For any valid config whose `flushSchedule` ends at `60%` at the configured glitch-start time, `meterStateForElapsed(glitchStartMs, "glitch", config, false).percent` equals exactly `60`.
+### Property 3: Flushing is non-decreasing and ends at exactly 60 at the glitch start
 
-**Validates: Requirements 24.4, 25.1, 31.8**
+For any seed and any two elapsed times `t1 <= t2` inside `[detectingUntilMs, glitchStartMs)`, `meterAt(t1).percent <= meterAt(t2).percent`, and `meterAt(glitchStartMs).percent` equals `flushTargetPercent`.
 
-### Property 4: Flushing percentage never decreases as elapsed time increases
+**Validates: Requirements 24.2, 24.3, 24.4, 24.5**
 
-For any valid config and any two elapsed times `t1 <= t2` both within the Flushing range `[detectingEndMs, flushingEndMs)`, `meterStateForElapsed(t1, ...).percent <= meterStateForElapsed(t2, ...).percent`.
+### Property 4: The losing-control drop reaches 18 by 20 s and holds until recovery
 
-**Validates: Requirements 24.3, 31.8**
+For any seed and any elapsed time `t` with `lowReachedAtMs <= t < recoveryStartMs`, `meterAt(t).percent` equals `lowPercent`; for `t` inside `[glitchStartMs, lowReachedAtMs)` the percentage is between `lowPercent` and `flushTargetPercent` inclusive and non-increasing.
 
-### Property 5: The percentage is held at exactly 18 from 20 s to the end of Losing_Control
+**Validates: Requirements 25.1, 25.3, 25.4, 25.5**
 
-For any valid config and any elapsed time `t` with `lowPointReachMs <= t < losingControlEndMs`, `meterStateForElapsed(t, "glitch", config, reduced).percent` equals exactly `18`, for both values of `reduced`.
+### Property 5: Recovery is monotonic, starts at 18 and ends at 100
 
-**Validates: Requirements 25.4, 25.5, 25.9**
+For any two elapsed times `t1 <= t2` inside `[recoveryStartMs, stableAtMs)`, `meterAt(t1).percent <= meterAt(t2).percent`, `meterAt(recoveryStartMs).percent` equals `lowPercent`, and for any `t >= stableAtMs` the reading is `{ state: "stable", percent: 100 }`.
 
-### Property 6: The percentage is held at exactly 100 from the Recovering end time onward
+**Validates: Requirements 26.1, 26.2, 26.3, 26.4**
 
-For any valid config and any elapsed time `t >= recoveringEndMs`, `meterStateForElapsed(t, phase, config, reduced).percent` equals exactly `100`, regardless of `phase` (as long as `phase` is not used to force an earlier state) and regardless of `reduced`.
+### Property 6: Every state maps to a defined label
 
-**Validates: Requirements 26.3, 26.4**
+For any elapsed time, `METER_LABEL[meterAt(t).state]` is a key of `dashboard.meter`, and `d.meter[...]` is a non-empty string.
 
-### Property 7: Recovering percentage is monotonic and continuous between its endpoints
+**Validates: Requirements 23.1, 24.1, 25.2, 26.1, 26.3, 26.8**
 
-For any valid config and any two elapsed times `t1 <= t2` both within `[losingControlEndMs, recoveringEndMs)`, `percent(t1) <= percent(t2)`, `percent(losingControlEndMs) == lowPointPercent`, and for any `t1, t2` within that range, `|percent(t1) - percent(t2)|` is bounded by a constant times `|t1 - t2|` (no discontinuous jump).
+### Property 7: The schedule is deterministic in the seed and always ends on its targets
 
-**Validates: Requirements 26.2**
+For any seed and step counts of at least 1, `buildMeterSchedule` called twice returns deeply equal schedules; the last flush step is exactly `(glitchStartMs, flushTargetPercent)`; the last drop step is exactly `(lowReachedAtMs, lowPercent)`.
 
-### Property 8: The label matches the Meter_State for every elapsed time
+**Validates: Requirements 24.4, 24.5, 25.4, 25.7, 29.5**
 
-For any valid config and any elapsed time, the returned `label` is one of: `labels.detecting` when `state === "detecting"`, `labels.flushing` or `labels.losingControlFailing` when `state === "flushing"` or (full motion) `"losing-control"`, `labels.losingControlReduced` when `state === "losing-control"` and `reduced`, `labels.recovering` when `state === "recovering"`, or `labels.stable` when `state === "stable"`.
+### Property 8: Non-finite or negative input is treated as zero
 
-**Validates: Requirements 23.1, 24.1, 25.2, 25.9, 26.1, 26.3**
+For any negative number, `NaN` or infinite elapsed time, `meterAt` returns the same reading as `meterAt(0)`.
 
-### Property 9: Label flicker during Losing_Control changes no more than 3 times per second
+**Validates: Requirements 23.6, 29.1**
 
-For any valid config and any 1-second window of elapsed time fully inside the full-motion Losing_Control range, the number of distinct label changes produced by sampling `flickerLabel` across that window is at most 3.
+### Property 9: The live region text depends only on the meter state
 
-**Validates: Requirements 25.8, 34**
-
-### Property 10: Reduced motion in Losing_Control removes flicker, jumps and scrambling
-
-For any valid config and any two elapsed times `t1, t2` both within `[flushingEndMs, lowPointReachMs)`, `meterStateForElapsed(t1, "glitch", config, true).label === meterStateForElapsed(t2, "glitch", config, true).label`, and the reduced-motion percent at any `t` in that range equals `60` for `t < lowPointReachMs` and `18` from `lowPointReachMs` onward (a step function, not the Drop_Schedule).
-
-**Validates: Requirements 25.9**
-
-### Property 11: An invalid configuration always yields the Stable reading
-
-For any config whose boundary times are not strictly increasing (`detectingEndMs < flushingEndMs < losingControlEndMs < recoveringEndMs` violated in any way), `meterStateForElapsed` returns `{ state: "stable", percent: 100, label: labels.stable }` for every elapsed time from 0 to 30 000 ms.
-
-**Validates: Requirements 29.6**
-
-### Property 12: Beige phase always yields the Stable reading regardless of elapsed time
-
-For any elapsed time (including one that would otherwise map to Detecting or Flushing) and any valid config, `meterStateForElapsed(elapsedMs, "beige", config, reduced)` returns the Stable reading.
-
-**Validates: Requirements 26.5, 26.6, 26.7**
-
-### Property 13: Schedule validation correctly flags and clears a bad Flush_Schedule end point
-
-For any generated `flushSchedule` whose last point is not `{ atMs: glitchStartMs, percent: 60 }`, `validateMeterSchedule` reports the `flush-ends-at-60-on-glitch` failure; for any `flushSchedule` whose last point is exactly `{ atMs: glitchStartMs, percent: 60 }` and whose points are otherwise non-decreasing, `validateMeterSchedule` reports no failure for that rule.
-
-**Validates: Requirements 24.5, 24.6, 31.2**
-
-### Property 14: Schedule validation correctly flags any decreasing step in the Flush_Schedule
-
-For any generated `flushSchedule` containing at least one pair of adjacent points where the later point's percent is lower than the earlier point's, `validateMeterSchedule` reports the `flush-schedule-non-decreasing` failure; for any schedule whose points are non-decreasing throughout, it does not.
-
-**Validates: Requirements 31.6**
-
-### Property 15: The live region announces exactly once per Meter_State transition
-
-For any sequence of elapsed-time samples fed through `meterStateForElapsed` in increasing order, the number of times `useAnnouncedReading`'s effect fires equals the number of indices where `state` differs from the previous sample's `state`, and each announcement's text is built from that sample's true (unscrambled) `label` and `percent` — never from an intermediate percent or label value sampled between state changes.
+For any two elapsed times that produce the same `MeterState`, the text inside the `role="status"` element of `MeterPanel` is identical, with `scramble` either true or false.
 
 **Validates: Requirements 28.2, 28.3, 28.4, 28.7**
 
-### Property 16: Detecting announcements never include a percentage
+## Known gaps and not built
 
-For any elapsed time within `[0, detectingEndMs)`, the announced text produced for that reading contains no numeric percentage.
+Items from the old design that have no shipped equivalent, and the differences between the shipped code and `requirements.md`.
 
-**Validates: Requirements 28.5**
-
-### Property 17: Scrambled display never changes the announced or assistive-tech label
-
-For any elapsed time within Losing_Control and any scramble seed, the visually scrambled label/reading differs only in its `aria-hidden` presentation; the value passed to the Live_Region and to any accessible-name text is always the true `label`/`formatReading(percent)` pair returned by `meterStateForElapsed`, unscrambled.
-
-**Validates: Requirements 25.6, 28.7**
+- **No schedule validation and no save-time hook.** `validateMeterSchedule`, `isValidMeterConfig`, `buildAnomalyMeterConfig()`, `scripts/check-anomaly-meter-schedule.ts` and `.kiro/hooks/meter-check.json` were never built, and there is no `check:meter` script. The "exactly 60% at glitch start" invariant holds structurally: the `losing` branch starts from `flushTargetPercent` and `randomSteps` forces its last point to the target, so it cannot drift by itself. What nothing guards is a config edit that makes `dashboardMeterConfig` incompatible with `atmosphereConfig` (for example a `lowReachedAtMs` outside the glitch window, a `stableAtMs` that no longer equals `atmosphereConfig.totalMs`, or a `detectingUntilMs` that no longer equals `darkStartMs`). There is no log, no fallback and no check on save for any of these. REQ-24.6, REQ-29.6 and REQ-31 are not met.
+- **The dial was never unified with the bar.** The landing page keeps its analog dial (`components/landing/AnomalyMeter.tsx`, `public/images/anomaly-meter.svg`) with its own random wander. The dashboard has a separate bar meter that matches the Figma dashboard frame. The two never shared a component. The dashboard meter does not use `percentToNeedleDeg`, `formatReading` or `clampPercent` from `lib/anomalyMeter.ts`. REQ-30 cannot be met as written, and REQ-28.6 (hide the dial artwork and needle) has nothing to apply to; the bar is `aria-hidden`.
+- **`AnomalyMeterDial` was never extracted.** `components/landing/AnomalyMeter.tsx` was not refactored. It is unchanged and landing-only.
+- **No scanning bar.** There is no `ScanningBar`. The Detecting (`start`) state shows `dashboard.unavailable` in place of the number and an empty bar. REQ-23.3 and REQ-23.4 are not met.
+- **No label flicker.** The `losing` state shows the single label "Text Scrambling" (scrambled by `ScrambleText`), not a flicker between "Anomalies detected..." and "Text Scrambling". REQ-25.2 is not met as written. REQ-25.8 (at most 3 label changes a second) holds trivially, because the label never changes within a state.
+- **The drop never rises.** `randomSteps` uses positive weights, so every drop step is lower than the one before. REQ-25.3's "at least one rise" is not met.
+- **No reduced-motion variants of the story.** Calm mode and reduced motion skip the whole opening and show the finished state, so there is no reduced-motion Losing_Control and no 400 ms fade between 18% and 100% (REQ-25.9, REQ-26.9). The only meter-specific reduced-motion rule is `.d-meter-fill { transition: none }`.
+- **Announcement text omits the percentage.** The live region contains only the label. REQ-28.2 asks for the label and the percentage on each state change, and REQ-28.5 asks for no percentage in Detecting; the shipped code satisfies the second and not the first.
+- **Re-announcement on every tick: not a problem.** See "Screen-reader announcement: investigated". The live region's text is constant within a state, so it speaks once per state change. No fix is needed.
+- **First-render announcement.** The live region is present with its text on mount, so an assistive technology may not announce the first state, and under Calm mode or after a reload may not announce "Anomalies flushed". Not fixed.
+- **`role="status"` and `aria-live="polite"` together.** `role="status"` already implies a polite live region, so the explicit attribute is redundant. It is harmless.
+- **A few literals remain in `lib/meter.ts`.** The weight floor `0.3` and the final percentage `100` are literals, not config. The label strings live in `content/settings.json`, not in `opening.config.ts`.
+- **Scrambling relies on `glitch` and `losing` coinciding.** `MeterPanel` does not check its own state before scrambling; it trusts `scramble`. This is correct with the current timings (see "Scrambling and the glitch flag").
+- **Contrast of the meter text** (`--d-meter-label`, `--d-meter-pct`) against the panel in both palettes was not measured as part of this reconciliation.
+- **Test coverage is inline only.** See Testing Strategy. The Properties above that have no coverage are open work in `tasks.md`.

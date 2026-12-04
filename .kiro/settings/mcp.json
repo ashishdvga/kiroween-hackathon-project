@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "figma": {
+      "command": "bun",
+      "args": [
+        "path/to/your/npm/node_modules/figma-mcp-server/mcpServer.ts"
+      ],
+      "env": {
+        "FIGMA_API_KEY": "figma-api-key",
+        "DOTENV_CONFIG_QUIET": "true"
+      },
+      "disabledTools": []
+    }
+  },
+  "powers": {
+    "mcpServers": {}
+  }
+}
