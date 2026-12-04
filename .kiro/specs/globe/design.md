@@ -77,12 +77,19 @@ export const globeConfig = {
   zoomWheelStep: 0.18,
   zoomPinchSensitivity: 0.01,
   zoomButtonStep: 0.35,
+  /** Radius (sphere is 1) the vertical FOV must fit at every zoom level (fixed, now implemented). */
+  sphereFitRadius: 1.05,
+  /** Base vertical FOV (degrees) at Min_Zoom (fixed, now implemented). */
+  baseFovDeg: 30,
+  /** Hard cap on vertical FOV (degrees) at Max_Zoom (fixed, now implemented). */
+  maxFovDeg: 100,
 } as const;
 
 export type GlobeConfig = typeof globeConfig;
 ```
 
-This is flat, not nested — there is no `rotation`/`inertia`/`idleSpin`/`pixelRatio` sub-object shape. An earlier draft of this design invented such a nested shape (`globeConfig.rotation.dragSensitivityDegPerPixel`, `globeConfig.inertia.decayPerFrame`, `globeConfig.pixelRatio.desktopCap`, etc.); none of that exists, and this rewrite keeps the real flat field names throughout. The four `zoom*`/`minCameraZ` fields at the bottom do not exist yet — they are proposed in Part B.
+This is flat, not nested - there is no 
+otation/inertia/idleSpin/pixelRatio sub-object shape. An earlier draft of this design invented such a nested shape (globeConfig.rotation.dragSensitivityDegPerPixel, globeConfig.inertia.decayPerFrame, globeConfig.pixelRatio.desktopCap, etc.); none of that exists, and this rewrite keeps the real flat field names throughout. The zoom*/minCameraZ fields and the sphereFitRadius/aseFovDeg/maxFovDeg fields are all implemented today, not proposed.
 
 **Known gaps — requirements with no real implementation today.** These are called out explicitly rather than silently dropped, so the gap is visible to whoever next works on this spec:
 
@@ -126,6 +133,9 @@ export function spinDegrees(deltaRad: number): number;
 // --- Part B addition for Requirement 109 (zoom) ---
 /** Clamp a camera-distance zoom change into [min, max], mirroring clampTilt's shape exactly. */
 export function clampZoom(current: number, deltaCameraZ: number, min: number, max: number): number;
+
+/** Vertical FOV (degrees) that fits a sphere of fitRadius at distance cameraZ, capped at maxFovDeg (fixed, now implemented). */
+export function fovForZoom(cameraZ: number, fitRadius: number, maxFovDeg: number): number;
 ```
 
 ### `lib/places.ts` (real `Place` shape)
@@ -217,6 +227,8 @@ interface Control {
 **Dot scale follows zoom (Part B, now implemented).** Each place's `<group>` is additionally keyed into a `pointGroups` ref map via a callback ref, and every frame `useFrame` sets `group.scale.setScalar(c.zoom / globeConfig.cameraZ)` on all of them (including the hit-area mesh, since it is a child of the same group). Without this, the three fixed-radius `circleGeometry` meshes would grow on screen as the camera got closer, defeating the purpose of zooming in on a dense cluster. Scaling down by the same ratio the camera distance shrinks by keeps each dot a roughly constant screen size while the *gap* between two dots in a cluster still grows with zoom, since that gap is governed by the sphere's surface curvature, not by dot size.
 
 **Pinch direction (Part B, fixed).** The pinch handler originally added the raw inter-pointer-distance delta to `zoom` with no sign flip, which zoomed *out* on a spreading pinch - backwards from the wheel convention just above (scrolling toward the globe zooms in, i.e. decreases `zoom`) and from standard pinch-to-zoom on touch devices. The delta passed to `zoomBy` is now negated: a spreading pinch (distance increasing) decreases `zoom` (zooms in); a closing pinch increases it (zooms out).
+
+**Field of view widens with zoom (Part B, fixed).** The camera started at a fixed 30 degree vertical FOV at every `zoom` value. At Min_Zoom (`cameraZ`) that is correct - the sphere fills 96% of the stage by design - but as `zoom` approached `minCameraZ` the camera moved close enough to the sphere's surface that a fixed 30 degree frustum no longer contained the sphere's silhouette, clipping its edges inside `.globe-box` (not a CSS `overflow` bug: the `<canvas>` itself never exceeded its box). `lib/globeMath.ts`'s `fovForZoom(cameraZ, fitRadius, maxFovDeg)` computes the vertical FOV that fits a sphere of `fitRadius` (`globeConfig.sphereFitRadius`, slightly over 1 to clear the dot halos) at the current camera distance, with a small padding factor and a hard cap (`globeConfig.maxFovDeg`, 100) so the closest zoom widens the view rather than turning into a fisheye lens. `Scene`'s `useFrame` sets `camera.fov` from this function alongside the existing `camera.position.z` update and calls `camera.updateProjectionMatrix()`, the same pattern `camera.position.z` already uses. The initial `<Canvas camera={{ ... }}>` fov prop is computed the same way at `cameraZ` so there is no one-frame pop between the static initial value and the first `useFrame` correction.
 
 Dragging is handled by `down()` on the `.globe-surface` div's `onPointerDown`, which attaches `pointermove`/`pointerup`/`pointercancel` listeners to `window` for the duration of the drag (see the `setPointerCapture` rationale above) and detaches them on release or unmount. Keyboard rotation (`key()`, bound to the same div's `onKeyDown`) handles `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown` with a fixed 10-degree step, clamped the same way drag tilt is. A click on a place's hit-area mesh only fires `onSelect` when the r3f-tracked pointer-travel-since-down (`e.delta`) is at or under `globeConfig.clickSlopPx` — this is also how a tap is distinguished from a drag on touch, since both go through the same pointer-event path.
 
