@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 /* eslint-disable react-hooks/immutability -- the render loop updates a mutable control object on purpose (three.js is imperative). */
 /**
  * Globe (REQ-8 to REQ-14), react-three-fiber. A flat paper-map sphere that
@@ -459,7 +459,6 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe({ places, inter
       onWheel={wheel}
       onKeyDown={key}
     >
-      <div className="globe-rim" aria-hidden="true" />
       <Canvas
         flat
         dpr={[1, 2]}

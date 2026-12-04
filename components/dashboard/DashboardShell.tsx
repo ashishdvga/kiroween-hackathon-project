@@ -50,6 +50,7 @@ export function DashboardShell({ state }: DashboardShellProps) {
   });
   const [advanced, setAdvanced] = useState(false);
   const globeRef = useRef<GlobeHandle>(null);
+  const globeBoxRef = useRef<HTMLDivElement>(null);
   const [zoomBounds, setZoomBounds] = useState({ atMin: true, atMax: false });
   // REQ-19 (revised per product owner): every dashboard control locks out during
   // the glitch phase, with no exemptions. Any attempted click/key/pointer anywhere
@@ -60,11 +61,21 @@ export function DashboardShell({ state }: DashboardShellProps) {
   // REQ-109.12: poll the globe's current zoom (a ref, not React state, inside
   // Globe itself) at a light interval so the Zoom_In/Zoom_Out buttons disable
   // at the right bound without the globe's per-frame loop driving React state.
+  //
+  // The same poll drives how large .globe-box is allowed to grow: the globe
+  // is not clipped to any shape, so as the visitor zooms in the box itself
+  // grows from its resting size toward filling the whole dashboard, letting
+  // the globe cover more of the screen instead of being cropped by a
+  // fixed-size box. --globe-zoom-t (0 at Min_Zoom, 1 at Max_Zoom) is written
+  // directly via a ref (not React state) so this stays a cheap style write,
+  // not a re-render, at the same cadence as the existing zoom-bounds poll.
   useEffect(() => {
     const id = setInterval(() => {
       const zoom = globeRef.current?.getZoom();
       if (zoom === undefined) return;
       setZoomBounds({ atMin: zoom >= globeConfig.cameraZ, atMax: zoom <= globeConfig.minCameraZ });
+      const t = (globeConfig.cameraZ - zoom) / (globeConfig.cameraZ - globeConfig.minCameraZ);
+      globeBoxRef.current?.style.setProperty("--globe-zoom-t", String(Math.min(1, Math.max(0, t))));
     }, 150);
     return () => clearInterval(id);
   }, []);
@@ -140,7 +151,7 @@ export function DashboardShell({ state }: DashboardShellProps) {
           <LiveReadouts locations={places.length} users={presence} scramble={glitch} reduced={reduced} />
         </div>
         <main className="d-area-globe" aria-label="Globe">
-          <div className="globe-box">
+          <div className="globe-box" ref={globeBoxRef}>
             <GlobeRoot
               ref={globeRef}
               places={places}

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Opening experience configuration.
  * All timings, thresholds, messages and labels for the preloader live here.
  * Do not hardcode these values in components or lib code.
@@ -231,8 +231,8 @@ export const globeConfig = {
   promptAdvanceDeg: 45,
   /** Pointer travel (px) under which a press counts as a click, not a drag. */
   clickSlopPx: 6,
-  /** Camera distance that makes the sphere fill 96% of the stage. */
-  cameraZ: 4.02,
+  /** Camera distance at rest (Min_Zoom); the sphere fills about 85% of the stage, slightly smaller than before (was 4.02, filling 96%), per the product owner. */
+  cameraZ: 5,
   /** Longitude (degrees) facing the viewer at the start. */
   startLongitudeDeg: 12,
   /** REQ-13: jitter amplitude in radians during the glitch phase. */
