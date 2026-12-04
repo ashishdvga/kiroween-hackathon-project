@@ -435,12 +435,15 @@
   .d-area-controls { justify-self: center; }
   .d-btn { height: 43px; min-width: 96px; }
   .d-meter { width: 446px; }
-  /* Figma tablet frame (641 x 800): the readout label/value and clock
-     text are their own sizes there, not the desktop size inherited by
-     default - restores the exact tablet numbers from the design. */
+  /* Figma tablet frame (641 x 800): the readout label/value, clock and
+     anomaly meter text are their own sizes there, not the desktop size
+     inherited by default - restores the exact tablet numbers from the
+     design. */
   .d-well-label { font-size: 6.5px; line-height: 8px; }
   .d-well-value { font-size: 18px; line-height: 18px; }
   .d-clock-glass { font-size: 12px; line-height: 14px; }
+  .d-meter-label { font-size: 8px; line-height: 10px; }
+  .d-meter-pct { font-size: 10px; line-height: 12px; }
 }
 
 /* ---------- Place overlay, tablet/mobile (clipped before this: fixed px
@@ -482,8 +485,8 @@
   .d-controls { width: 100%; }
   .d-btn { flex: 1 1 0; height: 44px; }
   .d-meter { width: 100%; padding: 12px 26px 14px; }
-  .d-meter-label { font-size: 22px; line-height: 26px; }
-  .d-meter-pct { font-size: 28px; line-height: 34px; }
+  .d-meter-label { font-size: 11px; line-height: 13px; }
+  .d-meter-pct { font-size: 14px; line-height: 17px; }
   .d-meter-track { height: 8px; }
   .d-clock { padding: 6px 18px; }
   .d-clock-glass { height: 36px; font-size: 14.46px; line-height: 17px; }
