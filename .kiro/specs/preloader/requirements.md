@@ -1,4 +1,4 @@
-# Requirements Document
+﻿# Requirements Document
 
 ## Introduction
 
@@ -10,6 +10,9 @@ The Preloader is a red CRT-textured loading screen that preloads every opening a
 - REQ-3 (CRT turn-on) and REQ-4 ("Open Monitor" CTA) are removed. The Preloader has no turn-on animation and no CTA, and it cuts to the dashboard automatically.
 - REQ-5: the Jingle-then-Static_Hiss design is replaced by one looping Preloader_Music layer.
 - REQ-6: the 15 s timeout is replaced by a 45 s safety cap.
+
+
+Visual design (loading screen, counter and subtitle layout) follows the Figma preloader frames (file ZrjI3rmt9icDvWkBMrl7qI); see .kiro/steering/figma.md.
 
 ## Glossary
 

@@ -27,6 +27,9 @@ Decisions and assumptions for this spec:
 
 Out of scope: the Atmosphere_System itself (REQ-15 to REQ-22), the Sound, Calm mode and Skip intro controls (REQ-36, REQ-40), and the instruction prompt above the meter.
 
+
+Visual design (dial artwork, dashboard placement) follows the Figma dashboard frames (file ZrjI3rmt9icDvWkBMrl7qI); see .kiro/steering/figma.md.
+
 ## Glossary
 
 - **Anomaly_Meter**: The dashboard component that shows the Meter_State, label and percentage, built on the existing dial.

@@ -1,4 +1,4 @@
-# Requirements Document
+﻿# Requirements Document
 
 ## Introduction
 
@@ -16,6 +16,9 @@ The document describes the page as built (`components/landing/Landing.tsx`, `Lan
 | REQ-53 | The jingle plays from the preloader as a looping `preloader-music` layer, not a single 5 to 10 second play. The static-hiss continuation is superseded. | Accepted; see the preloader spec |
 | REQ-54 | `landing.gif` is 731 KB (731,128 bytes), over the budget of about 500 KB. | Open |
 | REQ-55 | The flashing-lights and sudden-sounds warning was removed from the landing page at the owner's request. | Pending owner decision: change or drop |
+
+
+The Figma file key for the landing frames is ZrjI3rmt9icDvWkBMrl7qI; see .kiro/steering/figma.md for how frames map to this build.
 
 ## Glossary
 
