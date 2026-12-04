@@ -1,7 +1,13 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Forces every relative URL on this page (notably Decap's own
+         fetch of ./config.yml) to resolve against /admin/, regardless of
+         whether the browser's address bar shows /admin or /admin/. Without
+         this, visiting the bare "/admin" URL makes "./config.yml" resolve
+         to "/config.yml" (a 404) instead of "/admin/config.yml". -->
+    <base href="/admin/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Content Manager</title>

@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -15,18 +15,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Decap's page fetches ./config.yml with a path relative to the browser's
-  // own address bar. A rewrite alone serves the right HTML at "/admin" but
-  // does not change what the browser thinks its URL is, so "./config.yml"
-  // resolves to "/config.yml" (a 404) instead of "/admin/config.yml". A
-  // redirect to the trailing-slash URL first, then a rewrite to the real
-  // file, makes the browser's address bar show "/admin/" so the relative
-  // fetch resolves correctly (REQ-44.6, ASM-5 / Requirement 205).
-  async redirects() {
-    return [{ source: "/admin", destination: "/admin/", permanent: false }];
-  },
+  // Serves the admin page at a bare "/admin" (no trailing slash). An earlier
+  // attempt also redirected "/admin" to "/admin/", but Next's default
+  // trailing-slash normalisation (trailingSlash: false) strips that slash
+  // straight back off, producing a redirect loop (ERR_TOO_MANY_REDIRECTS).
+  // The rewrite alone is enough: public/admin/index.html sets
+  // <base href="/admin/"> so Decap's relative "./config.yml" fetch resolves
+  // against "/admin/" regardless of what the address bar shows, with no
+  // redirect involved (REQ-44.6, ASM-5 / Requirement 205).
   async rewrites() {
-    return [{ source: "/admin/", destination: "/admin/index.html" }];
+    return [{ source: "/admin", destination: "/admin/index.html" }];
   },
 };
 
