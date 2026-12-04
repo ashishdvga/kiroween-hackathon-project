@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Audio_Engine: Web Audio wrapper with one GainNode per layer.
  * REQ-5.1, 5.2: pre-click static hiss via a looping HTMLAudioElement; a blocked play() is swallowed.
  * REQ-5.3, 7.5: unlock() creates or resumes the AudioContext; call it synchronously in the CTA handler.
@@ -175,18 +175,35 @@ export class AudioEngine {
     const p = (async () => {
       try {
         const url = this.urlFor(id);
-        if (!url) return;
+        if (!url) {
+          if (process.env.NODE_ENV !== "production") console.warn(`audioEngine: no url for layer "${id}"`);
+          return;
+        }
         let blob = getCachedAsset(url);
         if (!blob) {
           const res = await fetch(url);
-          if (!res.ok) return;
+          if (!res.ok) {
+            if (process.env.NODE_ENV !== "production") {
+              console.warn(`audioEngine: fetch failed for "${id}" (${url}): HTTP ${res.status}`);
+            }
+            return;
+          }
           blob = await res.blob();
         }
         layer.buffer = await ctx.decodeAudioData(await blob.arrayBuffer());
-      } catch {
+      } catch (e) {
         layer.buffer = null;
+        if (process.env.NODE_ENV !== "production") {
+          console.warn(`audioEngine: decode/fetch threw for "${id}":`, e);
+        }
       }
     })();
+    // Retry on the next call instead of permanently caching a failed
+    // fetch/decode: a transient network error must not silently disable
+    // this layer (e.g. anomalyAudio) for the rest of the Visit.
+    void p.finally(() => {
+      if (!layer.buffer) this.loading.delete(id);
+    });
     this.loading.set(id, p);
     return p;
   }
@@ -203,8 +220,18 @@ export class AudioEngine {
       const ctx = this.ctx;
       const layer = this.layers.get(id);
       const settings = settingsFor(id);
-      if (!this.enabled || !ctx || !layer || !layer.buffer || !settings) return;
-      if (!this.wanted.has(id) || this.sources.has(id)) return;
+      if (!this.enabled || !ctx || !layer || !layer.buffer || !settings) {
+        if (process.env.NODE_ENV !== "production") {
+          console.warn(`audioEngine: startSource("${id}") blocked - enabled=${this.enabled} ctx=${!!ctx} layer=${!!layer} buffer=${!!layer?.buffer} settings=${!!settings}`);
+        }
+        return;
+      }
+      if (!this.wanted.has(id) || this.sources.has(id)) {
+        if (process.env.NODE_ENV !== "production") {
+          console.warn(`audioEngine: startSource("${id}") blocked - wanted=${this.wanted.has(id)} alreadyPlaying=${this.sources.has(id)}`);
+        }
+        return;
+      }
 
       const src = ctx.createBufferSource();
       src.buffer = layer.buffer;
