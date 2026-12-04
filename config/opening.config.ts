@@ -251,7 +251,7 @@ export const globeConfig = {
    * already uses so the two never disagree about which layout is active.
    */
   cameraZTablet: 10,
-  cameraZMobile: 12,
+  cameraZMobile: 11,
   /** Longitude (degrees) facing the viewer at the start. */
   startLongitudeDeg: 12,
   /** REQ-13: jitter amplitude in radians during the glitch phase. */
