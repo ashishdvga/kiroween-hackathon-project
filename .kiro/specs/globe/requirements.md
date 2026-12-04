@@ -1,4 +1,4 @@
-# Requirements Document
+﻿# Requirements Document
 
 ## Introduction
 
@@ -225,3 +225,4 @@ Out of scope: the place preview (specified separately), the glitch scramble of d
 12. WHEN the Globe is at Min_Zoom, THE Zoom_Out control SHALL be disabled; WHEN the Globe is at Max_Zoom, THE Zoom_In control SHALL be disabled. **[ASSUMPTION]**
 13. WHILE Reduced_Motion is active, THE Globe SHALL change zoom level by direct jump rather than an eased or inertial animation. **[ASSUMPTION]**
 14. THE Globe SHALL change zoom level at most 3 times in any 1 second when the change would alter overall brightness or colour (REQ-34); this does not limit the rate of smooth, continuous zoom brightness-neutral motion itself. WHEN a 4th brightness-altering zoom change is requested within the same 1-second window, THE Globe SHALL drop that request and hold the current zoom level until the window resets, rather than queue it. **[ASSUMPTION]**
+15. THE Globe SHALL keep the whole sphere silhouette inside the camera frustum at every zoom level between Min_Zoom and Max_Zoom, widening the vertical field of view as the camera approaches Max_Zoom rather than clipping the sphere's edges against `.globe-box`. **[FIXED]**

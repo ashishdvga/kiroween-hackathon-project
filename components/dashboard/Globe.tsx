@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 /* eslint-disable react-hooks/immutability -- the render loop updates a mutable control object on purpose (three.js is imperative). */
 /**
  * Globe (REQ-8 to REQ-14), react-three-fiber. A flat paper-map sphere that
@@ -12,7 +12,7 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import * as THREE from "three";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import { globeConfig } from "@/config/opening.config";
-import { clampTilt, clampZoom, latLngToVector, spinDegrees, spinForLongitude } from "@/lib/globeMath";
+import { clampTilt, clampZoom, fovForZoom, latLngToVector, spinDegrees, spinForLongitude } from "@/lib/globeMath";
 import type { Place } from "@/lib/places";
 import { DARK_MAP, LIGHT_MAP, drawMap, landFromTopology, type LandShapes } from "./globeTexture";
 
@@ -183,6 +183,17 @@ function Scene({ places, land, dark, ctl, flags, hoverObj, labelRef, onHover, on
     // REQ-109: camera distance follows zoom directly, no easing (reduced motion
     // needs no special case here, same as tilt/spin themselves have none).
     if (camera.position.z !== c.zoom) camera.position.z = c.zoom;
+    // Widen the FOV as the camera gets closer so the whole sphere silhouette
+    // stays inside the frustum at every zoom level, instead of clipping near
+    // Max_Zoom. camera.fov is a PerspectiveCamera property; three.js requires
+    // updateProjectionMatrix() after changing it for the change to take effect.
+    if (camera instanceof THREE.PerspectiveCamera) {
+      const targetFov = fovForZoom(c.zoom, globeConfig.sphereFitRadius, globeConfig.maxFovDeg);
+      if (camera.fov !== targetFov) {
+        camera.fov = targetFov;
+        camera.updateProjectionMatrix();
+      }
+    }
 
     // REQ-109: dots shrink as the camera gets closer, so zooming in actually
     // separates a dense cluster instead of each dot simply covering more of the
@@ -463,7 +474,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe({ places, inter
       <Canvas
         flat
         dpr={[1, 2]}
-        camera={{ position: [0, 0, globeConfig.cameraZ], fov: 30, near: 0.1, far: 20 }}
+        camera={{ position: [0, 0, globeConfig.cameraZ], fov: fovForZoom(globeConfig.cameraZ, globeConfig.sphereFitRadius, globeConfig.maxFovDeg), near: 0.1, far: 20 }}
         gl={{ antialias: true, alpha: true }}
         style={{ position: "absolute", inset: 0 }}
       >
