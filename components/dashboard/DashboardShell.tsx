@@ -18,10 +18,8 @@ import type { PhaseState } from "@/lib/phaseMachine";
 import type { Place } from "@/lib/places";
 import { setCalmMode, useCalmMode, usePrefersReducedMotion, useReducedMotionMode } from "@/lib/reducedMotion";
 import { usePresence } from "@/lib/usePresence";
-import { Controls, ClockPanel, Logo, LiveReadouts, MeterPanel, ZoomControls } from "./Hud";
+import { Controls, ClockPanel, Logo, LiveReadouts, MeterPanel } from "./Hud";
 import GlobeRoot from "./GlobeRoot";
-import type { GlobeHandle } from "./Globe";
-import { globeConfig } from "@/config/opening.config";
 import PlaceOverlay from "./PlaceOverlay";
 import ScrambleText from "./ScrambleText";
 import { useAtmosphere, usePlaces } from "./hooks";
@@ -49,26 +47,11 @@ export function DashboardShell({ state }: DashboardShellProps) {
     return Number.isInteger(n) && n >= 0 ? n : null;
   });
   const [advanced, setAdvanced] = useState(false);
-  const globeRef = useRef<GlobeHandle>(null);
-  const [zoomBounds, setZoomBounds] = useState({ atMin: true, atMax: false });
   // REQ-19 (revised per product owner): every dashboard control locks out during
   // the glitch phase, with no exemptions. Any attempted click/key/pointer anywhere
   // on the dashboard while locked swaps the instruction text to lockedMessage until
   // the glitch phase ends, when it resets.
   const [lockedAttempt, setLockedAttempt] = useState(false);
-
-  // REQ-109.12: poll the globe's current zoom (a ref, not React state, inside
-  // Globe itself) at a light interval so the Zoom_In/Zoom_Out buttons disable
-  // at the right bound without the globe's per-frame loop driving React state.
-  useEffect(() => {
-    const id = setInterval(() => {
-      const zoom = globeRef.current?.getZoom();
-      const restCameraZ = globeRef.current?.getRestCameraZ();
-      if (zoom === undefined || restCameraZ === undefined) return;
-      setZoomBounds({ atMin: zoom >= restCameraZ, atMax: zoom <= globeConfig.minCameraZ });
-    }, 150);
-    return () => clearInterval(id);
-  }, []);
 
   // REQ-36: Sound off silences the shared audio engine. The choice is remembered (REQ-40).
   useEffect(() => {
@@ -168,7 +151,6 @@ export function DashboardShell({ state }: DashboardShellProps) {
         <main className="d-area-globe" aria-label="Globe">
           <div className="globe-box">
             <GlobeRoot
-              ref={globeRef}
               places={places}
               interactive={!glitch}
               glitch={glitch}
@@ -176,13 +158,6 @@ export function DashboardShell({ state }: DashboardShellProps) {
               osReduced={osReduced}
               onSelect={onSelect}
               onRotatedEnough={onRotatedEnough}
-            />
-            <ZoomControls
-              atMin={zoomBounds.atMin}
-              atMax={zoomBounds.atMax}
-              locked={glitch}
-              onZoomIn={() => globeRef.current?.zoomIn()}
-              onZoomOut={() => globeRef.current?.zoomOut()}
             />
           </div>
         </main>

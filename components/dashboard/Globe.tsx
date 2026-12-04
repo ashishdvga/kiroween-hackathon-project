@@ -32,19 +32,14 @@ export interface GlobeProps {
 }
 
 /**
- * Imperative zoom controls (REQ-109.3), exposed via ref so the Zoom_In/Zoom_Out
- * buttons in the Hud can reach into the globe without owning its internal
- * Control ref. zoomIn/zoomOut are no-ops while not interactive, same as every
- * other input path.
+ * The globe no longer exposes imperative zoom controls: the on-screen
+ * Zoom_In/Zoom_Out buttons were removed (wheel and pinch-to-zoom still
+ * work, driven entirely inside Globe.tsx). GlobeHandle is kept as an empty
+ * marker type only so GlobeRoot's forwardRef<GlobeHandle, GlobeProps>
+ * signature does not need to change if a future control needs it again.
  */
-export interface GlobeHandle {
-  zoomIn: () => void;
-  zoomOut: () => void;
-  /** Current zoom (camera distance). Read once per render tick by the caller; not reactive. */
-  getZoom: () => number;
-  /** Current Min_Zoom bound (desktop/tablet/mobile responsive rest distance). Read once per render tick; not reactive. */
-  getRestCameraZ: () => number;
-}
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface GlobeHandle {}
 
 interface Control {
   spin: number;
@@ -362,16 +357,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe({ places, inter
     c.lastInteract = performance.now();
   };
 
-  useImperativeHandle(
-    ref,
-    () => ({
-      zoomIn: () => zoomBy(-globeConfig.zoomButtonStep),
-      zoomOut: () => zoomBy(globeConfig.zoomButtonStep),
-      getZoom: () => ctl.current.zoom,
-      getRestCameraZ: () => restCameraZRef.current,
-    }),
-    [],
-  );
+  useImperativeHandle(ref, () => ({}), []);
 
   const wheel = (e: ReactWheelEvent<HTMLDivElement>) => {
     if (!flags.current.interactive) return;

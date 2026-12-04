@@ -250,8 +250,8 @@ export const globeConfig = {
    * Globe.tsx via cameraZForWidth(); matches the same breakpoints CSS
    * already uses so the two never disagree about which layout is active.
    */
-  cameraZTablet: 6,
-  cameraZMobile: 7,
+  cameraZTablet: 10,
+  cameraZMobile: 15,
   /** Longitude (degrees) facing the viewer at the start. */
   startLongitudeDeg: 12,
   /** REQ-13: jitter amplitude in radians during the glitch phase. */
@@ -269,8 +269,6 @@ export const globeConfig = {
   zoomWheelStep: 0.18,
   /** Camera-distance change per pixel of pinch-distance change (REQ-109.2). */
   zoomPinchSensitivity: 0.01,
-  /** Camera-distance change per Zoom_In/Zoom_Out button press (REQ-109.3). */
-  zoomButtonStep: 0.35,
 } as const;
 
 /** Live data (REQ-29 to REQ-33). */
