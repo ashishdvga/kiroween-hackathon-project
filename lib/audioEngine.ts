@@ -11,6 +11,7 @@
 import {
   audioConfig,
   openingAssets,
+  postOpeningAudioLayerIds,
   preloaderConfig,
 } from "@/config/opening.config";
 import { getCachedAsset, supportsOggOpus } from "@/lib/assetLoader";
@@ -138,10 +139,17 @@ export class AudioEngine {
     }
   }
 
-  /** Builds a GainNode per layer and decodes its buffer. Failures leave buffer null (REQ-6.3). */
+  /**
+   * Builds a GainNode per layer and decodes its buffer. Failures leave buffer
+   * null (REQ-6.3). Post-opening layers (e.g. the glitch audio) are skipped
+   * here and decode lazily on first playLayer/crossfade instead, so they
+   * never load during the opening sequence.
+   */
   private preloadLayers(): Promise<void[]> {
     return Promise.all(
-      Object.keys(audioConfig.layers).map((id) => this.ensureLayer(id)),
+      Object.keys(audioConfig.layers)
+        .filter((id) => !(postOpeningAudioLayerIds as readonly string[]).includes(id))
+        .map((id) => this.ensureLayer(id)),
     );
   }
 

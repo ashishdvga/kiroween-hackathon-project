@@ -2,458 +2,415 @@
 
 ## Overview
 
-The Globe is a client-only `react-three-fiber` scene mounted into the `globe` slot of `DashboardShell` (`components/dashboard/DashboardShell.tsx`). It renders a low-poly textured sphere, one glowing `Place_Point` per entry in the compiled `places.json`, a DOM `Hover_Label` overlay, and a one-at-a-time `Instruction_Prompt`. It takes its `Phase` from the existing `usePhaseState()` hook (`.kiro/specs/atmosphere-sequence/design.md`) and runs no timer of its own. Every tunable number lives in a new `globeConfig` block in `config/opening.config.ts`; the two prompt strings live in `content/settings.json` next to the other visitor-facing copy.
+The Globe is a client-only `react-three-fiber` scene mounted by `DashboardShell` (`components/dashboard/DashboardShell.tsx`) inside `.globe-box`/`.globe-surface`. It renders a low-poly textured sphere, one glowing point per entry in the compiled `places.json`, a DOM hover-label overlay, and reports rotation progress back to `DashboardShell` for the instruction-prompt advance. It receives the current phase as four plain booleans/flags (`interactive`, `glitch`, `dark`, `osReduced`) computed by `DashboardShell` from `useAtmosphere()`; it holds no phase timer of its own.
 
-Design goals, in priority order:
+This document describes the code as it actually ships today, then (Part B) adds the design for the not-yet-built zoom feature (Requirement 109).
 
-1. **Pure logic separated from the R3F tree.** Rotation math, inertia decay, idle-spin timing, lat/lng projection, tap/drag classification and the instruction-prompt threshold are plain functions in `lib/globe.ts`, independent of Three.js and React, so they are directly property-testable.
-2. **One interactivity gate.** The existing `isInteractive(phase)` predicate (`lib/phaseMachine.ts`) is the single switch that disables drag, hover, tap, keyboard input and zeroes any in-flight motion. No second "is glitch" check is written anywhere else.
-3. **No literals in components.** Every duration, angle, speed, threshold, amplitude and pixel-ratio cap is read from `globeConfig`; components import the config object, never a bare number.
-4. **Fail open, not closed.** A missing texture, zero places, or no WebGL degrade to simpler but working output (flat colour sphere, no points, plain text list) rather than throwing.
-5. **Respect Reduced_Motion the same way the rest of the app does.** `useReducedMotionMode()` (`lib/reducedMotion.ts`) is read once per frame/update and gates idle spin, inertia and jitter, matching the pattern already used by the preloader and atmosphere specs.
+Design goals, in priority order, matching what the shipped code actually does:
 
-This spec covers REQ-8 to REQ-14 and the related assumption requirements (101-108). It reads `Phase` from `usePhaseState()` and writes nothing back to the phase machine. It does not render the place preview; it only exposes the `onSelectPlace` seam.
+1. **Pure geometry math lives outside the component.** `lib/globeMath.ts` holds every lat/lng/spin/tilt calculation (`latLngToVector`, `vectorToLatLng`, `spinForLongitude`, `longitudeForSpin`, `isFrontFacing`, `clampTilt`, `spinDegrees`) as dependency-free functions, independent of Three.js and React, so they are property-testable in isolation (see `lib/__tests__/dashboard.property.test.ts`).
+2. **One interactivity flag.** `Globe` takes `interactive: boolean` as a prop (computed by `DashboardShell` as `!glitch`). Every pointer, hover and keyboard handler checks `flags.current.interactive` first and no-ops when it is `false`. There is no second, independently-maintained "is glitch" check anywhere else in the component.
+3. **Config values, not literals, for the numbers that matter most.** `globeConfig` in `config/opening.config.ts` holds `autoRotateSpeed`, `idleResumeMs`, `dragSensitivity`, `inertiaMs`, `baseTilt`, `minTilt`, `maxTilt`, `promptAdvanceDeg`, `clickSlopPx`, `cameraZ`, `startLongitudeDeg`, `glitchJitter` and `texture`. (Two literals remain hardcoded today — the keyboard step and the sphere segment counts — called out as known gaps below rather than misrepresented as config-driven.)
+4. **Fail open on missing data.** Zero places renders a bare sphere with no points and no error. A failed/missing land-outline fetch degrades to an all-sea textured sphere rather than throwing or blocking the globe.
+5. **Respect reduced motion the same way the rest of the app does.** `osReduced` (the OS `prefers-reduced-motion` signal, read by `DashboardShell` via `usePrefersReducedMotion()`) suppresses idle spin, inertia and glitch jitter inside the same `useFrame` callback that drives them, by branching on `f.osReduced` rather than through a separate code path.
+
+This spec covers REQ-8 to REQ-14 and the related assumption requirements 101-109. Requirement 109 (zoom) is designed in Part B below as new work, not yet implemented.
 
 ## Architecture
 
+This is the real file layout. There is no `components/globe/` directory — everything lives under `components/dashboard/`.
+
 ```
-components/globe/
- ├─ GlobeRoot.tsx            (dynamic import, ssr:false; WebGL / zero-place fallback; mounts Canvas)
- ├─ Globe.tsx                (R3F scene: sphere mesh, texture, points, jitter, pixel-ratio cap, frame pause)
- ├─ PlacePoints.tsx          (renders one <PlacePoint> per entry in Places_Data)
- ├─ PlacePoint.tsx           (single point mesh; raycast target for hover/tap/click; calls onSelectPlace)
- ├─ HoverLabel.tsx           (DOM overlay, positioned from a projected screen coordinate passed in by Globe.tsx)
- ├─ InstructionPrompt.tsx    (reads prompt list + index; renders current string without animation)
- └─ AccessiblePlaceList.tsx  (visually-hidden <ul> of every place, for screen readers)
+components/dashboard/
+ ├─ Globe.tsx          (the whole scene: Scene component, Control ref object, drag/keyboard/wheel
+ │                       input, per-dot hit-area meshes, hover label DOM overlay, glitch jitter)
+ ├─ GlobeRoot.tsx       (dynamic import, ssr:false — the only SSR boundary; no WebGL probe, no fallback UI)
+ ├─ globeTexture.ts     (LIGHT_MAP/DARK_MAP palettes, drawMap, landFromTopology — draws the paper-map
+ │                       canvas texture from topojson land data)
+ ├─ DashboardShell.tsx  (wires places/interactive/glitch/dark/osReduced/onSelect/onRotatedEnough into GlobeRoot)
+ └─ Hud.tsx             (Controls, ClockPanel, Logo, LiveReadouts, MeterPanel — Part B adds ZoomControls here)
 
-lib/globe.ts                 (new: all pure functions - rotation, inertia, idle timer, tilt clamp,
-                               lat/lng <-> xyz, tap/drag classification, prompt-advance, jitter, pixel-ratio cap)
-lib/globePlaces.ts            (new: typed Place shape + loader for /places.json, used by GlobeRoot)
-
-lib/phaseMachine.ts           (existing: Phase, isInteractive - read only, not extended)
-lib/reducedMotion.ts          (existing: useReducedMotionMode - read only)
-config/opening.config.ts      (extended: globeConfig block)
-content/settings.json         (extended: globe.prompts array)
-
-scripts/build-places.mjs      (rewritten: content/places/*.json -> public/places.json,
-                               filtered to status "published", new field shape)
-content/places/*.json         (migrated: id/lon/placeholder -> slug/lng/status, kit field shape)
+lib/globeMath.ts         (pure: latLngToVector, vectorToLatLng, spinForLongitude, longitudeForSpin,
+                           isFrontFacing, clampTilt, spinDegrees — Part B adds clampZoom)
+lib/places.ts             (Place type + parsePlace/parsePlaces, used by components/dashboard/hooks.ts's usePlaces())
+config/opening.config.ts  (globeConfig block — Part B extends it with zoom fields)
+public/data/land-110m.json  (Natural Earth 110m land outline, topojson, fetched client-side by useLand())
 ```
 
-**Why a new `lib/globe.ts` instead of putting math in the components.** Every requirement that mentions a number (drag proportionality, inertia decay, idle delay, tilt clamp, the 45° threshold, jitter amplitude, pixel-ratio breakpoint, tap/drag distance) is a pure function of (previous state, input, config) → next state. Keeping these in one dependency-free module means they can be property-tested with `fast-check` exactly like `lib/anomalyMeter.ts` and `lib/loadProgress.ts` already are (see `lib/__tests__/anomalyMeter.property.test.ts`), and the R3F components become thin wiring that calls these functions once per frame/event.
+**Why the math lives in `lib/globeMath.ts` instead of inline in the component.** Every number the globe computes from state and input — tilt clamping, degrees-of-rotation magnitude, lat/lng ↔ xyz conversion, the spin angle that faces a given start longitude — is a pure function of its arguments. Keeping them in one dependency-free module means they are property-tested the same way `lib/anomalyMeter.ts` and other pure `lib/` modules already are, and `Globe.tsx` stays the thin per-frame/per-event wiring that calls them. This module's actual exports are smaller and differently named than an earlier draft of this design assumed (that draft invented a `lib/globe.ts` with `GlobeOrientation`/`AngularVelocity`/`applyDragDelta`/`decayVelocity`/etc.; none of that exists in the repo — the real module is `lib/globeMath.ts` with the seven functions above).
 
-**Why `GlobeRoot` is a separate file from `Globe`.** REQ-101.1 requires SSR to be disabled for the Three.js tree. `GlobeRoot` is the `next/dynamic(..., { ssr: false })` boundary and the single place that decides, before any WebGL call, whether to render `Globe`, the flat-colour fallback, or the plain-text list (REQ-101.6). `DashboardShell` imports only `GlobeRoot`.
+**Why `GlobeRoot` is a separate file from `Globe`.** `next/dynamic(() => import("./Globe"), { ssr: false })` is the SSR boundary required because the Three.js tree only runs in the browser. In the shipped code `GlobeRoot` does nothing else — no WebGL capability probe, no draft `AccessiblePlaceList` fallback component. `DashboardShell` imports only `GlobeRoot` and passes it the same `GlobeProps` it would pass `Globe` directly.
 
-**Why places flow through a loader instead of a static import.** `places.json` is a build artifact (REQ-45), not source; `lib/globePlaces.ts` fetches it once (client-side, already covered by the preloader's asset manifest, REQ-101.4) and validates/normalizes each entry defensively, so a malformed compiled file degrades (drops the bad entry) rather than crashing the globe.
+**Why the drag handler attaches `pointermove`/`pointerup` listeners on `window` instead of calling `setPointerCapture` on the drag surface.** This is a real design decision, not an oversight: `setPointerCapture` on the `.globe-surface` div would route every subsequent pointer event — including the native `click` the browser fires on pointer-up — to that div instead of to the `<canvas>` underneath it, so the three.js dot mesh's `onClick` handler (used for place selection) would never fire. Attaching the move/up listeners to `window` for the duration of a drag gets the same "keep tracking the pointer outside the element" behavior without stealing the click. (This was a real bug introduced and then fixed earlier in this project; it is worth keeping as an explicit rationale so a future refactor does not reintroduce `setPointerCapture` here.)
 
-### Config: `globeConfig` (new block in `config/opening.config.ts`)
+**Why a missing/broken land outline degrades instead of failing.** `useLand()` fetches `/data/land-110m.json` and calls `landFromTopology()` on the response; both the fetch and the parse are wrapped so any failure (network error, bad JSON, `topojson-client` throwing on a malformed topology) resolves `land` to `[]` rather than rejecting. `drawMap([], pal)` with an empty land list still draws the sea fill and the lat/lng grid lines, so the sphere renders as an all-sea paper map instead of a blank or broken texture. This is a different (and simpler) fallback than an earlier draft of this design described (a `useTexture`-based GPU texture-load error handler falling back to a flat material colour): the real texture is a 2D canvas drawn in JS, so there is no separate GPU-texture-load failure path — the fallback happens one level up, in the land-data fetch.
+
+### Config: `globeConfig` (real block in `config/opening.config.ts`)
 
 ```typescript
-/**
- * Globe configuration (REQ-8 to REQ-14, REQ-101 to REQ-108).
- * Every number the Globe uses at runtime is read from here; none is a
- * literal in components/globe/* or lib/globe.ts.
- */
+/** Globe (REQ-8 to REQ-14). Angles in radians unless named Deg. */
 export const globeConfig = {
-  sphere: {
-    radius: 1,
-    /** Low-poly segment counts for the sphere geometry (REQ-101.3). */
-    widthSegments: 48,
-    heightSegments: 32,
-  },
-  rotation: {
-    /** Degrees of rotation per pixel of pointer/finger movement (REQ-8.1, REQ-8.2). */
-    dragSensitivityDegPerPixel: 0.25,
-    /** Vertical tilt (polar angle, degrees from equator) clamp while dragging (REQ-8.5). */
-    tiltLimitDeg: 75,
-    /** Degrees per arrow-key press (REQ-104.2). */
-    keyboardStepDeg: 5,
-  },
-  inertia: {
-    /** Multiplier applied to angular velocity once per frame; 0-1, exclusive of 1 (REQ-8.3, REQ-8.4). */
-    decayPerFrame: 0.94,
-    /** Below this angular speed (deg/frame), velocity snaps to exactly 0 (REQ-8.3). */
-    stopThresholdDegPerFrame: 0.01,
-  },
-  idleSpin: {
-    /** Milliseconds of no input before Idle_Spin starts (REQ-9.1, REQ-9.2). */
-    delayMs: 5000,
-    /** Idle_Spin speed in degrees per second (REQ-9.2). */
-    speedDegPerSec: 2,
-  },
-  instructionPrompt: {
-    /** Rotation_Total magnitude (degrees) that advances the prompt (REQ-12.2). */
-    advanceThresholdDeg: 45,
-  },
-  hoverLabel: {
-    /** Tap-to-reveal label duration in ms before auto-hide (REQ-11.4). */
-    tapDurationMs: 2500,
-  },
-  glitchJitter: {
-    /** Max positional jitter offset, in world units (REQ-13.2). */
-    amplitude: 0.01,
-    /** Jitter update rate in milliseconds (REQ-13.2). */
-    intervalMs: 80,
-  },
-  touch: {
-    /** Total finger movement in pixels below which a touch is a tap, not a drag (REQ-107.3). */
-    tapMaxDistancePx: 10,
-  },
-  pixelRatio: {
-    /** Viewport width (px) at and above which the desktop cap applies (REQ-102.3, REQ-102.4). */
-    breakpointPx: 768,
-    desktopCap: 2,
-    mobileCap: 1.5,
-  },
+  /** Slow auto rotation, radians per second (about 150 s per turn). */
+  autoRotateSpeed: 0.042,
+  /** REQ-9: auto rotation resumes this long after the visitor lets go. */
+  idleResumeMs: 5_000,
+  /** Radians of rotation per pixel dragged. */
+  dragSensitivity: 0.0062,
+  /** Inertia time constant in ms (REQ-8: keeps spinning, then stops). */
+  inertiaMs: 650,
+  baseTilt: 0.38,
+  minTilt: -0.55,
+  maxTilt: 1.1,
+  /** REQ-12: the instruction advances after this much visitor rotation. */
+  promptAdvanceDeg: 45,
+  /** Pointer travel (px) under which a press counts as a click, not a drag. */
+  clickSlopPx: 6,
+  /** Camera distance that makes the sphere fill 96% of the stage. */
+  cameraZ: 4.02,
+  /** Longitude (degrees) facing the viewer at the start. */
+  startLongitudeDeg: 12,
+  /** REQ-13: jitter amplitude in radians during the glitch phase. */
+  glitchJitter: 0.035,
+  texture: { width: 2048, height: 1024 },
+  // --- Part B additions for Requirement 109 (zoom) ---
+  minCameraZ: 2.1,
+  zoomWheelStep: 0.12,
+  zoomPinchSensitivity: 0.012,
+  zoomButtonStep: 0.3,
 } as const;
 
 export type GlobeConfig = typeof globeConfig;
 ```
 
-### Prompts: `content/settings.json` (extended)
+This is flat, not nested — there is no `rotation`/`inertia`/`idleSpin`/`pixelRatio` sub-object shape. An earlier draft of this design invented such a nested shape (`globeConfig.rotation.dragSensitivityDegPerPixel`, `globeConfig.inertia.decayPerFrame`, `globeConfig.pixelRatio.desktopCap`, etc.); none of that exists, and this rewrite keeps the real flat field names throughout. The four `zoom*`/`minCameraZ` fields at the bottom do not exist yet — they are proposed in Part B.
 
-```json
-{
-  "landing": { "...": "unchanged" },
-  "globe": {
-    "prompts": [
-      "Drag to rotate the globe.",
-      "Each light is a haunted place."
-    ]
-  }
-}
-```
+**Known gaps — requirements with no real implementation today.** These are called out explicitly rather than silently dropped, so the gap is visible to whoever next works on this spec:
 
-`InstructionPrompt` reads `settings.globe.prompts[index]`; the 45° numeric threshold stays in `globeConfig.instructionPrompt.advanceThresholdDeg` per REQ-12.3's note that the dev spec files prompts under settings while the threshold is a tuning number.
+- REQ-11.4 (tap reveals a label for a configured duration, then auto-hides): not implemented. The real code only shows the hover label on `onPointerOver`/`onPointerOut`; there is no separate tap-timeout timer or `tapDurationMs`-style config value.
+- REQ-101.3 (sphere segment count read from config): not implemented. `Globe.tsx` hardcodes `<sphereGeometry args={[1, 72, 48]} />`.
+- REQ-101.6 (WebGL-unavailable plain-text fallback): not implemented. `GlobeRoot.tsx` has no capability probe and no fallback component.
+- REQ-102.3 / REQ-102.4 (pixel-ratio cap keyed to a 768px breakpoint): not implemented as described. The real `<Canvas>` uses a static `dpr={[1, 2]}` range with no breakpoint logic and no `globeConfig.pixelRatio` block.
+- REQ-102.5 (pause rendering while the tab is hidden): not implemented. There is no `visibilitychange` listener in `Globe.tsx`.
+- REQ-104.2 / REQ-104.3 (arrow-key step read from config): the step exists and works, but is a literal `(10 * Math.PI) / 180` inside the `key()` handler, not a `globeConfig` field.
+- REQ-104.1 (`AccessiblePlaceList` as a separate component): the equivalent markup exists, but inline — a `<ul className="sr-only">` at the bottom of `Globe.tsx`'s JSX, not a separate `AccessiblePlaceList.tsx` component.
+- The `scripts/build-places.mjs` / `content/places/*.json` migration narrative in an earlier draft of this design (an `id`/`lon`/`placeholder` → `slug`/`lng`/`status` rewrite) does not apply: the real `scripts/build-places.mjs` already filters on `status === "published"` and the real `content/places/*.json` files already use the kit shape (`slug`, `lng`, `status`, full editorial fields). No migration work remains for this spec.
 
 ## Components and Interfaces
 
-### `lib/globe.ts` (pure, dependency-free)
+### `lib/globeMath.ts` (pure, dependency-free — real exports)
 
 ```typescript
-export interface Vec2 { x: number; y: number }
 export interface Vec3 { x: number; y: number; z: number }
 
-/** Degrees. yaw is rotation about the vertical axis, pitch is tilt from the equator. */
-export interface GlobeOrientation { yawDeg: number; pitchDeg: number }
+/** Position on a sphere of radius r for a latitude and longitude in degrees. */
+export function latLngToVector(latDeg: number, lngDeg: number, r?: number): Vec3;
 
-export interface AngularVelocity { yawDegPerFrame: number; pitchDegPerFrame: number }
+/** Inverse of latLngToVector for a point on the sphere. */
+export function vectorToLatLng(v: Vec3): { lat: number; lng: number };
 
-/** REQ-8.1, REQ-8.2, REQ-8.5: pointer/finger delta -> orientation delta, tilt-clamped. */
-export function applyDragDelta(
-  orientation: GlobeOrientation,
-  pointerDelta: Vec2,
-  config: GlobeConfig["rotation"],
-): GlobeOrientation;
+/** Spin (rotation about the polar axis) that brings a longitude in front of the viewer. */
+export function spinForLongitude(lngDeg: number): number;
 
-/** REQ-104.2: one arrow-key press -> orientation delta of exactly one step. */
-export function applyKeyboardStep(
-  orientation: GlobeOrientation,
-  direction: "up" | "down" | "left" | "right",
-  config: GlobeConfig["rotation"],
-): GlobeOrientation;
+/** Longitude that faces the viewer for a given spin. Inverse of spinForLongitude. */
+export function longitudeForSpin(spin: number): number;
 
-/** REQ-8.3, REQ-8.4, REQ-8.6: one inertia tick. Returns velocity unchanged in direction, shrunk in
- * magnitude, snapped to exactly zero below the stop threshold. reducedMotion=true returns zero velocity
- * immediately regardless of input velocity. */
-export function decayVelocity(
-  velocity: AngularVelocity,
-  config: GlobeConfig["inertia"],
-  reducedMotion: boolean,
-): AngularVelocity;
+/** True when a surface normal faces a viewer looking along -z (front side). */
+export function isFrontFacing(normalZ: number, threshold?: number): boolean;
 
-/** REQ-9.1, REQ-9.3, REQ-9.4: pure decision from elapsed idle time. */
-export function isIdleSpinActive(
-  msSinceLastInput: number,
-  config: GlobeConfig["idleSpin"],
-  reducedMotion: boolean,
-): boolean;
+/** Clamp a vertical tilt into [min, max]. */
+export function clampTilt(tilt: number, min: number, max: number): number;
 
-/** REQ-10.2: place lat/lng (degrees) -> unit-sphere-scaled xyz. */
-export function latLngToVector3(lat: number, lng: number, radius: number): Vec3;
+/** Degrees of rotation for a spin change in radians (always non-negative). */
+export function spinDegrees(deltaRad: number): number;
 
-/** REQ-10.2 (inverse): xyz on the sphere -> lat/lng (degrees). Inverse of latLngToVector3. */
-export function vector3ToLatLng(v: Vec3, radius: number): { lat: number; lng: number };
-
-/** REQ-11.5: true when the point's surface normal faces the camera (near side), using the
- * current yaw/pitch orientation as the camera-facing direction. */
-export function isFacingCamera(pointLatLngDeg: { lat: number; lng: number }, orientation: GlobeOrientation): boolean;
-
-/** REQ-12.2, REQ-104.3: accumulate an accepted rotation delta (degrees, unsigned magnitude) into
- * Rotation_Total and report whether this call crosses the threshold for the first time. */
-export function accumulateRotation(
-  rotationTotalDeg: number,
-  deltaDeg: number,
-  config: GlobeConfig["instructionPrompt"],
-): { rotationTotalDeg: number; crossedThreshold: boolean };
-
-/** REQ-107.3: classify a touch gesture from total movement distance since touch-start. */
-export function classifyTouch(totalMovementPx: number, config: GlobeConfig["touch"]): "tap" | "drag";
-
-/** REQ-13.2, REQ-13.6: jitter offset for a glitch tick; zero under reduced motion. */
-export function jitterOffset(
-  tickIndex: number,
-  config: GlobeConfig["glitchJitter"],
-  reducedMotion: boolean,
-): Vec3;
-
-/** REQ-102.3, REQ-102.4: pixel-ratio cap for a given viewport width. */
-export function pixelRatioCap(viewportWidthPx: number, config: GlobeConfig["pixelRatio"]): number;
-
-/** REQ-11.4: whether a tap-revealed label is still visible, given ms since the tap. */
-export function isTapLabelVisible(msSinceTap: number, config: GlobeConfig["hoverLabel"]): boolean;
+// --- Part B addition for Requirement 109 (zoom) ---
+/** Clamp a camera-distance zoom change into [min, max], mirroring clampTilt's shape exactly. */
+export function clampZoom(current: number, deltaCameraZ: number, min: number, max: number): number;
 ```
 
-### `lib/globePlaces.ts`
+### `lib/places.ts` (real `Place` shape)
 
 ```typescript
 export interface Place {
   slug: string;
   name: string;
   country: string;
+  region: string;
+  city: string;
   lat: number;
   lng: number;
+  legend: string;
+  images: PlaceImage[];
+  chips: string[];
+  type: string;
+  era: string;
+  phenomena: string[];
+  openToVisitors: string;
+  visiting: string;
+  sources: PlaceSource[];
+  namedFigure?: string;
 }
 
-/** Narrows an unknown compiled places.json entry to a valid Place, or null (dropped) if malformed
- * (missing field, lat/lng out of range, or wrong type). REQ-101.5's "keep points working" relies on
- * this being defensive rather than throwing. */
-export function parsePlace(raw: unknown): Place | null;
-
-/** Loads and parses public/places.json, dropping invalid entries. Never rejects; an empty or
- * unreachable file resolves to []. */
-export async function loadPlaces(fetchImpl: typeof fetch): Promise<Place[]>;
+export function parsePlace(v: unknown): Place | null;
+export function parsePlaces(raw: unknown): Place[]; // drops malformed entries and duplicate slugs
 ```
 
-### `components/globe/GlobeRoot.tsx`
+The Globe reads only `slug`, `name`, `country`, `lat`, `lng` from this shape; the remaining editorial fields (`legend`, `images`, `chips`, `sources`, etc.) pass through unused for the place-preview overlay (`PlaceOverlay.tsx`) to read from the same `places.json`. This is close to what an earlier design draft described as a separate, smaller `lib/globePlaces.ts` projection type — in reality there is one shared `Place` type in `lib/places.ts`, used by both the globe and the overlay, and no separate loader module; loading happens via `usePlaces()` in `components/dashboard/hooks.ts`, which `fetch`es `/places.json` and calls `parsePlaces()`.
+
+### `components/dashboard/GlobeRoot.tsx` (real, much simpler than an earlier draft)
 
 ```typescript
-export interface GlobeRootProps {
-  /** REQ-14.1: optional seam for the place-preview spec. */
-  onSelectPlace?: (place: Place) => void;
+const Globe = dynamic(() => import("./Globe"), { ssr: false });
+
+export default function GlobeRoot(props: GlobeProps) {
+  return <Globe {...props} />;
 }
-// Dynamically imports Globe with { ssr: false }. Before mount, detects WebGL support
-// (a cheap canvas.getContext probe). If unsupported, renders a plain <ul> of place names/countries
-// instead of <Globe> (REQ-101.6). Always renders AccessiblePlaceList alongside whichever visual it picks.
-export function GlobeRoot(props: GlobeRootProps): JSX.Element;
 ```
 
-### `components/globe/Globe.tsx`
+No WebGL probe, no fallback component selection — `GlobeRoot` is purely the SSR boundary and forwards `GlobeProps` unchanged.
+
+### `components/dashboard/Globe.tsx` (real)
 
 ```typescript
 export interface GlobeProps {
   places: Place[];
-  phase: Phase;              // from usePhaseState(); read-only
-  reducedMotion: boolean;    // from useReducedMotionMode()
-  onSelectPlace?: (place: Place) => void;
-  onRotationTotalChange?: (totalDeg: number, crossedThreshold: boolean) => void;
+  /** Pointer, touch and keyboard input is accepted (false during the glitch phase). */
+  interactive: boolean;
+  /** Positional jitter during the glitch phase (never brightness flicker). */
+  glitch: boolean;
+  /** Dark palette. */
+  dark: boolean;
+  /** The operating system asks for reduced motion: no auto rotation, no inertia, no jitter. */
+  osReduced: boolean;
+  onSelect: (place: Place) => void;
+  /** Called once when the visitor has rotated the globe by promptAdvanceDeg. */
+  onRotatedEnough: () => void;
 }
-// Owns: GlobeOrientation + AngularVelocity (useRef, mutated per-frame via useFrame),
-// last-input timestamp (for idle spin), hovered/tapped place id, drag-gesture state.
-// Every per-frame/per-event state change calls a lib/globe.ts function; the component
-// itself holds state and dispatches, it does not compute decay/clamp/threshold math.
-// Interactivity: all pointer/touch/keyboard handlers check isInteractive(phase) first and
-// no-op entirely when false (REQ-13.1). On transition INTO a phase where isInteractive is
-// false, velocity is zeroed, drag-active is cleared, and hover/tap label state is cleared
-// in the same effect (REQ-13.5, REQ-13.7).
-// Texture: useTexture with a try/catch-equivalent onError -> falls back to a flat
-// MeshBasicMaterial color from the active CSS custom property (REQ-101.5).
-// Visibility: a `document.visibilitychange` listener stops the R3F render loop while hidden
-// (REQ-102.5), restored via frameloop="demand"/invalidate on visible.
-export function Globe(props: GlobeProps): JSX.Element;
 ```
 
-### `components/globe/HoverLabel.tsx`, `InstructionPrompt.tsx`, `AccessiblePlaceList.tsx`
+This is the real prop shape: `interactive`/`glitch`/`dark`/`osReduced` as four independent booleans computed upstream by `DashboardShell`, plus `onSelect` (required, not an optional "seam" prop) and `onRotatedEnough`. An earlier design draft invented a different, narrower shape (`phase: Phase`, `reducedMotion: boolean`, an optional `onSelectPlace`, and `onRotationTotalChange(totalDeg, crossedThreshold)`); none of that exists. The real `Globe` does not read a `Phase` enum at all — `DashboardShell` has already reduced phase down to the booleans the globe needs, and `onRotatedEnough` is a one-shot callback (fired exactly once, guarded by the `Control.advanced` flag) rather than a running total.
+
+Internally, `Globe` owns a single mutable ref, `Control`:
 
 ```typescript
-export interface HoverLabelProps {
-  place: Place | null;        // null = hidden
-  screenPosition: Vec2 | null;
+interface Control {
+  spin: number;        // rotation about the polar axis, radians
+  tilt: number;         // polar tilt, radians, clamped via clampTilt
+  vSpin: number;         // angular velocity, spin, radians/sec
+  vTilt: number;         // angular velocity, tilt, radians/sec
+  dragging: boolean;
+  lastX: number;
+  lastY: number;
+  lastT: number;         // performance.now() at the last move/key event
+  lastInteract: number;  // performance.now() at the last input of any kind
+  accumDeg: number;      // cumulative rotation since mount, toward promptAdvanceDeg
+  advanced: boolean;     // true once onRotatedEnough has fired (fires at most once)
+  // --- Part B addition for Requirement 109 (zoom) ---
+  zoom: number;          // current camera distance (cameraZ), clamped to [minCameraZ, cameraZ]
 }
-export function HoverLabel(props: HoverLabelProps): JSX.Element | null;
-
-export interface InstructionPromptProps {
-  prompts: readonly string[]; // settings.globe.prompts
-  index: number;
-}
-export function InstructionPrompt(props: InstructionPromptProps): JSX.Element;
-
-export interface AccessiblePlaceListProps { places: Place[] }
-export function AccessiblePlaceList(props: AccessiblePlaceListProps): JSX.Element;
 ```
 
-`DashboardShell` wires it together:
+`useFrame` runs the per-frame update: while not dragging, it applies inertia (`vSpin`/`vTilt` decayed by `Math.exp((-dt * 1000) / globeConfig.inertiaMs)` each frame, snapped to exactly `0` once their magnitude drops below `1e-4`), applies idle auto-rotation once `now - lastInteract > globeConfig.idleResumeMs` (skipped entirely when `osReduced`), accumulates `accumDeg` via `spinDegrees()`, and fires `onRotatedEnough()` the first time `accumDeg >= globeConfig.promptAdvanceDeg`. A second effect (gated on `glitch && !osReduced`) randomizes a `jitterRef` group's position/rotation on a roughly-70ms cadence, reset to zero whenever that condition is false.
+
+`Scene` renders one `<group>` per place at `latLngToVector(place.lat, place.lng, 1)`, scaled out slightly (`* 1.004`) to sit above the sphere surface, oriented via a quaternion so a flat circle mesh faces outward. Each place is three overlapping meshes: a soft, partly-transparent glow circle, a small solid dot circle, and a larger fully-transparent hit-area circle carrying the actual `onPointerOver`/`onPointerOut`/`onClick` handlers (the hit-area is intentionally bigger than the visible dot for an easier-to-hit target). The hover label is a DOM `<div ref={labelRef}>` sibling of the `<Canvas>`, not text rendered inside WebGL; its screen position is recomputed every frame by projecting the hovered object's world position through the active `camera`, and its opacity is driven by `isFrontFacing`'s threshold check (replicated inline as `tmp.z / (tmp.length() || 1) > 0.08`) combined with `flags.current.interactive`.
+
+Dragging is handled by `down()` on the `.globe-surface` div's `onPointerDown`, which attaches `pointermove`/`pointerup`/`pointercancel` listeners to `window` for the duration of the drag (see the `setPointerCapture` rationale above) and detaches them on release or unmount. Keyboard rotation (`key()`, bound to the same div's `onKeyDown`) handles `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown` with a fixed 10-degree step, clamped the same way drag tilt is. A click on a place's hit-area mesh only fires `onSelect` when the r3f-tracked pointer-travel-since-down (`e.delta`) is at or under `globeConfig.clickSlopPx` — this is also how a tap is distinguished from a drag on touch, since both go through the same pointer-event path.
+
+### `components/dashboard/globeTexture.ts` (real)
+
+```typescript
+export interface MapPalette { sea: string; land: string; coast: string; grid: string }
+export const LIGHT_MAP: MapPalette; // beige/warm paper-map palette
+export const DARK_MAP: MapPalette;  // near-black/dim-red palette
+
+export type LandShapes = Geometry[];
+export function landFromTopology(topology: unknown): LandShapes; // never throws; returns [] on any failure
+export function drawMap(land: LandShapes, pal: MapPalette): HTMLCanvasElement;
+```
+
+`drawMap` draws, in order: a sea-colour fill, each land polygon filled/stroked with the `land`/`coast` colours (even-odd fill rule, so holes in a polygon render correctly), then a 30°-longitude/30°-latitude grid in the `grid` colour. `Globe.tsx`'s `useLand()` hook fetches `/data/land-110m.json` once, calls `landFromTopology()`, and feeds the result into two `THREE.CanvasTexture`s built from `drawMap(shapes, LIGHT_MAP)` and `drawMap(shapes, DARK_MAP)`; the active one is chosen by the `dark` prop, so switching palettes is a material-map swap, not a re-draw.
+
+### `components/dashboard/DashboardShell.tsx` (real wiring)
 
 ```tsx
-<DashboardShell
-  state={phaseState}
-  globe={<GlobeRoot />}
-  meter={...}
+<GlobeRoot
+  places={places}
+  interactive={!glitch}
+  glitch={glitch}
+  dark={dark}
+  osReduced={osReduced}
+  onSelect={onSelect}
+  onRotatedEnough={onRotatedEnough}
 />
 ```
 
-`GlobeRoot` internally calls `usePhaseState()` and `useReducedMotionMode()` itself rather than requiring `DashboardShell` to thread them through, matching REQ-108's "globe receives phase from the phase state machine" without widening `DashboardShellProps`.
+`places` comes from `usePlaces()` (fetches `/places.json`, parses with `parsePlaces()`). `glitch = atm.phase === "glitch"`; `dark = atm.visual === "dark" || atm.visual === "glitch"`; `osReduced` is `usePrefersReducedMotion()`. `onSelect` looks up the clicked place's index in `places` and opens `PlaceOverlay`; `onRotatedEnough` sets a local `advanced` flag that switches the instruction-prompt text. There is no `onSelectPlace` optional seam prop and no `Phase` enum threaded through — `DashboardShell` fully owns phase-to-flag translation before the globe ever sees it.
 
 ## Data Models
 
-### Place (compiled, runtime shape — `lib/globePlaces.ts`)
+### `Place` (`lib/places.ts`) — see Components and Interfaces above for the full shape.
 
-```typescript
-interface Place {
-  slug: string;   // kebab-case, unique, file-name-derived
-  name: string;
-  country: string;
-  lat: number;    // -90..90
-  lng: number;    // -180..180
-}
-```
+### `MapPalette` / `LandShapes` (`globeTexture.ts`) — see above.
 
-This is a deliberately small projection of the full Decap record (`public/admin/config.yml` / kit field shape) — the globe only needs identity, display name, country and coordinates. `region`, `city`, `legend`, `images`, etc. belong to the place-preview spec and are not read here, but flow through the compiled file unused so that spec can read the same `places.json` without a second build step.
+### `Control` (internal ref in `Globe.tsx`) — see above; Part B adds the `zoom` field.
 
-### Source place file (`content/places/<slug>.json`) — migrated shape
-
-The three existing sample files use the old ad hoc shape (`id`, `lon`, `placeholder`, no `status`). The data kit (`erebos-kiro-data-kit.zip`, `.kiro/steering/place-data.md`) defines the real shape used going forward: `slug`, `lat`, `lng`, `status: "draft" | "published"`, plus the full editorial fields (`images`, `chips`, `sources`, etc.) enforced by `scripts/validate-places.mjs`. This spec:
-
-- Migrates `content/places/harbour-lighthouse.json`, `night-library.json`, `old-assembly-hall.json` to the kit shape (`id`→`slug`, `lon`→`lng`, add `status: "published"`, drop `placeholder`), keeping `name`, `country`, `lat` and adding minimal `region`/`city` values inferred from the existing `summary`/`legend` text so the files stay internally consistent. Full editorial fields the globe does not read (`images`, `chips`, `sources`, `phenomena`, etc.) are added with minimal valid placeholder content so the files remain compatible with the kit's shape and validator; `legend` keeps the existing text (already within the kit's voice).
-- Rewrites `scripts/build-places.mjs` to filter on `status === "published"` (REQ-47) and to map each source file to the runtime `Place` shape (`slug`, `name`, `country`, `lat`, `lng`), dropping editorial-only fields from the compiled output so `public/places.json` stays small.
-
-```javascript
-// scripts/build-places.mjs (rewritten)
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-
-const dir = "content/places";
-const places = readdirSync(dir)
-  .filter((f) => f.endsWith(".json"))
-  .sort()
-  .map((f) => JSON.parse(readFileSync(`${dir}/${f}`, "utf8")))
-  .filter((p) => p.status === "published") // REQ-47
-  .map((p) => ({ slug: p.slug, name: p.name, country: p.country, lat: p.lat, lng: p.lng })); // REQ-45
-
-writeFileSync("public/places.json", JSON.stringify(places));
-console.log(`compiled ${places.length} published place(s) of ${readdirSync(dir).filter((f) => f.endsWith(".json")).length} total`);
-```
-
-- Adds an npm script, since none compiles places today: `"build:places": "node scripts/build-places.mjs"`, run before `next build` (mirroring the kit README's suggested `validate:places` step): `"build": "npm run build:places && next build"`.
-- Leaves `scripts/validate-places.mjs` (from the unpacked kit, once the user runs its setup step) as the authority on full-record shape; `build-places.mjs` only needs the five fields above and does not duplicate that validation.
-
-### `GlobeOrientation` / `AngularVelocity` / `Vec2` / `Vec3`
-
-Plain data, defined in `lib/globe.ts` above. `GlobeOrientation` is the single source of truth for the sphere's `rotation.y` (yaw) and an additional camera/mesh tilt (pitch); `AngularVelocity` drives inertia and idle spin uses a separate scalar (constant yaw speed, no pitch).
+There is no separate `content/places/*.json` migration to design here: the source files and `scripts/build-places.mjs` already use the real, final shape (`slug`, `lat`, `lng`, `status: "draft" | "published"`, full editorial fields), confirmed by reading both. An earlier design draft described this as still-pending migration work; that work is already done in the repo and is out of scope for this rewrite.
 
 ## Error Handling
 
 | Failure | Handling |
 |---|---|
-| `places.json` fails to fetch or returns invalid JSON | `loadPlaces` resolves to `[]`; `Globe` renders the sphere with zero points, no error (REQ-10.7). |
-| An individual place entry is missing a field or has out-of-range lat/lng | `parsePlace` returns `null` for that entry; it is filtered out before rendering; other places render normally. |
-| `globe.png` texture fails to load | `useTexture`'s error path sets a `textureFailed` flag; material falls back to a flat colour read from the active CSS custom property; points continue to render (REQ-101.5). |
-| WebGL unavailable | `GlobeRoot` detects this before mounting `Globe` and renders `AccessiblePlaceList` as a visible plain list instead of a canvas (REQ-101.6). |
-| Phase becomes `glitch` mid-drag or mid-inertia | The same effect that reacts to `isInteractive(phase)` turning false zeroes velocity and clears drag/hover/tap state; no error, just a state reset (REQ-13.5). |
-| Tab becomes hidden | Render loop pauses (`frameloop="demand"`); no simulation time elapses, so inertia/idle-spin/jitter do not "jump" on return (consistent with the atmosphere spec's elapsed-time model). |
-| Reduced motion toggles mid-interaction | Every per-frame function (`decayVelocity`, `isIdleSpinActive`, `jitterOffset`) takes `reducedMotion` as a plain argument evaluated fresh each call, so a toggle takes effect on the next frame with no special-case transition code. |
+| `/places.json` fails to fetch or returns invalid JSON | `usePlaces()`'s `.catch` sets `places` to `[]`; `Globe` renders the sphere with zero points, no error (REQ-10.7). |
+| An individual place entry is malformed (missing field, out-of-range lat/lng, duplicate slug) | `parsePlaces()` drops that entry and keeps the rest; `Globe`'s point count simply reflects the shorter, deduplicated list. |
+| `/data/land-110m.json` fails to fetch, or `landFromTopology()` cannot parse the response | `useLand()` resolves `land` to `[]`; `drawMap([], pal)` still renders the sea fill and grid, so the sphere shows an all-sea paper map rather than erroring or showing nothing. |
+| Place selected while `interactive` is `false` (glitch phase) | The hit-area mesh's `onClick` returns immediately without calling `onSelect` — no state change, no error. |
+| Phase becomes `glitch` mid-drag or mid-inertia | A `useEffect` keyed on `[interactive, glitch, osReduced, onRotatedEnough]` sets `ctl.current.dragging = false`, zeroes `vSpin`/`vTilt`, and clears `hoverObj.current` whenever `interactive` becomes `false` — a state reset, not an error. |
+| Reduced motion toggles mid-interaction | `osReduced` is read fresh out of the `flags` ref inside `useFrame` every frame, so a toggle takes effect on the very next frame with no special transition code. |
+| **(Part B)** A second pointer lifts mid-pinch | The active-pointer set drops to one entry; the gesture falls back to single-finger drag using that remaining pointer's subsequent moves, rather than erroring or freezing the zoom level. |
+| **(Part B)** Wheel/pinch/button zoom request arrives while `interactive` is `false` | The new zoom handlers check `flags.current.interactive` first, exactly like the existing drag/keyboard handlers, and no-op when `false`. |
 
 ## Correctness Properties
 
 *A property is a characteristic or behavior that should hold true across all valid executions of a system — essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
 
-### Property 1: Rotation input is proportional and accumulates correctly
+### Property 1: Drag rotation is proportional to pointer movement
 
-For any current `GlobeOrientation`, any pointer/finger delta, and any arrow-key press, applying `applyDragDelta` or `applyKeyboardStep` changes yaw/pitch by an amount proportional to (for drag) or equal to one configured step of (for keyboard) the input, in the same direction as the input, using only `globeConfig.rotation` values.
+For any pointer-move delta `(dx, dy)` and any value of `globeConfig.dragSensitivity`, the resulting change in `spin` equals `dx * dragSensitivity` and the resulting change in `tilt` (before clamping) equals `dy * dragSensitivity`, in the same sign as the input delta.
 
-**Validates: Requirements 8.1, 8.2, 8.7, 104.2**
+**Validates: Requirements 8.1, 8.2**
 
-### Property 2: Inertia decays monotonically to exactly zero, and is skipped under reduced motion
+### Property 2: Tilt stays within the configured range
 
-For any starting `AngularVelocity` and any number of successive `decayVelocity` calls with `reducedMotion = false`, each call's resulting magnitude is less than or equal to the previous magnitude, the sign never flips, and after enough calls the velocity becomes exactly `{ yawDegPerFrame: 0, pitchDegPerFrame: 0 }` and stays there. For any starting velocity with `reducedMotion = true`, a single `decayVelocity` call returns exactly zero velocity.
-
-**Validates: Requirements 8.3, 8.4, 8.6**
-
-### Property 3: Drag tilt stays within the configured limit
-
-For any starting pitch within the configured tilt range and any sequence of drag deltas applied via `applyDragDelta`, the resulting pitch is always within `[-tiltLimitDeg, tiltLimitDeg]` from `globeConfig.rotation`.
+For any starting tilt within `[minTilt, maxTilt]` and any delta applied through `clampTilt(tilt + delta, min, max)`, the result is always within `[min, max]` inclusive, regardless of how large the delta is or whether it would push the value outside the range in either direction.
 
 **Validates: Requirements 8.5**
 
-### Property 4: Idle spin starts only after the configured delay, resets on input, and is suppressed under reduced motion
+### Property 3: Inertia decays monotonically toward zero and snaps to exactly zero
 
-For any elapsed time since the last input, `isIdleSpinActive` returns `true` if and only if that elapsed time is at least `globeConfig.idleSpin.delayMs` and `reducedMotion` is `false`; for `reducedMotion = true`, it returns `false` for any elapsed time. For any sequence where a new input event resets "elapsed time since last input" to zero, `isIdleSpinActive` immediately returns `false` again regardless of how long it had been active beforehand.
+For any non-zero starting velocity and any sequence of successive frames with `dragging = false` and `osReduced = false`, each frame's velocity magnitude (after multiplying by `Math.exp((-dt * 1000) / inertiaMs)`) is less than or equal to the previous frame's magnitude, the sign never flips, and once the magnitude drops below `1e-4` the velocity becomes exactly `0` and stays there on every subsequent frame.
 
-**Validates: Requirements 9.1, 9.3, 9.4**
+**Validates: Requirements 8.3, 8.4**
 
-### Property 5: Exactly one point per place, positioned on the sphere, regardless of texture state
+### Property 4: Reduced motion suppresses inertia and idle spin but never blocks drag or keyboard input
 
-For any list of places (including the empty list, and including a list where the texture-load flag is either true or false), the number of rendered `Place_Point`s equals the number of places in that list, and no error is thrown. For any single valid place, the point's position is the result of `latLngToVector3(place.lat, place.lng, radius)`, which has magnitude equal to `radius`.
+For any velocity state, when `osReduced = true` the per-frame update sets `vSpin` and `vTilt` to exactly `0` rather than decaying them, and the idle auto-rotate subtraction is skipped entirely regardless of how long it has been since the last input. Drag (Property 1) and keyboard rotation (Property 6) apply their deltas identically whether `osReduced` is `true` or `false`, since neither handler reads `osReduced`.
 
-**Validates: Requirements 10.1, 10.2, 10.7, 101.5**
+**Validates: Requirements 8.6, 8.7, 9.4, 105.1, 105.3**
 
-### Property 6: Latitude/longitude to XYZ projection round-trips
+### Property 5: Idle spin starts only after the configured delay and resets on input
 
-For any latitude in `[-90, 90]` and any longitude in `[-180, 180]`, and any positive radius, `vector3ToLatLng(latLngToVector3(lat, lng, radius), radius)` returns a latitude and longitude equal to the original values within a small floating-point tolerance (accounting for the pole case where longitude is not uniquely defined).
+For any elapsed time `now - lastInteract`, the idle auto-rotate step runs if and only if that elapsed time is strictly greater than `globeConfig.idleResumeMs`, `osReduced` is `false`, and the current `vSpin` is exactly `0`. Any input event that updates `lastInteract` to the current time makes this condition `false` again immediately afterward, regardless of how long idle spin had already been running.
+
+**Validates: Requirements 9.1, 9.2, 9.3**
+
+### Property 6: Keyboard arrow steps rotate by a fixed amount in the correct direction, with tilt still clamped
+
+For any starting `spin`/`tilt` and any arrow key, `ArrowLeft`/`ArrowRight` change `spin` by exactly ∓/± one 10-degree step (in radians) and `ArrowUp`/`ArrowDown` change `tilt` by exactly ± one 10-degree step before being passed through `clampTilt`, so the resulting tilt never leaves `[minTilt, maxTilt]` even when the step would otherwise push it out.
+
+**Validates: Requirements 104.2, 8.5**
+
+### Property 7: Latitude/longitude and sphere-vector conversion round-trips
+
+For any latitude in `(-90, 90)` and any longitude in `(-180, 180)` and any positive radius, `vectorToLatLng(latLngToVector(lat, lng, r))` returns a latitude and longitude equal to the originals within floating-point tolerance.
+
+**Validates: Requirements 10.1, 10.2**
+
+### Property 8: Spin-for-longitude and longitude-for-spin round-trip
+
+For any longitude in `[-180, 180]`, `longitudeForSpin(spinForLongitude(lng))` equals `lng` within floating-point tolerance.
 
 **Validates: Requirements 10.2**
 
-### Property 7: Hover label shows the hovered place and hides on unhover or far-side position
+### Property 9: `spinDegrees` is always non-negative
 
-For any place and any `GlobeOrientation`, if that place is hovered and `isFacingCamera` is `true` for it, the computed `Hover_Label` content contains the place's name and country. For any place that was hovered and then unhovered, or whose `isFacingCamera` becomes `false` while still "hovered," the computed label is hidden (`null`).
+For any signed rotation delta in radians, positive or negative, `spinDegrees` returns a value greater than or equal to `0`, equal in magnitude to the delta converted to degrees.
 
-**Validates: Requirements 11.1, 11.2, 11.5**
+**Validates: Requirements 12.4**
 
-### Property 8: Tap-revealed label is visible immediately and hides after the configured duration
+### Property 10: Exactly one rendered point per place, independent of land/texture state
 
-For any tap event, `isTapLabelVisible(0, config)` is `true`, and for any elapsed time at least `globeConfig.hoverLabel.tapDurationMs` since that tap with no further tap, `isTapLabelVisible` is `false`.
+For any list of places — including the empty list, and regardless of whether the land-outline fetch succeeded or failed — the number of place groups `Scene` builds equals the number of places in that list, with no exception thrown; each group's position has the same distance from the origin (`* 1.004`) for every place.
 
-**Validates: Requirements 11.4**
+**Validates: Requirements 10.1, 10.7, 101.5**
 
-### Property 9: Rotation_Total accumulates accepted deltas and crosses the threshold exactly once
+### Property 11: Hover/click-eligibility follows the front-facing threshold, gated by interactivity
 
-For any starting `rotationTotalDeg` below `globeConfig.instructionPrompt.advanceThresholdDeg` and any sequence of non-negative rotation deltas from drag or keyboard input applied via `accumulateRotation`, `crossedThreshold` is `true` on exactly the first call whose cumulative sum reaches or exceeds the threshold, and `false` on every call before and after that one; the returned `rotationTotalDeg` always equals the sum of the starting value and all deltas applied so far.
+For any surface normal z-component and the fixed threshold `0.08`, `isFrontFacing(normalZ, 0.08)` is `true` if and only if `normalZ > 0.08`. The hover label's computed opacity is `1` only when the hovered point is front-facing **and** `interactive` is `true`; it is `0` whenever either condition fails, including immediately when `interactive` transitions to `false` regardless of the previous hover state.
 
-**Validates: Requirements 12.2, 104.3**
+**Validates: Requirements 11.2, 11.5, 13.7**
 
-### Property 10: Non-interactive phases accept no input and force motion state to neutral
+### Property 12: Rotation accumulates and the rotated-enough callback fires exactly once
 
-For any phase where `isInteractive(phase)` is `false` (currently only `glitch`), applying any drag delta, keyboard step, hover event, or tap event leaves `GlobeOrientation`, `AngularVelocity`, `rotationTotalDeg`, and the hover/tap label state unchanged from their values immediately before the event. For any prior state with non-zero velocity, an active drag, or a visible label, the moment the phase transitions to a non-interactive phase, velocity becomes zero, the drag-active flag becomes `false`, and the label becomes hidden.
+For any starting `accumDeg` below `globeConfig.promptAdvanceDeg` and any sequence of non-negative `spinDegrees()` increments added to it, `onRotatedEnough()` fires on exactly the first update that brings the cumulative total to or past the threshold, and never fires again on any later update, because `advanced` is set `true` the first time and checked before every subsequent call.
 
-**Validates: Requirements 12.4, 13.1, 13.5, 13.7**
+**Validates: Requirements 12.2**
 
-### Property 11: Glitch jitter stays within the configured amplitude and is zero under reduced motion
+### Property 13: Non-interactive state blocks all pointer/keyboard mutation and forces motion to neutral
 
-For any tick index and `reducedMotion = false`, the magnitude of `jitterOffset(tickIndex, config, false)` is less than or equal to `globeConfig.glitchJitter.amplitude`. For any tick index with `reducedMotion = true`, `jitterOffset` returns exactly `{ x: 0, y: 0, z: 0 }`.
+For any `Control` state, when `interactive` is `false`, calling the drag-start, drag-move, keyboard, or point hover/click handlers leaves `spin`, `tilt`, `vSpin`, `vTilt`, `accumDeg` and the hovered-object reference unchanged. The moment `interactive` transitions from `true` to `false`, the same render's effect sets `dragging` to `false`, `vSpin`/`vTilt` to `0`, and clears the hovered-object reference, regardless of what they were immediately before.
 
-**Validates: Requirements 13.2, 13.6**
+**Validates: Requirements 13.1, 13.5**
 
-### Property 12: Pixel ratio cap follows the configured breakpoint
+### Property 14: Click-vs-drag is a hard threshold on pointer travel
 
-For any viewport width greater than or equal to `globeConfig.pixelRatio.breakpointPx`, `pixelRatioCap` returns `globeConfig.pixelRatio.desktopCap`. For any viewport width less than the breakpoint, it returns `globeConfig.pixelRatio.mobileCap`.
+For any pointer-travel-since-down distance strictly less than or equal to `globeConfig.clickSlopPx`, a release on a place's hit-area mesh fires `onSelect`. For any distance strictly greater than `globeConfig.clickSlopPx`, it does not.
 
-**Validates: Requirements 102.3, 102.4**
+**Validates: Requirements 14.2**
 
-### Property 13: The accessible place list has exactly one entry per place with correct text
+### Property 15: Accessible place list has exactly one entry per place
 
-For any list of places, `AccessiblePlaceList` renders exactly one list item per place, and each item's text content includes that place's name and country.
+For any list of places, the visually-hidden `<ul>` renders exactly one `<li>` per place, and that item's button text contains the place's name and country.
 
 **Validates: Requirements 104.1**
 
-### Property 14: Touch gesture classification has a hard threshold
+### Property 16: Zoom is clamped to the configured range (Part B)
 
-For any total movement distance strictly less than `globeConfig.touch.tapMaxDistancePx`, `classifyTouch` returns `"tap"`. For any total movement distance greater than or equal to that threshold, it returns `"drag"`.
+For any current zoom value within `[minCameraZ, cameraZ]` and any delta (positive or negative, arbitrarily large), `clampZoom(current, delta, min, max)` returns a value within `[min, max]` inclusive — mirroring `clampTilt`'s existing clamp behavior exactly.
 
-**Validates: Requirements 107.3**
+**Validates: Requirements 109.1, 109.2, 109.4**
+
+### Property 17: Wheel, pinch and button zoom all route through the same clamp function (Part B)
+
+For any wheel-delta-derived step (`deltaY` sign times `zoomWheelStep`), any pinch-distance-derived step (pinch delta times `zoomPinchSensitivity`), and any button-press step (± `zoomButtonStep`), the resulting zoom value is identical to calling `clampZoom` directly with that same numeric delta — there is no separate, divergent clamping logic for any one of the three input sources.
+
+**Validates: Requirements 109.1, 109.2, 109.3**
+
+### Property 18: Zoom holds its value under a zero delta and never decays on its own (Part B)
+
+For any zoom value and any number of per-frame updates where no wheel, pinch or button input occurred, the zoom value is unchanged from one frame to the next — unlike `vSpin`/`vTilt`, there is no inertia or idle-decay term applied to `zoom`.
+
+**Validates: Requirements 109.7**
+
+### Property 19: Zoom-at-bound disables the corresponding button (Part B)
+
+For any zoom value exactly equal to `cameraZ` (Min_Zoom), the Zoom_Out control's `disabled` prop is `true`; for any zoom value exactly equal to `minCameraZ` (Max_Zoom), the Zoom_In control's `disabled` prop is `true`. For any zoom value strictly between the two bounds, both controls' `disabled` prop is `false`.
+
+**Validates: Requirements 109.12**
+
+### Property 20: Non-interactive state blocks all zoom input identically to existing input (Part B)
+
+For any `Control` state, when `interactive` is `false`, calling the wheel handler, the pinch-move handler, or either zoom button's click handler leaves `zoom` unchanged — the same guard-clause pattern already proven in Property 13, extended to the three new zoom entry points.
+
+**Validates: Requirements 109.9, 13.1**
+
+### Property 21: `clampZoom` is a pure, state-free function regardless of reduced-motion (Part B)
+
+For any two calls to `clampZoom` with identical arguments, the return value is identical — the function reads no ref, no timer and no `osReduced` flag, so "reduced motion applies zoom as a direct jump, not an eased animation" holds by construction: there is no separate eased code path to disable, because none is ever added for zoom.
+
+**Validates: Requirements 109.13**
 
 ## Testing Strategy
 
-**Unit tests** (example-based, in `components/globe/__tests__/` and `lib/__tests__/`):
-- Initial `Instruction_Prompt` text is `settings.globe.prompts[0]` on first render (REQ-12.1).
-- `GlobeRoot` renders `AccessiblePlaceList` as the visible UI (not `Globe`) when the WebGL probe fails (REQ-101.6).
-- `places.json`'s URL is present in `buildManifest()`'s output (REQ-101.4), following the existing pattern in `scripts/check-asset-budget.ts`.
-- Clicking a `Place_Point` with no `onSelectPlace` passed causes no visible state change (REQ-14.2).
-- `visibilitychange` to hidden stops the `useFrame` callback from running; visible resumes it (REQ-102.5).
-- One-finger drag calls `event.preventDefault()` / relies on `touch-action: none` so the page does not scroll (REQ-107.1).
-- Phase `glitch` → `recovery` clears jitter and re-enables input (checked via `isInteractive`) (REQ-13.4).
-- Skip-intro path: once phase is `beige`, `isInteractive(beige)` is `true` and the globe shows the warm/beige look (REQ-108.3).
-- `parsePlace` rejects a representative malformed entry (missing `slug`, out-of-range `lat`) and accepts a representative valid one.
-- `scripts/build-places.mjs` output contains only `status: "published"` entries when run against a fixture directory with a mix of draft/published files.
+**Unit tests** (`lib/__tests__/dashboard.property.test.ts` and similar, example-based):
+- `parsePlaces` drops a representative set of malformed entries (missing `slug`, out-of-range `lat`, wrong-typed `lng`, duplicate `slug`) and keeps the valid ones (already present; REQ-10.7, REQ-30).
+- `formatClock`/`formatCoordinates`/`fileNumber`-style example checks are out of scope for this spec; listed here only to show the existing file's pattern that the new tests below should follow.
+- Initial render: the instruction prompt shows the "drag to rotate" string before any rotation (REQ-12.1).
+- A click on a place's hit-area mesh with `e.delta` over `clickSlopPx` does not call `onSelect` (REQ-14.2, example case alongside Property 14).
+- `landFromTopology` returns `[]` (not a throw) for a malformed topology object (REQ-101.5 fallback path).
+- **(Part B)** The Zoom_In/Zoom_Out buttons are real `<button>` elements reachable by Tab, each calling the shared zoom-step function on click, Enter and Space (REQ-109.3, REQ-109.11).
+- **(Part B)** A second pointer lifting mid-pinch leaves the gesture tracking exactly one remaining pointer, and a subsequent move from that pointer behaves like an ordinary single-finger drag (REQ-109's pinch-to-drag fallback, see Error Handling).
 
-**Property tests** (`lib/__tests__/globe.property.test.ts`, `fast-check`, minimum 100 iterations each, tagged `Feature: globe, Property N: <text>`):
-- One test per property above (Properties 1-14), generating orientations, velocities, deltas, place lists (including the empty list and lists with duplicate slugs), lat/lng pairs across the full valid range including poles (`lat = ±90`), viewport widths spanning the breakpoint, and touch distances spanning the tap/drag threshold.
-- Property 5 and Property 6 share place/lat-lng generators; Property 10 shares a phase generator with the existing `isInteractive` tests in the atmosphere-sequence spec rather than redefining phase enumeration.
+**Property tests** (extend `lib/__tests__/dashboard.property.test.ts`, `fast-check`, minimum 100 iterations each, tagged `Feature: globe, Property N: <text>`):
+- One test per property above (Properties 1-21), reusing the existing file's generators for latitude/longitude pairs, spins and tilts where it already has them (`latLngToVector`/`vectorToLatLng`/`spinForLongitude`/`longitudeForSpin` are already covered there today) and adding new generators for: pointer-move deltas, velocity sequences, elapsed-idle durations, arrow-key sequences, place-list lengths (including zero), pointer-travel distances spanning `clickSlopPx`, and — for Part B — zoom deltas and current-zoom values spanning `[minCameraZ, cameraZ]` plus values outside that range to confirm clamping.
+- Properties 13 and 20 share the same "interactive=false blocks mutation" generator/harness, parameterized by which handler is under test, rather than duplicating the harness.
+- Property 16 and Property 2 (`clampTilt`) share the same test structure, since `clampZoom` is designed to mirror `clampTilt`'s signature and behavior exactly.

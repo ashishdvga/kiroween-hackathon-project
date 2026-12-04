@@ -9,16 +9,19 @@
  * flicker, no dark phase, no glitch, no scrambling. It is then a normal,
  * beige dashboard (REQ-35, REQ-36).
  */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import settings from "@/content/settings.json";
 import { getSharedAudioEngine } from "@/lib/audioEngine";
+import { audioConfig } from "@/config/opening.config";
 import { setSoundOn, useSoundOn } from "@/lib/comfort";
 import type { PhaseState } from "@/lib/phaseMachine";
 import type { Place } from "@/lib/places";
 import { setCalmMode, useCalmMode, usePrefersReducedMotion, useReducedMotionMode } from "@/lib/reducedMotion";
 import { usePresence } from "@/lib/usePresence";
-import { Controls, ClockPanel, Logo, LiveReadouts, MeterPanel } from "./Hud";
+import { Controls, ClockPanel, Logo, LiveReadouts, MeterPanel, ZoomControls } from "./Hud";
 import GlobeRoot from "./GlobeRoot";
+import type { GlobeHandle } from "./Globe";
+import { globeConfig } from "@/config/opening.config";
 import PlaceOverlay from "./PlaceOverlay";
 import ScrambleText from "./ScrambleText";
 import { useAtmosphere, usePlaces } from "./hooks";
@@ -45,6 +48,20 @@ export function DashboardShell({ state }: DashboardShellProps) {
     return Number.isInteger(n) && n >= 0 ? n : null;
   });
   const [advanced, setAdvanced] = useState(false);
+  const globeRef = useRef<GlobeHandle>(null);
+  const [zoomBounds, setZoomBounds] = useState({ atMin: true, atMax: false });
+
+  // REQ-109.12: poll the globe's current zoom (a ref, not React state, inside
+  // Globe itself) at a light interval so the Zoom_In/Zoom_Out buttons disable
+  // at the right bound without the globe's per-frame loop driving React state.
+  useEffect(() => {
+    const id = setInterval(() => {
+      const zoom = globeRef.current?.getZoom();
+      if (zoom === undefined) return;
+      setZoomBounds({ atMin: zoom >= globeConfig.cameraZ, atMax: zoom <= globeConfig.minCameraZ });
+    }, 150);
+    return () => clearInterval(id);
+  }, []);
 
   // REQ-36: Sound off silences the shared audio engine. The choice is remembered (REQ-40).
   useEffect(() => {
@@ -54,6 +71,20 @@ export function DashboardShell({ state }: DashboardShellProps) {
   const glitch = atm.phase === "glitch";
   const dark = atm.visual === "dark" || atm.visual === "glitch";
   const flushing = atm.phase === "dark" || atm.phase === "glitch";
+
+  // REQ-17.1, REQ-17.3: the glitch phase gets its own looping audio layer,
+  // crossfaded in from the warm hum when the glitch starts and crossfaded
+  // back out when recovery begins. A gain ramp, not a hard stop, so there is
+  // no click or gap (audio.md).
+  const wasGlitch = useRef(false);
+  useEffect(() => {
+    if (glitch && !wasGlitch.current) {
+      getSharedAudioEngine().crossfade("warmHum", "anomalyAudio", audioConfig.crossfadeMs);
+    } else if (!glitch && wasGlitch.current) {
+      getSharedAudioEngine().crossfade("anomalyAudio", "warmHum", audioConfig.crossfadeMs);
+    }
+    wasGlitch.current = glitch;
+  }, [glitch]);
 
   // REQ-13, REQ-19: the globe and the overlay ignore input while the glitch runs.
   useEffect(() => {
@@ -83,7 +114,7 @@ export function DashboardShell({ state }: DashboardShellProps) {
     >
       <div className="d-grid">
         <header className="d-area-logo d-jit">
-          <Logo dark={dark} />
+          <Logo />
         </header>
         <div className="d-area-readouts d-jit">
           <LiveReadouts locations={places.length} users={presence} scramble={glitch} reduced={reduced} />
@@ -91,6 +122,7 @@ export function DashboardShell({ state }: DashboardShellProps) {
         <main className="d-area-globe" aria-label="Globe">
           <div className="globe-box">
             <GlobeRoot
+              ref={globeRef}
               places={places}
               interactive={!glitch}
               glitch={glitch}
@@ -98,6 +130,12 @@ export function DashboardShell({ state }: DashboardShellProps) {
               osReduced={osReduced}
               onSelect={onSelect}
               onRotatedEnough={onRotatedEnough}
+            />
+            <ZoomControls
+              atMin={zoomBounds.atMin}
+              atMax={zoomBounds.atMax}
+              onZoomIn={() => globeRef.current?.zoomIn()}
+              onZoomOut={() => globeRef.current?.zoomOut()}
             />
           </div>
         </main>

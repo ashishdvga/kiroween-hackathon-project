@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/build-places.mjs --include-drafts",
+    "predev": "node scripts/build-places.mjs",
     "dev": "next dev",
     "build:places": "node scripts/build-places.mjs",
-    "build": "npm run build:places && next build",
+    "build": "node scripts/validate-places.mjs --published-only && node scripts/build-places.mjs && node scripts/optimise-images.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest --run",
@@ -39,8 +39,10 @@
     "eslint-config-next": "16.4.0",
     "fast-check": "^4.11.0",
     "jsdom": "^29.1.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2"
   }
 }

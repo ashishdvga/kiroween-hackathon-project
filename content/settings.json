@@ -7,9 +7,6 @@
   },
   "dashboard": {
     "logoAlt": "Red torii gate",
-    "byLabel": "BY",
-    "kalvecAlt": "Kalvec",
-    "kalvecUrl": "",
     "locationsLabel": "HAUNTED LOCATIONS LIVE",
     "usersLabel": "USERS LIVE NOW",
     "unavailable": "—",

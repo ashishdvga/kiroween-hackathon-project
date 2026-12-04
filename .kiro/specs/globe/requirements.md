@@ -4,7 +4,7 @@
 
 The Globe is the centre of the Erebos Archive dashboard and the visitor's first task: rotate it and see the haunted locations scattered across the world. It is a low-poly sphere rendered with react-three-fiber, textured with `globe.png`, with one glowing point per published place. It reads as a faded paper map in the warm phase, dims with brighter and redder points in the dark phase, and jitters during the glitch phase.
 
-This document covers REQ-8 to REQ-14 from `docs/dev-spec.md`. Requirement numbers match the dev spec. Criteria that come from the clarify answers and are NOT in the dev spec are tagged **[ASSUMPTION]**. Requirements 101 to 108 (tagged ASM-1 to ASM-8) have no dev-spec number, are entirely assumptions, and use numbers above 100 so they cannot be confused with REQ-n.
+This document covers REQ-8 to REQ-14 from `docs/dev-spec.md`. Requirement numbers match the dev spec. Criteria that come from the clarify answers and are NOT in the dev spec are tagged **[ASSUMPTION]**. Requirements 101 to 109 (tagged ASM-1 to ASM-9) have no dev-spec number, are entirely assumptions, and use numbers above 100 so they cannot be confused with REQ-n. Requirement 109 (zoom) is a later addition, requested after the globe shipped, to make dense clusters of points easier to tell apart.
 
 Out of scope: the place preview (specified separately), the glitch scramble of dashboard text (REQ-18), and the phase timer (REQ-15).
 
@@ -24,6 +24,8 @@ Out of scope: the place preview (specified separately), the glitch scramble of d
 - **Select_Seam**: The `onSelectPlace(place)` callback prop on the Globe, reserved for the place preview spec.
 - **Reduced_Motion**: The state in which `prefers-reduced-motion` is set or Calm mode is on.
 - **Globe_Texture**: The `globe.png` file in `public/textures/`.
+- **Zoom_In** / **Zoom_Out**: The two small on-screen buttons near the Globe that step the zoom level in or out, for visitors without a wheel or a touch gesture.
+- **Min_Zoom** / **Max_Zoom**: The camera-distance limits of the zoom range in Globe_Config. Min_Zoom is the default, zoomed-out view; Max_Zoom is the closest the Visitor can zoom in.
 
 ## Requirements
 
@@ -38,7 +40,7 @@ Out of scope: the place preview (specified separately), the glitch scramble of d
 3. WHEN the Visitor releases a drag, THE Globe SHALL continue rotating with Inertia and slow to a stop.
 4. THE Globe SHALL read the Inertia decay rate from Globe_Config. **[ASSUMPTION]**
 5. WHILE the Visitor drags the Globe, THE Globe SHALL limit vertical tilt to the range set in Globe_Config so the poles stay upright. **[ASSUMPTION]**
-6. WHILE Reduced_Motion is active, WHEN the Visitor releases a drag, THE Globe SHALL stop at once without Inertia. **[ASSUMPTION]**
+6. WHILE Reduced_Motion is active, WHEN the Visitor releases a drag, THE Globe SHALL apply one final position update reflecting the last movement delta and then stop at once without Inertia. **[ASSUMPTION]**
 7. WHILE Reduced_Motion is active, THE Globe SHALL still rotate in response to manual dragging. **[ASSUMPTION]**
 
 ### Requirement 9: Idle spin (REQ-9)
@@ -88,7 +90,7 @@ Out of scope: the place preview (specified separately), the glitch scramble of d
 1. WHEN the dashboard first appears, THE Instruction_Prompt SHALL show "Drag to rotate the globe."
 2. WHEN Rotation_Total reaches at least 45 degrees, THE Instruction_Prompt SHALL advance to "Each light is a haunted place."
 3. THE Globe SHALL read the 45-degree threshold and both prompt strings from Globe_Config or `content/settings.json`. **[ASSUMPTION: the dev spec lists prompts under settings; the 45 degrees value is placed in Globe_Config]**
-4. WHILE the Phase is Glitch, THE Globe SHALL leave Rotation_Total unchanged.
+4. WHILE the Phase is Glitch, THE Globe SHALL leave Rotation_Total unchanged. If the Instruction_Prompt had already advanced past "Drag to rotate the globe." before Glitch started, it SHALL keep showing its already-advanced text through the Glitch phase, independent of the frozen Rotation_Total. **[ASSUMPTION]**
 5. WHEN a later prompt is added by the place preview spec, THE Instruction_Prompt SHALL accept it as a further entry in the prompt list. **[ASSUMPTION]**
 6. WHEN the Instruction_Prompt advances, THE Instruction_Prompt SHALL change text without flashing and without animation that violates REQ-34.
 
@@ -126,7 +128,7 @@ Out of scope: the place preview (specified separately), the glitch scramble of d
 2. THE Globe_Texture SHALL be 1 MB or smaller.
 3. THE Globe SHALL use a low-poly sphere with the segment count set in Globe_Config. **[ASSUMPTION]**
 4. THE Globe SHALL load the Globe_Texture and Places_Data through the preloader asset list (REQ-1).
-5. IF the Globe_Texture fails to load, THEN THE Globe SHALL render the sphere in a flat palette colour and keep the Place_Points working. **[ASSUMPTION]**
+5. IF the Globe_Texture fails to load, THEN THE Globe SHALL render the sphere in a flat palette colour, and SHALL keep the Place_Points working independently: a failure of the flat-colour fallback and a failure of the Place_Points are tracked and reported as separate failures, not a single combined one. **[ASSUMPTION]**
 6. IF WebGL is unavailable, THEN THE Globe SHALL show a plain text list of places in place of the sphere. **[ASSUMPTION]**
 
 ### Requirement 102: Frame rate and pixel ratio (ASM-2, assumption)
@@ -187,7 +189,7 @@ Out of scope: the place preview (specified separately), the glitch scramble of d
 
 #### Acceptance Criteria
 
-1. WHEN the Visitor drags with one finger on the Globe, THE Globe SHALL rotate and not scroll or zoom the page. **[ASSUMPTION]**
+1. WHEN the Visitor drags with one finger on the Globe, THE Globe SHALL rotate and not scroll or zoom the page. A two-finger pinch zooms the Globe itself (Requirement 109) rather than the page. **[ASSUMPTION]**
 2. WHERE the screen is narrower than 768 px, THE Globe SHALL fill the centre area without covering the controls row (REQ-43).
 3. WHEN the Visitor taps a Place_Point with a finger, THE Globe SHALL treat the touch as a tap and not as a drag. **[ASSUMPTION]**
 
@@ -200,3 +202,26 @@ Out of scope: the place preview (specified separately), the glitch scramble of d
 1. THE Globe SHALL receive the current Phase from the phase state machine in `lib/`. **[ASSUMPTION]**
 2. THE Globe SHALL run no phase timer of its own.
 3. IF the Skip intro control is used, THEN THE Globe SHALL show the restored beige look and accept input at once. **[ASSUMPTION]**
+
+### Requirement 109: Zoom (ASM-9, assumption)
+
+**User Story:** As a visitor, I want to zoom into the globe, so that I can tell apart points that sit close together in a cluster.
+
+*Not in `docs/dev-spec.md`. Added at the product owner's request after the shipped globe made it hard to pick out an individual point in a dense cluster.*
+
+#### Acceptance Criteria
+
+1. WHEN the Visitor scrolls the mouse wheel or trackpad over the Globe, THE Globe SHALL zoom in on scroll toward the Globe and zoom out on scroll away from the Globe, centred on the current view. **[ASSUMPTION]**
+2. WHEN the Visitor pinches with two fingers on the Globe, THE Globe SHALL zoom in on a spreading pinch and zoom out on a pinching-closed gesture, and SHALL NOT zoom or scroll the surrounding page. **[ASSUMPTION]**
+3. THE Globe SHALL show a Zoom_In control and a Zoom_Out control near the Globe, each operable by click, tap, Enter and Space, for visitors without a wheel or a touch gesture. **[ASSUMPTION]**
+4. THE Globe SHALL clamp the zoom between Min_Zoom and Max_Zoom from Globe_Config. **[ASSUMPTION]**
+5. THE Globe SHALL set Min_Zoom to the camera distance already used before this requirement (REQ-101 to REQ-14's `cameraZ`), so the Globe never zooms out past the current default view. **[ASSUMPTION]**
+6. THE Globe SHALL set Max_Zoom to a camera distance close enough that two Place_Points 1 degree of arc apart on the sphere surface render far enough apart on screen to click independently. **[ASSUMPTION]**
+7. WHEN the Visitor stops scrolling, pinching or pressing a Zoom control, THE Globe SHALL hold the current zoom level and SHALL NOT zoom back out on its own. **[ASSUMPTION]**
+8. Idle_Spin, Inertia and drag rotation SHALL continue to work at any zoom level between Min_Zoom and Max_Zoom. **[ASSUMPTION]**
+9. WHILE the Phase is Glitch, THE Globe SHALL ignore scroll, pinch and the Zoom controls, consistent with Requirement 13. **[ASSUMPTION]**
+10. THE Globe SHALL read Min_Zoom, Max_Zoom and the zoom step per scroll notch, pinch unit and Zoom control press from Globe_Config, with no literal zoom value in component code. **[ASSUMPTION]**
+11. THE Zoom_In and Zoom_Out controls SHALL be reachable by keyboard tab order and SHALL show a visible focus outline in both palettes (REQ-38, REQ-39).
+12. WHEN the Globe is at Min_Zoom, THE Zoom_Out control SHALL be disabled; WHEN the Globe is at Max_Zoom, THE Zoom_In control SHALL be disabled. **[ASSUMPTION]**
+13. WHILE Reduced_Motion is active, THE Globe SHALL change zoom level by direct jump rather than an eased or inertial animation. **[ASSUMPTION]**
+14. THE Globe SHALL change zoom level at most 3 times in any 1 second when the change would alter overall brightness or colour (REQ-34); this does not limit the rate of smooth, continuous zoom brightness-neutral motion itself. WHEN a 4th brightness-altering zoom change is requested within the same 1-second window, THE Globe SHALL drop that request and hold the current zoom level until the window resets, rather than queue it. **[ASSUMPTION]**

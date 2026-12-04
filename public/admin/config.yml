@@ -1,0 +1,186 @@
+# Decap CMS config for the Erebos Archive places collection.
+# Field names, option lists and limits are copied from
+# scripts/validate-places.mjs and .kiro/steering/place-data.md.
+# Do not edit them here without changing the kit first.
+#
+# The validator (scripts/validate-places.mjs) is the real gate. Decap's
+# pattern/min/max checks are editor-side help only. The word-count regexes
+# below count whitespace-separated tokens, as the validator does.
+
+backend:
+  name: github
+  # PLACEHOLDER: replace with the real "owner/repo" before deploying (checklist task 11.1).
+  repo: "ashishdvga/kiroween-hackathon-project"
+  branch: main
+  # PLACEHOLDER: replace with the deployed site origin, e.g. the Vercel URL (checklist task 11.1).
+  base_url: "https://kiroween-hackathon-project.vercel.app/"
+  auth_endpoint: api/auth
+
+publish_mode: editorial_workflow
+
+media_folder: public/uploads/places
+public_folder: /uploads/places
+
+collections:
+  - name: places
+    label: Places
+    label_singular: Place
+    folder: content/places
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: slug
+    fields:
+      - { name: name, label: Name, widget: string }
+      - name: slug
+        label: Slug
+        widget: string
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Lower-case kebab-case, same as the file name"]
+      - { name: country, label: Country, widget: string }
+      - { name: region, label: Region, widget: string }
+      - { name: city, label: City, widget: string }
+      - { name: lat, label: Latitude, widget: number, value_type: float, min: -90, max: 90, step: 0.0001 }
+      - { name: lng, label: Longitude, widget: number, value_type: float, min: -180, max: 180, step: 0.0001 }
+      - { name: status, label: Status, widget: select, options: [draft, published], default: draft }
+      - name: legend
+        label: Legend
+        widget: text
+        hint: "60 to 100 words. Frame claims as reported. No exclamation marks."
+        pattern: ["^\\s*(?:\\S+\\s+){59,99}\\S+\\s*$", "Must be 60 to 100 words"]
+      - name: images
+        label: Images
+        widget: list
+        min: 4
+        max: 4
+        hint: "Exactly 4. The first is the cover."
+        fields:
+          - { name: src, label: File, widget: image }
+          - { name: alt, label: Alt text, widget: string }
+          - { name: credit, label: Credit, widget: string }
+          - { name: licence, label: Licence, widget: select, options: ["CC0", "Public domain", "CC BY", "CC BY-SA"] }
+          - { name: sourceUrl, label: Source URL, widget: string }
+      - name: chips
+        label: Chips
+        widget: select
+        multiple: true
+        min: 1
+        max: 3
+        options: ["Curse", "Apparition", "Possession", "Ritual", "Black Magic", "Unknown Entity", "Vanishing", "Abandoned", "Religion", "On Screen"]
+      - name: type
+        label: Type
+        widget: select
+        options:
+          - castle
+          - fort
+          - palace
+          - manor
+          - house
+          - hotel
+          - inn or pub
+          - theatre
+          - hospital or asylum
+          - prison
+          - temple or church
+          - cemetery
+          - ship or lighthouse
+          - bridge or road
+          - forest or lake
+          - cave
+          - village
+          - school
+          - tunnel or mine
+          - other
+      - { name: era, label: Era, widget: string }
+      - name: phenomena
+        label: Phenomena
+        widget: select
+        multiple: true
+        min: 1
+        options: ["apparition", "footsteps", "voices", "screams", "cold spots", "objects moving", "lights", "music", "smells", "touch", "shadow figures", "animals"]
+      - { name: openToVisitors, label: Open to visitors, widget: select, options: ["yes", "limited", "exterior-only", "no"] }
+      - name: visiting
+        label: Visiting
+        widget: string
+        hint: "One line, 25 words or fewer. No prices."
+        pattern: ["^\\s*(?:\\S+\\s+){0,24}\\S+\\s*$", "Must be 1 to 25 words"]
+      - name: sources
+        label: Sources
+        widget: list
+        min: 2
+        hint: "At least 2, from at least 2 different websites."
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: url, label: URL, widget: string }
+      - { name: namedFigure, label: Named figure, widget: string, required: false }
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        field: { name: tag, label: Tag, widget: string }
+
+  - name: settings
+    label: Settings
+    files:
+      - name: settings
+        label: Site settings
+        file: content/settings.json
+        format: json
+        fields:
+          - { name: siteName, label: Site name, widget: string }
+          - name: landing
+            label: Landing
+            widget: object
+            fields:
+              - { name: promptLabel, label: Prompt label, widget: string }
+              - { name: promptAriaLabel, label: Prompt aria label, widget: string }
+              - { name: imageSrc, label: Image path, widget: string }
+          - name: dashboard
+            label: Dashboard
+            widget: object
+            fields:
+              - { name: logoAlt, label: Logo alt text, widget: string }
+              - { name: locationsLabel, label: Locations label, widget: string }
+              - { name: usersLabel, label: Users label, widget: string }
+              - { name: unavailable, label: Unavailable placeholder, widget: string }
+              - { name: soundOn, label: Sound on, widget: string }
+              - { name: soundOff, label: Sound off, widget: string }
+              - { name: calmMode, label: Calm mode, widget: string }
+              - name: instructions
+                label: Instructions
+                widget: object
+                fields:
+                  - { name: drag, label: Drag, widget: string }
+                  - { name: lights, label: Lights, widget: string }
+                  - { name: flushing, label: Flushing, widget: string }
+              - name: meter
+                label: Meter
+                widget: object
+                fields:
+                  - { name: detecting, label: Detecting, widget: string }
+                  - { name: flushing, label: Flushing, widget: string }
+                  - { name: failing, label: Failing, widget: string }
+                  - { name: restoring, label: Restoring, widget: string }
+                  - { name: flushed, label: Flushed, widget: string }
+              - name: overlay
+                label: Place overlay
+                widget: object
+                fields:
+                  - { name: close, label: Close, widget: string }
+                  - { name: esc, label: Esc, widget: string }
+                  - { name: account, label: Account, widget: string }
+                  - { name: type, label: Type, widget: string }
+                  - { name: era, label: Era, widget: string }
+                  - { name: reported, label: Reported, widget: string }
+                  - { name: namedFigure, label: Named figure, widget: string }
+                  - { name: sources, label: Sources, widget: string }
+                  - { name: disclaimer, label: Disclaimer, widget: string }
+                  - { name: imageCredits, label: Image credits, widget: string }
+                  - name: open
+                    label: Open to visitors labels
+                    widget: object
+                    fields:
+                      - { name: "yes", label: Yes, widget: string }
+                      - { name: limited, label: Limited, widget: string }
+                      - { name: exterior-only, label: Exterior only, widget: string }
+                      - { name: "no", label: "No", widget: string }

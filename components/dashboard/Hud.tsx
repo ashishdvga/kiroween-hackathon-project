@@ -7,22 +7,13 @@ import ScrambleText from "./ScrambleText";
 
 const d = settings.dashboard;
 
-export function Logo({ dark }: { dark: boolean }) {
+export function Logo() {
   return (
     <div className="d-logo">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="d-logo-gate" src="/images/dashboard/logo-gate.png" alt={d.logoAlt} width={68} height={41} draggable={false} />
       <div className="d-logo-words">
         <div className="d-logo-name">{settings.siteName.toUpperCase()}</div>
-        <div className="d-logo-by">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={dark ? "/images/dashboard/by-kalvec-dark.png" : "/images/dashboard/by-kalvec.png"}
-            alt={d.kalvecAlt}
-            height={17}
-            draggable={false}
-          />
-        </div>
       </div>
     </div>
   );
@@ -121,6 +112,37 @@ export function Controls({
       </button>
       <button type="button" className="d-btn" aria-pressed={calm} data-on={calm} onClick={onCalm}>
         {d.calmMode}
+      </button>
+    </div>
+  );
+}
+
+/**
+ * Zoom_In / Zoom_Out controls (REQ-109.3, REQ-109.11, REQ-109.12). For
+ * visitors without a wheel or a touch gesture; disabled at the respective
+ * zoom bound. Plain buttons, same focus-outline and button styling as the
+ * rest of the dashboard controls (no new outline style).
+ */
+export function ZoomControls({
+  atMin,
+  atMax,
+  onZoomIn,
+  onZoomOut,
+}: {
+  /** True when the globe is at Min_Zoom (default view; Zoom_Out has nothing left to do). */
+  atMin: boolean;
+  /** True when the globe is at Max_Zoom (closest in; Zoom_In has nothing left to do). */
+  atMax: boolean;
+  onZoomIn: () => void;
+  onZoomOut: () => void;
+}) {
+  return (
+    <div className="d-zoom" aria-label="Globe zoom">
+      <button type="button" className="d-btn d-zoom-btn" onClick={onZoomOut} disabled={atMin} aria-label="Zoom out">
+        -
+      </button>
+      <button type="button" className="d-btn d-zoom-btn" onClick={onZoomIn} disabled={atMax} aria-label="Zoom in">
+        +
       </button>
     </div>
   );

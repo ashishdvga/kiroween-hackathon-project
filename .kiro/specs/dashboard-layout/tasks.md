@@ -2,9 +2,9 @@
 
 ## Overview
 
-Implements the dashboard frame (REQ-41 to REQ-43): four corner areas around a centred globe, a controls row under it, a Kalvec link with placeholder wordmarks, and a compact layout below 768 px. The language is TypeScript (strict), as in the design. Layout maths lives in pure functions in `lib/dashboardLayout.ts`. `DashboardShell` is refactored to take named slot props and does not own slot content.
+Implements the dashboard frame (REQ-41 to REQ-43): four corner areas around a centred globe, a controls row under it, a placeholder wordmark for the Erebos Archive logo, and a compact layout below 768 px. The language is TypeScript (strict), as in the design. Layout maths lives in pure functions in `lib/dashboardLayout.ts`. `DashboardShell` is refactored to take named slot props and does not own slot content.
 
-Requirement citations use the form `REQ-41 (Req 1.2)`: the REQ number from `docs/dev-spec.md`, then the criterion number in `requirements.md` (Req 1 = REQ-41, Req 2 = REQ-42, Req 3 = REQ-43, Req 4 = design source and theming).
+Requirement citations use the form `REQ-41 (Req 1.2)`: the REQ number from `docs/dev-spec.md`, then the criterion number in `requirements.md` (Req 1 = REQ-41, Req 3 = REQ-43, Req 4 = design source and theming; Req 2 is removed, see `requirements.md`).
 
 ## Ordering
 
@@ -20,23 +20,23 @@ Tasks 5.1 and 5.3 assume those components exist and pass them into the new slot 
 
 ## Tasks
 
-- [ ] 1. Config, settings and placeholder logos
+- [ ] 1. Config, settings and placeholder logo
   - [ ] 1.1 Add `dashboardLayoutConfig` to `config/opening.config.ts`
     - Add the block from the design: `compactBreakpointPx: 768`, `edgeGapPx`, `desktop` and `compact` sizing (corner width/height, controls row height, globe-to-controls gap) and `minTouchTargetPx: 44`.
     - Export `DashboardLayoutConfig` as `typeof dashboardLayoutConfig`.
     - No value from this block may appear as a literal in `components/dashboard/*` or `lib/dashboardLayout.ts`.
     - _Requirements: REQ-43 (Req 3.1, 3.2, 3.12), REQ-41 (Req 1.1), Req 4.4_
 
-  - [ ] 1.2 Create placeholder wordmark logo SVGs
-    - Add `public/images/erebos-logo.svg` and `public/images/kalvec-logo.svg` as simple text-based wordmarks in the OSD monospace style, using `currentColor` so they follow the phase palette.
+  - [ ] 1.2 Create placeholder wordmark logo SVG
+    - Add `public/images/erebos-logo.svg` as a simple text-based wordmark in the OSD monospace style, using `currentColor` so it follows the phase palette.
     - Original artwork only. Do not copy any third-party logo.
-    - _Requirements: REQ-42 (Req 2.5), Req 4.3_
+    - _Requirements: REQ-41 (Req 1.12), Req 4.3_
 
   - [ ] 1.3 Extend `content/settings.json`
     - Keep the existing `landing` block unchanged.
-    - Add `siteName` (`"Erebos Archive"`), `logo` (`{ "src": "/images/erebos-logo.svg", "name": "Erebos Archive" }`, the design's `erebosArchive` entry), and `kalvec` with a placeholder `url` (`"https://kalvec.example"`) and `logoSrc` (`"/images/kalvec-logo.svg"`).
-    - Add a `Settings` type update (or extend the existing loader type) so `kalvec.url`, `kalvec.logoSrc` and the logo `src` are optional strings.
-    - _Requirements: REQ-42 (Req 2.1, 2.5, 2.6)_
+    - Add `siteName` (`"Erebos Archive"`), and the design's `erebosArchive` entry (`{ "logoSrc": "/images/erebos-logo.svg", "name": "Erebos Archive" }`).
+    - Add a `Settings` type update (or extend the existing loader type) so `erebosArchive.logoSrc` is an optional string.
+    - _Requirements: REQ-41 (Req 1.4, 1.12)_
 
 - [ ] 2. Layout geometry (pure functions)
   - [ ] 2.1 Create `lib/dashboardLayout.ts`
@@ -74,46 +74,28 @@ Tasks 5.1 and 5.3 assume those components exist and pass them into the new slot 
     - Assert horizontal centre equals viewport centre, and the vertical centre of globe + gap + controls equals the vertical centre between the top and bottom corner rows.
     - **Validates: Requirements 1.8 (REQ-41)**
 
-- [ ] 3. Corner, wordmark and Kalvec link components
+- [ ] 3. Corner and wordmark components
   - [ ] 3.1 Create `components/dashboard/Wordmark.tsx`
-    - Text-based placeholder rendering `<span className="wordmark">{name}</span>`.
-    - _Requirements: REQ-42 (Req 2.5)_
+    - Text-based placeholder rendering `<span className="wordmark">{name}</span>`, plus `logoImageSrc(settings)` (trim `logoSrc`, treat blank as null) as in the design.
+    - _Requirements: REQ-41 (Req 1.12)_
 
-  - [ ] 3.2 Create `components/dashboard/KalvecLink.tsx`
-    - Export `kalvecLinkMode(settings)` (trim URL, treat blank logo as null) and `KalvecLink`.
-    - With a URL: `<a href target="_blank" rel="noopener noreferrer" aria-label="Kalvec (opens in a new tab)">`. Without: a plain `<span>`, with no anchor and no tab stop.
-    - Image when `logoSrc` is present (`alt=""`, since the anchor carries the name), otherwise `Wordmark`.
-    - _Requirements: REQ-42 (Req 2.1, 2.2, 2.3, 2.4, 2.5, 2.6)_
-
-  - [ ] 3.3 Create `components/dashboard/CornerArea.tsx`
+  - [ ] 3.2 Create `components/dashboard/CornerArea.tsx`
     - Props `name`, `children?`, optional `aria-hidden`. Renders a positioned grid cell with `data-corner={name}`. With no children it renders an empty element with no interactive content.
     - _Requirements: REQ-41 (Req 1.3, 1.6, 1.11)_
 
-  - [ ]* 3.4 Write property test for a present Kalvec URL
-    - File: `lib/__tests__/kalvecLinkPresent.property.test.ts`
-    - **Property 5: A present Kalvec URL always produces a correctly-attributed link**
-    - Generate non-empty URLs (whitespace, query strings, fragments). Assert `kalvecLinkMode` returns the trimmed `href`, and that `renderToStaticMarkup(createElement(KalvecLink, …))` contains `target="_blank"`, `rel="noopener noreferrer"` and the accessible name.
-    - **Validates: Requirements 2.1, 2.2, 2.3, 2.4 (REQ-42)**
-
-  - [ ]* 3.5 Write property test for an absent Kalvec URL
-    - File: `lib/__tests__/kalvecLinkAbsent.property.test.ts`
-    - **Property 6: An absent Kalvec URL always renders plain, non-interactive text**
-    - Generate `undefined`, `null`, empty and whitespace-only URLs. Assert mode is `text` and the markup has no `<a`, no `href`, and no `tabindex`.
-    - **Validates: Requirements 2.6 (REQ-42)**
-
-  - [ ]* 3.6 Write property test for the wordmark fallback
+  - [ ]* 3.3 Write property test for the wordmark fallback
     - File: `lib/__tests__/wordmarkFallback.property.test.ts`
-    - **Property 7: A missing logo image always falls back to the text wordmark**
-    - Generate `undefined`, `null`, empty and whitespace `logoSrc`, crossed with URL present or absent. Assert the markup contains `class="wordmark"` and no `<img`.
-    - **Validates: Requirements 2.5 (REQ-42)**
+    - **Property 5: A missing logo image always falls back to the text wordmark**
+    - Generate `undefined`, `null`, empty and whitespace `logoSrc`. Assert `logoImageSrc` returns null and the markup contains `class="wordmark"` and no `<img`.
+    - **Validates: Requirements 1.12 (REQ-41)**
 
 - [ ] 4. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 5. DashboardShell slot refactor and compact layout CSS
   - [ ] 5.1 Refactor `components/dashboard/DashboardShell.tsx` to named slots
-    - Add props `logo`, `clockReadout`, `kalvecLink`, `locationsReadout`, `usersReadout`, `placePreview`, `instructionPrompt`, `meter`, `globe`, `controls`, `screenOverlay` (all optional `ReactNode`). Keep the existing `state` prop and phase class behaviour.
-    - Compose as in the design: top-left (`logo`, `clockReadout`), top-right (`kalvecLink`, `locationsReadout`, `usersReadout`), bottom-left (`placePreview`, `aria-hidden`), bottom-right (`instructionPrompt` over `meter`), a `<section aria-label="Globe" data-testid="globe-area">` with `touch-action: none`, and `screenOverlay` drawn last.
+    - Add props `logo`, `clockReadout`, `locationsReadout`, `usersReadout`, `placePreview`, `instructionPrompt`, `meter`, `globe`, `controls`, `screenOverlay` (all optional `ReactNode`). Keep the existing `state` prop and phase class behaviour.
+    - Compose as in the design: top-left (`logo`, `clockReadout`), top-right (`locationsReadout`, `usersReadout`), bottom-left (`placePreview`, `aria-hidden`), bottom-right (`instructionPrompt` over `meter`), a `<section aria-label="Globe" data-testid="globe-area">` with `touch-action: none`, and `screenOverlay` drawn last.
     - Everything except `controls` sits inside the single `inert`/`aria-disabled` wrapper driven by `isInteractive(state.phase)`. `controls` is a sibling rendered after the wrapper, in `.dashboard-controls-row`.
     - Use `useViewportWidth` and `layoutModeForWidth` with `dashboardLayoutConfig.compactBreakpointPx`. Treat `null` as desktop. Set `data-layout-mode` and the `dashboard-grid--{mode}` class.
     - Remove any slot content previously hard-coded in the shell. Existing callers keep working because every prop is optional.
@@ -123,12 +105,12 @@ Tasks 5.1 and 5.3 assume those components exist and pass them into the new slot 
     - `.dashboard-grid`: `display: grid`, `height: 100dvh`, `overflow: hidden`. Corner, globe-area and controls-row placement uses CSS variables fed from `dashboardLayoutConfig` (set as inline custom properties by the shell), not literal sizes.
     - `.dashboard-grid--compact`: smaller counter type size, globe fills the centre, instruction prompt and meter along the bottom, controls row kept below the globe without covering it, and `min-width`/`min-height` of `var(--min-touch-target)` on controls row buttons.
     - Colours come only from the phase custom properties. Add a visible focus outline in both palettes for `.dashboard-grid a:focus-visible`. Add a `prefers-reduced-motion` rule for any transition added here.
-    - _Requirements: REQ-43 (Req 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.12), REQ-42 (Req 2.7), Req 4.3, 4.4_
+    - _Requirements: REQ-43 (Req 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.12), Req 4.3, 4.4_
 
   - [ ] 5.3 Wire slots at the call site
-    - In the file that renders `DashboardShell` (`app/page.tsx` or the existing dashboard mount), pass `logo` (`Wordmark`/`<img>` from the settings `logo` entry using `siteName`) and `kalvecLink` (`KalvecLink` with `settings.kalvec`).
+    - In the file that renders `DashboardShell` (`app/page.tsx` or the existing dashboard mount), pass `logo` (an `<img>` from `erebosArchive.logoSrc`, or `Wordmark` using `siteName` when `logoImageSrc` returns null).
     - Pass the components provided by the globe, live-data, anomaly-meter, atmosphere-sequence and accessibility-comfort specs into their slots, as described under Ordering. Leave `placePreview` undefined.
-    - _Requirements: REQ-41 (Req 1.4 to 1.7, 1.10), REQ-42 (Req 2.1)_
+    - _Requirements: REQ-41 (Req 1.4 to 1.7, 1.10, 1.12)_
 
   - [ ]* 5.4 Write unit tests for shell composition
     - Cover the fixed facts in the design's Testing Strategy: 100dvh and hidden overflow, each corner in its named position, slot placement for all four corners, an empty `placePreview` with no interactive elements, `controls` outside the `inert` wrapper, `touch-action: none` on the globe area, 44×44 touch targets under compact, and `compactBreakpointPx === 768`.
@@ -143,16 +125,16 @@ Tasks 5.1 and 5.3 assume those components exist and pass them into the new slot 
     - When frames exist, compare corner sizes, gaps, type sizes and the compact arrangement with `dashboardLayoutConfig` and `globals.css`. Update config values and CSS, and record each difference as a dated revision note at the end of `requirements.md` and `design.md`.
     - _Requirements: Req 4.1, 4.2, REQ-41, REQ-43_
 
-  - [ ] 7.2 Manual (owner): supply the real Kalvec URL and logo artwork
-    - Not a coding-agent task. The spec owner supplies the real Kalvec URL and final logo artwork (Kalvec, and Erebos Archive if replacing the placeholder).
-    - Then replace `kalvec.url`, `kalvec.logoSrc` and the logo `src` in `content/settings.json`, and drop the artwork into `public/images/`. No component change is needed.
+  - [ ] 7.2 Manual (owner): supply final Erebos Archive logo artwork
+    - Not a coding-agent task. The spec owner supplies the final logo artwork if replacing the placeholder.
+    - Then replace `erebosArchive.logoSrc` in `content/settings.json`, and drop the artwork into `public/images/`. No component change is needed.
     - Record the artwork's licence or permission in credits.
-    - _Requirements: REQ-42 (Req 2.1, 2.5)_
+    - _Requirements: REQ-41 (Req 1.4, 1.12)_
 
 ## Notes
 
 - Tasks marked with `*` are optional and can be skipped for faster MVP.
-- Each of the 7 correctness properties has its own test file under `lib/__tests__`.
+- Each of the 5 correctness properties has its own test file under `lib/__tests__`.
 - Task 7.2 is a manual owner task and sits outside the coding-agent scope. Task 7.1 is blocked on Figma frames.
 - No timings or breakpoints are hardcoded in components (Req 4.4); all come from `config/opening.config.ts`.
 
@@ -162,15 +144,14 @@ Tasks 5.1 and 5.3 assume those components exist and pass them into the new slot 
 {
   "waves": [
     { "id": 0, "tasks": ["1.1", "1.2"] },
-    { "id": 1, "tasks": ["1.3", "2.1", "2.2", "3.1", "3.3"] },
-    { "id": 2, "tasks": ["2.3", "2.4", "2.5", "2.6", "3.2"] },
-    { "id": 3, "tasks": ["3.4", "3.5", "3.6"] },
-    { "id": 4, "tasks": ["4"] },
-    { "id": 5, "tasks": ["5.1", "5.2"] },
-    { "id": 6, "tasks": ["5.3"] },
-    { "id": 7, "tasks": ["5.4"] },
-    { "id": 8, "tasks": ["6"] },
-    { "id": 9, "tasks": ["7.1", "7.2"] }
+    { "id": 1, "tasks": ["1.3", "2.1", "2.2", "3.1", "3.2"] },
+    { "id": 2, "tasks": ["2.3", "2.4", "2.5", "2.6", "3.3"] },
+    { "id": 3, "tasks": ["4"] },
+    { "id": 4, "tasks": ["5.1", "5.2"] },
+    { "id": 5, "tasks": ["5.3"] },
+    { "id": 6, "tasks": ["5.4"] },
+    { "id": 7, "tasks": ["6"] },
+    { "id": 8, "tasks": ["7.1", "7.2"] }
   ]
 }
 ```

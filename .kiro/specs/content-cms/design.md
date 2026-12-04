@@ -1,4 +1,4 @@
-# Design Document
+﻿# Design Document
 
 ## Overview
 
@@ -8,7 +8,7 @@ Design goals:
 
 1. **The kit is the schema.** `scripts/validate-places.mjs` and `.kiro/steering/place-data.md` define fields, fixed lists and limits. This design copies them into the Decap config and never edits the kit (Requirement 206).
 2. **Pure logic in small modules, thin scripts around them.** Compile, image planning and OAuth helpers are pure functions that Vitest and `fast-check` can test. The `.mjs` scripts only read and write files.
-3. **`places.json` stays tiny.** It holds only the five Runtime_Place keys the Globe parses. Editorial data and image data go elsewhere.
+3. **`places.json` holds the full Runtime_Place record.** It holds every field the Globe and the place-overlay parse (`lib/places.ts`'s `Place` shape) - not a 5-field slim projection, as an earlier draft of this design assumed. At 99 places this stays small (roughly 250 KB) relative to the 8 MB opening budget. Only image *bytes* (the optimised WebP files and `places-images.json`) go elsewhere, as a post-opening asset.
 4. **Every `src` path stays valid.** Place files are never rewritten by the build (Requirement 48.7).
 5. **Fail the build on bad published data, not on drafts** (Requirement 46.10 to 46.12).
 
@@ -77,25 +77,34 @@ A non-zero exit from any step stops the chain, so `next build` never starts afte
 /** @typedef {{ slug: string, name: string, country: string, lat: number, lng: number }} RuntimePlace */
 
 /**
- * Pure. Parses every source, keeps only status === "published", projects to the five
- * Runtime_Place keys in fixed key order, sorts by slug (code-unit order, not locale),
- * and serialises with JSON.stringify (no spaces, trailing newline).
+ * Pure. Parses every source, keeps only status === "published", projects to every
+ * Runtime_Place field in fixed key order (matching lib/places.ts's Place interface:
+ * slug, name, country, region, city, lat, lng, legend, images, chips, type, era,
+ * phenomena, openToVisitors, visiting, sources, namedFigure), sorts by slug
+ * (code-unit order, not locale), and serialises with JSON.stringify (no spaces,
+ * trailing newline).
+ * REVISED: an earlier draft of this spec projected to only 5 keys
+ * (slug/name/country/lat/lng). That was wrong - the place-overlay feature (built
+ * after this spec's first draft) reads legend/images/chips/sources/etc. straight
+ * from places.json at runtime, so compiling them away breaks the overlay. The real
+ * lib/places.ts Place type (not a 5-field slim type) is now the single source of
+ * truth for this shape.
  * Throws CompileError(file, message) on bad JSON (45.6) or a published place missing
- * slug/name/country/lat/lng (45.7).
+ * a required field (45.7).
  * @returns {{ places: RuntimePlace[], json: string, published: number, skipped: number }}
  */
 export function compilePlaces(sources) {}
 ```
 
-- A file with `status` missing or not `"published"` counts as skipped (Requirement 47.2). Only a *published* file is checked for the five fields, so a half-written draft cannot break the build (46.12).
+- A file with `status` missing or not `"published"` counts as skipped (Requirement 47.2). Only a *published* file is checked for required fields, so a half-written draft cannot break the build (46.12).
 - Files starting with `_` or not ending in `.json` are not passed in, matching the validator.
-- Key order is fixed (`slug, name, country, lat, lng`) and file order is normalised by sort, so two runs on the same input are byte-identical (203.5).
+- Key order is fixed (matching `lib/places.ts`'s `Place` interface) and file order is normalised by sort, so two runs on the same input are byte-identical (203.5).
 - Sorting uses `a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0`. `localeCompare` is avoided because it depends on the machine locale.
 - Empty input yields `"[]\n"` and exit code 0 (47.4).
 
 `scripts/build-places.mjs` reads `content/places/*.json` (skipping `_*`), calls `compilePlaces`, writes `public/places.json`, and logs `compiled N places, skipped M drafts` (47.5). It catches `CompileError`, prints `content/places/<file>: <message>` to stderr and exits 1.
 
-The compiled shape equals the Globe's `Place` interface in `lib/globePlaces.ts` (`slug`, `name`, `country`, `lat`, `lng`). The Globe's `parsePlace` is the oracle in tests. If `lib/globePlaces.ts` is not yet implemented when the tests are written, the test uses a local copy of the same predicate and switches to the real import once the globe spec lands.
+The compiled shape equals the real `Place` interface in `lib/places.ts` (the full editorial record, not a 5-field slim type). `lib/places.ts`'s `parsePlace`/`parsePlaces` are the oracle in tests - there is no separate `lib/globePlaces.ts` module; an earlier draft of this design invented one that was never built.
 
 ### Locations count (Requirement 47.3)
 
@@ -334,10 +343,29 @@ interface PlaceFile {
 ### Runtime_Place (compiled)
 
 ```typescript
-interface RuntimePlace { slug: string; name: string; country: string; lat: number; lng: number }
+// Matches lib/places.ts's Place interface exactly (REVISED: not a 5-field slim type).
+interface RuntimePlace {
+  slug: string;
+  name: string;
+  country: string;
+  region: string;
+  city: string;
+  lat: number;
+  lng: number;
+  legend: string;
+  images: { src: string; alt: string; credit: string; licence: string; sourceUrl: string }[];
+  chips: string[];
+  type: string;
+  era: string;
+  phenomena: string[];
+  openToVisitors: string;
+  visiting: string;
+  sources: { title: string; url: string }[];
+  namedFigure?: string;
+}
 ```
 
-`public/places.json` is `RuntimePlace[]`, sorted by `slug`, minified, one trailing newline.
+`public/places.json` is `RuntimePlace[]`, sorted by `slug`, minified, one trailing newline. At 99 published places this is roughly 250 KB, which stays well inside the 8 MB opening asset budget (`config/opening.config.ts`'s `assetBudget.totalBytes`) even though `places.json` is in the opening preload manifest (`openingAssets.data`) - confirmed by running `npm run check:assets` after this revision.
 
 ### Image manifest
 
@@ -353,7 +381,7 @@ type ImageManifest = Record<string /* slug */, ImageManifestEntry[]>;
 | Condition | Behaviour |
 |---|---|
 | Place file is not valid JSON | Validator reports it (published-only mode skips only files it can parse). `build-places` exits 1 naming the file (45.6). |
-| Published place lacks a Runtime_Place field | `compilePlaces` throws `CompileError`; exit 1 naming the file (45.7). |
+| Published place lacks a required Runtime_Place field | `compilePlaces` throws `CompileError`; exit 1 naming the file (45.7). |
 | Published place fails any kit rule or guardrail | Validator exits 1; `&&` chain stops; `next build` does not run (46.11). |
 | Draft place fails validation | `--published-only` skips it; build passes (46.12). Full `validate:places` and CI still report it. |
 | Guard files missing or broken | Validator fails closed. Build stops. |
@@ -386,7 +414,7 @@ Acceptance criteria that are file contents, configuration, owner steps or UI loa
 
 ### Property 3: Compiled entries match the Globe's Place type
 
-*For any* published place file, the compiled entry has exactly the keys `slug`, `name`, `country`, `lat`, `lng`, with values equal to the source values, `lat` within -90 to 90 and `lng` within -180 to 180, and the Globe's `parsePlace` accepts it and returns an equal object. No editorial field (`legend`, `images`, `sources` and the rest) appears anywhere in the output.
+*For any* published place file, the compiled entry has every field of `lib/places.ts`'s `Place` interface (REVISED: not just `slug`/`name`/`country`/`lat`/`lng`), with values equal to the source values, `lat` within -90 to 90 and `lng` within -180 to 180, and `lib/places.ts`'s `parsePlace` accepts it and returns an equal object. Editorial fields (`legend`, `images`, `sources` and the rest) are present and unchanged from the source, since the place-overlay reads them at runtime.
 
 **Validates: Requirements 45.2, 203.1, 203.2, 203.3**
 

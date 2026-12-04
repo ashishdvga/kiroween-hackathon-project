@@ -10,9 +10,9 @@
  */
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import { globeConfig } from "@/config/opening.config";
-import { clampTilt, latLngToVector, spinDegrees, spinForLongitude } from "@/lib/globeMath";
+import { clampTilt, clampZoom, latLngToVector, spinDegrees, spinForLongitude } from "@/lib/globeMath";
 import type { Place } from "@/lib/places";
 import { DARK_MAP, LIGHT_MAP, drawMap, landFromTopology, type LandShapes } from "./globeTexture";
 
@@ -31,6 +31,19 @@ export interface GlobeProps {
   onRotatedEnough: () => void;
 }
 
+/**
+ * Imperative zoom controls (REQ-109.3), exposed via ref so the Zoom_In/Zoom_Out
+ * buttons in the Hud can reach into the globe without owning its internal
+ * Control ref. zoomIn/zoomOut are no-ops while not interactive, same as every
+ * other input path.
+ */
+export interface GlobeHandle {
+  zoomIn: () => void;
+  zoomOut: () => void;
+  /** Current zoom (camera distance). Read once per render tick by the caller; not reactive. */
+  getZoom: () => number;
+}
+
 interface Control {
   spin: number;
   tilt: number;
@@ -43,6 +56,8 @@ interface Control {
   lastInteract: number;
   accumDeg: number;
   advanced: boolean;
+  /** Camera distance (REQ-109): clamped to [globeConfig.minCameraZ, globeConfig.cameraZ]. */
+  zoom: number;
 }
 
 const POINT_LIGHT = "#b02921";
@@ -161,6 +176,9 @@ function Scene({ places, land, dark, ctl, flags, hoverObj, labelRef, onHover, on
     }
     if (tiltRef.current) tiltRef.current.rotation.x = c.tilt;
     if (spinRef.current) spinRef.current.rotation.y = c.spin;
+    // REQ-109: camera distance follows zoom directly, no easing (reduced motion
+    // needs no special case here, same as tilt/spin themselves have none).
+    if (camera.position.z !== c.zoom) camera.position.z = c.zoom;
 
     // Hover label follows its point.
     const label = labelRef.current;
@@ -230,7 +248,7 @@ function Scene({ places, land, dark, ctl, flags, hoverObj, labelRef, onHover, on
   );
 }
 
-export default function Globe({ places, interactive, glitch, dark, osReduced, onSelect, onRotatedEnough }: GlobeProps) {
+const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe({ places, interactive, glitch, dark, osReduced, onSelect, onRotatedEnough }, ref) {
   const land = useLand();
   const [hovered, setHovered] = useState<Place | null>(null);
   const labelRef = useRef<HTMLDivElement>(null);
@@ -249,6 +267,7 @@ export default function Globe({ places, interactive, glitch, dark, osReduced, on
     lastInteract: -1e9,
     accumDeg: 0,
     advanced: false,
+    zoom: globeConfig.cameraZ,
   });
 
   useEffect(() => {
@@ -262,9 +281,59 @@ export default function Globe({ places, interactive, glitch, dark, osReduced, on
     }
   }, [interactive, glitch, osReduced, onRotatedEnough]);
 
+  const dragHandlers = useRef<{ move: (e: PointerEvent) => void; end: (e: PointerEvent) => void } | null>(null);
+  // REQ-109.2: tracks up to two active pointers (by pointerId) for pinch-to-zoom,
+  // alongside the existing single-pointer drag. Drag keeps using lastX/lastY on
+  // Control; this map only exists to compute the inter-pointer distance for pinch.
+  const activePointers = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchLastDist = useRef<number | null>(null);
+
+  const detachDragListeners = () => {
+    if (!dragHandlers.current) return;
+    window.removeEventListener("pointermove", dragHandlers.current.move);
+    window.removeEventListener("pointerup", dragHandlers.current.end);
+    window.removeEventListener("pointercancel", dragHandlers.current.end);
+    dragHandlers.current = null;
+    activePointers.current.clear();
+    pinchLastDist.current = null;
+  };
+
+  // Unmount safety net: drop any still-attached window listeners so a drag in progress
+  // cannot keep calling into an unmounted component's refs.
+  useEffect(() => {
+    return () => detachDragListeners();
+  }, []);
+
+  const zoomBy = (delta: number) => {
+    if (!flags.current.interactive) return;
+    const c = ctl.current;
+    c.zoom = clampZoom(c.zoom, delta, globeConfig.minCameraZ, globeConfig.cameraZ);
+    c.lastInteract = performance.now();
+  };
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      zoomIn: () => zoomBy(-globeConfig.zoomButtonStep),
+      zoomOut: () => zoomBy(globeConfig.zoomButtonStep),
+      getZoom: () => ctl.current.zoom,
+    }),
+    [],
+  );
+
+  const wheel = (e: ReactWheelEvent<HTMLDivElement>) => {
+    if (!flags.current.interactive) return;
+    // Page never scrolls from a wheel-over-globe gesture (REQ-109.1).
+    e.preventDefault();
+    const direction = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
+    if (direction === 0) return;
+    zoomBy(direction * globeConfig.zoomWheelStep);
+  };
+
   const down = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!flags.current.interactive) return;
     const c = ctl.current;
+    activePointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     c.dragging = true;
     c.lastX = e.clientX;
     c.lastY = e.clientY;
@@ -272,39 +341,72 @@ export default function Globe({ places, interactive, glitch, dark, osReduced, on
     c.lastInteract = c.lastT;
     c.vSpin = 0;
     c.vTilt = 0;
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
-      // Not every browser allows capture here.
-    }
-  };
-  const move = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const c = ctl.current;
-    if (!c.dragging || !flags.current.interactive) return;
-    const now = performance.now();
-    const dx = e.clientX - c.lastX;
-    const dy = e.clientY - c.lastY;
-    const dSpin = dx * globeConfig.dragSensitivity;
-    const dTilt = dy * globeConfig.dragSensitivity;
-    c.spin += dSpin;
-    c.tilt = clampTilt(c.tilt + dTilt, globeConfig.minTilt, globeConfig.maxTilt);
-    c.accumDeg += spinDegrees(dSpin) + spinDegrees(dTilt);
-    const dt = Math.max(1, now - c.lastT) / 1000;
-    c.vSpin = c.vSpin * 0.6 + (dSpin / dt) * 0.4;
-    c.vTilt = c.vTilt * 0.6 + (dTilt / dt) * 0.4;
-    c.lastX = e.clientX;
-    c.lastY = e.clientY;
-    c.lastT = now;
-    c.lastInteract = now;
-  };
-  const up = () => {
-    const c = ctl.current;
-    if (!c.dragging) return;
-    c.dragging = false;
-    c.lastInteract = performance.now();
-    if (performance.now() - c.lastT > 90) {
-      c.vSpin = 0;
-      c.vTilt = 0;
+
+    const move = (ev: PointerEvent) => {
+      if (!flags.current.interactive) return;
+      const pointers = activePointers.current;
+      if (pointers.has(ev.pointerId)) pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+      // REQ-109.2: two active pointers pinching is zoom, not drag.
+      if (pointers.size >= 2) {
+        const [p1, p2] = Array.from(pointers.values());
+        const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+        if (pinchLastDist.current !== null) {
+          zoomBy((dist - pinchLastDist.current) * globeConfig.zoomPinchSensitivity);
+        }
+        pinchLastDist.current = dist;
+        return;
+      }
+      pinchLastDist.current = null;
+
+      if (!c.dragging) return;
+      const now = performance.now();
+      const dx = ev.clientX - c.lastX;
+      const dy = ev.clientY - c.lastY;
+      const dSpin = dx * globeConfig.dragSensitivity;
+      const dTilt = dy * globeConfig.dragSensitivity;
+      c.spin += dSpin;
+      c.tilt = clampTilt(c.tilt + dTilt, globeConfig.minTilt, globeConfig.maxTilt);
+      c.accumDeg += spinDegrees(dSpin) + spinDegrees(dTilt);
+      const dt = Math.max(1, now - c.lastT) / 1000;
+      c.vSpin = c.vSpin * 0.6 + (dSpin / dt) * 0.4;
+      c.vTilt = c.vTilt * 0.6 + (dTilt / dt) * 0.4;
+      c.lastX = ev.clientX;
+      c.lastY = ev.clientY;
+      c.lastT = now;
+      c.lastInteract = now;
+    };
+    const end = (ev: PointerEvent) => {
+      activePointers.current.delete(ev.pointerId);
+      if (activePointers.current.size < 2) pinchLastDist.current = null;
+      // A second pointer lifting mid-pinch falls back to ordinary one-finger drag
+      // using whichever pointer remains, rather than ending the gesture outright.
+      if (activePointers.current.size >= 1) {
+        const remaining = Array.from(activePointers.current.values())[0];
+        c.lastX = remaining.x;
+        c.lastY = remaining.y;
+        c.lastT = performance.now();
+        return;
+      }
+      if (!c.dragging) return;
+      c.dragging = false;
+      c.lastInteract = performance.now();
+      if (performance.now() - c.lastT > 90) {
+        c.vSpin = 0;
+        c.vTilt = 0;
+      }
+      detachDragListeners();
+    };
+
+    // No setPointerCapture on this div: capturing would steal every subsequent pointer
+    // event (including the native click) away from the <canvas> underneath, so the
+    // three.js dot mesh would never receive onClick. Window listeners give the same
+    // "keep dragging outside the element" behaviour without that side effect.
+    if (!dragHandlers.current) {
+      dragHandlers.current = { move, end };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", end);
+      window.addEventListener("pointercancel", end);
     }
   };
   const key = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -331,9 +433,7 @@ export default function Globe({ places, interactive, glitch, dark, osReduced, on
       aria-label="Globe of haunted places. Drag or use the arrow keys to rotate."
       tabIndex={0}
       onPointerDown={down}
-      onPointerMove={move}
-      onPointerUp={up}
-      onPointerCancel={up}
+      onWheel={wheel}
       onKeyDown={key}
     >
       <div className="globe-rim" aria-hidden="true" />
@@ -377,4 +477,6 @@ export default function Globe({ places, interactive, glitch, dark, osReduced, on
       </ul>
     </div>
   );
-}
+});
+
+export default Globe;

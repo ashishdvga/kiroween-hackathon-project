@@ -54,3 +54,12 @@ export function clampTilt(tilt: number, min: number, max: number): number {
 export function spinDegrees(deltaRad: number): number {
   return Math.abs((deltaRad * 180) / Math.PI);
 }
+
+/**
+ * Clamp a camera-distance zoom change into [min, max] (REQ-109.4). Mirrors
+ * clampTilt's shape exactly: a pure, state-free function of its arguments,
+ * with no dependency on React, three.js or any ref.
+ */
+export function clampZoom(current: number, deltaCameraZ: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, current + deltaCameraZ));
+}

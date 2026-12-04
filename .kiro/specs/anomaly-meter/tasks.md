@@ -1,4 +1,4 @@
-# Implementation Plan: Anomaly Meter
+﻿# Implementation Plan: Anomaly Meter
 
 ## Overview
 
@@ -62,7 +62,7 @@ Dependencies on the atmosphere-sequence spec (not built here): `usePhaseState()`
 
   - [ ]* 2.6 Write property test for Property 5
     - Create `lib/__tests__/meterLowPointHold.property.test.ts`
-    - **Property 5: The percentage is held at exactly 18 from 80 s to the end of Losing_Control**
+    - **Property 5: The percentage is held at exactly 18 from 67.5 s to the end of Losing_Control**
     - **Validates: Requirements 25.4, 25.5, 25.9**
 
   - [ ]* 2.7 Write property test for Property 6
@@ -134,7 +134,7 @@ Dependencies on the atmosphere-sequence spec (not built here): `usePhaseState()`
 
   - [ ]* 4.6 Write unit tests for the config and the check
     - Create `lib/__tests__/anomalyMeterConfig.test.ts`
-    - Boundaries are 10 s, 60 s, 90 s, 100 s; low point is 18% at 80 s; the Flush_Schedule starts at 0% at 10 s and ends at 60% at the glitch start; the Drop_Schedule has at least one adjacent rise; `validateMeterSchedule` on the checked-in config returns no failures; a glitch duration of 25 000 ms reports `glitch-duration-30s`
+    - Boundaries are 10 s, 60 s, 75 s, 85 s; low point is 18% at 67.5 s; the Flush_Schedule starts at 0% at 10 s and ends at 60% at the glitch start; the Drop_Schedule has at least one adjacent rise; `validateMeterSchedule` on the checked-in config returns no failures; a glitch duration of 25 000 ms reports `glitch-duration-15s`
     - _Requirements: REQ-24.5, REQ-25.3, REQ-31.2, REQ-31.3, REQ-31.7_
 
 - [ ] 5. Extract the dial
@@ -204,7 +204,7 @@ Dependencies on the atmosphere-sequence spec (not built here): `usePhaseState()`
 - Tasks marked with `*` are optional and can be skipped for faster MVP.
 - Property numbers and titles match the 17 Correctness Properties in design.md. Each property test lives in its own file under `lib/__tests__/` and follows the fast-check style of `lib/__tests__/anomalyMeter.property.test.ts`, with at least 100 iterations and the tag `Feature: anomaly-meter, Property {n}: {title}`.
 - Requirement numbers are the dev-spec REQ numbers (REQ-23 to REQ-28) plus REQ-29 to REQ-31 added in requirements.md.
-- Hook note: the hook runs the schedule check on saving `config/opening.config.ts`. It fails unless the meter is exactly 60% at glitch start and the glitch lasts 30 s.
+- Hook note: the hook runs the schedule check on saving `config/opening.config.ts`. It fails unless the meter is exactly 60% at glitch start and the glitch lasts 15 s.
 
 ## Task Dependency Graph
 
