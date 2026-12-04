@@ -250,8 +250,8 @@ export const globeConfig = {
    * Globe.tsx via cameraZForWidth(); matches the same breakpoints CSS
    * already uses so the two never disagree about which layout is active.
    */
-  cameraZTablet: 5.6,
-  cameraZMobile: 6.2,
+  cameraZTablet: 6,
+  cameraZMobile: 7,
   /** Longitude (degrees) facing the viewer at the start. */
   startLongitudeDeg: 12,
   /** REQ-13: jitter amplitude in radians during the glitch phase. */
