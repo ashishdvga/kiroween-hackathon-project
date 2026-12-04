@@ -116,8 +116,8 @@ export const audioConfig = {
     warmHum: { loop: true, gain: 0.3 },
     preloaderMusic: { loop: true, gain: 0.3 },
     whiteNoise: { loop: false, gain: 0.4 },
-    /** Loops through dark and glitch (REQ-16.3, REQ-17.1), crossfaded in from warmHum at dark start and back out at recovery. */
-    anomalyAudio: { loop: true, gain: 0.35 },
+    /** Plays once through dark and glitch (REQ-16.3, REQ-17.1), crossfaded in from warmHum at dark start and back out at recovery. Does not loop: the dark+glitch window is exactly 15 s (darkStartMs to recoveryStartMs in atmosphereConfig), and the clip must not replay or run past it. */
+    anomalyAudio: { loop: false, gain: 0.35 },
   },
 } as const;
 
