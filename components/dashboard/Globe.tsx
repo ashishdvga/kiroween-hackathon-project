@@ -104,6 +104,10 @@ function Scene({ places, land, dark, ctl, flags, hoverObj, labelRef, onHover, on
   const camera = useThree((s) => s.camera);
   const tmp = useMemo(() => new THREE.Vector3(), []);
   const jitterAt = useRef(0);
+  // REQ-109: dot groups scale inversely with zoom so a closer camera does not
+  // make each dot cover more of the screen - the opposite of what zooming in is
+  // for (separating a dense cluster). Keyed by slug, set via each group's ref callback.
+  const pointGroups = useRef<Map<string, THREE.Group>>(new Map());
 
   const textures = useMemo(() => {
     const shapes = land ?? [];
@@ -180,6 +184,13 @@ function Scene({ places, land, dark, ctl, flags, hoverObj, labelRef, onHover, on
     // needs no special case here, same as tilt/spin themselves have none).
     if (camera.position.z !== c.zoom) camera.position.z = c.zoom;
 
+    // REQ-109: dots shrink as the camera gets closer, so zooming in actually
+    // separates a dense cluster instead of each dot simply covering more of the
+    // screen. Scale is 1 at the default distance (cameraZ) and falls linearly to
+    // minCameraZ/cameraZ at the closest zoom, matching the camera-distance ratio.
+    const dotScale = c.zoom / globeConfig.cameraZ;
+    for (const group of pointGroups.current.values()) group.scale.setScalar(dotScale);
+
     // Hover label follows its point.
     const label = labelRef.current;
     const obj = hoverObj.current;
@@ -207,7 +218,15 @@ function Scene({ places, land, dark, ctl, flags, hoverObj, labelRef, onHover, on
             <meshBasicMaterial ref={matRef} map={dark ? textures.dark : textures.light} toneMapped={false} />
           </mesh>
           {points.map(({ place, position, quaternion }) => (
-            <group key={place.slug} position={position} quaternion={quaternion}>
+            <group
+              key={place.slug}
+              position={position}
+              quaternion={quaternion}
+              ref={(obj) => {
+                if (obj) pointGroups.current.set(place.slug, obj);
+                else pointGroups.current.delete(place.slug);
+              }}
+            >
               <mesh>
                 <circleGeometry args={[0.03, 20]} />
                 <meshBasicMaterial color={dot} transparent opacity={0.3} toneMapped={false} depthWrite={false} />
@@ -352,7 +371,11 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe({ places, inter
         const [p1, p2] = Array.from(pointers.values());
         const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
         if (pinchLastDist.current !== null) {
-          zoomBy((dist - pinchLastDist.current) * globeConfig.zoomPinchSensitivity);
+          // Spreading fingers apart (dist increasing) zooms in, i.e. camera
+          // distance decreases - the opposite sign from the raw distance
+          // delta - matching the wheel convention above and standard
+          // pinch-to-zoom semantics on mobile/tablet (REQ-109.2).
+          zoomBy(-(dist - pinchLastDist.current) * globeConfig.zoomPinchSensitivity);
         }
         pinchLastDist.current = dist;
         return;

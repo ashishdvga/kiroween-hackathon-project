@@ -16,7 +16,8 @@
     "instructions": {
       "drag": "Drag to rotate the globe.",
       "lights": "Each light is a haunted place.",
-      "flushing": "Flushing anomalies out"
+      "flushing": "Flushing anomalies out",
+      "locked": "You are no longer in control."
     },
     "meter": {
       "detecting": "Detecting anomalies…",

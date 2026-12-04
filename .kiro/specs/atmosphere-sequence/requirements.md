@@ -1,4 +1,4 @@
-# Requirements Document
+﻿# Requirements Document
 
 ## Introduction
 
@@ -38,8 +38,9 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 - **Audio_Layer**: A looping sound with its own GainNode: warm hum, dark drone, glitch bursts or recovery hum.
 - **Crossfade**: A gain ramp that fades one Audio_Layer out and another in over 2 to 4 seconds.
 - **Scramble_Text**: Text whose characters are randomly replaced during the glitch Phase.
-- **Interactive_Element**: Any dashboard element that responds to click, drag or hover, except the Exempt_Controls.
-- **Exempt_Controls**: The Sound, Calm mode and Skip intro controls, which keep working in every Phase.
+- **Interactive_Element**: Any dashboard element that responds to click, drag or hover. **Revised**: every Interactive_Element locks out during the glitch Phase; there is no longer an Exempt_Controls carve-out (see Requirement 19).
+- **Exempt_Controls**: **Removed by the Requirement 19 revision below.** The dev spec (REQ-19) originally kept Sound, Calm mode and Skip intro clickable during the glitch Phase as an accessibility safeguard. The product owner explicitly chose to lock those out too, trading that safeguard for a stricter "nothing responds during the anomaly" feel. This term is kept in the glossary only so earlier revisions of this document remain readable; nothing in the current behaviour is exempt.
+- **Locked_Attempt_Message**: The instruction-prompt text ("You are no longer in control.") shown in place of the normal glitch-phase text the moment the Visitor attempts any click, tap or keypress anywhere on the dashboard while locked. Resets to the normal text when the glitch Phase ends.
 - **Visit**: One browser session, tracked with session storage.
 - **Phase_State_Hook**: A React hook that returns the current Phase, Elapsed_Time and timer status for other specs.
 - **Phase_Change_Event**: A subscribable event emitted when the Phase changes, carrying the previous and new Phase.
@@ -112,16 +113,18 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 8. THE Signal_Lost_Frame SHALL display the text "SIGNAL LOST" in OSD monospace type at a contrast of at least 4.5:1 against its background.
 9. WHEN the Phase changes to recovery, THE Atmosphere_System SHALL remove the Signal_Lost_Frame.
 
-### Requirement 19: Interface unresponsive during glitch
+### Requirement 19: Interface unresponsive during glitch (REVISED: no exemptions)
 
-**User Story:** As a visitor, I want the interface to stop responding during the glitch, so that the breakdown feels real, while the comfort controls still work.
+**User Story:** As a visitor, I want the interface to stop responding completely during the glitch, so that the breakdown feels total, with nothing left clickable.
+
+**Revision history:** the dev spec (REQ-19) originally exempted Sound, Calm mode and Skip intro so a visitor could always mute, reduce motion or skip the sequence. The product owner explicitly asked to remove that exemption: every control, including Sound and Calm mode, now locks out during the glitch Phase with no exceptions. This spec records the change rather than silently dropping the original safeguard from history.
 
 #### Acceptance Criteria
 
-1. WHILE the Phase is glitch, THE Atmosphere_System SHALL cause every Interactive_Element to ignore clicks, drags and hovers.
-2. WHILE the Phase is glitch, THE Exempt_Controls SHALL continue to accept click, keyboard and touch input.
+1. WHILE the Phase is glitch, THE Atmosphere_System SHALL cause every Interactive_Element to ignore clicks, drags, hovers and key presses, with no exemption for any control, including Sound and Calm mode.
+2. WHEN the Visitor attempts to click, tap or press a key anywhere on the dashboard while the Phase is glitch, THE Atmosphere_System SHALL show the Locked_Attempt_Message in place of the current instruction-prompt text until the Phase changes away from glitch.
 3. THE Atmosphere_System SHALL expose an `isInteractive` value through the Phase_State_Hook that is false only while the Phase is glitch.
-4. WHILE the Phase is glitch, THE Atmosphere_System SHALL keep keyboard focus order and visible focus outlines working for the Exempt_Controls.
+4. WHILE the Phase is glitch, THE Atmosphere_System SHALL disable every dashboard button (so a disabled control is skipped in keyboard tab order per standard `disabled` semantics) rather than keeping any of them focusable or operable.
 5. WHILE the Phase is glitch, THE Atmosphere_System SHALL expose the disabled state of Interactive_Elements to assistive technology.
 
 ### Requirement 20: Glitch duration
