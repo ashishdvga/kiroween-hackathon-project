@@ -1,10 +1,13 @@
-# Requirements Document
+﻿# Requirements Document
 
 ## Introduction
 
 The dashboard shows three live readouts: the visitor's local time, the number of haunted locations in the directory, and the number of people on the site right now. All three are real values. Nothing is faked for effect. This spec covers REQ-29 to REQ-33 from `docs/dev-spec.md` ("Live data"). Requirement numbers match the dev spec.
 
 The readouts sit in the dashboard corners: local time, day and year at top left next to the logo, and the locations and users counters at top right. The presence backend (Requirement 31 to 33) is an ASSUMPTION, described in the Assumptions section. The dev spec leaves the provider open, so it is isolated behind a client interface and can be swapped.
+
+
+Readout placement and type follow the Figma dashboard frames (file ZrjI3rmt9icDvWkBMrl7qI); see .kiro/steering/figma.md.
 
 ## Assumptions
 
@@ -15,6 +18,9 @@ The readouts sit in the dashboard corners: local time, day and year at top left 
 - **A5 Privacy:** no cookies and no personal data. The Presence_Client generates a random per-tab identifier held in memory only.
 - **A6 Load timing:** presence code and requests start after the preloader, in the post-opening load. They are not part of the 8 MB opening budget.
 - **A7 Glitch scramble:** the glitch-phase scramble (REQ-18) is owned by the atmosphere-sequence spec. This spec only wraps readouts in its ScrambleText component.
+
+
+Readout placement and type follow the Figma dashboard frames (file ZrjI3rmt9icDvWkBMrl7qI); see .kiro/steering/figma.md.
 
 ## Glossary
 

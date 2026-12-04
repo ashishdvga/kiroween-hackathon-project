@@ -2,514 +2,345 @@
 
 ## Overview
 
-Accessibility and comfort (REQ-34 to REQ-40) turns the opening from "built to look unsettling" into "built to look unsettling and still be safe, quiet-able, and operable." Three things are genuinely new: a `Controls` component with Sound, Calm mode and Skip intro buttons; a `Master_Gain` node and `Mute_State` in `AudioEngine`; and `lib/comfortStorage.ts`, one module that owns all three persisted choices and replaces the ad hoc Calm storage in `lib/reducedMotion.ts`. Everything else — the flash-safety model, the reduced-motion hook, the palette custom properties, the phase reducer, the glitch overlay — already exists from the preloader, atmosphere-sequence and anomaly-meter specs and is reused or lightly extended here, never reimplemented.
+Accessibility and comfort (REQ-34 to REQ-40) is not one subsystem in the shipped app. It is five small pieces that sit next to the features they protect:
 
-Design goals, in priority order:
+- a flash-safety model for the preloader turn-on (`lib/flashSafety.ts`),
+- a reduced-motion hook with its own Calm mode store (`lib/reducedMotion.ts`),
+- a remembered Sound choice (`lib/comfort.ts`),
+- audio safety in the audio engine: a one-shot gain clamp and a mute that suspends the `AudioContext` (`lib/audioEngine.ts`),
+- a two-button `Controls` component on the dashboard (`components/dashboard/Hud.tsx`), locked out during the glitch phase by `DashboardShell`.
 
-1. **One flash model, every timeline.** `lib/flashSafety.ts`'s `maxFlashesInAnyWindow`/`isSaturatedRed` already work on an arbitrary `FlashEvent[]`. This spec adds a combiner that merges the landing cut, preloader turn-on, CTA cut and atmosphere glitch timelines into one, instead of writing a second flash checker.
-2. **Comfort state is three booleans, one owner.** Sound, Calm mode and Skip each have exactly one storage key, one default, one in-memory fallback, and one place they are read and written: `lib/comfortStorage.ts`. `lib/reducedMotion.ts` stops owning Calm mode storage and reads it from `comfortStorage` instead.
-3. **Mute is a hard floor, not a volume.** `Master_Gain` sits between every layer `GainNode`/one-shot and the destination. Muting sets it to 0; nothing upstream needs to know mute happened.
-4. **Controls are exempt from everything that would hide or disable other things.** The glitch interactivity gate (`isInteractive`, atmosphere-sequence) and the glitch `ScrambleText` pass both explicitly skip the `Controls` subtree, rather than Controls having to defend against being caught by a general-purpose block.
-5. **Fail toward the calmer state.** A corrupt stored value falls back to its documented default; a thrown `localStorage` call falls back to memory; an invalid contrast pair fails the check loudly at build/test time rather than shipping silently.
+This document describes the code as it ships. The original design of this spec was written before the build and described a larger architecture that was never built. It is listed under Known gaps so a reader does not look for code that is not there. The visual source of truth is the Figma file `ZrjI3rmt9icDvWkBMrl7qI` (see `.kiro/steering/figma.md`). The dashboard Controls, the focus outlines and both palettes were built to match those frames. Where this document and Figma or the shipped code disagree, Figma and the code are correct.
+
+Design goals, matching what the code does:
+
+1. **Two storage modules, no shared owner.** Sound lives in `lib/comfort.ts`. Calm mode lives in `lib/reducedMotion.ts`. Each has one key, one default, an in-memory fallback and a `useSyncExternalStore` hook. There is no unified module.
+2. **Reduced motion means a finished, beige dashboard.** Under Calm mode or the operating-system setting, `useAtmosphere` returns the end state, so the dark phase, the glitch and the scrambled text never appear. The motion is not replaced by a still frame. It is removed.
+3. **Mute is a suspended `AudioContext`.** There is no master gain. `setMuted(true)` suspends the context, which silences every Web Audio layer at once, without touching any layer gain.
+4. **Total lockout in the glitch.** Every control disables during the glitch phase. The only accessibility concession is a message ("You are no longer in control.") for captured pointer attempts.
+5. **Fail toward silence and calm.** A throwing `localStorage` falls back to memory. A missing `matchMedia` counts as full motion. A blocked or missing `AudioContext` makes audio calls no-ops.
 
 ## Architecture
 
+The real file layout for this spec. Nothing outside this list implements REQ-34 to REQ-40.
+
 ```
-components/dashboard/Controls.tsx            (new: Sound, Calm, Skip buttons under the globe)
-components/dashboard/DashboardShell.tsx       (extended: mounts Controls, applies Calm_Class, exempts Controls from the glitch inert wrapper)
-components/preloader/Preloader.tsx            (extended: Sound control reachable during preloader, per REQ-36.13)
-
-lib/comfortStorage.ts                         (new: Sound/Calm/Skip read+write, in-memory fallback, cross-tab sync, defaults)
-lib/reducedMotion.ts                          (modified: delegates Calm storage to comfortStorage; unchanged hook shape)
-lib/flashSafety.ts                            (extended: combineFlashTimelines, used by the new combined check)
-lib/audioEngine.ts                            (extended: Master_Gain node, mute()/setCalmFactor(), every layer/one-shot routes through it)
-lib/contrastCheck.ts                          (new: shared contrast-ratio function + the declared checked-pairs table, used by both palettes' tests)
-lib/keyboardAudit.ts                          (new: pure helpers — tabbable element list, inert-state predicate — used by the automated audit)
-
-app/globals.css                               (extended: root .calm class disables keyframe animation/transition globally; Controls + focus-ring contrast tokens)
-config/opening.config.ts                      (extended: comfortStorageKeys, calmVolumeFactor, contrastCheckedPairs)
-content/settings.json                         (extended: controls.sound/.calm/.skip labels)
+lib/flashSafety.ts          (turn-on flash timeline, WCAG 2.3.1 window check, saturated-red check; asserts at module load)
+lib/reducedMotion.ts        (Calm mode store, matchMedia reading, useReducedMotionMode / useCalmMode / usePrefersReducedMotion,
+                             MotionVariant, ANIMATED_PHASES, getMotionVariant for preloader phases only)
+lib/comfort.ts              (Sound choice store, useSoundOn)
+lib/audioEngine.ts          (clampOneShotGain, setMuted via AudioContext.suspend/resume)
+components/dashboard/Hud.tsx            (Controls: Sound + Calm mode; ZoomControls)
+components/dashboard/DashboardShell.tsx (locked flag, Lock_Capture, setMuted effect, data-calm attribute)
+components/dashboard/hooks.ts           (useAtmosphere: the `off` argument returns the beige end state)
+components/preloader/TurnOnSequence.tsx(reduced-motion fade, calls assertFlashSafety)
+app/globals.css             (palette custom properties, :focus-visible, preloader and landing reduced-motion blocks)
+app/dashboard.css           (--d-* palettes, .dash focus outline, .d-btn, .glitch-lock-capture, glitch reduced-motion block)
+config/opening.config.ts    (preloaderConfig.maxFlashesPerSecond, reducedMotionFadeMs, calmModeStorageKey, oneShotMaxDbAboveAmbient;
+                             comfortConfig.soundStorageKey)
+content/settings.json       (dashboard.soundOn, soundOff, calmMode, instructions.locked)
 ```
 
-**Why `combineFlashTimelines` lives in `flashSafety.ts` and not a new module.** The combination step (concatenate, offset by each source's start time, keep sorted) is a 10-line pure function operating on the same `FlashEvent[]` shape `flashSafety.ts` already defines. Splitting it into its own file would mean importing `isSaturatedRed`/`maxFlashesInAnyWindow` right back into that new file for the assert step; keeping it here means `assertCombinedFlashSafety` can reuse both without a new dependency edge.
+```mermaid
+flowchart TD
+  Cfg[config/opening.config.ts] --> FS[lib/flashSafety.ts]
+  Cfg --> RM[lib/reducedMotion.ts]
+  Cfg --> CF[lib/comfort.ts]
+  FS -->|assertFlashSafety| TOS[TurnOnSequence]
+  RM -->|useReducedMotionMode| TOS
+  RM -->|useReducedMotionMode| LD[Landing / Preloader / LoadingScreen / AnomalyMeter]
+  RM -->|useCalmMode, useReducedMotionMode, usePrefersReducedMotion| DS[DashboardShell]
+  CF -->|useSoundOn| DS
+  DS -->|reduced| ATM[useAtmosphere off=reduced]
+  DS -->|setMuted !soundOn| AE[AudioEngine]
+  DS -->|soundOn, calm, locked| CTL[Controls in Hud.tsx]
+  DS -->|glitch only| CAP[.glitch-lock-capture]
+```
 
-**Why `comfortStorage.ts` is a new module rather than extending `visitStorage.ts`.** `visitStorage.ts` is `sessionStorage`-backed and deliberately per-visit (REQ-3). Comfort choices are `localStorage`-backed and persist across visits (REQ-40). The two modules share a pattern (try/catch, in-memory `Map` fallback) but must not share a backing store, so `comfortStorage.ts` repeats the pattern against `localStorage` rather than importing `visitStorage.ts`'s `sessionStorage` calls.
+**Why there are two storage modules.** `lib/reducedMotion.ts` already owned Calm mode storage when Sound storage was added. It also needs the same `storage` event and `matchMedia` subscription as the Calm toggle, so Calm stayed there. The Sound choice has no such coupling and got a small module of its own. Merging them would be a refactor with no behaviour change, so it was not done.
 
-**Why Master_Gain is one node per `AudioEngine` instance, not per layer.** Every layer `GainNode` already carries its own ambient level (`setAmbientGain`). Mute and Calm mode are visitor-wide settings that must not disturb the per-layer levels a crossfade is mid-ramp on, so they are expressed as a second multiplicative stage: `destination ← masterGain ← layerGain ← source`. Muting or lowering `masterGain` never touches a `layerGain` value, so a crossfade that is running when mute is toggled resumes at the same relative balance when unmuted.
+**Why mute suspends the `AudioContext`.** `AudioEngine` creates one `GainNode` per layer and connects each straight to `ctx.destination`. Every layer is a Web Audio source, so suspending the context silences all of them, and resuming restores them without touching `crossfade`, `setAmbientGain` or `playOneShot` state. A master gain node would give a short ramp instead of an instant cut, but it was never needed to ship.
 
-### Combined flash timeline (REQ-34.1, REQ-34.4, REQ-34.8)
+**Why the lockout reverses the original design.** The original design placed `Controls` outside an inert wrapper so they stayed operable in the glitch. The product owner reversed that: the glitch is meant to take control away from the visitor, and the only way out is the 15 second timer. The details are in `.kiro/specs/dashboard-layout/design.md` (Glitch-phase lockout) and the atmosphere-sequence spec.
+
+### Flash safety (REQ-34)
+
+`lib/flashSafety.ts` is a pure module. It reads the turn-on stage durations from `preloaderConfig.turnOnStagesMs` and produces one `FlashEvent` for each stage that causes a luminance change.
 
 ```typescript
-// lib/flashSafety.ts (extended)
-export interface TimelineSegment {
-  id: string;
-  /** Offset in ms added to every event's atMs before merging. */
-  startAtMs: number;
-  events: readonly FlashEvent[];
-}
+export interface FlashEvent { atMs: number; stage: TurnOnStage; colour: FlashColour }
 
-/** REQ-34.1, REQ-34.4: concatenate segments, offsetting each by its startAtMs, then sort. */
-export function combineFlashTimelines(segments: readonly TimelineSegment[]): FlashEvent[] {
-  return segments
-    .flatMap((seg) => seg.events.map((e) => ({ ...e, atMs: e.atMs + seg.startAtMs })))
-    .sort((a, b) => a.atMs - b.atMs);
-}
+// Stage order: black, line, expand, static, stabilise.
+// "black" is the starting state, so it adds no flash. line, expand, static and stabilise each add one,
+// at the sum of the durations of the stages before it. Colour is always neutral phosphor white (235, 235, 235).
+export function buildFlashTimeline(input = preloaderConfig): FlashEvent[];
 
-/**
- * REQ-34.1: the four segments, in the order they occur in a visit.
- * `landing` and `cta` are each a single flash event at their cut (hard cut to
- * black/beige counts as one luminance change). `preloader` reuses
- * buildFlashTimeline(); `glitch` is supplied by the atmosphere-sequence
- * overlay module. Start offsets come from config/opening.config.ts.
- */
-export function buildCombinedTimeline(
-  input: {
-    landingCut: readonly FlashEvent[];
-    preloaderTurnOn: readonly FlashEvent[];
-    ctaCut: readonly FlashEvent[];
-    glitch: readonly FlashEvent[];
-    reducedMotion: boolean;
-  },
-  offsets: Readonly<Record<"landing" | "preloader" | "cta" | "glitch", number>>,
-): FlashEvent[] {
-  return combineFlashTimelines([
-    { id: "landing", startAtMs: offsets.landing, events: input.landingCut },
-    { id: "preloader", startAtMs: offsets.preloader, events: input.preloaderTurnOn },
-    { id: "cta", startAtMs: offsets.cta, events: input.ctaCut },
-    // REQ-34.8: under reduced motion the glitch segment contributes zero flashes.
-    { id: "glitch", startAtMs: offsets.glitch, events: input.reducedMotion ? [] : input.glitch },
-  ]);
-}
+// Largest count of events inside any half-open window [t, t + windowMs). Windows are anchored on each event.
+export function maxFlashesInAnyWindow(timeline, windowMs): number;
 
-/** REQ-34.2, REQ-34.3, REQ-34.6: same assert pattern as the preloader-only check, run on the combined timeline. */
-export function assertCombinedFlashSafety(
-  timeline: readonly FlashEvent[],
-  maxPerSecond: number = preloaderConfig.maxFlashesPerSecond,
-): void {
-  const worst = maxFlashesInAnyWindow(timeline, 1000);
-  if (worst > maxPerSecond) {
-    const windowStart = worstWindowStart(timeline, 1000); // helper: first start index achieving `worst`
-    throw new Error(
-      `Flash safety: ${worst} flashes in the 1 s window starting at ${windowStart} ms exceeds the limit of ${maxPerSecond} (REQ-34.2, REQ-34.6).`,
-    );
-  }
-  const red = timeline.find((e) => isSaturatedRed(e.colour));
-  if (red) {
-    throw new Error(`Flash safety: saturated red flash at ${red.atMs} ms (REQ-34.3).`);
-  }
-}
+// True when red is the maximum channel, exceeds both others, and saturation (max - min) / max is above 0.5.
+export function isSaturatedRed(c: FlashColour): boolean;
+
+// Throws if maxFlashesInAnyWindow(timeline, 1000) > preloaderConfig.maxFlashesPerSecond (3), or any event is saturated red.
+export function assertFlashSafety(timeline = buildFlashTimeline(), maxPerSecond = preloaderConfig.maxFlashesPerSecond): void;
+
+assertFlashSafety(); // runs at module load
 ```
 
-This module-load assertion runs once with the real combined timeline (landing cut + `buildFlashTimeline()` + CTA cut + the atmosphere-sequence glitch timeline), exactly like the existing preloader-only `assertFlashSafety()` call at the bottom of the file — a configuration mistake fails the dev server/build (REQ-34.6), not a visitor's browser. The static preloader red screen (REQ-34.7) is not part of any timeline: it contributes zero `FlashEvent`s because its background is a steady CSS colour with no `animation`/`transition` declared on `.preloader-screen`, which is asserted directly by a CSS unit test rather than modeled as a flash.
+`TurnOnSequence.tsx` also calls `assertFlashSafety()` in a mount effect, so a bad configuration throws in development. The thrown message names the flash count and the limit (flash count) or the onset time and stage (red). It does not name the start of the offending window.
 
-### Comfort storage (REQ-40)
+**Scope.** The check covers only the preloader turn-on. The landing cut, the CTA cut and the glitch phase are not part of any checked timeline. The glitch phase has no brightness flashing by design: `.glitch-overlay` draws scanlines and three slowly displaced bars, and `.d-jit` moves text by 1 px (see the comment above the glitch rules in `app/dashboard.css`). The static red loading screen is a steady colour with no animation on it.
+
+### Reduced motion and Calm mode (REQ-35)
+
+`lib/reducedMotion.ts` holds the Calm store and the hooks.
 
 ```typescript
-// lib/comfortStorage.ts
-export type SoundChoice = "on" | "off";
-export type CalmChoice = "on" | "off";
-export type SkipChoice = "on" | "off";
+// Calm store: localStorage under preloaderConfig.calmModeStorageKey ("calmMode"), "1" = on, in-memory fallback.
+export function getCalmMode(): boolean;           // false during SSR
+export function setCalmMode(on: boolean): void;   // writes memory, then localStorage, then notifies listeners
 
-export interface ComfortChoices {
-  sound: SoundChoice;
-  calm: CalmChoice;
-  skip: SkipChoice;
-}
+export function isReducedMotion(prefersReduce: boolean, calm: boolean): boolean; // prefersReduce || calm (pure)
 
-/** REQ-40.9: documented defaults. */
-export const COMFORT_DEFAULTS: ComfortChoices = { sound: "on", calm: "off", skip: "off" };
+export function useReducedMotionMode(): boolean;   // matchMedia OR Calm; server snapshot false
+export function useCalmMode(): boolean;            // Calm toggle only (the button state)
+export function usePrefersReducedMotion(): boolean;// matchMedia only
 
-const memory = new Map<keyof ComfortChoices, string>();
+export type MotionVariant = { kind: "full" } | { kind: "fade"; durationMs: number } | { kind: "none" };
+export const ANIMATED_PHASES = ["turnOn", "loading", "ctaReady"] as const;
+export function getMotionVariant(phase: PreloaderPhase, reduced: boolean): MotionVariant;
+```
 
-function readChoice<K extends keyof ComfortChoices>(key: K, storageKey: string): ComfortChoices[K] {
-  let raw: string | null = null;
+All three hooks use one `subscribe` function. It registers the Calm listener set, the `matchMedia` `change` listener (with the legacy `addListener` fallback) and a `window` `storage` listener filtered to the Calm key. `getMediaQueryList` returns `null` when `matchMedia` is missing or throws, which counts as full motion.
+
+`getMotionVariant` covers preloader phases only. Under reduced motion `turnOn` and `ctaReady` return a fade of `preloaderConfig.reducedMotionFadeMs` (400 ms), `loading` returns no motion (the rotating message swaps text with no transition) and `activating` and `done` always return no motion. It is not a cross-app registry. The landing page, the meter and the dashboard each read `useReducedMotionMode` directly and decide for themselves.
+
+**Dashboard behaviour.** `DashboardShell` reads three values: `calm` (`useCalmMode`), `reduced` (`useReducedMotionMode`) and `osReduced` (`usePrefersReducedMotion`). It passes `reduced` to `useAtmosphere(state, reduced)`. When `off` is true, `useAtmosphere` returns `{ phase: "beige", visual: "beige", elapsedMs: atmosphereConfig.totalMs }`, which is the finished dashboard: beige palette, meter at its stable reading, no flicker and no glitch. Because the glitch never starts, the lockout in the next section never applies. `osReduced` (not `calm`) goes to the globe, which stops auto-rotation, inertia and jitter. Calm mode alone does not stop the globe spinning.
+
+**Reduced-motion CSS.** The stylesheets switch off animation with media queries only: the preloader and `.turnon-noise` and `[class*="preloader-"]` blocks and the landing and CRT blocks in `app/globals.css`, and `.glitch-overlay i`, `.dash.is-glitch .d-jit` and `.d-meter-fill` in `app/dashboard.css`. `DashboardShell` sets `data-calm="true|false"` on `.dash`, but no stylesheet selects it. There is no `.calm` class.
+
+### Controls and the glitch lockout (REQ-36, REQ-38)
+
+`Controls` is a presentational component. The state, the storage calls and the lock all live in `DashboardShell`.
+
+```typescript
+export function Controls(props: {
+  soundOn: boolean; calm: boolean;
+  locked: boolean;            // true during the glitch phase
+  onSound: () => void; onCalm: () => void;
+}): JSX.Element;
+// <div className="d-controls">
+//   <button type="button" className="d-btn" aria-pressed={soundOn} data-on={soundOn} disabled={locked} onClick={onSound}>
+//     {soundOn && <span className="d-btn-dot" aria-hidden="true" />}{soundOn ? d.soundOn : d.soundOff}</button>
+//   <button type="button" className="d-btn" aria-pressed={calm} data-on={calm} disabled={locked} onClick={onCalm}>{d.calmMode}</button>
+// </div>
+```
+
+`DashboardShell` wires it as follows:
+
+```typescript
+const soundOn = useSoundOn();
+const calm = useCalmMode();
+useEffect(() => { getSharedAudioEngine().setMuted(!soundOn); }, [soundOn]);   // REQ-36
+// ...
+<Controls soundOn={soundOn} calm={calm} locked={glitch}
+          onSound={() => setSoundOn(!soundOn)} onCalm={() => setCalmMode(!calm)} />
+{glitch && <div className="glitch-lock-capture" aria-hidden="true" onPointerDown={onLockedAttempt} onKeyDown={onLockedAttempt} />}
+{glitch && <div className="glitch-overlay" aria-hidden="true"><i /><i /><i /></div>}
+```
+
+`glitch` is `atm.phase === "glitch"`. The `lockedAttempt` state turns true on a captured event, selects `settings.dashboard.instructions.locked` ("You are no longer in control.") as the instruction while `glitch` holds, and resets in an effect when `glitch` turns false. A disabled `<button>` fires no click, so the capture div is the only way to notice an attempt. It is `position: absolute; inset: 0; z-index: 50`, above the controls (`.d-area-*` use z-index 2) and the overlay (z-index 40). The overlay has `pointer-events: none` and `aria-hidden="true"`.
+
+`ZoomControls` follows the same rule (`disabled={atMin || locked}` and `disabled={atMax || locked}`).
+
+Because the buttons are native, Enter and Space activate them. The Tab order is the DOM order. During the glitch the disabled buttons leave the Tab order.
+
+### Focus and contrast (REQ-38, REQ-39)
+
+Focus outlines come from four rules:
+
+| Where | Rule |
+| --- | --- |
+| `app/globals.css` | `:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }`. `--focus-ring` is set per palette (`--warm-focus`, `--dark-focus`, `--preloader-focus`, `#ffffff` for the landing). |
+| `app/dashboard.css` | `.dash *:focus-visible { outline: 2px solid var(--d-accent); outline-offset: 2px; }`. `--d-accent` is `#b02921` in the warm palette and `#ff9b5e` in the dark palette. |
+| `app/globals.css` | `.landing-prompt:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }` |
+| `app/dashboard.css` | `.ov-thumb:focus-visible` and `.ov-panel *:focus-visible`: 2 px `#2a251e` on the place overlay |
+
+Palettes are CSS custom properties switched by one class on the root: `phase-warm`, `phase-dark`, `phase-glitch`, `phase-recovery`, `phase-beige` on `.dash` (`--d-*` in `app/dashboard.css`) and `phase-landing` and the preloader palettes in `app/globals.css`. Nothing measures contrast. See Known gaps.
+
+### Remembered choices (REQ-40)
+
+```typescript
+// lib/comfort.ts: Sound
+let soundMemory = true;
+function readSound(): boolean {
   try {
-    raw = window.localStorage.getItem(storageKey);
-  } catch {
-    raw = memory.get(key) ?? null;
-  }
-  if (raw === null) raw = memory.get(key) ?? null;
-  if (raw !== "on" && raw !== "off") return COMFORT_DEFAULTS[key]; // REQ-40.8
-  return raw as ComfortChoices[K];
+    const stored = window.localStorage.getItem(comfortConfig.soundStorageKey);   // "soundOn"
+    if (stored !== null) return stored !== "0";
+  } catch { /* use memory */ }
+  return soundMemory;
 }
-
-function writeChoice<K extends keyof ComfortChoices>(key: K, storageKey: string, value: ComfortChoices[K]): void {
-  memory.set(key, value); // REQ-40.7: always kept in memory regardless of localStorage outcome.
-  try {
-    window.localStorage.setItem(storageKey, value); // REQ-40.2, REQ-40.8 (overwrite on next write)
-  } catch {
-    // Storage unavailable: memory above is the fallback for this page load.
-  }
-  listeners.forEach((l) => l());
-}
-
-export function getSound(): SoundChoice { return readChoice("sound", comfortStorageKeys.sound); }
-export function getCalm(): CalmChoice { return readChoice("calm", comfortStorageKeys.calm); }
-export function getSkip(): SkipChoice { return readChoice("skip", comfortStorageKeys.skip); }
-export function setSound(v: SoundChoice): void { writeChoice("sound", comfortStorageKeys.sound, v); }
-export function setCalm(v: CalmChoice): void { writeChoice("calm", comfortStorageKeys.calm, v); }
-export function setSkip(v: SkipChoice): void { writeChoice("skip", comfortStorageKeys.skip, v); } // REQ-40.4 when v === "off"
-
-const listeners = new Set<() => void>();
-export function subscribeComfortChoices(onChange: () => void): () => void {
-  listeners.add(onChange);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === null || Object.values(comfortStorageKeys).includes(e.key as never)) onChange(); // REQ-40.10
-  };
-  window.addEventListener("storage", onStorage);
-  return () => { listeners.delete(onChange); window.removeEventListener("storage", onStorage); };
-}
+export function setSoundOn(on: boolean): void;      // memory, then localStorage ("1" / "0"), then notify listeners
+export function useSoundOn(): boolean;              // useSyncExternalStore(subscribe, readSound, () => true)
 ```
 
-`readChoice`/`writeChoice` are the one place all three choices pass through, which is what makes REQ-40.1-40.9 a single, uniformly-tested code path instead of three near-duplicate ones. `lib/reducedMotion.ts`'s `getCalmMode`/`setCalmMode` become thin wrappers: `getCalmMode = () => getCalm() === "on"`, `setCalmMode = (on) => setCalm(on ? "on" : "off")` (REQ-40.12); its `subscribe` adds `subscribeComfortChoices` alongside the existing `matchMedia` listener so `useReducedMotionMode()`'s public shape is unchanged.
+Calm mode uses the same pattern in `lib/reducedMotion.ts` with the key `preloaderConfig.calmModeStorageKey` and the opposite parsing (`stored === "1"`), so an unrecognised value means Sound on and Calm off. Defaults are Sound on and Calm off. `lib/comfort.ts` notifies only same-tab listeners (a module-level `Set`). `lib/reducedMotion.ts` also listens for the `storage` event on its key.
 
-`resolveMountRoute` (atmosphere-sequence's extended `lib/visitStorage.ts`) gains one more input: `getSkip() === "on"` forces `MountRoute` to `"dashboard"` with `phaseMountState("dashboard")` (`beigeEndState`) regardless of the session-scoped `turnOnPlayed`/`ctaActivated` flags (REQ-40.3) — this is a cross-visit override layered on top of the existing per-visit routing, read once at the same call site. `getCalm() === "on"` is read synchronously during the root layout's first render (before the dashboard mounts) so the `.calm` class is present on the very first paint, not applied in a `useEffect` after hydration (REQ-40.6).
+`resolveMountRoute(flags)` in `lib/visitStorage.ts` takes `{ turnOnPlayed, ctaActivated }` and returns `"dashboard"`, `"loading"` or `"turnOn"`. It has no Skip input and no `localStorage` input. `visitStorage.ts` is `sessionStorage` and per visit, while the two comfort stores are `localStorage` and per browser.
 
-### Calm class and global motion reset (REQ-35.5-35.8)
+### Audio safety (REQ-37)
 
 ```typescript
-// components/dashboard/DashboardShell.tsx (extended) — also applied at the root layout
-const reduced = useReducedMotionMode(); // existing hook; now reduced = prefersReduce || getCalm() === "on"
-// <div className={reduced ? "calm" : undefined} ...>
-```
-
-`useReducedMotionMode`'s `useSyncExternalStore` already recomputes its snapshot on every `matchMedia` change and every `comfortStorage` write, and React applies the resulting class synchronously on the next render — well under the 1 s budget in REQ-35.8, which is tested as "the class reflects the new snapshot on the next render after the event," not as a wall-clock race.
-
-```css
-/* app/globals.css (added) */
-.calm, .calm * , .calm *::before, .calm *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: calc(var(--reduced-motion-fade-ms, 400ms)) !important;
+export function clampOneShotGain(ambientGain: number, requestedGain: number, maxDb: number): number {
+  return Math.min(requestedGain, ambientGain * Math.pow(10, maxDb / 20));
 }
 ```
 
-This is the one new global rule REQ-35.7 requires: today `globals.css` only disables motion under `@media (prefers-reduced-motion: reduce)`, which Calm mode (an explicit in-app toggle, independent of the OS setting) cannot trigger. The `.calm` class rule covers every element, including ones added by future specs, without each component needing its own Calm-aware CSS. `--reduced-motion-fade-ms` is set from `preloaderConfig.reducedMotionFadeMs` via an inline style on `:root` so the value still lives only in `config/opening.config.ts`.
+`playOneShot(id, maxDbAboveAmbient = preloaderConfig.oneShotMaxDbAboveAmbient)` applies it. The ambient level is the loudest currently playing looping layer, or `audioConfig.defaultAmbientGain` when none plays. `setMuted(muted)` calls `ctx.suspend()` or `ctx.resume()` inside a try/catch and returns early when there is no context.
 
-**Animation registry (REQ-35.11).** Every animation introduced by this or prior specs is declared once so "every animation has a reduced variant" is a checkable property over an enumerable list, not a prose promise:
-
-```typescript
-// lib/reducedMotion.ts (extended)
-export const ANIMATION_REGISTRY = [
-  "preloader.turnOn", "preloader.messageRotation", "preloader.ctaEntrance",
-  "landing.sceneParallax", "landing.promptBeacon", "landing.promptBlink",
-  "dashboard.darkTransition", "dashboard.glitchOverlay", "dashboard.recoveryRestore",
-  "meter.scanningBar", "meter.labelFlicker", "meter.scrambleText",
-] as const;
-export type AnimationId = (typeof ANIMATION_REGISTRY)[number];
-
-/** Every id maps to a defined, motion-free variant when reduced is true. */
-export function reducedVariantFor(id: AnimationId): MotionVariant {
-  // table lookup; each entry is "fade" | "none" | a named static-frame id,
-  // sourced from the existing getMotionVariant/overlayForPhase for ids that
-  // already have one, and newly defined here for the landing/meter ids that
-  // don't yet (landing.sceneParallax -> none, meter.scanningBar -> none, etc).
-}
-```
-
-### Audio_Engine: Master_Gain, mute, Calm volume (REQ-35.9, REQ-35.10, REQ-36.6, REQ-37.1-37.3)
-
-```typescript
-// lib/audioEngine.ts (extended)
-export class AudioEngine {
-  private masterGain: GainNode | null = null;
-  private muted = false;
-  private calmFactor = 1; // 1 when Calm_Mode is off
-
-  private ensureMasterGain(): GainNode | null {
-    if (!this.ctx) return null;
-    if (!this.masterGain) {
-      this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = this.currentTargetGain();
-      this.masterGain.connect(this.ctx.destination);
-    }
-    return this.masterGain;
-  }
-
-  /** Every layer gainNode and one-shot connects here instead of ctx.destination (REQ-37.1). */
-  private ensureLayer(id: string): Promise<void> {
-    // ...unchanged except: gainNode.connect(this.ensureMasterGain() ?? this.ctx.destination)
-  }
-
-  private currentTargetGain(): number {
-    return this.muted ? 0 : this.calmFactor; // REQ-35.9, REQ-35.10, REQ-37.2
-  }
-
-  private rampMasterGain(): void {
-    const ctx = this.ctx;
-    const g = this.masterGain;
-    if (!ctx || !g) return;
-    const now = ctx.currentTime;
-    g.gain.cancelScheduledValues(now);
-    g.gain.setValueAtTime(g.gain.value, now);
-    g.gain.linearRampToValueAtTime(this.currentTargetGain(), now + 0.05); // REQ-37.3: <= 50ms, no click
-  }
-
-  /** REQ-36.6: toggles synchronously; the gain ramp itself is <= 50ms. */
-  setMuted(muted: boolean): void {
-    this.muted = muted;
-    this.rampMasterGain();
-    if (muted) { this.stopStaticHiss(); /* REQ-37.4 */ }
-  }
-  isMuted(): boolean { return this.muted; }
-
-  /** REQ-35.9, REQ-35.10: calmFactor is 1 unless Calm_Mode is explicitly on. */
-  setCalmFactor(factor: number): void {
-    this.calmFactor = Number.isFinite(factor) && factor >= 0 ? factor : 1;
-    this.rampMasterGain();
-  }
-}
-```
-
-`setMuted`/`setCalmFactor` are independent multiplicative inputs into one `currentTargetGain()`, so muting while Calm mode is on, or toggling Calm mode while muted, always recomputes correctly without a combinatorial branch per state pair. REQ-37.5 ("Mute_State true before first click ⇒ start no audio element") already falls out of the existing lazy-start design: `startStaticHiss`/`playLayer` are only ever called from `activateFromCta`/phase-change handlers, which the `Controls` wiring guards with `if (!engine.isMuted()) ...` before the very first `unlock()`.
-
-### Controls component (REQ-36, REQ-38.6, REQ-38.9)
-
-```typescript
-// components/dashboard/Controls.tsx
-export function Controls({ engine }: { engine: AudioEngine }) {
-  const sound = useComfortChoice("sound");   // small hooks over comfortStorage + useSyncExternalStore
-  const calm = useComfortChoice("calm");
-  const dispatchSkip = useSkipIntro();        // dispatches PhaseEvent SKIP_INTRO + setSkip("on")
-
-  return (
-    <div className="controls" data-testid="controls">
-      <button type="button" aria-pressed={sound === "on"} onClick={() => {
-        const next = sound === "on" ? "off" : "on";
-        setSound(next);
-        engine.setMuted(next === "off");
-      }}>{settings.controls.sound[sound]}</button>
-
-      <button type="button" aria-pressed={calm === "on"} onClick={() => {
-        const next = calm === "on" ? "off" : "on";
-        setCalm(next);
-      }}>{settings.controls.calm[calm]}</button>
-
-      <button type="button" onClick={() => dispatchSkip()}>{settings.controls.skip.label}</button>
-    </div>
-  );
-}
-```
-
-Labels come from `content/settings.json.controls` (REQ-36.12) and are rendered as-is, never through `scrambleText` — `ScrambleText` is applied only to meter/phase text by the callers that choose to use it, and `Controls.tsx` never imports it, so REQ-36.4 is true by construction rather than by an exclusion check at render time. `Controls` is a native-`<button>` tree, so Enter/Space activation (REQ-38.9) and the always-present `:focus-visible` outline (REQ-38.2/38.3, already global in `globals.css`) need no extra code.
-
-**Placement outside the glitch gate.** `DashboardShell` wraps everything except `Controls` in the `isInteractive`-gated wrapper from atmosphere-sequence:
-
-```tsx
-<div className={phaseClassName(phase) + (reduced ? " calm" : "")} data-phase={phase}>
-  <div aria-disabled={!isInteractive(phase)} inert={!isInteractive(phase) ? true : undefined}>
-    {globe}{meter}{glitchOverlay}
-  </div>
-  <Controls engine={engine} /> {/* REQ-36.2, REQ-36.3, REQ-38.6: never inert, never aria-disabled */}
-</div>
-```
-
-Because `Controls` sits outside the `inert` wrapper, it is simultaneously true in every phase that (a) it is visible (REQ-36.2), (b) it responds to pointer/keyboard input (REQ-36.3), and (c) it stays in the Tab order (REQ-38.6) — one placement decision satisfies all three, rather than three separate per-phase checks. `Preloader.tsx` renders a reduced `Controls` (Sound only, per REQ-36.13) using the same `engine.setMuted` call so the preloader music and static hiss (which both route through the one shared `AudioEngine`/`Master_Gain`) go silent through the identical code path as the dashboard's Sound control.
-
-Skip (`dispatchSkip`) calls `setSkip("on")` then dispatches `{ type: "SKIP_INTRO", at: Date.now() }` to the atmosphere-sequence phase reducer, which — per that spec's Property 8 — always resolves to `phase: "beige"`, `timer: "stopped"`, and triggers the existing `onPhaseChange` crossfade to `warmHum` (REQ-36.8, 36.9, 36.10). No new phase logic is written here; REQ-40.3 ("stored Skip ⇒ skip next load") is the only new control-flow, added once in `resolveMountRoute` as shown above.
-
-### Contrast checked-pairs table (REQ-39)
-
-```typescript
-// config/opening.config.ts (extended)
-export const contrastCheckedPairs = [
-  { palette: "warm", fg: "--warm-fg", bg: "--warm-bg" },
-  { palette: "warm", fg: "--warm-muted", bg: "--warm-bg" },
-  { palette: "warm", fg: "--warm-fg", bg: "--warm-surface" }, // accent reuses --warm-fg today
-  { palette: "dark", fg: "--dark-fg", bg: "--dark-bg" },
-  { palette: "dark", fg: "--dark-muted", bg: "--dark-bg" },
-  { palette: "dark", fg: "--dark-accent", bg: "--dark-bg" },
-  { palette: "warm", fg: "--controls-fg", bg: "--controls-bg", state: "default" },
-  { palette: "warm", fg: "--controls-fg", bg: "--controls-bg", state: "hover" },
-  { palette: "warm", fg: "--controls-fg", bg: "--controls-bg", state: "focus" },
-  { palette: "warm", fg: "--controls-fg", bg: "--controls-bg", state: "active" },
-  { palette: "warm", fg: "--controls-fg", bg: "--controls-bg", state: "pressed" },
-  { palette: "warm", fg: "--controls-fg-disabled", bg: "--controls-bg", state: "disabled" },
-  { palette: "dark", fg: "--controls-fg", bg: "--controls-bg", state: "default" /* ...same 6 dark states */ },
-  { palette: "dark", fg: "--signal-lost-fg", bg: "--signal-lost-bg" },
-] as const; // REQ-39.6: the glitch-only palette tokens are intentionally absent from this table under full motion
-```
-
-```typescript
-// lib/contrastCheck.ts
-export function contrastRatio(fg: RGB, bg: RGB): number { /* WCAG relative-luminance formula, existing math reused from the preloader contrast test */ }
-
-export interface ContrastFailure { palette: string; fg: string; bg: string; state?: string; ratio: number }
-
-/** REQ-39.1-39.5, REQ-39.7: checks every declared pair, resolving each custom property from the live/parsed CSS. */
-export function checkContrastPairs(
-  pairs: readonly ContrastPair[],
-  resolve: (token: string, palette: string) => RGB,
-  minRatio = 4.5,
-): ContrastFailure[] {
-  return pairs
-    .map((p) => ({ ...p, ratio: contrastRatio(resolve(p.fg, p.palette), resolve(p.bg, p.palette)) }))
-    .filter((p) => p.ratio < minRatio);
-}
-```
-
-Extending `contrastCheckedPairs` (adding a Controls state, a new token) is the only step needed to cover a new pair; `checkContrastPairs` and `contrastRatio` never change. REQ-39.6's exemption is structural: glitch-phase-only tokens are simply never added to this table while full motion is active, so there is nothing to special-case at check time.
-
-### Keyboard/focus audit (REQ-38.1, REQ-38.7, REQ-38.8, REQ-38.11, REQ-38.12)
-
-```typescript
-// lib/keyboardAudit.ts
-export interface FocusableSnapshot { tag: string; tabIndex: number; inert: boolean; ariaHidden: boolean }
-
-/** Pure predicate: REQ-19/isInteractive already defines this; restated here for the audit's own naming. */
-export function expectedInert(phase: Phase, isExempt: boolean): boolean {
-  return phase === "glitch" && !isExempt;
-}
-
-/** Given a snapshot taken before entering glitch and one taken after leaving it, are they equal? (REQ-38.8) */
-export function tabOrderRestored(before: FocusableSnapshot[], after: FocusableSnapshot[]): boolean {
-  return before.length === after.length && before.every((b, i) => b.tabIndex === after[i].tabIndex);
-}
-```
-
-`scripts/keyboard-audit.ts` (Node + `@axe-core/playwright` or an equivalent DOM-walking script, run against the dashboard mounted in each of `warm`/`dark`/`glitch`/`recovery`/`beige`) is the "automated audit" REQ-38.12 asks for; it imports `expectedInert`/`tabOrderRestored` so the audit script and the unit/property tests share one definition of "correct," rather than the script re-deriving the rule.
+`unlock()` (called from the CTA handler) resumes a suspended context. The dashboard's `setMuted` effect runs after that, when the dashboard mounts, so the stored Sound choice is applied from then on. The pre-click hiss is an `HTMLAudioElement` and is outside the Web Audio graph. Audio file sizes are checked by `scripts/check-asset-budget.ts` (`npm run check:assets`). Loudness is not checked.
 
 ## Components and Interfaces
 
-| Component / Module | Responsibility | Key exports |
-|---|---|---|
-| `lib/flashSafety.ts` (extended) | Combines the four flash timelines and asserts the budget against the combined result. | `combineFlashTimelines`, `buildCombinedTimeline`, `assertCombinedFlashSafety` |
-| `lib/comfortStorage.ts` (new) | Sole owner of the Sound/Calm/Skip choices: read, write, defaults, in-memory fallback, cross-tab sync. | `getSound/getCalm/getSkip`, `setSound/setCalm/setSkip`, `subscribeComfortChoices`, `COMFORT_DEFAULTS` |
-| `lib/reducedMotion.ts` (modified) | Unchanged hook API; Calm storage delegated to `comfortStorage`. Adds the animation registry. | `useReducedMotionMode`, `getMotionVariant`, `ANIMATION_REGISTRY`, `reducedVariantFor` |
-| `lib/audioEngine.ts` (extended) | Adds `Master_Gain`, `Mute_State`, Calm volume factor; every layer/one-shot routes through `Master_Gain`. | `AudioEngine.setMuted/isMuted/setCalmFactor` |
-| `lib/contrastCheck.ts` (new) | Shared contrast-ratio math and the checked-pairs runner. | `contrastRatio`, `checkContrastPairs` |
-| `lib/keyboardAudit.ts` (new) | Pure predicates the automated keyboard/focus audit script shares with tests. | `expectedInert`, `tabOrderRestored` |
-| `components/dashboard/Controls.tsx` (new) | Sound/Calm/Skip buttons, outside the glitch inert wrapper, labels from `content/settings.json`. | `<Controls engine />` |
-| `components/dashboard/DashboardShell.tsx` (extended) | Mounts `Controls` outside the inert wrapper, applies the `.calm` class. | `DashboardShell` |
-| `config/opening.config.ts` (extended) | `comfortStorageKeys`, `calmVolumeFactor`, `contrastCheckedPairs`. | *(as named)* |
-| `content/settings.json` (extended) | `controls.sound.on/off`, `controls.calm.on/off`, `controls.skip.label` text. | *(data)* |
+| Component / module | Responsibility | Key exports |
+| --- | --- | --- |
+| `lib/flashSafety.ts` | Turn-on flash timeline and the 3-per-second and no-red assertion | `buildFlashTimeline`, `maxFlashesInAnyWindow`, `isSaturatedRed`, `assertFlashSafety`, types `FlashEvent`, `FlashColour`, `TurnOnStage` |
+| `lib/reducedMotion.ts` | Calm mode store, reduced-motion hooks, preloader motion variants | `getCalmMode`, `setCalmMode`, `isReducedMotion`, `useReducedMotionMode`, `useCalmMode`, `usePrefersReducedMotion`, `getMotionVariant`, `ANIMATED_PHASES`, `MotionVariant` |
+| `lib/comfort.ts` | Sound choice store | `setSoundOn`, `useSoundOn` |
+| `lib/audioEngine.ts` | Layer gains, one-shot clamp, mute | `AudioEngine.setMuted`, `clampOneShotGain`, `getSharedAudioEngine` |
+| `components/dashboard/Hud.tsx` | The Sound and Calm mode buttons, and the zoom buttons | `Controls`, `ZoomControls` |
+| `components/dashboard/DashboardShell.tsx` | Reads the three hooks, applies mute, owns the lock and the Lock_Capture | `DashboardShell` |
+| `components/dashboard/hooks.ts` | Returns the beige end state when `off` is true | `useAtmosphere` |
+| `components/preloader/TurnOnSequence.tsx` | Turn-on with a fade under reduced motion, runs the flash check | default export |
 
 ## Data Models
 
 ```typescript
-interface ComfortChoices { sound: "on" | "off"; calm: "on" | "off"; skip: "on" | "off" }
+// Stored values (localStorage)
+//   "soundOn"   : "1" | "0"     (missing => on)
+//   "calmMode"  : "1" | "0"     (missing => off)
 
-interface TimelineSegment { id: string; startAtMs: number; events: readonly FlashEvent[] }
+type FlashColour = { r: number; g: number; b: number };
+type FlashEvent = { atMs: number; stage: "black" | "line" | "expand" | "static" | "stabilise"; colour: FlashColour };
 
-interface ContrastPair { palette: "warm" | "dark"; fg: string; bg: string; state?: string }
-interface ContrastFailure extends ContrastPair { ratio: number }
+type MotionVariant =
+  | { kind: "full" }
+  | { kind: "fade"; durationMs: number }
+  | { kind: "none" };
 
-interface FocusableSnapshot { tag: string; tabIndex: number; inert: boolean; ariaHidden: boolean }
+// Config (config/opening.config.ts)
+//   preloaderConfig.maxFlashesPerSecond       = 3
+//   preloaderConfig.reducedMotionFadeMs       = 400
+//   preloaderConfig.calmModeStorageKey        = "calmMode"
+//   preloaderConfig.oneShotMaxDbAboveAmbient  = 6
+//   comfortConfig.soundStorageKey             = "soundOn"
 ```
 
-## Error Handling
-
-- **`localStorage` throws or is unavailable:** every `comfortStorage` read/write is wrapped in try/catch with an in-memory `Map` fallback; no error reaches the caller (REQ-40.7).
-- **Corrupt/unrecognized stored value:** `readChoice` falls back to `COMFORT_DEFAULTS[key]` and the next `writeChoice` overwrites the bad value (REQ-40.8).
-- **Combined flash timeline exceeds the budget or contains saturated red:** `assertCombinedFlashSafety` throws at module load with the window start time and flash count, failing the dev server/build (REQ-34.6), exactly like the existing preloader-only check.
-- **Blocked/absent `AudioContext`:** unchanged from the existing engine; `Master_Gain`/mute calls on a disabled engine are no-ops guarded by `this.enabled`.
-- **Invalid `calmVolumeFactor` (negative, non-finite):** `setCalmFactor` clamps to `1` (full volume) rather than silencing or amplifying unexpectedly.
-- **A contrast pair fails:** `checkContrastPairs` returns the failure (palette, tokens, measured ratio) instead of throwing, so a test can assert on the full list of failures at once (REQ-39.7).
-- **`document.activeElement` is removed from the DOM (e.g. a non-exempt element inertted mid-focus):** the glitch-entry transition explicitly checks `document.activeElement` against the about-to-be-inerted subtree and calls `.focus()` on the first `Controls` button if it matches (REQ-38.11).
-
-## Testing Strategy
-
-**Unit tests** cover the fixed, finite facts: `.preloader-screen` has no `animation`/`transition` on its background (REQ-34.7); `.calm` disables animation/transition globally (REQ-35.7); the `prefers-reduced-motion` change → class update happens on the next render (REQ-35.8); `Controls` renders three native buttons with the configured labels and `aria-pressed` wiring (REQ-36.1, 36.11, 36.12); the Compact_Layout keeps Controls clear of the globe at the 768 px breakpoint (REQ-36.5); the preloader's Sound control mutes the hiss and preloader music (REQ-36.13); the `Master_Gain`→destination wiring exists (REQ-37.1); mute silences the hiss/preloader music specifically (REQ-37.4); no audio element starts when Sound is off before the first click (REQ-37.5); a blocked `play()` throws no error (REQ-37.6); focus outline width/contrast in both palettes (REQ-38.2, 38.3); the glitch overlay is `pointer-events: none` and `aria-hidden` (REQ-38.4, 38.5); Enter/Space activate a native button and keep focus (REQ-38.9, 38.10); a cross-tab storage event notifies subscribers (REQ-40.10); `COMFORT_DEFAULTS` match sound=on/calm=off/skip=off (REQ-40.9).
-
-**Property tests** (minimum 100 iterations each, tagged `Feature: accessibility-comfort, Property {n}: {title}`) cover the properties below, generating random flash timelines, random RGB colours, random boolean/elapsed-time/phase combinations, random gain values, random stored-value strings, and random checked-pair tables.
+`content/settings.json` `dashboard` block holds the labels as flat strings: `soundOn`, `soundOff`, `calmMode`, and `instructions.locked`. There is no `controls.sound`, `controls.calm` or `controls.skip` object.
 
 ## Correctness Properties
 
-*A property is a characteristic or behavior that should hold true across all valid executions of a system — essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
+*A property is a characteristic or behavior that should hold true across all valid executions of a system, essentially a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
 
-### Property 1: The combined timeline never exceeds 3 flashes in any 1-second window and never contains saturated red
+These properties apply only to the pure parts of the module set: the flash model, the motion mapping, the gain clamp and the storage round trip. The Controls and the Lock_Capture are UI and are covered by a manual pass instead. Only Property 4 has a test today.
 
-For any set of four flash-event lists (landing cut, preloader turn-on, CTA cut, glitch) and any valid, strictly-increasing segment start offsets, if `maxFlashesInAnyWindow` on the result of `combineFlashTimelines` is at most 3 and no event's colour is a saturated red, `assertCombinedFlashSafety` does not throw; for any combination where either condition is violated, it throws, and when the flash-count condition is violated, the thrown message's window start time corresponds to a window that actually contains more than 3 events.
+### Property 1: Flash window count never exceeds the limit for the configured timeline
 
-**Validates: Requirements 34.1, 34.2, 34.3, 34.4, 34.6**
+For any turn-on stage duration table where `maxFlashesInAnyWindow(buildFlashTimeline(input), 1000)` is at most `maxFlashesPerSecond`, `assertFlashSafety(buildFlashTimeline(input))` does not throw. For any table where it is greater, `assertFlashSafety` throws.
 
-### Property 2: Reduced motion reduces the glitch segment to zero flashes without changing the other segments
+**Validates: Requirements 34.1, 34.2, 34.4**
 
-For any four flash-event lists and any offsets, `buildCombinedTimeline(..., reducedMotion: true)` produces a combined timeline equal to the `reducedMotion: false` timeline with every event whose source segment is `glitch` removed, and all non-glitch events at their original, unshifted-relative-to-each-other positions.
+### Property 2: Saturated red is always rejected, neutral white never is
 
-**Validates: Requirements 34.8**
+For any `FlashColour`, `assertFlashSafety` on a timeline that contains it throws if and only if `isSaturatedRed(colour)` is true (given the flash count is within the limit). `buildFlashTimeline` produces only colours for which `isSaturatedRed` is false.
 
-### Property 3: Every animation in the registry has a defined, motion-free reduced variant
+**Validates: Requirements 34.3**
 
-For any `AnimationId` in `ANIMATION_REGISTRY`, `reducedVariantFor(id)` returns a defined value whose kind is `"fade"` or `"none"` (never `"full"`), and when its kind is `"fade"`, its duration is less than or equal to `preloaderConfig.reducedMotionFadeMs`.
+### Property 3: Motion variant is defined for every phase and motion-free when reduced
 
-**Validates: Requirements 35.1, 35.2, 35.3, 35.11**
+For any `PreloaderPhase` and any boolean `reduced`, `getMotionVariant(phase, reduced)` returns a defined `MotionVariant`. When `reduced` is true the result is never `{ kind: "full" }`. When `reduced` is false it is `{ kind: "full" }` for `turnOn`, `loading` and `ctaReady`, and `{ kind: "none" }` for the others.
 
-### Property 4: The Calm class is present if and only if Reduced_Motion_Mode is true
+**Validates: Requirements 35.1, 35.2**
 
-For any combination of the `prefers-reduced-motion` match state and the stored Calm choice, the root element's class list contains `"calm"` exactly when `isReducedMotion(prefersReduce, calm === "on")` is true, and does not contain it otherwise.
+### Property 4: One-shot gain never exceeds the clamp
 
-**Validates: Requirements 35.5, 35.6**
+For any non-negative `ambientGain`, `requestedGain` and any `maxDb`, `clampOneShotGain(ambientGain, requestedGain, maxDb)` is at most `requestedGain` and at most `ambientGain * 10^(maxDb / 20)`, and equals the smaller of the two.
 
-### Property 5: Master gain depends only on Mute_State and the Calm factor, never on the OS motion preference alone
+**Validates: Requirements 37.1, 37.2**
 
-For any base gain, any boolean `muted`, any `calmFactor >= 0`, and any value of the OS `prefers-reduced-motion` match (with the explicit Calm choice held at `"off"`), the gain applied to `Master_Gain` is `0` when `muted` is true, otherwise `calmFactor` when Calm_Mode is explicitly on, otherwise `1` — and is unaffected by the OS preference when Calm_Mode is off.
+### Property 5: Reduced-motion combination is a logical OR
 
-**Validates: Requirements 35.9, 35.10, 37.2**
+For any booleans `prefersReduce` and `calm`, `isReducedMotion(prefersReduce, calm)` equals `prefersReduce || calm`.
 
-### Property 6: Mute yields zero output and unmute restores the prior level via a short ramp
+**Validates: Requirements 35.3, 35.4**
 
-For any sequence of `setMuted(true)`/`setMuted(false)`/`setCalmFactor(f)` calls in any order, after the most recent `setMuted(true)` and before any subsequent `setMuted(false)`, the `Master_Gain` ramp target is exactly `0`; after any `setMuted(false)`, the ramp target equals the `calmFactor` in effect at that time, and every ramp scheduled by `setMuted` completes within 50 ms of being scheduled.
+### Property 6: Sound and Calm choices round-trip, including when storage throws
 
-**Validates: Requirements 36.6, 37.2, 37.3**
+For any boolean `on`, after `setSoundOn(on)` the value read by `useSoundOn` equals `on`, and after `setCalmMode(on)` `getCalmMode()` equals `on`. This holds whether `localStorage` works or every call throws (the in-memory value is then returned).
 
-### Property 7: Controls are reachable and operable in every phase, including glitch
+**Validates: Requirements 40.1, 40.2, 40.5**
 
-For any `Phase` value, the `Controls` subtree's computed `aria-disabled` is always `false`, its `inert` attribute is always absent, and every button inside it has a non-negative `tabIndex`, regardless of whether `isInteractive(phase)` is `true` or `false` for the rest of the dashboard.
+### Property 7: Unrecognised stored values fall back to the default
 
-**Validates: Requirements 36.2, 36.3, 38.6**
+For any stored string `s`, the Sound store returns off if and only if `s === "0"`, and the Calm store returns on if and only if `s === "1"`. A missing value gives Sound on and Calm off.
 
-### Property 8: Controls labels are never scrambled, in any phase
+**Validates: Requirements 40.3, 40.4**
 
-For any `Phase` value including `glitch`, the text content of the Sound, Calm and Skip buttons equals the corresponding label from `content/settings.json` exactly, with no character substitution.
+## Error Handling
 
-**Validates: Requirements 36.4**
+| Failure | Handling |
+| --- | --- |
+| Turn-on timings exceed 3 flashes per second, or a flash is saturated red | `assertFlashSafety` throws at module load and again in `TurnOnSequence`'s mount effect. The message names the count and limit or the onset time and stage. |
+| `localStorage` throws or is unavailable | Reads return the in-memory value. Writes update memory first, so the current page load stays consistent. No error reaches the caller. |
+| Stored value unrecognised | Sound: anything but `"0"` is on. Calm: anything but `"1"` is off. The next write overwrites it. |
+| `window.matchMedia` missing or throws | `getMediaQueryList` returns `null`, so the operating-system preference counts as false. |
+| Server render and hydration | `getServerSnapshot` returns full motion (`false`) and Sound on (`true`). The client value replaces it after hydration. |
+| No `AudioContext`, or the browser blocks audio | `setMuted` returns early. Layer playback is a silent no-op. |
+| `suspend()` or `resume()` throws | Caught and ignored in `setMuted`. |
+| Glitch phase attempt on a disabled control | The `disabled` button fires nothing. The Lock_Capture receives `pointerdown` and the instruction text becomes "You are no longer in control." until the glitch ends. |
+| Glitch phase key press | Not caught (see Known gaps). |
 
-### Property 9: Activating a toggle control flips exactly that boolean and nothing else
+## Testing Strategy
 
-For any starting `ComfortChoices` and any single activation of the Sound control or the Calm control, the resulting `ComfortChoices` differs from the starting value in exactly the one field corresponding to the activated control, and a second activation of the same control restores the original value for that field.
+**Existing coverage.** One test file touches this spec: `lib/__tests__/clampOneShotGain.property.test.ts` (Property 4). `lib/__tests__/turnOnOncePerVisit.property.test.ts` and `timerNotStarted.property.test.ts` cover neighbouring per-visit logic in `lib/visitStorage.ts` and the phase and preloader machines, not the comfort modules. There are no tests for `flashSafety`, `reducedMotion`, `comfort`, `setMuted`, `Controls` or the Lock_Capture.
 
-**Validates: Requirements 36.6, 36.7**
+**Library.** Property tests use `fast-check` with `vitest` (both are already dependencies), at least 100 runs each, tagged `Feature: accessibility-comfort, Property N: {title}`.
 
-### Property 10: Skip always resolves to the Stable state and is idempotent there
+**Why property testing fits some of this and not the rest.** Properties 1 to 7 are pure functions or small stores with wide input spaces. Controls, focus outlines, the lock-capture div and reduced-motion CSS are UI and stylesheet facts. They need a browser, and the repo has no browser or component-test setup beyond `@testing-library/react` being installed.
 
-For any starting `PhaseState` (any phase, any timer status, any elapsed time, including `beige` itself), activating the Skip control results in `phase: "beige"`, `timer.status: "stopped"`, the root element's phase class equal to `"phase-beige"`, and the glitch overlay's `glitch` field `null`; activating Skip again from that resulting state leaves it unchanged.
+**Recommended tests, none yet written (except Property 4):**
 
-**Validates: Requirements 36.8, 36.9, 36.14**
+- Properties 1, 2, 3, 5, 6, 7 as property tests under `lib/__tests__/`. Properties 6 and 7 need `vi.resetModules()` and a stubbed `window.localStorage`, as `turnOnOncePerVisit.property.test.ts` does for `sessionStorage`.
+- A contrast test that reads colours from `app/globals.css` and `app/dashboard.css` and checks the declared foreground and background pairs in both palettes. This would also make the comment at the top of `app/globals.css` true.
+- A render test of `Controls` and `ZoomControls` asserting `disabled` equals `locked`.
 
-### Property 11: aria-pressed always mirrors the underlying boolean state
+**Manual pass.**
 
-For any value of the Sound choice or the Calm choice, the rendered `aria-pressed` attribute on the corresponding button is the string `"true"` when the choice is `"on"` and `"false"` when it is `"off"`, for both controls independently.
+1. Turn on Calm mode on the dashboard and reload. Confirm the dashboard is beige, with no flicker, dark phase or glitch.
+2. Toggle Sound off and reload. Confirm it stays off, and note that the landing and preloader audio ignore it.
+3. During the glitch phase click Sound, Calm mode, Zoom in, Zoom out and the globe. Confirm every button is disabled and the instruction becomes "You are no longer in control." Repeat with the keyboard and confirm the known gap.
+4. Tab through the dashboard in the warm and dark palettes and confirm a visible outline on every control.
+5. Set the operating system to reduced motion and confirm the CRT turn-on becomes a fade and the globe stops spinning.
 
-**Validates: Requirements 36.11**
+## Known gaps / what the earlier design got wrong
 
-### Property 12: Tab order and inert state during glitch are driven by one rule and are fully restored afterward
+These are listed so a reader of the old design, the old tasks or the dev spec does not look for code that is not there.
 
-For any phase sequence that enters `glitch` and later leaves it, every non-exempt interactive element's inert/tab-order state while in `glitch` equals `expectedInert("glitch", isExempt)` for its own exempt flag, and the snapshot of tab indices taken after leaving `glitch` is equal to the snapshot taken immediately before entering it (`tabOrderRestored` holds).
-
-**Validates: Requirements 38.7, 38.8**
-
-### Property 13: Every declared contrast pair meets the 4.5:1 minimum, and a deliberately bad pair is always caught
-
-For any subset of `contrastCheckedPairs` where every pair's resolved colours yield a ratio of at least 4.5:1, `checkContrastPairs` returns an empty failure list; for any pair list containing at least one pair whose resolved colours yield a ratio below 4.5:1, the returned failure list contains an entry for that pair naming its palette, its tokens, and its measured ratio.
-
-**Validates: Requirements 39.1, 39.2, 39.3, 39.4, 39.5, 39.7**
-
-### Property 14: Comfort choices round-trip through storage, with a correct in-memory fallback when storage always throws
-
-For any sequence of `setSound`/`setCalm`/`setSkip` calls with arbitrary valid values, reading each choice back (via `getSound`/`getCalm`/`getSkip`) immediately after its most recent write returns exactly the value last written — this holds identically whether the underlying `localStorage.getItem`/`setItem` succeed normally or throw on every call.
-
-**Validates: Requirements 40.1, 40.2, 40.4, 40.5, 40.6, 40.7**
-
-### Property 15: An invalid stored value always falls back to the documented default and is self-correcting
-
-For any raw string read from storage that is not exactly `"on"` or `"off"` (including empty string, arbitrary text, or a value from a future/foreign version of the app), `readChoice` returns `COMFORT_DEFAULTS` for that key, and performing any subsequent write for that key causes the next read to return the newly written valid value rather than the stale invalid one.
-
-**Validates: Requirements 40.8, 40.9**
-
-### Property 16: A stored Skip choice of "on" always routes to the Stable state without starting the timer
-
-For any combination of the per-visit `turnOnPlayed`/`ctaActivated` flags and a stored Skip choice of `"on"`, `resolveMountRoute` returns `"dashboard"` with `phaseMountState("dashboard")` equal to `beigeEndState` (`phase: "beige"`, `timer.status: "stopped"`); for a stored Skip choice of `"off"`, the result is unaffected by the Skip choice and follows the existing per-visit routing exactly as before this spec.
-
-**Validates: Requirements 40.3**
-
+- **No Skip intro control.** `Controls` has two buttons. No `SKIP_INTRO` event, no stored Skip choice, no Skip routing in `resolveMountRoute`. Removed from scope.
+- **No `Master_Gain`, `isMuted`, `setCalmFactor` or Calm volume factor.** Calm mode does not lower audio. Mute suspends the `AudioContext`.
+- **The pre-click hiss and `setMuted`.** The static hiss is an `HTMLAudioElement` and `setMuted` cannot silence it. It stops at the CTA click anyway.
+- **No `lib/comfortStorage.ts`, `ComfortChoices` or `COMFORT_DEFAULTS`.** Two modules, `lib/comfort.ts` and `lib/reducedMotion.ts`, own the two choices. `comfortStorageKeys`, `calmVolumeFactor`, `contrastCheckedPairs` and `referenceLoudnessLufs` do not exist in `config/opening.config.ts`. It has `comfortConfig.soundStorageKey` and `preloaderConfig.calmModeStorageKey`.
+- **No combined flash check.** `lib/flashSafety.ts` has no `combineFlashTimelines`, `buildCombinedTimeline` or `assertCombinedFlashSafety`. Only the preloader turn-on is checked.
+- **No `ANIMATION_REGISTRY` or `reducedVariantFor`.** `getMotionVariant` and `ANIMATED_PHASES` cover preloader phases only.
+- **No `.calm` class and no use of `data-calm`.** `DashboardShell` sets the attribute and nothing reads it. Calm mode removes motion through `useAtmosphere`, not CSS. Dashboard CSS motion (hover label opacity transition, the 4 s recovery colour transition, `.d-meter-fill`) is not switched off by Calm mode, only by the operating-system media query where a rule exists. In practice the recovery transition does not run because Calm returns the beige end state.
+- **No "signal lost" frame.** Under reduced motion the glitch is skipped, not replaced by a still frame. The meter and the timer do not tell the same story: the dashboard shows the finished state.
+- **Globe ignores Calm mode.** The globe takes `osReduced`, so Calm mode alone does not stop auto-rotation.
+- **No `lib/contrastCheck.ts`, no contrast test, no `--controls-fg` or `--signal-lost-fg` tokens.** The comment at the top of `app/globals.css` cites `components/preloader/__tests__/contrast.test.ts`, which does not exist. No ratio, including for the disabled-button state (`opacity: 0.4`), has been measured.
+- **No `lib/keyboardAudit.ts`, `scripts/keyboard-audit.ts`, `scripts/check-a11y.ts` or `scripts/check-audio-file.ts`.** The npm scripts are `dev`, `build`, `lint`, `test`, `typecheck`, `validate:places`, `build:places` and `check:assets`. There is no `check:audio`, `check:a11y` or `audit:keyboard`.
+- **No `.kiro/hooks/audio-file-check.json` or `component-a11y-check.json`.** `.kiro/hooks/` holds only `protect-guardrails.json` and `validate-place.json`, both for content guardrails.
+- **No loudness check.** Audio files are only size-checked against the 3 MB audio budget by `check:assets`.
+- **The lock-capture div is not keyboard-focusable.** The JSX has no `tabIndex`, and the div is not an ancestor of the focused element, so its `onKeyDown` can never fire from a keyboard. The comment above `.glitch-lock-capture` in `app/dashboard.css` says it is focusable, which is wrong. A key press during the glitch shows no Locked_Attempt_Message. Pointer and touch attempts do. Recorded in `.kiro/specs/dashboard-layout/design.md`, Known gaps.
+- **Stored Sound is applied late.** `lib/comfort.ts` is read only by `DashboardShell`. A visitor whose stored Sound is off hears the landing, preloader music and warm hum until the dashboard mounts and `setMuted(true)` runs. `setMuted` is also a no-op when no `AudioContext` exists yet and is not re-applied later except when `soundOn` changes.
+- **No cross-tab sync for Sound.** `lib/comfort.ts` has no `storage` listener. Calm mode does.
+- **Stored Calm is applied after hydration.** The server snapshot is full motion, so the first server-rendered paint is not calm.
+- **Sound and Calm mode are only on the dashboard.** There is no Sound control on the landing page or in the preloader.

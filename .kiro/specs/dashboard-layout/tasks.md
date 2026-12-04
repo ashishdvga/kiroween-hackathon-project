@@ -2,156 +2,71 @@
 
 ## Overview
 
-Implements the dashboard frame (REQ-41 to REQ-43): four corner areas around a centred globe, a controls row under it, a placeholder wordmark for the Erebos Archive logo, and a compact layout below 768 px. The language is TypeScript (strict), as in the design. Layout maths lives in pure functions in `lib/dashboardLayout.ts`. `DashboardShell` is refactored to take named slot props and does not own slot content.
+The dashboard layout (REQ-41 to REQ-43) is already built and shipped. It is a single client component, `components/dashboard/DashboardShell.tsx`, plus the `.dash` / `.d-grid` rules in `app/dashboard.css`. A CSS grid places six named areas (logo, readouts, globe, clock, controls, side). The tablet and mobile layouts come from two plain CSS media queries, `max-width: 959px` and `max-width: 519px`. No JavaScript decides which layout applies. The layout was built to match the Figma frames (file `ZrjI3rmt9icDvWkBMrl7qI`), not the original dev-spec wireframe.
 
-Requirement citations use the form `REQ-41 (Req 1.2)`: the REQ number from `docs/dev-spec.md`, then the criterion number in `requirements.md` (Req 1 = REQ-41, Req 3 = REQ-43, Req 4 = design source and theming; Req 2 is removed, see `requirements.md`).
+An earlier version of this file described an architecture that was never built: `lib/dashboardLayout.ts`, `lib/useViewportWidth.ts`, `Wordmark.tsx`, `CornerArea.tsx`, a `dashboardLayoutConfig` block with `compactBreakpointPx: 768`, a placeholder `erebos-logo.svg`, an `erebosArchive` settings field, and slot props on `DashboardShell`. Those tasks have been removed. A search of the repository outside `.kiro/` finds none of those names.
 
-## Ordering
+Only two real gaps remain, both documented under "Known gaps" in `design.md`. They are the only open tasks below.
 
-This spec runs after the following specs, which provide the slot contents:
-
-1. globe (REQ-8 to REQ-14): `globe` and `instructionPrompt` slots.
-2. live-data (REQ-29 to REQ-33): `clockReadout`, `locationsReadout`, `usersReadout` slots.
-3. anomaly-meter (REQ-23 to REQ-28): `meter` slot.
-4. atmosphere-sequence (REQ-15 to REQ-22): `screenOverlay` slot and the `isInteractive`/`inert` gate.
-5. accessibility-comfort (REQ-36, REQ-38): `controls` slot.
-
-Tasks 5.1 and 5.3 assume those components exist and pass them into the new slot props. If one is missing when this spec starts, leave that slot `undefined`. Do not stub or redefine another spec's component here.
+Requirement citations use the form `REQ-41 (Req 1.10)`: the REQ number from `docs/dev-spec.md`, then the criterion number in `requirements.md`.
 
 ## Tasks
 
-- [ ] 1. Config, settings and placeholder logo
-  - [ ] 1.1 Add `dashboardLayoutConfig` to `config/opening.config.ts`
-    - Add the block from the design: `compactBreakpointPx: 768`, `edgeGapPx`, `desktop` and `compact` sizing (corner width/height, controls row height, globe-to-controls gap) and `minTouchTargetPx: 44`.
-    - Export `DashboardLayoutConfig` as `typeof dashboardLayoutConfig`.
-    - No value from this block may appear as a literal in `components/dashboard/*` or `lib/dashboardLayout.ts`.
-    - _Requirements: REQ-43 (Req 3.1, 3.2, 3.12), REQ-41 (Req 1.1), Req 4.4_
+### Completed work (historical, no action needed)
 
-  - [ ] 1.2 Create placeholder wordmark logo SVG
-    - Add `public/images/erebos-logo.svg` as a simple text-based wordmark in the OSD monospace style, using `currentColor` so it follows the phase palette.
-    - Original artwork only. Do not copy any third-party logo.
-    - _Requirements: REQ-41 (Req 1.12), Req 4.3_
+- [x] 1. Six-area CSS grid and full-viewport frame
+  - `components/dashboard/DashboardShell.tsx` renders `.dash` (`position: fixed; inset: 0; overflow: hidden`) containing `.d-grid`. The grid has six named areas: logo, readouts, globe, clock, controls, side. `DashboardShell` takes only `{ state: PhaseState }`.
+  - The glitch overlay and the `.glitch-lock-capture` div are conditional JSX inside `DashboardShell`.
+  - _Requirements: REQ-41 (Req 1.1, 1.3, 1.4, 1.5, 1.7, 1.8, 1.9)_
 
-  - [ ] 1.3 Extend `content/settings.json`
-    - Keep the existing `landing` block unchanged.
-    - Add `siteName` (`"Erebos Archive"`), and the design's `erebosArchive` entry (`{ "logoSrc": "/images/erebos-logo.svg", "name": "Erebos Archive" }`).
-    - Add a `Settings` type update (or extend the existing loader type) so `erebosArchive.logoSrc` is an optional string.
-    - _Requirements: REQ-41 (Req 1.4, 1.12)_
+- [x] 2. Dashboard HUD components
+  - `components/dashboard/Hud.tsx` exports `Logo`, `LiveReadouts`, `ClockPanel`, `MeterPanel`, `Controls` (Sound and Calm mode only) and `ZoomControls`.
+  - `Logo` renders the real artwork `public/images/dashboard/logo-gate.png` at a path hardcoded in the component, beside the `settings.siteName` text. There is no wordmark fallback and no `logoSrc` settings field.
+  - _Requirements: REQ-41 (Req 1.4, 1.5, 1.7), REQ-42 (Req 2.1)_
 
-- [ ] 2. Layout geometry (pure functions)
-  - [ ] 2.1 Create `lib/dashboardLayout.ts`
-    - Export `LayoutMode`, `Rect`, `DashboardGeometry`, `layoutModeForWidth`, `computeDashboardGeometry`, `fitsViewport`, `rectsOverlap` and `cornerPairs` as specified in the design.
-    - `computeDashboardGeometry` takes all sizes from `DashboardLayoutConfig`. It centres the globe horizontally and centres the globe + gap + controls block vertically between the top and bottom corner rows.
-    - _Requirements: REQ-41 (Req 1.2, 1.3, 1.8, 1.9), REQ-43 (Req 3.3, 3.6, 3.8, 3.9)_
+- [x] 3. Tablet and mobile layouts in `app/dashboard.css`
+  - Tablet: `@media (max-width: 959px)`, Figma 641 x 800. Mobile: `@media (max-width: 519px)`, Figma 360 x 800. Both redefine `.d-grid` areas and sizes in CSS.
+  - `.globe-surface` sets `touch-action: none`. `.d-btn` is 43 px high on tablet and 44 px high on mobile.
+  - The place overlay narrow-screen fix lives in `@media (max-width: 767px)`.
+  - _Requirements: REQ-43 (Req 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 3.13)_
 
-  - [ ] 2.2 Create `lib/useViewportWidth.ts`
-    - Resize-listener hook (ResizeObserver on `documentElement` as fallback) returning `number | null`. It returns `null` before the client measures.
-    - Cleans up on unmount. Switching mode does not reload the page.
-    - _Requirements: REQ-43 (Req 3.11)_
+- [x] 4. Glitch-phase lockout
+  - `glitch = atm.phase === "glitch"` disables `Controls` and `ZoomControls` and the globe. `lockedAttempt` state swaps the instruction to `settings.dashboard.instructions.locked`. `.glitch-lock-capture` catches pointer attempts.
+  - _Requirements: REQ-41 (Req 1.10)_
 
-  - [ ]* 2.3 Write property test for layout mode
-    - File: `lib/__tests__/layoutMode.property.test.ts`
-    - **Property 1: Layout mode is a pure function of viewport width and the breakpoint**
-    - Generate widths (zero, negative, fractional, very large) and breakpoints. Assert `"compact"` iff `width < breakpoint`, and that repeated calls agree.
-    - Minimum 100 runs. Tag: `Feature: dashboard-layout, Property 1`.
-    - **Validates: Requirements 3.3 (REQ-43)**
+- [x] 5. Figma reconciliation
+  - The shipped layout was built against the real Figma frames. `requirements.md` and `design.md` were rewritten to describe the shipped code.
+  - _Requirements: Req 4.1, 4.2, 4.3_
 
-  - [ ]* 2.4 Write property test for no scrolling
-    - File: `lib/__tests__/dashboardFitsViewport.property.test.ts`
-    - **Property 2: No scrolling at 1280×720 and larger, in both layout modes**
-    - Generate widths ≥ 1280 with heights ≥ 720, and compact widths in [320, breakpoint). Assert `fitsViewport` for the mode chosen by `layoutModeForWidth`.
-    - **Validates: Requirements 1.2, 3.9 (REQ-41, REQ-43)**
+### Open work (real gaps)
 
-  - [ ]* 2.5 Write property test for no overlap
-    - File: `lib/__tests__/dashboardNoOverlap.property.test.ts`
-    - **Property 3: Corner areas, the globe area and the controls row never overlap**
-    - Viewports at or above 320×480, both modes. Assert `rectsOverlap` is false for every pair in `cornerPairs` plus the globe and controls rects.
-    - **Validates: Requirements 1.3, 1.8, 1.9 (REQ-41)**
+- [ ] 6. Make the glitch lock-capture div keyboard-reachable
+  - In `components/dashboard/DashboardShell.tsx`, the `.glitch-lock-capture` div has `onKeyDown={onLockedAttempt}` but no `tabIndex`, so the handler can never fire from a keyboard. The comment above `.glitch-lock-capture` in `app/dashboard.css` already says the div is focusable.
+  - Add `tabIndex={0}` to the div (or an equivalent mechanism, such as a `keydown` listener on `document` while `glitch` is true), so that a key press during the glitch phase swaps the instruction to "You are no longer in control." The lockout must continue to apply to pointer and touch attempts.
+  - Confirm the div does not trap focus after the glitch ends. It is removed from the DOM when `glitch` is false, so focus must fall back to a sensible element.
+  - Update the Known gaps entry and the "Keyboard press during the glitch" row in `design.md`, plus the comment in `app/dashboard.css` if its wording changes.
+  - _Requirements: REQ-41 (Req 1.10)_
 
-  - [ ]* 2.6 Write property test for globe centring
-    - File: `lib/__tests__/dashboardGlobeCentred.property.test.ts`
-    - **Property 4: The globe area is centred in the space left over after the corners and controls row**
-    - Assert horizontal centre equals viewport centre, and the vertical centre of globe + gap + controls equals the vertical centre between the top and bottom corner rows.
-    - **Validates: Requirements 1.8 (REQ-41)**
-
-- [ ] 3. Corner and wordmark components
-  - [ ] 3.1 Create `components/dashboard/Wordmark.tsx`
-    - Text-based placeholder rendering `<span className="wordmark">{name}</span>`, plus `logoImageSrc(settings)` (trim `logoSrc`, treat blank as null) as in the design.
-    - _Requirements: REQ-41 (Req 1.12)_
-
-  - [ ] 3.2 Create `components/dashboard/CornerArea.tsx`
-    - Props `name`, `children?`, optional `aria-hidden`. Renders a positioned grid cell with `data-corner={name}`. With no children it renders an empty element with no interactive content.
-    - _Requirements: REQ-41 (Req 1.3, 1.6, 1.11)_
-
-  - [ ]* 3.3 Write property test for the wordmark fallback
-    - File: `lib/__tests__/wordmarkFallback.property.test.ts`
-    - **Property 5: A missing logo image always falls back to the text wordmark**
-    - Generate `undefined`, `null`, empty and whitespace `logoSrc`. Assert `logoImageSrc` returns null and the markup contains `class="wordmark"` and no `<img`.
-    - **Validates: Requirements 1.12 (REQ-41)**
-
-- [ ] 4. Checkpoint - Ensure all tests pass
-  - Ensure all tests pass, ask the user if questions arise.
-
-- [ ] 5. DashboardShell slot refactor and compact layout CSS
-  - [ ] 5.1 Refactor `components/dashboard/DashboardShell.tsx` to named slots
-    - Add props `logo`, `clockReadout`, `locationsReadout`, `usersReadout`, `placePreview`, `instructionPrompt`, `meter`, `globe`, `controls`, `screenOverlay` (all optional `ReactNode`). Keep the existing `state` prop and phase class behaviour.
-    - Compose as in the design: top-left (`logo`, `clockReadout`), top-right (`locationsReadout`, `usersReadout`), bottom-left (`placePreview`, `aria-hidden`), bottom-right (`instructionPrompt` over `meter`), a `<section aria-label="Globe" data-testid="globe-area">` with `touch-action: none`, and `screenOverlay` drawn last.
-    - Everything except `controls` sits inside the single `inert`/`aria-disabled` wrapper driven by `isInteractive(state.phase)`. `controls` is a sibling rendered after the wrapper, in `.dashboard-controls-row`.
-    - Use `useViewportWidth` and `layoutModeForWidth` with `dashboardLayoutConfig.compactBreakpointPx`. Treat `null` as desktop. Set `data-layout-mode` and the `dashboard-grid--{mode}` class.
-    - Remove any slot content previously hard-coded in the shell. Existing callers keep working because every prop is optional.
-    - _Requirements: REQ-41 (Req 1.1, 1.3 to 1.11), REQ-43 (Req 3.4, 3.5, 3.7, 3.10, 3.11), Req 4.3, 4.4_
-
-  - [ ] 5.2 Add dashboard grid and compact layout CSS in `app/globals.css`
-    - `.dashboard-grid`: `display: grid`, `height: 100dvh`, `overflow: hidden`. Corner, globe-area and controls-row placement uses CSS variables fed from `dashboardLayoutConfig` (set as inline custom properties by the shell), not literal sizes.
-    - `.dashboard-grid--compact`: smaller counter type size, globe fills the centre, instruction prompt and meter along the bottom, controls row kept below the globe without covering it, and `min-width`/`min-height` of `var(--min-touch-target)` on controls row buttons.
-    - Colours come only from the phase custom properties. Add a visible focus outline in both palettes for `.dashboard-grid a:focus-visible`. Add a `prefers-reduced-motion` rule for any transition added here.
-    - _Requirements: REQ-43 (Req 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.12), Req 4.3, 4.4_
-
-  - [ ] 5.3 Wire slots at the call site
-    - In the file that renders `DashboardShell` (`app/page.tsx` or the existing dashboard mount), pass `logo` (an `<img>` from `erebosArchive.logoSrc`, or `Wordmark` using `siteName` when `logoImageSrc` returns null).
-    - Pass the components provided by the globe, live-data, anomaly-meter, atmosphere-sequence and accessibility-comfort specs into their slots, as described under Ordering. Leave `placePreview` undefined.
-    - _Requirements: REQ-41 (Req 1.4 to 1.7, 1.10, 1.12)_
-
-  - [ ]* 5.4 Write unit tests for shell composition
-    - Cover the fixed facts in the design's Testing Strategy: 100dvh and hidden overflow, each corner in its named position, slot placement for all four corners, an empty `placePreview` with no interactive elements, `controls` outside the `inert` wrapper, `touch-action: none` on the globe area, 44×44 touch targets under compact, and `compactBreakpointPx === 768`.
-    - _Requirements: REQ-41 (Req 1.1, 1.4 to 1.7, 1.10, 1.11), REQ-43 (Req 3.2, 3.10, 3.12)_
-
-- [ ] 6. Checkpoint - Ensure all tests pass
-  - Ensure all tests pass, ask the user if questions arise.
-
-- [ ] 7. Figma reconciliation and owner-supplied assets
-  - [ ] 7.1 Reconcile the layout with Figma once the dashboard frames exist
-    - Blocked until the page "Main Dashbord + Overlay" in Figma file `ZrjI3rmt9icDvWkBMrl7qI` contains frames. Until then the layout follows the wireframe in `docs/dev-spec.md`.
-    - When frames exist, compare corner sizes, gaps, type sizes and the compact arrangement with `dashboardLayoutConfig` and `globals.css`. Update config values and CSS, and record each difference as a dated revision note at the end of `requirements.md` and `design.md`.
-    - _Requirements: Req 4.1, 4.2, REQ-41, REQ-43_
-
-  - [ ] 7.2 Manual (owner): supply final Erebos Archive logo artwork
-    - Not a coding-agent task. The spec owner supplies the final logo artwork if replacing the placeholder.
-    - Then replace `erebosArchive.logoSrc` in `content/settings.json`, and drop the artwork into `public/images/`. No component change is needed.
-    - Record the artwork's licence or permission in credits.
-    - _Requirements: REQ-41 (Req 1.4, 1.12)_
+- [ ] 7. Move the 150 ms zoom-bounds poll interval into config
+  - `DashboardShell.tsx` polls `globeRef.current?.getZoom()` with a literal `150` in `setInterval`. Requirement 4, criterion 4 says the dashboard contains no hardcoded timing values, and the project rule is that every timing lives in `config/opening.config.ts`.
+  - Add a named field for the poll interval to `config/opening.config.ts` (next to the existing globe or zoom tuning values), and read it in `DashboardShell.tsx`. Keep the value at 150 ms. Do not change behaviour.
+  - Update the "Zoom bounds are polled" entry in `design.md` to point at the config field.
+  - _Requirements: Req 4.4_
 
 ## Notes
 
-- Tasks marked with `*` are optional and can be skipped for faster MVP.
-- Each of the 5 correctness properties has its own test file under `lib/__tests__`.
-- Task 7.2 is a manual owner task and sits outside the coding-agent scope. Task 7.1 is blocked on Figma frames.
-- No timings or breakpoints are hardcoded in components (Req 4.4); all come from `config/opening.config.ts`.
+- Tasks 1 to 5 are complete and kept only as a record of what was built. They have no checkbox left to act on and do not appear in the dependency graph.
+- Tasks 6 and 7 are the only open work. Both edit `components/dashboard/DashboardShell.tsx`, so they are in separate waves.
+- No test tasks are listed. There are no dashboard layout tests today, and the design's Testing Strategy notes that the layout is CSS and JSX with no pure logic to property-test. Adding component tests would need `@testing-library/react` and a jsdom environment, which the repo does not configure. That is a separate decision and is not tracked here.
+- Not tracked because they are not gaps: the text-wordmark fallback (Req 1.12, never exercised since real artwork always ships) and the Place_Preview_Slot (Req 1.6 and 1.11, superseded by `PlaceOverlay`).
 
 ## Task Dependency Graph
 
 ```json
 {
   "waves": [
-    { "id": 0, "tasks": ["1.1", "1.2"] },
-    { "id": 1, "tasks": ["1.3", "2.1", "2.2", "3.1", "3.2"] },
-    { "id": 2, "tasks": ["2.3", "2.4", "2.5", "2.6", "3.3"] },
-    { "id": 3, "tasks": ["4"] },
-    { "id": 4, "tasks": ["5.1", "5.2"] },
-    { "id": 5, "tasks": ["5.3"] },
-    { "id": 6, "tasks": ["5.4"] },
-    { "id": 7, "tasks": ["6"] },
-    { "id": 8, "tasks": ["7.1", "7.2"] }
+    { "id": 0, "tasks": ["6"] },
+    { "id": 1, "tasks": ["7"] }
   ]
 }
 ```
