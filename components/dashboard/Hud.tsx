@@ -120,36 +120,3 @@ export function Controls({
   );
 }
 
-/**
- * Zoom_In / Zoom_Out controls (REQ-109.3, REQ-109.11, REQ-109.12). For
- * visitors without a wheel or a touch gesture; disabled at the respective
- * zoom bound. Plain buttons, same focus-outline and button styling as the
- * rest of the dashboard controls (no new outline style).
- */
-export function ZoomControls({
-  atMin,
-  atMax,
-  locked,
-  onZoomIn,
-  onZoomOut,
-}: {
-  /** True when the globe is at Min_Zoom (default view; Zoom_Out has nothing left to do). */
-  atMin: boolean;
-  /** True when the globe is at Max_Zoom (closest in; Zoom_In has nothing left to do). */
-  atMax: boolean;
-  /** True during the glitch phase: the zoom controls lock out like every other control. */
-  locked: boolean;
-  onZoomIn: () => void;
-  onZoomOut: () => void;
-}) {
-  return (
-    <div className="d-zoom" aria-label="Globe zoom">
-      <button type="button" className="d-btn d-zoom-btn" onClick={onZoomOut} disabled={atMin || locked} aria-label="Zoom out">
-        -
-      </button>
-      <button type="button" className="d-btn d-zoom-btn" onClick={onZoomIn} disabled={atMax || locked} aria-label="Zoom in">
-        +
-      </button>
-    </div>
-  );
-}

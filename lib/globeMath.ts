@@ -1,4 +1,4 @@
-﻿/** Pure globe geometry. Matches three.js SphereGeometry texture mapping. */
+/** Pure globe geometry. Matches three.js SphereGeometry texture mapping. */
 
 export interface Vec3 {
   x: number;
@@ -62,4 +62,22 @@ export function spinDegrees(deltaRad: number): number {
  */
 export function clampZoom(current: number, deltaCameraZ: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, current + deltaCameraZ));
+}
+
+/**
+ * Picks the Min_Zoom camera distance for a viewport width, matching the same
+ * tablet (959px) and mobile (519px) breakpoints app/dashboard.css already
+ * uses, so the globe's rest distance and the CSS layout never disagree
+ * about which breakpoint is active. Pure function of its arguments; the
+ * caller supplies window.innerWidth.
+ */
+export function cameraZForWidth(
+  widthPx: number,
+  cameraZ: number,
+  cameraZTablet: number,
+  cameraZMobile: number,
+): number {
+  if (widthPx <= 519) return cameraZMobile;
+  if (widthPx <= 959) return cameraZTablet;
+  return cameraZ;
 }

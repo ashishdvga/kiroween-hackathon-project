@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 /* eslint-disable react-hooks/immutability -- the render loop updates a mutable control object on purpose (three.js is imperative). */
 /**
  * Globe (REQ-8 to REQ-14), react-three-fiber. A flat paper-map sphere that
@@ -12,7 +12,7 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import * as THREE from "three";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import { globeConfig } from "@/config/opening.config";
-import { clampTilt, clampZoom, latLngToVector, spinDegrees, spinForLongitude } from "@/lib/globeMath";
+import { cameraZForWidth, clampTilt, clampZoom, latLngToVector, spinDegrees, spinForLongitude } from "@/lib/globeMath";
 import type { Place } from "@/lib/places";
 import { DARK_MAP, LIGHT_MAP, drawMap, landFromTopology, type LandShapes } from "./globeTexture";
 
@@ -32,17 +32,14 @@ export interface GlobeProps {
 }
 
 /**
- * Imperative zoom controls (REQ-109.3), exposed via ref so the Zoom_In/Zoom_Out
- * buttons in the Hud can reach into the globe without owning its internal
- * Control ref. zoomIn/zoomOut are no-ops while not interactive, same as every
- * other input path.
+ * The globe no longer exposes imperative zoom controls: the on-screen
+ * Zoom_In/Zoom_Out buttons were removed (wheel and pinch-to-zoom still
+ * work, driven entirely inside Globe.tsx). GlobeHandle is kept as an empty
+ * marker type only so GlobeRoot's forwardRef<GlobeHandle, GlobeProps>
+ * signature does not need to change if a future control needs it again.
  */
-export interface GlobeHandle {
-  zoomIn: () => void;
-  zoomOut: () => void;
-  /** Current zoom (camera distance). Read once per render tick by the caller; not reactive. */
-  getZoom: () => number;
-}
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface GlobeHandle {}
 
 interface Control {
   spin: number;
@@ -90,12 +87,14 @@ interface SceneProps {
   flags: React.MutableRefObject<{ interactive: boolean; glitch: boolean; osReduced: boolean }>;
   hoverObj: React.MutableRefObject<THREE.Object3D | null>;
   labelRef: React.RefObject<HTMLDivElement | null>;
+  /** Responsive Min_Zoom (tablet/mobile sit further back than desktop); see Globe's restCameraZRef. */
+  restCameraZRef: React.MutableRefObject<number>;
   onHover: (p: Place | null) => void;
   onSelect: (p: Place) => void;
   onRotatedEnough: () => void;
 }
 
-function Scene({ places, land, dark, ctl, flags, hoverObj, labelRef, onHover, onSelect, onRotatedEnough }: SceneProps) {
+function Scene({ places, land, dark, ctl, flags, hoverObj, labelRef, restCameraZRef, onHover, onSelect, onRotatedEnough }: SceneProps) {
   const tiltRef = useRef<THREE.Group>(null);
   const spinRef = useRef<THREE.Group>(null);
   const jitterRef = useRef<THREE.Group>(null);
@@ -186,9 +185,10 @@ function Scene({ places, land, dark, ctl, flags, hoverObj, labelRef, onHover, on
 
     // REQ-109: dots shrink as the camera gets closer, so zooming in actually
     // separates a dense cluster instead of each dot simply covering more of the
-    // screen. Scale is 1 at the default distance (cameraZ) and falls linearly to
-    // minCameraZ/cameraZ at the closest zoom, matching the camera-distance ratio.
-    const dotScale = c.zoom / globeConfig.cameraZ;
+    // screen. Scale is 1 at the default distance (the responsive restCameraZ,
+    // not the desktop-only globeConfig.cameraZ) and falls linearly to
+    // minCameraZ/restCameraZ at the closest zoom, matching the camera-distance ratio.
+    const dotScale = c.zoom / restCameraZRef.current;
     for (const group of pointGroups.current.values()) group.scale.setScalar(dotScale);
 
     // Hover label follows its point.
@@ -274,6 +274,33 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe({ places, inter
   const hoverObj = useRef<THREE.Object3D | null>(null);
   const flags = useRef({ interactive, glitch, osReduced });
   const onRotatedRef = useRef(onRotatedEnough);
+  // REQ-109 / tablet+mobile sizing: Min_Zoom (the camera's rest distance,
+  // also the zoomed-out bound) is further back on the tablet (959px) and
+  // mobile (519px) breakpoints than on desktop, so the globe sits a bit
+  // smaller on a narrower screen - matching app/dashboard.css's own
+  // breakpoints via cameraZForWidth() rather than a second, independent
+  // set of widths. A ref (not React state): read once for the initial
+  // camera/zoom value and kept current on resize for restCameraZ() to use
+  // as the clamp's max bound, since Control itself is already an
+  // imperative, per-frame-driven ref, not React state.
+  const restCameraZRef = useRef(
+    typeof window === "undefined"
+      ? globeConfig.cameraZ
+      : cameraZForWidth(window.innerWidth, globeConfig.cameraZ, globeConfig.cameraZTablet, globeConfig.cameraZMobile),
+  );
+  useEffect(() => {
+    const onResize = () => {
+      restCameraZRef.current = cameraZForWidth(
+        window.innerWidth,
+        globeConfig.cameraZ,
+        globeConfig.cameraZTablet,
+        globeConfig.cameraZMobile,
+      );
+    };
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
   const ctl = useRef<Control>({
     spin: spinForLongitude(globeConfig.startLongitudeDeg),
     tilt: globeConfig.baseTilt,
@@ -286,7 +313,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe({ places, inter
     lastInteract: -1e9,
     accumDeg: 0,
     advanced: false,
-    zoom: globeConfig.cameraZ,
+    zoom: restCameraZRef.current,
   });
 
   useEffect(() => {
@@ -326,19 +353,11 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe({ places, inter
   const zoomBy = (delta: number) => {
     if (!flags.current.interactive) return;
     const c = ctl.current;
-    c.zoom = clampZoom(c.zoom, delta, globeConfig.minCameraZ, globeConfig.cameraZ);
+    c.zoom = clampZoom(c.zoom, delta, globeConfig.minCameraZ, restCameraZRef.current);
     c.lastInteract = performance.now();
   };
 
-  useImperativeHandle(
-    ref,
-    () => ({
-      zoomIn: () => zoomBy(-globeConfig.zoomButtonStep),
-      zoomOut: () => zoomBy(globeConfig.zoomButtonStep),
-      getZoom: () => ctl.current.zoom,
-    }),
-    [],
-  );
+  useImperativeHandle(ref, () => ({}), []);
 
   const wheel = (e: ReactWheelEvent<HTMLDivElement>) => {
     if (!flags.current.interactive) return;
@@ -462,7 +481,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe({ places, inter
       <Canvas
         flat
         dpr={[1, 2]}
-        camera={{ position: [0, 0, globeConfig.cameraZ], fov: 30, near: 0.1, far: 20 }}
+        camera={{ position: [0, 0, restCameraZRef.current], fov: 30, near: 0.1, far: 20 }}
         gl={{ antialias: true, alpha: true }}
         style={{ position: "absolute", inset: 0 }}
       >
@@ -474,6 +493,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe({ places, inter
           flags={flags}
           hoverObj={hoverObj}
           labelRef={labelRef}
+          restCameraZRef={restCameraZRef}
           onHover={setHovered}
           onSelect={onSelect}
           onRotatedEnough={() => onRotatedRef.current()}

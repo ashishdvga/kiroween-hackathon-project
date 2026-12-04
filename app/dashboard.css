@@ -267,21 +267,6 @@
 .d-btn-dot { width: 3px; height: 3px; background: var(--d-on-dot); box-shadow: 0 0 3px var(--d-on-dot); }
 .d-btn:disabled { cursor: default; opacity: 0.4; }
 
-/* ---------- Globe zoom controls (REQ-109.3) ---------- */
-/* Raised clear of the instruction prompt and meter panel in .d-area-side,
-   which sits layered on top of the globe box in the same bottom-right
-   corner on desktop (z-index 2 vs the globe area's z-index 1) and was
-   overlapping these buttons at their original bottom: 12px. */
-.d-zoom {
-  position: absolute;
-  right: 12px;
-  bottom: 148px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.d-zoom-btn { min-width: 0; width: 32px; height: 32px; padding: 0; font-size: 18px; line-height: 1; }
 
 /* ---------- Globe hover label ---------- */
 .globe-hover { position: absolute; left: 0; top: 0; pointer-events: none; color: var(--d-accent); transition: opacity 0.08s linear; z-index: 3; }
@@ -426,21 +411,35 @@
   }
   .d-area-globe { grid-area: globe; transform: none; container-type: size; }
   .globe-box { width: min(100cqw, 100cqh, 72vw); height: min(100cqw, 100cqh, 72vw); }
-  /* .d-area-side moves to its own instr/meter grid areas below the globe
-     here, so the zoom buttons no longer need the desktop clearance. */
-  .d-zoom { bottom: 12px; }
   .d-area-side { display: contents; }
   .d-area-instruction { grid-area: instr; justify-self: center; text-align: center; }
   .d-area-meter { grid-area: meter; justify-self: end; align-self: end; }
   .d-area-controls { justify-self: center; }
   .d-btn { height: 43px; min-width: 96px; }
-  .d-meter { width: 446px; }
+  /* Figma tablet frame (641 x 800): the readouts/clock/meter boxes and
+     their text are their own sizes there, not the desktop size inherited
+     by default - restores the exact tablet numbers from the design. */
+  .d-readouts { padding: 5px 7px; }
+  .d-well { min-width: 95px; height: 33px; padding: 4px 7px; }
+  .d-well:first-child { min-width: 145px; }
+  .d-well-label { font-size: 6.5px; line-height: 8px; }
+  .d-well-value { font-size: 18px; line-height: 18px; }
+  .d-clock { padding: 3px 7px; }
+  .d-clock-glass { height: 18px; font-size: 12px; line-height: 14px; }
+  .d-meter { width: 223px; padding: 4px 9px 5px; }
+  .d-meter-label { font-size: 8px; line-height: 10px; }
+  .d-meter-pct { font-size: 10px; line-height: 12px; }
 }
 
 /* ---------- Place overlay, tablet/mobile (clipped before this: fixed px
    columns in .ov-body/.ov-facts and a fixed .ov-title font-size never
-   shrank below the panel's own width on a narrow viewport) ---------- */
-@media (max-width: 767px) {
+   shrank below the panel's own width on a narrow viewport). 959px matches
+   the dashboard's own tablet breakpoint exactly, not 767px: a viewport
+   between 768 and 959px is "tablet" to the dashboard grid above but was
+   "desktop" to the overlay, so a real tablet in that range (e.g. an iPad
+   at 768-834px) got the fixed-width two-column overlay instead of the
+   stacked layout intended for every non-desktop width. ---------- */
+@media (max-width: 959px) {
   .ov-backdrop { padding: 12px 8px; }
   .ov-panel { padding: 10px 12px 10px; font-size: 14px; }
   .ov-header { height: 32px; }
@@ -467,19 +466,19 @@
     grid-template-areas: "logo" "readouts" "globe" "controls" "instr" "meter" "clock";
   }
   .d-area-readouts, .d-area-meter, .d-area-clock, .d-area-controls { justify-self: stretch; }
-  .d-readouts { padding: 12px 18px; }
-  .d-well { flex: 1 1 0; min-width: 0; height: 80px; padding: 10px 18px; }
+  .d-readouts { padding: 6px 9px; }
+  .d-well { flex: 1 1 0; min-width: 0; height: 40px; padding: 5px 9px; }
   .d-well:first-child { min-width: 0; flex: 1.55 1 0; }
-  .d-well-label { font-size: 15.6px; line-height: 18px; }
-  .d-well-value { font-size: 43.4px; line-height: 42px; }
+  .d-well-label { font-size: 7.83px; line-height: 9px; }
+  .d-well-value { font-size: 21.68px; line-height: 21px; }
   .globe-box { width: min(100cqw, 100cqh, 89vw); height: min(100cqw, 100cqh, 89vw); }
   .d-controls { width: 100%; }
   .d-btn { flex: 1 1 0; height: 44px; }
-  .d-meter { width: 100%; padding: 12px 26px 14px; }
-  .d-meter-label { font-size: 22px; line-height: 26px; }
-  .d-meter-pct { font-size: 28px; line-height: 34px; }
+  .d-meter { width: 100%; padding: 6px 13px 7px; }
+  .d-meter-label { font-size: 11px; line-height: 13px; }
+  .d-meter-pct { font-size: 14px; line-height: 17px; }
   .d-meter-track { height: 8px; }
-  .d-clock { padding: 6px 18px; }
-  .d-clock-glass { height: 36px; font-size: 28.8px; line-height: 34px; }
+  .d-clock { padding: 3px 9px; }
+  .d-clock-glass { height: 18px; font-size: 14.46px; line-height: 17px; }
   .globe-hover-label { font-size: 10.9px; height: 21px; top: -33px; padding: 0 7px; }
 }
