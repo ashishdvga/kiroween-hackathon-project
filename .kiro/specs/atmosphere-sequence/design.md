@@ -2,417 +2,352 @@
 
 ## Overview
 
-The Atmosphere Sequence extends the existing `preloader` → `warm` handoff in `lib/phaseMachine.ts` into the full 30 s opening: `warm` (0-10 s) → `dark` (10-15 s) → `glitch` (15-25 s) → `recovery` (25-30 s) → `beige` (30 s+, terminal). These numbers come from the table in `docs/Ōma Gate Archive — Animation flow map.md`; two earlier readings of a garbled copy of that document (120 s, then 105 s) were wrong. One `Opening_Timer`, started when the Dashboard_Shell enters `warm`, drives every phase boundary. The phase is always a pure function of elapsed active time (time while the tab is visible), so the same timer that paints the palette also gates audio crossfades, the screen overlay and whether the dashboard responds to input.
+The Atmosphere Sequence is the 30 s opening on the dashboard: `warm` (0-10 s), `dark` (10-15 s), `glitch` (15-25 s), `recovery` (25-30 s), then `beige` (30 s onward, terminal). One timer, started when the Preloader hands over to the dashboard, drives every boundary. The timings come from the table in `docs/Ōma Gate Archive — Animation flow map.md` and live in `atmosphereConfig` in `config/opening.config.ts`.
 
-Design goals, in priority order:
+This document describes the code as it actually ships today. An earlier version of this design described a larger architecture that was never built: an extended `lib/phaseMachine.ts` reducer with `dark`/`glitch`/`recovery` phases and `TICK`/`TAB_HIDDEN`/`TAB_VISIBLE`/`SKIP_INTRO` events, `lib/atmosphereOverlay.ts` plus a canvas `ScreenOverlay.tsx`, a seeded `scrambleText(text, scrambling, seed)`, a `usePhaseState()` hook over `useSyncExternalStore`, a session-storage `openingCompleted` flag, and four audio layers wired by `lib/atmosphereAudio.ts`. None of those files or names exist in the repository. The real implementation is smaller. The sections below describe it, and "Known gaps and not built" lists every item from the old design that has no shipped equivalent.
 
-1. **One timer, one source of truth.** Every visual, audio and interactivity decision reads the current `Phase` and `Elapsed_Time` from the same reducer; nothing keeps its own clock.
-2. **A phase change is one class change.** All palette, grain and vignette differences are CSS custom properties switched by the root element's class (REQ-16.2, REQ-34.4).
-3. **Never lose or invent time.** Pausing on tab-hide and resuming must reproduce exactly the elapsed active time; the visitor should never see a jump or a stall caused by the pause itself.
-4. **Stay safe.** No more than 3 flashes per second, no saturated red, and a defined reduced-motion variant for every animation this spec introduces (REQ-34, REQ-35).
-5. **Fail silently, continue regardless.** A missing audio file, a blocked AudioContext, or a scrambled idea of "now" must never block a phase transition.
+The shipped design goals, in priority order:
 
-This spec extends `lib/phaseMachine.ts` (owned by the preloader spec, which defines the `preloader` → `warm` leg only) and covers REQ-15 through REQ-22, plus the REQ-34/REQ-35 clauses that apply to the atmosphere visuals. The Anomaly_Meter and the Sound/Calm mode/Skip intro controls are out of scope; this design only exposes the `Phase_State_Hook`, the `Phase_Change_Event` subscription, the Skip intro event acceptor, and `AudioEngine` mute/volume hooks that those specs consume.
+1. **Phase is a pure function of elapsed active time.** `phaseForElapsed` in `lib/atmosphere.ts` takes elapsed milliseconds and returns a phase. There is no stored phase field and no reducer for the dark, glitch and recovery phases.
+2. **One timer.** `useAtmosphere` in `components/dashboard/hooks.ts` is the only clock. Elapsed time is computed from the start timestamp minus accumulated hidden-tab time, so pause and resume cannot drift.
+3. **A phase change is one class change.** `DashboardShell` sets `phase-${visual}` on the `.dash` root. All palette values are CSS custom properties per phase in `app/dashboard.css`.
+4. **The warm-to-dark change is a literal CSS transition.** `.dash.phase-dark { --dt: 4s }` fades the palette over `darkTransitionMs`. The flicker an earlier build used was removed.
+5. **Reduced motion and Calm mode show the finished dashboard.** `useAtmosphere(state, off)` collapses straight to `beige` when `off` is true, so no dark phase, glitch, scramble or audio-driven effect plays.
+6. **Every control locks during the glitch, with no exemption.** `DashboardShell` owns the lockout directly.
+
+This spec covers REQ-15 to REQ-22, plus the parts of REQ-34 and REQ-35 that apply to the atmosphere visuals. The Anomaly_Meter (REQ-23 to REQ-28, `lib/meter.ts`) and the Sound and Calm mode controls (REQ-36, REQ-40) are owned by other specs.
 
 ## Architecture
 
+This is the real file layout. There is no `ScreenOverlay.tsx`, `atmosphereOverlay.ts`, `atmosphereAudio.ts`, `phaseState.ts` or `flashSafety` wiring for the dashboard.
+
 ```
-components/dashboard/DashboardShell.tsx     (hosts the sequence; renders Screen_Overlay, applies phase class to root)
- ├─ lib/phaseMachine.ts                     (extended: warm → dark → glitch → recovery → beige, timer pause/resume, skip)
- ├─ lib/atmosphereOverlay.ts                 (new: pure helpers for overlay/grain/glitch params and Scramble_Text, per phase)
- ├─ lib/flashSafety.ts                       (existing: reused to validate the glitch flash timeline)
- ├─ lib/reducedMotion.ts                     (existing: extended with atmosphere phases in getMotionVariant)
- ├─ lib/audioEngine.ts                       (existing: crossfade/playLayer/setAmbientGain reused per phase)
- ├─ lib/visitStorage.ts                      (existing pattern: extended with an "opening completed" flag)
- └─ config/opening.config.ts                 (extended: phase start times, durations, audio layers for dark/glitch/recovery)
+components/dashboard/
+ ├─ DashboardShell.tsx   (calls useAtmosphere; applies the phase class to .dash; derives glitch/dark/flushing;
+ │                         owns the glitch lockout UI; owns the per-phase audio crossfade effect)
+ ├─ hooks.ts             (useAtmosphere: the timer; useScrambled: refresh loop for scrambled text)
+ ├─ ScrambleText.tsx     (wraps useScrambled; real text always available to screen readers)
+ ├─ Hud.tsx              (Controls, ZoomControls, readouts, clock, meter; each takes a locked/scramble prop)
+ └─ Globe.tsx            (receives interactive/glitch/dark/osReduced booleans; holds no phase timer)
 
-app/globals.css                              (extended: .phase-dark / .phase-glitch palettes already present; glitch overlay CSS added)
+lib/atmosphere.ts        (pure: AtmospherePhase, phaseForElapsed, visualPhase)
+lib/phaseMachine.ts      (narrow: preloader | warm | beige only; ACTIVATE_CTA starts the timer once)
+lib/scrambleText.ts      (pure: scrambleText(text, rand = Math.random))
+lib/reducedMotion.ts     (useReducedMotionMode, useCalmMode, usePrefersReducedMotion)
+lib/audioEngine.ts       (shared engine: crossfade, preloadLayer, setMuted)
+lib/visitStorage.ts      (preloader flags only: hasActivatedCta / markCtaActivated)
+config/opening.config.ts (atmosphereConfig, audioConfig.layers, openingAssets.audio, postOpeningAudioLayerIds)
+
+app/dashboard.css        (.dash.phase-* palettes, --dt transition, .glitch-overlay, .glitch-lock-capture,
+                           .d-jit jitter, prefers-reduced-motion block)
+content/settings.json    (dashboard.instructions: drag, lights, flushing, locked)
 ```
 
-**Why the phase machine, not a new state machine.** The preloader spec already established the "reducer owns phase and timer" pattern in `lib/phaseMachine.ts`, with `Phase`, `OpeningTimerState` and `phaseReducer`. This spec extends that same file rather than introducing a second machine, because there is exactly one timer and exactly one phase value; splitting them would let the two disagree about "now."
+**Why a pure function and a polling hook instead of a reducer.** The only state the sequence needs is "how long has the opening been running". Everything else (phase, palette, audio layer, interactivity, instruction text) is derived from that number. A reducer with a stored `phase` field would let the stored phase and the elapsed time disagree. `phaseForElapsed` cannot disagree with itself, and `lib/__tests__/dashboard.property.test.ts` tests it directly.
 
-**Why elapsed time is a derived value, not a stored field.** `OpeningTimerState` stores `startedAt` (and, once paused, an accumulated `pausedMs` offset) rather than a ticking `elapsed` field. `Elapsed_Time` is always computed as `now - startedAt - pausedMs` (clamped to 0). This makes "phase at time T" a pure function with no hidden mutable state, which is what the correctness properties below rely on.
+**Why `lib/phaseMachine.ts` stays narrow.** The preloader spec owns it. It knows `preloader`, `warm` and `beige`. `ACTIVATE_CTA` moves `preloader` to `warm` and records `startedAt` once; a repeat is a no-op. `phaseMountState("dashboard")` returns `beigeEndState`, which has a stopped timer. The atmosphere phases `dark`, `glitch` and `recovery` never appear in `PhaseState`. They exist only as the `AtmospherePhase` type in `lib/atmosphere.ts`, computed inside `useAtmosphere`.
 
-### Extended `Phase` and timer state
+### Config: `atmosphereConfig` (real block in `config/opening.config.ts`)
 
 ```typescript
-// lib/phaseMachine.ts (extended)
-export type Phase = "preloader" | "warm" | "dark" | "glitch" | "recovery" | "beige";
-
-export type OpeningTimerState =
-  | { status: "stopped" }
-  | { status: "running"; startedAt: number; pausedMs: number }
-  | { status: "paused"; startedAt: number; pausedMs: number; pausedAt: number };
-
-export interface PhaseState {
-  phase: Phase;
-  timer: OpeningTimerState;
-}
-
-export type PhaseEvent =
-  | { type: "ACTIVATE_CTA"; at?: number }       // existing, preloader spec
-  | { type: "TICK"; now: number }                // re-evaluates phase from elapsed time
-  | { type: "TAB_HIDDEN"; at: number }
-  | { type: "TAB_VISIBLE"; at: number }
-  | { type: "SKIP_INTRO"; at: number };
-```
-
-`TICK` does not advance anything by itself; it just asks the reducer to recompute `phase` from `elapsedMs(state.timer, event.now)`. The Dashboard_Shell drives `TICK` from a `requestAnimationFrame` loop (or a 250 ms interval — precision only needs to catch 1 s boundaries), but a slow or dropped frame never loses time because elapsed time is computed from `startedAt`, not incremented per tick.
-
-### Phase timing table (REQ-15.1)
-
-Read entirely from `Opening_Config`; no component or `lib` file hardcodes a number:
-
-```typescript
-// config/opening.config.ts (extended)
 export const atmosphereConfig = {
-  totalDurationMs: 30_000,
-  phaseStarts: { warm: 0, dark: 10_000, glitch: 15_000, recovery: 25_000 },
-  darkTransitionMs: 4_000,
+  warmStartMs: 0,
+  darkStartMs: 10_000,
+  glitchStartMs: 15_000,
+  recoveryStartMs: 25_000,
+  totalMs: 30_000,
+  /** REQ-21: colours restore to beige over this long when recovery begins. */
   recoveryRestoreMs: 4_000,
-  returnToResponsiveMs: 1_000,
-  glitchDurationMs: 10_000,
-  audioCrossfadeMs: 3_000, // within audioConfig.crossfadeMinMs/MaxMs
+  /** REQ-16.3: a literal CSS custom-property transition, not a flicker. */
+  darkTransitionMs: 4_000,
 } as const;
 ```
 
-`validateAtmosphereConfig(config)` checks (REQ-15.9):
-- `warm < dark < glitch < recovery < totalDurationMs` (strictly increasing)
-- `glitch + glitchDurationMs === recovery`
+The glitch duration is not a field. It is the gap between `glitchStartMs` and `recoveryStartMs` (10 s). `returnToResponsiveMs` and `audioCrossfadeMs` do not exist. The crossfade length is `audioConfig.crossfadeMs` (3000, clamped to 2000-4000 by the engine). The return to responsive is immediate: controls re-enable on the render where the phase leaves `glitch`.
 
-If invalid, the module logs a configuration error (`console.error`) once at load and `phaseForElapsed` always returns `beige` regardless of elapsed time, so the Atmosphere_System fails to its safe, static end state rather than cycling through a broken sequence.
-
-### Core pure function: phase at elapsed time
-
-```typescript
-// lib/phaseMachine.ts
-export function phaseForElapsed(elapsedMs: number, config: AtmosphereConfig): Phase {
-  if (!isValidAtmosphereConfig(config)) return "beige";
-  if (elapsedMs >= config.totalDurationMs) return "beige";
-  const entries = Object.entries(config.phaseStarts) as [Phase, number][];
-  // Latest start time not greater than elapsedMs.
-  let best: Phase = "warm";
-  let bestStart = -Infinity;
-  for (const [phase, start] of entries) {
-    if (start <= elapsedMs && start > bestStart) { best = phase; bestStart = start; }
-  }
-  return best;
-}
-```
-
-`phaseReducer` calls `phaseForElapsed` on every `TICK`, `TAB_VISIBLE` (resume) and `ACTIVATE_CTA` (the moment `warm` starts), and compares the result to `state.phase`; a change emits exactly one `Phase_Change_Event` with `{ previous, next }` (REQ-15.8). `SKIP_INTRO` and reaching `elapsedMs >= totalDurationMs` both set `phase: "beige"` and `timer: { status: "stopped" }` directly, bypassing `phaseForElapsed`, and are absorbing: once `beige`, every subsequent event is a no-op on `phase` and `timer` (REQ-21.4, REQ-22.8).
-
-During `glitch`, the reducer ignores every event type except `TICK`, `TAB_HIDDEN`, `TAB_VISIBLE` and `SKIP_INTRO` (REQ-20.4) — in practice this is automatic, since no other `PhaseEvent` variant exists that could change `phase` once past `ACTIVATE_CTA`, but the reducer's `default` branch makes the exclusion explicit for future event types.
-
-### Tab pause/resume (REQ-22.1, REQ-22.2)
-
-```typescript
-function elapsedMs(timer: OpeningTimerState, now: number): number {
-  switch (timer.status) {
-    case "stopped": return 0;
-    case "running": return Math.max(0, now - timer.startedAt - timer.pausedMs);
-    case "paused": return Math.max(0, timer.pausedAt - timer.startedAt - timer.pausedMs);
-  }
-}
-```
-
-`TAB_HIDDEN` moves `running` → `paused`, recording `pausedAt: event.at`. `TAB_VISIBLE` moves `paused` → `running`, adding the hidden duration to `pausedMs`: `pausedMs: timer.pausedMs + (event.at - timer.pausedAt)`. Because `elapsedMs` always subtracts the accumulated `pausedMs`, hidden time never counts, and because `pausedAt`/`startedAt` are wall-clock timestamps supplied by the caller (not incremented per tick), no tick can be skipped or double-counted. The Dashboard_Shell wires `document.visibilitychange` to dispatch `TAB_HIDDEN`/`TAB_VISIBLE` with `Date.now()`.
-
-### Audio per phase (REQ-17)
-
-`atmosphereConfig` adds four layer ids to `audioConfig.layers` (`warmHum` already exists; `darkDrone`, `glitchBursts`, `recoveryHum` are added) and four paths to `openingAssets.audio`, each with an ogg/aac pair, listed even before the files exist (REQ-17.10). The Dashboard_Shell subscribes to `Phase_Change_Event` and calls:
-
-```typescript
-const layerForPhase: Record<Phase, AudioLayerId | null> = {
-  preloader: null, warm: "warmHum", dark: "darkDrone",
-  glitch: "glitchBursts", recovery: "recoveryHum", beige: "warmHum",
-};
-
-function onPhaseChange(previous: Phase, next: Phase, engine: AudioEngine) {
-  const from = layerForPhase[previous];
-  const to = layerForPhase[next];
-  if (from && to && from !== to) engine.crossfade(from, to, atmosphereConfig.audioCrossfadeMs);
-  else if (to && !from) engine.playLayer(to);
-}
-```
-
-`clampCrossfadeMs` (existing, `lib/audioEngine.ts`) already clamps any requested duration into `[crossfadeMinMs, crossfadeMaxMs]`, so `audioCrossfadeMs` is guaranteed in-range even if misconfigured (REQ-17.3). `beige` maps to `warmHum` so the `recovery → beige` transition is a crossfade back onto the layer already fading in during `recovery`, which the engine's existing `from === to` behavior degrades into a no-op continuation (REQ-17.4). `playOneShot`/`setAmbientGain` are reused unchanged for the glitch bursts' 6 dB cap (`clampOneShotGain`, REQ-17.7). Every `AudioEngine` call already swallows missing files and a blocked/absent `AudioContext` (REQ-17.5, REQ-17.6); this spec adds no new error handling there, only new layer ids. While the timer is `paused`, the Dashboard_Shell calls `engine.setAmbientGain(currentLayer, 0)` and restores the configured gain on resume (REQ-22.3).
-
-### Screen overlay and glitch (REQ-16, REQ-18)
-
-`lib/atmosphereOverlay.ts` (new, pure, no DOM):
-
-```typescript
-export interface OverlayParams {
-  grain: "light" | "heavy" | "static";
-  vignette: "light" | "heavy";
-  glitch: { tears: boolean; rgbSplit: boolean; jitter: boolean } | null;
-  signalLost: boolean;
-}
-
-export function overlayForPhase(phase: Phase, reduced: boolean): OverlayParams {
-  if (phase === "glitch") {
-    return reduced
-      ? { grain: "static", vignette: "heavy", glitch: null, signalLost: true }
-      : { grain: "heavy", vignette: "heavy", glitch: { tears: true, rgbSplit: true, jitter: true }, signalLost: false };
-  }
-  if (phase === "dark") return { grain: "heavy", vignette: "heavy", glitch: null, signalLost: false };
-  return { grain: "light", vignette: "light", glitch: null, signalLost: false }; // warm, recovery, beige, preloader
-}
-```
-
-The `Screen_Overlay` React component reads `overlayForPhase(phase, reducedMotion)` and renders a CSS/canvas-2D layer accordingly; `glitch: null` or `reduced` means no canvas drawing happens at all, satisfying "no shake, no tears, no RGB split" directly rather than by disabling CSS after the fact (REQ-35.1). `signalLost: true` renders the static `Signal_Lost_Frame` (OSD monospace "SIGNAL LOST", contrast checked the same way as the existing warm/dark palette contrast test) instead of the canvas overlay (REQ-18.7, REQ-18.8).
-
-The glitch flash timeline (jitter/tear onsets) is generated the same way the preloader turn-on is: a list of `{ atMs, colour }` events built from the glitch's own sub-timing, and validated at module load with the existing `maxFlashesInAnyWindow` and `isSaturatedRed` from `lib/flashSafety.ts` (REQ-18.6, REQ-34.1, REQ-34.2). No new flash-safety logic is written; the existing module is reused with a second timeline input.
-
-### Scramble_Text (REQ-18.1, REQ-18.3, REQ-18.5)
-
-```typescript
-// lib/scrambleText.ts (new)
-export function scrambleText(text: string, scrambling: boolean, seed: number): string {
-  if (!scrambling) return text;
-  // Deterministic per-call PRNG seeded by `seed` (e.g. a tick count),
-  // replaces a subset of characters with glyphs from a fixed charset,
-  // preserving length and preserving whitespace positions.
-}
-```
-
-A `<ScrambleText>` component wraps this: it renders the scrambled string visually (`aria-hidden="true"`) alongside a visually-hidden element carrying the real `text` for screen readers (`REQ-18.5`), and passes `scrambling = phase === "glitch" && !reducedMotion` (REQ-18.1, REQ-18.3, REQ-18.7). Because `scrambling` is false in every phase except non-reduced `glitch`, "stop scrambling and show true text" on entering `recovery` is just the normal consequence of `phase` changing, not a separate code path.
-
-### Interactivity gate (REQ-19)
-
-```typescript
-// lib/phaseMachine.ts
-export function isInteractive(phase: Phase): boolean {
-  return phase !== "glitch";
-}
-```
-
-The Dashboard_Shell applies this once, at the root: when `false`, a full-bleed pointer-events-blocking layer (or `inert` on a wrapper around everything except the Exempt_Controls) covers the interactive content and sets `aria-disabled="true"` on it, while the Exempt_Controls subtree sits outside that wrapper and is never touched (REQ-19.1, REQ-19.2, REQ-19.5). `Phase_State_Hook` exposes `isInteractive` directly from this function (REQ-19.3).
-
-### Phase_State_Hook
-
-```typescript
-export function usePhaseState(): {
-  phase: Phase;
-  elapsedMs: number;
-  timerStatus: OpeningTimerState["status"];
-  isInteractive: boolean;
-} {
-  // useSyncExternalStore over the phaseReducer's dispatched state,
-  // recomputing elapsedMs via a rAF-driven TICK while timer.status === "running".
-}
-```
-
-### Session storage (REQ-22.4-22.8)
-
-`lib/visitStorage.ts` gains `hasCompletedOpening()` / `markOpeningCompleted()`, following the exact `readFlag`/`writeFlag` pattern already used for `turnOnPlayed`/`ctaActivated` (in-memory `Map` fallback, try/catch around every `sessionStorage` call). `resolveMountRoute` is extended: if `openingCompleted` is set, the mount route is `dashboard` with `phaseMountState` returning `beigeEndState` regardless of `ctaActivated` (this subsumes the existing reload-after-CTA case, since completion is always recorded together with or after CTA activation). The reducer calls `markOpeningCompleted()` exactly once, at the moment `phase` becomes `beige` (whether by reaching 30 s or by `SKIP_INTRO`).
-
-### Reduced motion (REQ-35)
-
-`lib/reducedMotion.ts`'s `getMotionVariant` is extended with the four new phases, reusing the existing `MotionVariant` union:
-
-```typescript
-export function getMotionVariant(phase: Phase | PreloaderPhase, reduced: boolean): MotionVariant {
-  // existing preloader cases unchanged
-  switch (phase) {
-    case "warm": case "recovery": case "beige":
-      return reduced ? { kind: "fade", durationMs: reduced_duration_for(phase) } : FULL;
-    case "dark":
-      return reduced ? { kind: "fade", durationMs: preloaderConfig... } : FULL;
-    case "glitch":
-      return reduced ? NONE /* Signal_Lost_Frame is a static swap, not an animation */ : FULL;
-    default: return NONE;
-  }
-}
-```
-
-Critically, `reduced` never changes `phaseForElapsed`'s output or the timing of `Phase_Change_Event`s — it only changes which `MotionVariant`/`OverlayParams` the same phase value maps to (REQ-35.2). This is why `overlayForPhase` and `getMotionVariant` both take `(phase, reduced)` as two independent arguments rather than baking reduced-motion into a different phase sequence.
+One caveat on `.dash.phase-dark { --dt: 4s }` and `.dash.phase-recovery { --dt: 4s }` in `app/dashboard.css`: the CSS literals match `darkTransitionMs` and `recoveryRestoreMs` but are not read from config. They are a known gap (below).
 
 ## Components and Interfaces
 
-| Component / Module | Responsibility | Key exports |
-|---|---|---|
-| `lib/phaseMachine.ts` (extended) | Owns `Phase`, `OpeningTimerState`, the reducer, and the pure phase-at-time function. Single source of truth for timing. | `Phase`, `OpeningTimerState`, `PhaseState`, `PhaseEvent`, `phaseReducer`, `phaseForElapsed`, `isInteractive`, `isValidAtmosphereConfig` |
-| `lib/scrambleText.ts` (new) | Pure string transform for the glitch text effect. No DOM, no React. | `scrambleText(text, scrambling, seed)` |
-| `components/dashboard/ScrambleText.tsx` (new) | Wraps `scrambleText`; renders the scrambled text (`aria-hidden`) plus a visually-hidden node carrying the real text. | `<ScrambleText text scrambling />` |
-| `lib/atmosphereOverlay.ts` (new) | Pure mapping from `(phase, reduced)` to overlay parameters (grain, vignette, glitch flags, Signal_Lost_Frame). | `overlayForPhase`, `OverlayParams` |
-| `components/dashboard/ScreenOverlay.tsx` (new) | Renders the CSS/canvas-2D overlay driven by `overlayForPhase`; owns the glitch flash timeline and validates it with `lib/flashSafety.ts`. | `<ScreenOverlay phase reduced />` |
-| `lib/reducedMotion.ts` (extended) | Adds the four atmosphere phases to `getMotionVariant`. Unchanged API shape. | `getMotionVariant(phase, reduced)` |
-| `lib/audioEngine.ts` (unchanged) | Reused as-is: `crossfade`, `playLayer`, `setAmbientGain`, `clampCrossfadeMs`, `clampOneShotGain`. | *(existing)* |
-| `lib/visitStorage.ts` (extended) | Adds the opening-completed flag, following the existing `readFlag`/`writeFlag` pattern. | `hasCompletedOpening`, `markOpeningCompleted` |
-| `lib/phaseState.ts` (new) | `Phase_State_Hook`: subscribes to the reducer, drives `TICK` via `requestAnimationFrame`, exposes derived values. | `usePhaseState()` |
-| `components/dashboard/DashboardShell.tsx` (extended) | Hosts the reducer instance, wires `visibilitychange` and the Skip intro event, applies the phase class to the root, gates interactivity, mounts `ScreenOverlay`. | `DashboardShell` (existing props extended) |
-| `config/opening.config.ts` (extended) | Adds `atmosphereConfig` and the three new audio layers/paths. | `atmosphereConfig` |
+### `lib/atmosphere.ts` (pure, real)
 
-**Integration points exposed to other specs (REQ-15.10):** the `Phase_Change_Event` subscription (via `usePhaseState` or a direct `subscribe` export from `phaseMachine.ts`), the Skip intro event acceptor (`dispatch({ type: "SKIP_INTRO", at })`), `usePhaseState()` itself, and the `AudioEngine` mute/volume hooks (`setAmbientGain`, existing). This spec renders none of the Anomaly_Meter, Sound, Calm mode, or Skip intro UI.
+```typescript
+export type AtmospherePhase = "warm" | "dark" | "glitch" | "recovery" | "beige";
+
+interface PhaseTimes {
+  darkStartMs: number;
+  glitchStartMs: number;
+  recoveryStartMs: number;
+  totalMs: number;
+}
+
+/** REQ-15: the phase is a pure function of elapsed active time. */
+export function phaseForElapsed(elapsedMs: number, cfg: PhaseTimes = atmosphereConfig): AtmospherePhase {
+  const t = Number.isFinite(elapsedMs) ? Math.max(0, elapsedMs) : 0;
+  if (t >= cfg.totalMs) return "beige";
+  if (t >= cfg.recoveryStartMs) return "recovery";
+  if (t >= cfg.glitchStartMs) return "glitch";
+  if (t >= cfg.darkStartMs) return "dark";
+  return "warm";
+}
+
+/** Identity today. Kept as the one seam for a future visual-only divergence. */
+export function visualPhase(phase: AtmospherePhase): AtmospherePhase {
+  return phase;
+}
+```
+
+Non-finite and negative inputs clamp to `0` and return `warm`. The function never throws. The thresholds are a chain of `>=` comparisons, so the result is monotonic in elapsed time.
+
+`visualPhase` is an identity function. It once mapped `dark` to a rapid dark/beige alternation. That flicker was removed because the animation flow map says Dark "fades to near-black over 4 s", which the CSS transition now does. The function stays so `Atmosphere.visual` has one place where the real-to-visual mapping is made.
+
+### `useAtmosphere` (`components/dashboard/hooks.ts`, real)
+
+```typescript
+export interface Atmosphere {
+  phase: AtmospherePhase;   // the real phase for the elapsed time
+  visual: AtmospherePhase;  // the palette phase; equal to phase
+  elapsedMs: number;
+}
+
+export function useAtmosphere(state: PhaseState, off: boolean): Atmosphere;
+```
+
+How it works:
+
+- `startedAt` is `state.timer.startedAt` when `state.timer.status === "running"`, otherwise `null`. In development only, a `?t=65` query parameter replaces it with `Date.now() - 65 * 1000` so every phase can be checked. Production builds ignore the parameter.
+- A `useEffect` keyed on `startedAt` runs a `setTimeout` loop at 100 ms. Each tick sets `elapsed = Date.now() - startedAt - pause.total - (time hidden right now)`. The loop stops once `elapsed >= atmosphereConfig.totalMs`.
+- A `visibilitychange` listener records `hiddenAt` when the tab hides and adds the hidden span to `pause.total` when it shows. Because elapsed time is computed from timestamps, a throttled or dropped tick never loses time; the next tick lands on the correct value.
+- The returned value is memoised. If `startedAt === null` (preloader not finished, or a reload straight to the dashboard) or `off` is true, it returns `{ phase: "beige", visual: "beige", elapsedMs: atmosphereConfig.totalMs }`. Otherwise it returns `phaseForElapsed(elapsed)` and `visualPhase(...)`.
+
+`off` is `useReducedMotionMode()`, which is `prefers-reduced-motion` OR Calm mode. The timer keeps running while `off` is true, so turning Calm mode off mid-opening resumes at the phase the elapsed time has reached.
+
+### `DashboardShell` glitch lockout and phase wiring (real)
+
+```tsx
+const atm = useAtmosphere(state, reduced);
+const glitch = atm.phase === "glitch";
+const dark = atm.visual === "dark" || atm.visual === "glitch";
+const flushing = atm.phase === "dark" || atm.phase === "glitch";
+
+<div className={`dash phase-${atm.visual}${glitch ? " is-glitch" : ""}`} data-phase={atm.phase} ...>
+```
+
+- **Phase class.** The only DOM change per phase is the `phase-${atm.visual}` class on `.dash`. `app/dashboard.css` defines the warm palette on `.dash, .dash.phase-warm, .dash.phase-recovery, .dash.phase-beige` and the dark palette on `.dash.phase-dark, .dash.phase-glitch`, each as `--d-*` custom properties registered with `@property` so they animate.
+- **Interactivity.** `Controls` and `ZoomControls` take `locked={glitch}` and set the native `disabled` attribute, which also removes them from tab order and exposes the state to assistive technology. `GlobeRoot` gets `interactive={!glitch}`. A `useEffect` closes the place overlay when the glitch starts.
+- **Locked attempt.** While `glitch` is true, a `<div className="glitch-lock-capture" aria-hidden="true" onPointerDown={onLockedAttempt} onKeyDown={onLockedAttempt} />` covers the dashboard above every control. Any pointer-down sets `lockedAttempt` to `true`, and the instruction line switches to `settings.dashboard.instructions.locked` ("You are no longer in control."). A separate effect resets `lockedAttempt` to `false` when `glitch` becomes false. The instruction priority is: locked message, then `flushing` text during dark and glitch, then `lights` after the visitor has rotated the globe, then `drag`.
+- **Glitch visual.** While `glitch` is true, `<div className="glitch-overlay" aria-hidden="true"><i /><i /><i /></div>` renders three horizontal bars animated with `steps()` keyframes (`d-bar`) plus a scanline `::before`. The `.is-glitch .d-jit` rule applies a 1 px jitter and a small red/cyan `text-shadow` split. The overlay moves position only. It never changes brightness, so it cannot flash. A `@media (prefers-reduced-motion: reduce)` block sets `animation: none` on the bars and the jitter as a second safeguard; in practice Calm mode and reduced motion never reach the glitch phase because `off` collapses to `beige`.
+
+### Scramble text (real)
+
+```typescript
+// lib/scrambleText.ts
+const POOL = "#%&*+=?/\\<>[]{}ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
+
+export function scrambleText(text: string, rand: () => number = Math.random): string {
+  let out = "";
+  for (const ch of text) {
+    if (/[A-Za-z0-9]/.test(ch) && rand() < 0.55) out += POOL[Math.floor(rand() * POOL.length)];
+    else out += ch;
+  }
+  return out;
+}
+```
+
+Only letters and digits are replaced, so whitespace and punctuation keep their positions, and the output has the same code-point length as the input. The caller injects `rand`; the default is `Math.random`, so the output is not seeded. There is no `scrambling` or `seed` argument.
+
+```tsx
+// components/dashboard/ScrambleText.tsx
+export default function ScrambleText({ text, active }: { text: string; active: boolean }) {
+  const shown = useScrambled(text, active);
+  if (!active) return <>{text}</>;
+  return (<>
+    <span aria-hidden="true">{shown}</span>
+    <span className="sr-only">{text}</span>
+  </>);
+}
+```
+
+`useScrambled(text, active)` returns `text` when `active` is false. When `active` is true it schedules one immediate scramble and then a 110 ms `setInterval`, and clears both on cleanup. `Hud.tsx` wraps every label and number in `ScrambleText` and passes `active={glitch}` from `DashboardShell` (readout labels and values, clock, meter label and percentage, and the instruction line). Because `active` is `glitch`, scrambling stops on the render where the phase becomes `recovery`; there is no separate stop path.
+
+### Audio per phase (real)
+
+Two layers carry the atmosphere audio: `warmHum` and `anomalyAudio`. `anomalyAudio` is listed in `audioConfig.layers` and `openingAssets.audio`, and in `postOpeningAudioLayerIds` so it is excluded from the preloader manifest:
+
+| Layer | Plays during | Notes |
+|---|---|---|
+| `warmHum` | warm, recovery, beige | Started by the CTA click (`AudioEngine.activateFromCta`) and left running as the ambient bed |
+| `anomalyAudio` | dark, glitch | CC0 "Creepy choir music", one MP3 in both slots (`public/audio/anomaly-audio.mp3`, sourced from `sound/anomaly-audio.mp3.mpeg`). Crossfades in from `warmHum` when the dark phase starts and loops unchanged through the glitch |
+
+A separate `darkDrone` layer was built for the dark phase and then removed. The existing `anomalyAudio` file already covers both phases, so the dark phase has real audio from the first frame and there is no second layer to source. Moving from `dark` to `glitch` triggers no crossfade, because `layerForPhase` returns `anomalyAudio` for both and the effect only fades when the layer changes. There are no `glitchBursts` or `recoveryHum` layers (planned, never built). Recovery crossfades back to `warmHum`. The crossfade is an inline `useEffect` in `DashboardShell`, not a separate module:
+
+```typescript
+const audioPhase = atm.visual === "beige" ? "recovery" : atm.visual;
+const layerForPhase = { warm: "warmHum", dark: "anomalyAudio", glitch: "anomalyAudio", recovery: "warmHum" };
+const prevAudioLayer = useRef<"warmHum" | "anomalyAudio">("warmHum");
+useEffect(() => {
+  const next = layerForPhase[audioPhase] ?? "warmHum";
+  const prev = prevAudioLayer.current;
+  if (next !== prev) {
+    getSharedAudioEngine().crossfade(prev, next, audioConfig.crossfadeMs);
+    prevAudioLayer.current = next;
+  }
+}, [audioPhase]);
+```
+
+Tracking the previous layer in a ref means a non-adjacent jump (for example `?t=16` in development) still fades from whatever was actually playing. A separate mount effect calls `preloadLayer("anomalyAudio")` so the post-opening layer is decoded before the dark phase starts; without it, a cold fetch could still be in flight when the dark and glitch windows pass, and the layer would be skipped. A third effect calls `setMuted(!soundOn)` for the Sound control.
+
+All engine calls already fail silently for a missing file or a blocked `AudioContext` (`audio.md`), so a missing layer never delays a phase change. The 6 dB cap on sudden sounds (`clampOneShotGain`) applies to one-shots only; `anomalyAudio` is a looping layer, not a one-shot.
+
+### Reduced motion and Calm mode (real)
+
+`useReducedMotionMode()` combines the OS `prefers-reduced-motion` setting and Calm mode. `DashboardShell` passes it to `useAtmosphere` as `off`. When `off` is true the dashboard is the beige end state from the first render: no dark fade, no glitch, no scrambling, no lockout. The OS-only signal `usePrefersReducedMotion()` is passed separately to the globe as `osReduced`. `lib/reducedMotion.ts`'s `getMotionVariant` covers preloader phases only; it has no atmosphere cases.
+
+This is a different design from the old one, which kept the phase sequence running and swapped the glitch for a static "SIGNAL LOST" frame. In the shipped design the reduced-motion visitor skips the atmosphere phases entirely, which satisfies "no shake, no tears, no flashing" by not rendering the effects at all.
+
+### Once per visit (real)
+
+There is no atmosphere-specific completion flag. The once-per-visit behaviour comes from the preloader:
+
+- `markCtaActivated()` (in `lib/visitStorage.ts`) is called when the Preloader hands over. `ACTIVATE_CTA` starts the timer.
+- On a reload, `resolveMountRoute` returns `"dashboard"` because `hasActivatedCta()` is true, and `phaseMountState("dashboard")` returns `beigeEndState` (stopped timer). `useAtmosphere` sees `startedAt === null` and returns beige.
+
+A reload mid-opening therefore goes to beige, which satisfies REQ-22.6. Completing the opening and reloading also lands on beige, so the observable result of REQ-22.4 and REQ-22.5 holds, though no flag records completion itself.
 
 ## Data Models
 
 ```typescript
-type Phase = "preloader" | "warm" | "dark" | "glitch" | "recovery" | "beige";
+// lib/atmosphere.ts
+type AtmospherePhase = "warm" | "dark" | "glitch" | "recovery" | "beige";
 
+// lib/phaseMachine.ts (preloader spec; narrower than AtmospherePhase)
+type Phase = "preloader" | "warm" | "beige";
 type OpeningTimerState =
   | { status: "stopped" }
-  | { status: "running"; startedAt: number; pausedMs: number }
-  | { status: "paused"; startedAt: number; pausedMs: number; pausedAt: number };
+  | { status: "running"; startedAt: number };
+interface PhaseState { phase: Phase; timer: OpeningTimerState }
 
-interface PhaseState {
-  phase: Phase;
-  timer: OpeningTimerState;
-}
-
-interface AtmosphereConfig {
-  totalDurationMs: number;
-  phaseStarts: Record<"warm" | "dark" | "glitch" | "recovery", number>;
-  darkTransitionMs: number;
-  recoveryRestoreMs: number;
-  returnToResponsiveMs: number;
-  glitchDurationMs: number;
-  audioCrossfadeMs: number;
-}
-
-interface OverlayParams {
-  grain: "light" | "heavy" | "static";
-  vignette: "light" | "heavy";
-  glitch: { tears: boolean; rgbSplit: boolean; jitter: boolean } | null;
-  signalLost: boolean;
-}
-
-interface PhaseChangeEvent {
-  previous: Phase;
-  next: Phase;
-}
-
-/** Added to lib/visitStorage.ts's VisitFlags. */
-interface VisitFlags {
-  turnOnPlayed: boolean;
-  ctaActivated: boolean;
-  openingCompleted: boolean;
-}
+// components/dashboard/hooks.ts
+interface Atmosphere { phase: AtmospherePhase; visual: AtmospherePhase; elapsedMs: number }
 ```
 
-These types carry no UI concerns: `Phase`, `OpeningTimerState` and `AtmosphereConfig` are consumed by `phaseForElapsed`/`phaseReducer` only, `OverlayParams` is consumed by `ScreenOverlay` only, and `PhaseChangeEvent` is the sole payload crossing the boundary into the Anomaly_Meter and Exempt_Controls specs.
+`OpeningTimerState` has no `paused` variant and no `pausedMs`. Pause is tracked inside `useAtmosphere` in a ref (`{ total, hiddenAt }`), not in shared state.
+
+## Error Handling
+
+| Failure | Handling |
+|---|---|
+| Timer state is `stopped` (reload, or the preloader has not handed over) | `startedAt` is `null`; `useAtmosphere` returns the beige end state with `elapsedMs` set to `totalMs`. |
+| Non-finite or negative elapsed value reaches `phaseForElapsed` | Clamped to `0`; returns `warm`. Never throws. |
+| Tab hidden and shown during the opening | Hidden time is subtracted, so the phase resumes where it stopped. Audio keeps playing (see gaps). |
+| Calm mode or reduced motion on | `off` collapses the hook to `beige`. Toggling it off mid-opening resumes at the phase the running timer has reached. |
+| Audio layer file missing, or `AudioContext` blocked | The engine fails silently; the phase sequence is unaffected. Both shipped layers (`warmHum`, `anomalyAudio`) have real files, so this covers a failed fetch or decode only. |
+| Visitor clicks, taps or presses a key during the glitch | The capture div swaps the instruction to "You are no longer in control." until the phase ends. Disabled buttons fire no click of their own, which is why the capture div exists. |
+| Keyboard press during the glitch | Not caught today: the capture div has `onKeyDown` but no `tabIndex`, so it cannot receive key events (tracked as an open task). Native `disabled` buttons are not focusable, so the keyboard cannot operate a control either. |
+| Invalid `atmosphereConfig` (non-increasing starts) | Not detected. `phaseForElapsed` would return whichever branch matches first. |
 
 ## Correctness Properties
 
 *A property is a characteristic or behavior that should hold true across all valid executions of a system — essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
 
-### Property 1: Phase is a pure function of elapsed time
+These properties describe the shipped pure logic. Properties 1, 2 and 3 have an inline assertion in `lib/__tests__/dashboard.property.test.ts` today, and Property 5 is covered there for length only. The rest have no test yet (see `tasks.md`, open work).
 
-For any valid `Opening_Config` and for any non-negative elapsed time `t`, `phaseForElapsed(t, config)` returns the phase whose start time is the latest start time not greater than `t` (or `beige` once `t >= totalDurationMs`), and calling it again with the same `(t, config)` always returns the same result.
+### Property 1: Phase is monotonic in elapsed time
+
+For any elapsed times `a >= 0` and `d >= 0`, the index of `phaseForElapsed(a + d)` in the order `warm, dark, glitch, recovery, beige` is greater than or equal to the index of `phaseForElapsed(a)`.
 
 **Validates: Requirements 15.4, 15.5**
 
-### Property 2: Phase changes emit exactly one event per transition, no more, no fewer
+### Property 2: Phase boundaries match the configured start times
 
-For any sequence of `TICK`/`TAB_HIDDEN`/`TAB_VISIBLE`/`SKIP_INTRO` events applied in order to the reducer starting from `warm` at elapsed 0, the number of emitted `Phase_Change_Event`s equals the number of indices where the computed phase differs from the previous phase, and each emitted event's `{ previous, next }` matches that transition.
+For the shipped `atmosphereConfig`, `phaseForElapsed(0)` is `warm`, `phaseForElapsed(darkStartMs)` is `dark`, `phaseForElapsed(glitchStartMs)` is `glitch`, `phaseForElapsed(recoveryStartMs)` is `recovery`, and `phaseForElapsed(totalMs)` is `beige`. For any elapsed time strictly before a boundary, the result is the previous phase.
 
-**Validates: Requirements 15.8**
+**Validates: Requirements 15.1, 15.4, 15.5, 20.2, 20.3**
 
-### Property 3: Invalid configuration always falls back to beige
+### Property 3: The visual phase equals the real phase
 
-For any `Opening_Config` whose phase start times are not strictly increasing, or whose `glitch start + glitch duration` does not equal `recovery start`, `phaseForElapsed` returns `beige` for every elapsed time, including 0.
+For any `AtmospherePhase` `p`, `visualPhase(p)` equals `p`.
 
-**Validates: Requirements 15.9**
+**Validates: Requirements 16.3**
 
-### Property 4: Reduced motion never changes phase timing or event order
+### Property 4: Phase is total and safe on any numeric input
 
-For any valid config and any sequence of timer events, the sequence of phases and the sequence of `Phase_Change_Event`s produced by the reducer is identical whether `reducedMotion` is true or false; only `getMotionVariant` and `overlayForPhase`'s return values differ.
+For any number `n`, including `NaN`, `Infinity` and negative values, `phaseForElapsed(n)` returns one of the five phases and does not throw. For any `n <= 0` or `NaN` it returns `warm`. For any `n >= totalMs` it returns `beige`.
 
-**Validates: Requirements 35.2**
+**Validates: Requirements 15.4, 15.5**
 
-### Property 5: Every phase has a defined reduced-motion variant
+### Property 5: Scrambling preserves length and non-alphanumeric characters
 
-For any phase value and for `reduced = true`, `getMotionVariant(phase, true)` and `overlayForPhase(phase, true)` return a defined, non-throwing result whose animation kind is `"fade"`, `"none"`, or a static frame, and whose duration (when present) is less than or equal to the corresponding full-motion duration for that phase.
+For any string `s` and any `rand` returning values in `[0, 1)`, `scrambleText(s, rand)` has the same code-point length as `s`, and every code point of `s` that is not `[A-Za-z0-9]` appears unchanged at the same index.
 
-**Validates: Requirements 16.7, 18.7, 21.5, 35.1, 35.4**
+**Validates: Requirements 18.1**
 
-### Property 6: Timer pause/resume never loses or gains elapsed time
+### Property 6: Scrambling is the identity when inactive
 
-For any `startedAt` timestamp and any sequence of alternating `TAB_HIDDEN`/`TAB_VISIBLE` events at arbitrary later timestamps, the elapsed time computed immediately after each `TAB_VISIBLE` equals the sum of the durations of the visible intervals only, excluding every hidden interval, and is unaffected by how long any individual hidden interval lasted.
+For any string `s`, `ScrambleText` with `active = false` renders exactly `s`, and `useScrambled(s, false)` returns `s`.
+
+**Validates: Requirements 18.3, 18.4**
+
+### Property 7: Scrambling keeps the real text available to assistive technology
+
+For any string `s`, `ScrambleText` with `active = true` renders a visually-hidden node whose text content equals `s`, and the scrambled node is `aria-hidden`.
+
+**Validates: Requirements 18.5**
+
+### Property 8: Glitch is the only phase that locks the interface
+
+For any `AtmospherePhase` `p`, the dashboard locks (`glitch` is true) if and only if `p === "glitch"`. For any `p` other than `glitch`, no control is disabled by the lockout and `lockedAttempt` resets to `false`.
+
+**Validates: Requirements 19.1, 19.2, 19.4, 21.1**
+
+### Property 9: Beige is the end state whenever the timer is stopped or motion is off
+
+For any `PhaseState` whose timer is `stopped`, and for any `PhaseState` when `off` is true, `useAtmosphere` returns `phase` `beige`, `visual` `beige`, and `elapsedMs` equal to `totalMs`.
+
+**Validates: Requirements 21.3, 22.5, 22.6, 35.1**
+
+### Property 10: Hidden time never counts toward elapsed time
+
+For any start timestamp and any sequence of hidden intervals, the elapsed time reported after the tab becomes visible equals wall-clock time since start minus the sum of all hidden intervals.
 
 **Validates: Requirements 22.1, 22.2**
 
-### Property 7: Beige is an absorbing terminal state
+## Known gaps and not built
 
-For any `PhaseState` whose `phase` is `beige`, applying any `PhaseEvent` (including further `TICK`s with larger `now` values, `TAB_HIDDEN`, `TAB_VISIBLE`, or `SKIP_INTRO`) leaves `phase` as `beige` and `timer.status` as `stopped`.
+These are called out so the gap is visible to whoever next works on this spec. Items marked "open task" appear in `tasks.md`.
 
-**Validates: Requirements 21.4, 15.5**
+**Architecture from the old design that was never built (and is not planned):**
 
-### Property 8: Skip intro always resolves to the beige end state
+- **Extended `lib/phaseMachine.ts`.** No `dark`/`glitch`/`recovery` phases in the reducer, no `TICK`/`TAB_HIDDEN`/`TAB_VISIBLE`/`SKIP_INTRO` events, no `paused` timer state, no `Phase_Change_Event` emission or `subscribe` export. The phase lives in `lib/atmosphere.ts` and `useAtmosphere`. (REQ-15.8, REQ-20.4)
+- **`usePhaseState()` and `isInteractive`.** No `lib/phaseState.ts`, no `useSyncExternalStore` hook, no exported `isInteractive`. `DashboardShell` computes `glitch = atm.phase === "glitch"` locally. (REQ-15.7, REQ-15.10, REQ-19.3)
+- **`lib/atmosphereOverlay.ts` and `ScreenOverlay.tsx`.** No canvas overlay, no `overlayForPhase`, no `Signal_Lost_Frame`. The glitch is the CSS `.glitch-overlay` in `app/dashboard.css`. (REQ-16.4, REQ-16.5, REQ-18.7 to 18.9)
+- **Dashboard grain and vignette.** The warm and dark phases have no grain or vignette layer; the palette change is the only texture difference. Grain textures exist for the preloader and landing only. (REQ-16.4, REQ-16.5)
+- **Seeded `scrambleText(text, scrambling, seed)`.** The real signature is `scrambleText(text, rand = Math.random)`. Scrambling is driven by an `active` prop on the component. (REQ-18.4)
+- **Session-storage `openingCompleted`.** No `hasCompletedOpening()` or `markOpeningCompleted()`, no `VisitFlags.openingCompleted`. The preloader's `ctaActivated` flag covers the reload case. (REQ-22.4, REQ-22.5)
+- **`lib/atmosphereAudio.ts`, `glitchBursts` and `recoveryHum`.** Never built. Two layers ship, `warmHum` and `anomalyAudio`; `anomalyAudio` covers both dark and glitch, and the crossfade is an inline effect. A separate `darkDrone` layer was built and then removed, because `anomalyAudio` already covered the dark phase. (REQ-17.1, REQ-17.2, REQ-17.10)
+- **Skip intro.** No `SKIP_INTRO` event, no hook, no control. (REQ-15.10, REQ-22.8, REQ-22.9)
+- **`getMotionVariant` for atmosphere phases and an `overlayForPhase` reduced variant.** `off` collapses to beige instead. (REQ-35.4)
+- **`validateAtmosphereConfig` and the beige fallback.** There is no config validation. (REQ-15.9)
+- **`returnToResponsiveMs`, `glitchDurationMs` and `audioCrossfadeMs` config fields.** The glitch duration is derived; the crossfade uses `audioConfig.crossfadeMs`; the return to responsive is immediate. (REQ-15.1)
 
-For any starting `PhaseState` (any phase, any timer status, any elapsed time, including before `warm` has started), dispatching `SKIP_INTRO` produces `phase: "beige"` and `timer: { status: "stopped" }`, and results in `hasCompletedOpening()` becoming true.
+**Real gaps in the shipped code (open tasks):**
 
-**Validates: Requirements 22.8, 22.4**
+- **Glitch lock-capture is not keyboard-reachable.** The same gap is tracked in `dashboard-layout/tasks.md` task 6; fixing it there fixes the locked-message behaviour for keys here.
+- **Audio does not pause when the tab is hidden.** The timer pauses, but `warmHum` or `anomalyAudio` keeps playing unless the browser suspends the `AudioContext`. (REQ-22.3)
+- **The 4 s CSS transition values are literals.** `--dt: 4s` in `app/dashboard.css` for `phase-dark` and `phase-recovery` is not read from `darkTransitionMs` and `recoveryRestoreMs`. Changing the config alone changes the elapsed-time boundaries but not the fade length. (REQ-15.2)
+- **The 100 ms tick interval in `useAtmosphere` is a literal.** (REQ-15.2)
+- **No dedicated tests.** No property-test file exists for `phaseForElapsed`, `visualPhase`, `scrambleText` or the `ScrambleText` component beyond the inline assertions in `lib/__tests__/dashboard.property.test.ts`.
 
-### Property 9: Glitch ignores unrelated events but keeps the escape hatches working
+**Behaviour that differs from the written requirement but is accepted:**
 
-For any `PhaseState` with `phase === "glitch"` and for any `PhaseEvent` other than `TICK`, `TAB_HIDDEN`, `TAB_VISIBLE`, or `SKIP_INTRO`, the reducer returns the state unchanged; for `TICK`, `TAB_HIDDEN`, `TAB_VISIBLE`, and `SKIP_INTRO` specifically, the reducer processes them exactly as it would in any other phase.
-
-**Validates: Requirements 20.4**
-
-### Property 10: Interactivity and its assistive-tech signal are driven by one boolean
-
-For any phase value, `isInteractive(phase)` is `false` if and only if `phase === "glitch"`, and the computed `aria-disabled` state of a generic Interactive_Element equals `!isInteractive(phase)` for every phase.
-
-**Validates: Requirements 19.1, 19.3, 19.5**
-
-### Property 11: Exempt controls are always enabled regardless of phase
-
-For any phase value, including `glitch`, the computed enabled/interactive state of the Exempt_Controls is `true`.
-
-**Validates: Requirements 19.2**
-
-### Property 12: Audio crossfade duration is always clamped into the safe window
-
-For any requested crossfade duration (including values far outside the configured range, zero, or negative), the duration actually applied by `AudioEngine.crossfade` via `clampCrossfadeMs` is within `[crossfadeMinMs, crossfadeMaxMs]` (2000-4000 ms).
-
-**Validates: Requirements 17.3, 17.8**
-
-### Property 13: One-shot and glitch-burst gain never exceeds the ambient cap
-
-For any non-negative ambient gain and any requested layer gain, the gain actually applied by `clampOneShotGain` is less than or equal to `ambientGain * 10^(6/20)`.
-
-**Validates: Requirements 17.7**
-
-### Property 14: A missing or failing audio layer never blocks a phase transition
-
-For any sequence of phase changes, if every call the Dashboard_Shell makes to the `AudioEngine` (`playLayer`, `crossfade`, `setAmbientGain`) throws or silently no-ops (simulating a missing file or a blocked `AudioContext`), the sequence of phases produced by the reducer is unaffected and completes in the same number of ticks as it would with a fully working engine.
-
-**Validates: Requirements 17.5, 17.6**
-
-### Property 15: Scramble_Text is the identity function outside active glitching, and length-preserving inside it
-
-For any string and for `scrambling = false`, `scrambleText(text, false, seed)` returns exactly `text`. For `scrambling = true`, the returned string has the same length as `text`, and the real `text` remains available unchanged to assistive technology through the component's accessible-name output, for every value of `seed`.
-
-**Validates: Requirements 18.1, 18.3, 18.5**
-
-### Property 16: The glitch flash timeline always stays within the flash-safety budget
-
-For any generated glitch overlay flash timeline (tear/jitter onsets built from the glitch sub-timing in `Opening_Config`), the maximum number of flashes in any 1-second window is at most `maxFlashesPerSecond`, and no flash event's colour is a saturated red.
-
-**Validates: Requirements 18.6, 34.1, 34.2**
-
-### Property 17: Session-storage failure never breaks once-per-visit semantics
-
-For any sequence of `markOpeningCompleted`/`hasCompletedOpening` calls where the underlying `sessionStorage` throws on every access, the in-memory fallback still makes `hasCompletedOpening()` return `true` for the remainder of the page's lifetime after the first `markOpeningCompleted()` call, exactly as it would with working storage.
-
-**Validates: Requirements 22.7**
-
-## Error Handling
-
-- **Invalid `atmosphereConfig`:** detected once at module load by `validateAtmosphereConfig`; logs via `console.error` and makes `phaseForElapsed` always return `beige`. No component needs its own guard.
-- **Missing or failing audio asset:** unchanged from the existing `AudioEngine` (`lib/audioEngine.ts`): every network/decode call is wrapped in try/catch, leaving `buffer: null` and making `playLayer`/`crossfade` no-ops for that layer. No visible error, no delay.
-- **Blocked or absent `AudioContext`:** `AudioEngine.enabled` is set to `false` on construction or on a thrown `unlock()`; every subsequent call becomes a no-op guarded by `this.enabled`.
-- **`sessionStorage` unavailable (private mode, disabled storage):** every `visitStorage` read/write is wrapped in try/catch with an in-memory `Map` fallback, matching the existing `turnOnPlayed`/`ctaActivated` pattern; the opening still runs once per page load.
-- **Tab visibility API unavailable:** if `document.visibilitychange` cannot be observed, the timer simply never receives `TAB_HIDDEN`/`TAB_VISIBLE` and runs continuously, which is a safe degradation (REQ-22 becomes a no-op rather than a crash).
-- **`requestAnimationFrame` throttled or dropped (background tab without visibility API support):** harmless, because `elapsedMs` is computed from wall-clock `startedAt`/`pausedMs`, not incremented per tick; the next `TICK` simply jumps straight to the correct phase.
+- Reduced motion and Calm mode skip the atmosphere phases entirely instead of keeping phase timing identical and swapping effects. See the implementation notes in `requirements.md` under Requirements 18, 21 and 35.
 
 ## Testing Strategy
 
-**Unit tests** cover specific examples and edges: the `atmosphereConfig` values match REQ-15.1 exactly; the four audio layer ids and ogg/aac paths exist in `openingAssets.audio` even without files on disk (REQ-17.10); the warm/dark/beige palette custom properties exist and their fg/bg pairs meet 4.5:1 contrast (extending the existing contrast test); the `Signal_Lost_Frame` text and contrast; a phase change touches only the root element's `className`; `resolveMountRoute` returns `dashboard`/beige when `openingCompleted` is set.
+**Today.** `lib/__tests__/dashboard.property.test.ts` holds the atmosphere assertions: monotonic phase ordering over 200 random runs, the five boundary values from `atmosphereConfig`, `visualPhase` as identity, and a `scrambleText` length-preservation check over arbitrary strings. `lib/__tests__/timerNotStarted.property.test.ts` covers the narrow `phaseReducer` (`ACTIVATE_CTA` starts the timer once and other events are no-ops).
 
-**Property tests** (minimum 100 iterations each, tagged `Feature: atmosphere-sequence, Property {n}: {title}`) cover the 17 properties above, generating random elapsed times, random (valid and deliberately invalid) configs, random event sequences, random hide/show timestamp pairs, random strings for `scrambleText`, and random gain values for the audio clamp functions.
+**Planned (open tasks).** Dedicated property files for Properties 1 to 5 under `lib/__tests__/`, using `fast-check` with at least 100 runs and the tag `Feature: atmosphere-sequence, Property {n}: {title}`. Properties 6 to 10 involve React and timers; they need `@testing-library/react` and a jsdom environment, which the repo does not configure, so they are not tracked as tasks. Property 10 can be tested without React by extracting the hidden-time arithmetic into a pure helper; that extraction is a refactor and is not requested here.
 
-Both layers are necessary: unit tests pin down the fixed, finite facts (exact config numbers, exact palette values, exact frame text) that property generators would otherwise need to special-case, while property tests cover the much larger space of elapsed times, event orderings and pause/resume timing where hand-picked examples would miss edge cases like a hide/show pair that straddles a phase boundary.
+## Dependencies
+
+No new dependencies. The sequence uses React state and effects, the Web Audio API through `lib/audioEngine.ts`, and plain CSS in `app/dashboard.css`. `fast-check` and `vitest` are already present for tests.

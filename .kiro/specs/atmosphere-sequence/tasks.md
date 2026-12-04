@@ -2,248 +2,225 @@
 
 ## Overview
 
-Extend the existing `lib/phaseMachine.ts` from the `preloader` → `warm` handoff to the full 30 s sequence (`warm` → `dark` → `glitch` → `recovery` → `beige`). Language: TypeScript (strict). Pure logic lands first (config, reducer, storage, audio mapping, overlay and scramble helpers), then the React/CSS layer and the `DashboardShell` wiring. Each property test is its own file under `lib/__tests__/`, named `<name>.property.test.ts` to match the existing tests. All timings come from `config/opening.config.ts`. Requirement numbers follow `docs/dev-spec.md` (REQ-15 to REQ-22, REQ-34, REQ-35).
+The atmosphere sequence (REQ-15 to REQ-22, plus the atmosphere parts of REQ-34 and REQ-35) is already built and shipped, in a much smaller form than the original plan. The phase is a pure function in `lib/atmosphere.ts` (`phaseForElapsed`, `visualPhase`). A self-contained polling hook, `useAtmosphere` in `components/dashboard/hooks.ts`, owns the timer. `components/dashboard/DashboardShell.tsx` applies the phase class, owns the glitch lockout and runs the per-phase audio crossfade. The glitch visual is CSS only. `lib/phaseMachine.ts` stayed narrow (`preloader | warm | beige`) and belongs to the preloader spec.
+
+An earlier version of this file planned an architecture that was never built: an extended phase reducer with `TICK`/`TAB_HIDDEN`/`TAB_VISIBLE`/`SKIP_INTRO` events, `lib/atmosphereOverlay.ts`, `ScreenOverlay.tsx`, a seeded `scrambleText`, `usePhaseState()`, a session-storage `openingCompleted` flag, and `lib/atmosphereAudio.ts` with four audio layers. A search of the repository outside `.kiro/` finds none of those names. Every task below that matches shipped behaviour is marked `[x]` with a note on what was built instead. A `[x]` on a task labelled **Superseded** means the task is closed: its planned work was never built and will not be, and it must not be implemented. Each superseded task names what replaced it.
+
+Only the tasks under "Open work" are real gaps. They are described under "Known gaps and not built" in `design.md`.
+
+Requirement citations use the form `REQ-15.4`: the criterion number in `requirements.md`, which follows `docs/dev-spec.md`.
 
 ## Tasks
 
-- [ ] 1. Extend the opening config
-  - [ ] 1.1 Add `atmosphereConfig` and the new audio layers to `config/opening.config.ts`
-    - Add `atmosphereConfig` (`totalDurationMs`, `phaseStarts`, `darkTransitionMs`, `recoveryRestoreMs`, `returnToResponsiveMs`, `glitchDurationMs`, `audioCrossfadeMs`) with the values from REQ-15.1
-    - Add `darkDrone`, `glitchBursts`, `recoveryHum` to `audioConfig.layers` and `openingAssets.audio`, each with an ogg and an aac path, listed even though the files do not exist yet
-    - Add `AtmosphereConfig` type and `validateAtmosphereConfig` / `isValidAtmosphereConfig` (strictly increasing starts, `glitch + glitchDurationMs === recovery`), logging one `console.error` at load if invalid
-    - _Requirements: REQ-15.1, REQ-15.2, REQ-15.9, REQ-17.2, REQ-17.10_
+### Completed work (historical, no action needed)
 
-  - [ ]* 1.2 Write unit tests for the atmosphere config
-    - Create `lib/__tests__/atmosphereConfig.test.ts`
-    - Assert the exact REQ-15.1 values, that the four audio layer ids with ogg/aac paths exist, and that `audioCrossfadeMs` is within the crossfade min/max
-    - _Requirements: REQ-15.1, REQ-17.2, REQ-17.10_
+- [x] 1. Extend the opening config
+  - [x] 1.1 Add `atmosphereConfig` and the new audio layers to `config/opening.config.ts`
+    - Built: `atmosphereConfig` has `warmStartMs: 0`, `darkStartMs: 10_000`, `glitchStartMs: 15_000`, `recoveryStartMs: 25_000`, `totalMs: 30_000`, `recoveryRestoreMs: 4_000` and `darkTransitionMs: 4_000`. These match the animation flow map exactly.
+    - **Superseded in part:** the planned `phaseStarts` object, `glitchDurationMs`, `returnToResponsiveMs` and `audioCrossfadeMs` fields were not built. The glitch duration is the gap between `glitchStartMs` and `recoveryStartMs`; the crossfade uses `audioConfig.crossfadeMs`; the return to responsive is immediate.
+    - **Superseded in part:** only one new layer ships, `anomalyAudio`, in `audioConfig.layers`, `openingAssets.audio` and `postOpeningAudioLayerIds`. It plays through both the dark and glitch phases. `glitchBursts` and `recoveryHum` were planned and never built; recovery crossfades back to `warmHum`. A separate `darkDrone` layer was built and then removed, because `anomalyAudio` already covered the dark phase.
+    - **Superseded:** `validateAtmosphereConfig` / `isValidAtmosphereConfig` and the beige fallback for an invalid config were never built. The config is a static `as const` object.
+    - _Requirements: REQ-15.1, REQ-15.2, REQ-17.2_
 
-- [ ] 2. Extend the phase machine
-  - [ ] 2.1 Add the extended types and `phaseForElapsed` to `lib/phaseMachine.ts`
-    - Extend `Phase` to `preloader | warm | dark | glitch | recovery | beige`
-    - Add `OpeningTimerState` (`stopped | running | paused` with `startedAt`, `pausedMs`, `pausedAt`), `PhaseState`, `PhaseEvent`, `PhaseChangeEvent`
-    - Implement `elapsedMs(timer, now)` and `phaseForElapsed(elapsed, config)` (latest start not greater than elapsed, `beige` at total duration, `beige` for invalid config)
-    - Keep the existing preloader exports working
-    - _Requirements: REQ-15.3, REQ-15.4, REQ-15.5, REQ-15.6, REQ-15.9, REQ-20.2, REQ-20.3_
+  - [x] 1.2 Write unit tests for the atmosphere config
+    - **Superseded:** no `atmosphereConfig.test.ts` exists. The boundary values are asserted indirectly by `lib/__tests__/dashboard.property.test.ts`, which reads each `atmosphereConfig` start time and checks the phase at that time.
 
-  - [ ]* 2.2 Write property test for phase as a pure function of elapsed time
-    - Create `lib/__tests__/phaseForElapsed.property.test.ts`
-    - **Property 1: Phase is a pure function of elapsed time**
-    - **Validates: Requirements REQ-15.4, REQ-15.5**
+- [x] 2. Phase logic
+  - [x] 2.1 Add `phaseForElapsed` and the phase types
+    - Built in `lib/atmosphere.ts` (not in `lib/phaseMachine.ts`): `AtmospherePhase`, `phaseForElapsed(elapsedMs, cfg = atmosphereConfig)` and `visualPhase(phase)`. Non-finite and negative inputs clamp to `0`.
+    - `lib/phaseMachine.ts` was left narrow on purpose (`preloader | warm | beige`; `ACTIVATE_CTA` starts the timer once).
+    - **Superseded in part:** `OpeningTimerState` has no `paused` variant, and there is no `PhaseEvent` beyond `ACTIVATE_CTA`.
+    - `visualPhase` is now an identity function. The dark-phase flicker was removed in favour of the CSS transition `.dash.phase-dark { --dt: 4s }`.
+    - _Requirements: REQ-15.3, REQ-15.4, REQ-15.5, REQ-15.6, REQ-16.3, REQ-20.2, REQ-20.3_
 
-  - [ ]* 2.3 Write property test for invalid config fallback
-    - Create `lib/__tests__/invalidConfigFallback.property.test.ts`
-    - **Property 3: Invalid configuration always falls back to beige**
-    - **Validates: Requirements REQ-15.9**
+  - [x] 2.2 Write property test for phase as a pure function of elapsed time
+    - Built as an inline assertion in `lib/__tests__/dashboard.property.test.ts` (monotonic ordering over 200 runs, plus the five boundary values and the `visualPhase` identity). A dedicated file is open task 10.1.
+    - _Requirements: REQ-15.4, REQ-15.5_
 
-  - [ ] 2.4 Implement `phaseReducer` events and Phase_Change_Event emission
-    - Handle `ACTIVATE_CTA` (start timer, enter `warm`), `TICK`, `TAB_HIDDEN`, `TAB_VISIBLE`, `SKIP_INTRO`
-    - Pause/resume by accumulating `pausedMs`; never count hidden time
-    - Emit exactly one `Phase_Change_Event` `{ previous, next }` per transition; export a `subscribe` function for it
-    - `SKIP_INTRO` and reaching total duration set `phase: "beige"` and `timer: { status: "stopped" }`; `beige` is absorbing
-    - In `glitch`, ignore every event except `TICK`, `TAB_HIDDEN`, `TAB_VISIBLE`, `SKIP_INTRO` via an explicit `default` branch
-    - Keep the timer stopped while the phase is `preloader`
-    - _Requirements: REQ-15.3, REQ-15.5, REQ-15.6, REQ-15.8, REQ-15.10, REQ-20.4, REQ-21.3, REQ-21.4, REQ-22.1, REQ-22.2, REQ-22.8, REQ-22.9_
+  - [x] 2.3 Write property test for invalid config fallback
+    - **Superseded:** config validation was never built (see 1.1), so there is nothing to test.
 
-  - [ ]* 2.5 Write property test for one event per transition
-    - Create `lib/__tests__/phaseChangeEvents.property.test.ts`
-    - **Property 2: Phase changes emit exactly one event per transition, no more, no fewer**
-    - **Validates: Requirements REQ-15.8**
+  - [x] 2.4 Implement `phaseReducer` events and `Phase_Change_Event` emission
+    - **Superseded:** the dark, glitch and recovery phases are not reducer state. `useAtmosphere` (`components/dashboard/hooks.ts`) is a `setTimeout` polling hook (100 ms) that derives `{ phase, visual, elapsedMs }` from `state.timer.startedAt`. Tab pause and resume are handled inside it with a `visibilitychange` listener and a ref holding `{ total, hiddenAt }`. There is no `Phase_Change_Event` and no `subscribe` export.
+    - The timer starts once on `ACTIVATE_CTA` and stays stopped while the phase is `preloader` (built by the preloader spec).
+    - _Requirements: REQ-15.3, REQ-15.6, REQ-20.2, REQ-20.3, REQ-22.1, REQ-22.2_
 
-  - [ ]* 2.6 Write property test for pause/resume
-    - Create `lib/__tests__/timerPauseResume.property.test.ts`
-    - **Property 6: Timer pause/resume never loses or gains elapsed time**
-    - **Validates: Requirements REQ-22.1, REQ-22.2**
+  - [x] 2.5 Write property test for one event per transition
+    - **Superseded:** no phase-change events exist.
 
-  - [ ]* 2.7 Write property test for the beige terminal state
-    - Create `lib/__tests__/beigeAbsorbing.property.test.ts`
-    - **Property 7: Beige is an absorbing terminal state**
-    - **Validates: Requirements REQ-21.4, REQ-15.5**
+  - [x] 2.6 Write property test for pause/resume
+    - **Superseded:** pause and resume live inside the React hook, not in a pure reducer, so no test exists. See the note on Property 10 in `design.md`.
 
-  - [ ]* 2.8 Write property test for Skip intro
-    - Create `lib/__tests__/skipIntro.property.test.ts`
-    - **Property 8: Skip intro always resolves to the beige end state**
-    - **Validates: Requirements REQ-22.8, REQ-22.4**
-    - The `hasCompletedOpening()` assertion depends on task 3.3
+  - [x] 2.7 Write property test for the beige terminal state
+    - **Superseded:** beige is reached by `phaseForElapsed` returning `beige` at or after `totalMs`, and the polling loop stops. There is no absorbing reducer state to test.
 
-  - [ ]* 2.9 Write property test for glitch event handling
-    - Create `lib/__tests__/glitchEventHandling.property.test.ts`
-    - **Property 9: Glitch ignores unrelated events but keeps the escape hatches working**
-    - **Validates: Requirements REQ-20.4**
+  - [x] 2.8 Write property test for Skip intro
+    - **Superseded:** Skip intro was never built.
 
-  - [ ] 2.10 Add `isInteractive` and the exempt-controls helper
-    - Export `isInteractive(phase)` (false only for `glitch`)
-    - Export `isExemptControlEnabled(phase)` (always true) and `ariaDisabledFor(phase)` (`!isInteractive(phase)`)
-    - _Requirements: REQ-19.1, REQ-19.2, REQ-19.3, REQ-19.5_
+  - [x] 2.9 Write property test for glitch event handling
+    - **Superseded:** there are no reducer events to ignore during the glitch.
 
-  - [ ]* 2.11 Write property test for the interactivity boolean
-    - Create `lib/__tests__/interactivityGate.property.test.ts`
-    - **Property 10: Interactivity and its assistive-tech signal are driven by one boolean**
-    - **Validates: Requirements REQ-19.1, REQ-19.3, REQ-19.5**
+  - [x] 2.10 Add `isInteractive` and the exempt-controls helper
+    - **Superseded:** no `isInteractive`, `isExemptControlEnabled` or `ariaDisabledFor` exports. `DashboardShell` computes `glitch = atm.phase === "glitch"` and passes `locked={glitch}` to `Controls` and `ZoomControls` (native `disabled`) and `interactive={!glitch}` to the globe. There are no exempt controls: the product owner removed the exemption (requirements.md, Requirement 19).
+    - _Requirements: REQ-19.1, REQ-19.3, REQ-19.4, REQ-19.5_
 
-  - [ ]* 2.12 Write property test for exempt controls
-    - Create `lib/__tests__/exemptControls.property.test.ts`
-    - **Property 11: Exempt controls are always enabled regardless of phase**
-    - **Validates: Requirements REQ-19.2**
+  - [x] 2.11 Write property test for the interactivity boolean
+    - **Superseded:** see 2.10.
 
-- [ ] 3. Opening-completed storage
-  - [ ] 3.1 Extend `lib/visitStorage.ts` and `resolveMountRoute`
-    - Add `openingCompleted` to `VisitFlags`, plus `hasCompletedOpening()` / `markOpeningCompleted()` using the existing `readFlag`/`writeFlag` pattern with try/catch and in-memory `Map` fallback
-    - Update `resolveMountRoute`: if `openingCompleted`, mount `dashboard` in the beige end state
-    - A reload during the opening starts in `beige` with the timer stopped
-    - _Requirements: REQ-22.4, REQ-22.5, REQ-22.6, REQ-22.7_
+  - [x] 2.12 Write property test for exempt controls
+    - **Superseded:** the exemption was removed, so this property no longer applies.
 
-  - [ ]* 3.2 Write property test for storage failure
-    - Create `lib/__tests__/openingCompletedStorage.property.test.ts`
-    - **Property 17: Session-storage failure never breaks once-per-visit semantics**
-    - **Validates: Requirements REQ-22.7**
+- [x] 3. Opening-completed storage
+  - [x] 3.1 Extend `lib/visitStorage.ts` and `resolveMountRoute`
+    - **Superseded:** no `openingCompleted` flag, `hasCompletedOpening()` or `markOpeningCompleted()`. The preloader's existing `hasActivatedCta()` / `markCtaActivated()` covers the reload case: `resolveMountRoute` returns `"dashboard"`, `phaseMountState("dashboard")` returns `beigeEndState`, and `useAtmosphere` returns beige when the timer is stopped. A reload during or after the opening therefore lands on beige.
+    - _Requirements: REQ-22.5, REQ-22.6_
 
-  - [ ] 3.3 Call `markOpeningCompleted()` once when the phase becomes `beige`
-    - In `lib/phaseMachine.ts`, record completion at the transition to `beige` (timer end or `SKIP_INTRO`)
-    - _Requirements: REQ-22.4, REQ-22.8_
+  - [x] 3.2 Write property test for storage failure
+    - **Superseded:** see 3.1. 
 
-- [ ] 4. Per-phase audio wiring
-  - [ ] 4.1 Create `lib/atmosphereAudio.ts`
-    - Add `layerForPhase` (`warm→warmHum`, `dark→darkDrone`, `glitch→glitchBursts`, `recovery→recoveryHum`, `beige→warmHum`) and `onPhaseChange(previous, next, engine)` using `engine.crossfade` / `engine.playLayer` with `atmosphereConfig.audioCrossfadeMs`
-    - Wrap engine calls so a throw never blocks a phase change
-    - Add `pauseAmbient` / `resumeAmbient` helpers using `setAmbientGain` for tab pause, and a Skip crossfade request path using the same 2-4 s clamp
-    - Expose mute and volume hooks for the Sound and Calm mode specs without implementing those controls
-    - Reuse `clampCrossfadeMs`, `clampOneShotGain` from `lib/audioEngine.ts` unchanged
-    - _Requirements: REQ-17.1, REQ-17.3, REQ-17.4, REQ-17.5, REQ-17.6, REQ-17.7, REQ-17.8, REQ-17.9, REQ-22.3_
+  - [x] 3.3 Call `markOpeningCompleted()` once when the phase becomes `beige`
+    - **Superseded:** see 3.1.
 
-  - [ ]* 4.2 Write property test for crossfade clamping
-    - Create `lib/__tests__/crossfadeClamp.property.test.ts`
-    - **Property 12: Audio crossfade duration is always clamped into the safe window**
-    - **Validates: Requirements REQ-17.3, REQ-17.8**
+- [x] 4. Per-phase audio wiring
+  - [x] 4.1 Create `lib/atmosphereAudio.ts`
+    - **Superseded:** the file was never created. The `layerForPhase` map (`warm: warmHum`, `dark: anomalyAudio`, `glitch: anomalyAudio`, `recovery: warmHum`) and the crossfade `useEffect` live inline in `DashboardShell.tsx`. `anomalyAudio` crossfades in at dark start and keeps playing through the glitch with no second crossfade, since the layer does not change. A ref tracks the previous layer so a non-adjacent jump still fades from what was actually playing. A mount effect preloads `anomalyAudio` so a cold fetch cannot swallow the dark and glitch windows. A separate effect applies the Sound control with `setMuted`.
+    - The crossfade uses `audioConfig.crossfadeMs` (3000), clamped to 2000-4000 ms by the engine. Engine calls already fail silently for a missing file or a blocked `AudioContext`.
+    - **Planned, never built:** pausing ambient audio on tab hide (open task 11), a Skip crossfade path, and `glitchBursts` / `recoveryHum`.
+    - **Built, then removed:** a separate `darkDrone` layer. The dark phase now uses `anomalyAudio`, so no `dark-drone` layer, config entry or asset exists.
+    - _Requirements: REQ-17.1, REQ-17.3, REQ-17.4, REQ-17.5, REQ-17.6, REQ-17.9_
 
-  - [ ]* 4.3 Write property test for the one-shot gain cap
-    - Create `lib/__tests__/glitchBurstGainCap.property.test.ts`
-    - **Property 13: One-shot and glitch-burst gain never exceeds the ambient cap**
-    - **Validates: Requirements REQ-17.7**
+  - [x] 4.2 Write property test for crossfade clamping
+    - **Superseded:** `clampCrossfadeMs` belongs to `lib/audioEngine.ts` and belongs to the audio engine and is outside this spec.
 
-  - [ ]* 4.4 Write property test for failing audio
-    - Create `lib/__tests__/audioFailureNeverBlocks.property.test.ts`
-    - **Property 14: A missing or failing audio layer never blocks a phase transition**
-    - **Validates: Requirements REQ-17.5, REQ-17.6**
+  - [x] 4.3 Write property test for the one-shot gain cap
+    - **Superseded:** `clampOneShotGain` also belongs to the audio engine. No atmosphere layer is a one-shot, so there is no glitch-burst cap to test.
 
-- [ ] 5. Overlay, reduced motion and text scramble
-  - [ ] 5.1 Create `lib/atmosphereOverlay.ts`
-    - Implement `OverlayParams` and `overlayForPhase(phase, reduced)`: light grain and vignette for warm/recovery/beige/preloader, heavy for dark, glitch effects for non-reduced `glitch`, `signalLost: true` with static grain for reduced `glitch`
-    - _Requirements: REQ-16.4, REQ-16.5, REQ-16.7, REQ-18.2, REQ-18.7, REQ-35.1_
+  - [x] 4.4 Write property test for failing audio
+    - **Superseded:** see 4.1. Silent failure is a property of the engine, outside this spec.
 
-  - [ ] 5.2 Extend `getMotionVariant` in `lib/reducedMotion.ts`
-    - Add `warm`, `dark`, `glitch`, `recovery`, `beige`; reduced variants are `fade` (duration no longer than the full-motion duration, read from `atmosphereConfig`) or `none`
-    - Reduced motion must not change phase timing
-    - _Requirements: REQ-16.7, REQ-21.5, REQ-35.2, REQ-35.4_
+- [x] 5. Overlay, reduced motion and text scramble
+  - [x] 5.1 Create `lib/atmosphereOverlay.ts`
+    - **Superseded:** the file was never created. The glitch visual is CSS: `.glitch-overlay` (three bars animated with `steps()` keyframes `d-bar`, plus a scanline `::before`) and `.dash.is-glitch .d-jit` (1 px jitter and a red/cyan `text-shadow` split) in `app/dashboard.css`. It moves position only and never changes brightness. There is no canvas, no `overlayForPhase` and no dashboard grain or vignette.
+    - _Requirements: REQ-18.2, REQ-18.6_
 
-  - [ ]* 5.3 Write property test for reduced-motion variants
-    - Create `lib/__tests__/reducedMotionVariants.property.test.ts`
-    - **Property 5: Every phase has a defined reduced-motion variant**
-    - **Validates: Requirements REQ-16.7, REQ-18.7, REQ-21.5, REQ-35.1, REQ-35.4**
+  - [x] 5.2 Extend `getMotionVariant` in `lib/reducedMotion.ts`
+    - **Superseded:** `getMotionVariant` still covers preloader phases only. Reduced motion and Calm mode are handled by `useAtmosphere`'s `off` parameter, which collapses straight to the beige end state, so the atmosphere phases do not run at all.
+    - _Requirements: REQ-35.1, REQ-35.4_
 
-  - [ ]* 5.4 Write property test for reduced motion and timing
-    - Create `lib/__tests__/reducedMotionTiming.property.test.ts`
-    - **Property 4: Reduced motion never changes phase timing or event order**
-    - **Validates: Requirements REQ-35.2**
+  - [x] 5.3 Write property test for reduced-motion variants
+    - **Superseded:** see 5.2.
 
-  - [ ] 5.5 Create `lib/scrambleText.ts`
-    - Implement `scrambleText(text, scrambling, seed)`: identity when `scrambling` is false; otherwise a deterministic seeded replacement from a fixed charset that preserves length and whitespace positions
-    - _Requirements: REQ-18.1, REQ-18.3, REQ-18.5_
+  - [x] 5.4 Write property test for reduced motion and timing
+    - **Superseded:** reduced motion intentionally skips the phase sequence, so "identical timing" no longer applies. See the implementation note under Requirement 35 in `requirements.md`.
 
-  - [ ]* 5.6 Write property test for Scramble_Text
-    - Create `lib/__tests__/scrambleText.property.test.ts`
-    - **Property 15: Scramble_Text is the identity function outside active glitching, and length-preserving inside it**
-    - **Validates: Requirements REQ-18.1, REQ-18.3, REQ-18.5**
+  - [x] 5.5 Create `lib/scrambleText.ts`
+    - Built with a different signature: `scrambleText(text, rand = Math.random)`. It replaces letters and digits (about 55%) from a fixed pool and keeps length and non-alphanumeric characters. It is not seeded and has no `scrambling` argument. `useScrambled(text, active)` in `hooks.ts` refreshes it every 110 ms while `active`.
+    - _Requirements: REQ-18.1, REQ-18.3_
 
-  - [ ] 5.7 Add the glitch flash timeline and load-time safety validation
-    - In `lib/atmosphereOverlay.ts`, build a `{ atMs, colour }[]` timeline from the glitch sub-timing in config and validate it at module load with `maxFlashesInAnyWindow` and `isSaturatedRed` from `lib/flashSafety.ts`
-    - _Requirements: REQ-18.6, REQ-34.1, REQ-34.2_
+  - [x] 5.6 Write property test for Scramble_Text
+    - Built in part: `lib/__tests__/dashboard.property.test.ts` asserts length preservation for arbitrary strings. A dedicated file covering the non-alphanumeric and determinism cases is open task 10.3.
+    - _Requirements: REQ-18.1_
 
-  - [ ]* 5.8 Write property test for glitch flash safety
-    - Create `lib/__tests__/glitchFlashSafety.property.test.ts`
-    - **Property 16: The glitch flash timeline always stays within the flash-safety budget**
-    - **Validates: Requirements REQ-18.6, REQ-34.1, REQ-34.2**
+  - [x] 5.7 Add the glitch flash timeline and load-time safety validation
+    - **Superseded:** no flash timeline. The glitch effect is positional (`steps()` keyframes), with no brightness change, so there is no flash to count. `lib/flashSafety.ts` belongs to the preloader and is not used by the dashboard.
+    - _Requirements: REQ-18.6_
 
-- [ ] 6. Checkpoint - Ensure all tests pass
-  - Ensure all tests pass, ask the user if questions arise.
+  - [x] 5.8 Write property test for glitch flash safety
+    - **Superseded:** see 5.7.
 
-- [ ] 7. UI layer and DashboardShell wiring
-  - [ ] 7.1 Add phase palettes and overlay CSS to `app/globals.css`
-    - Confirm `.phase-warm`, `.phase-dark`, `.phase-glitch`, `.phase-recovery`, `.phase-beige` custom property sets exist (all colours as variables, one class per phase)
-    - Add the colour transition using `--dark-transition-ms` and `--recovery-restore-ms` set from config, the Signal_Lost_Frame style, and `prefers-reduced-motion` rules that turn transitions into fades and keep grain static
-    - Keep text contrast at least 4.5:1 and a visible focus outline in both palettes
-    - _Requirements: REQ-16.1, REQ-16.2, REQ-16.3, REQ-16.6, REQ-16.7, REQ-18.8, REQ-21.2, REQ-21.5_
+- [x] 6. Checkpoint - Ensure all tests pass
+  - Historical. Tests pass today with the shipped code.
 
-  - [ ] 7.2 Create `lib/phaseState.ts` with `usePhaseState()`
-    - Use `useSyncExternalStore` over the reducer state; drive `TICK` with `requestAnimationFrame` while `timer.status === "running"`
-    - Return `{ phase, elapsedMs, timerStatus, isInteractive }`
-    - _Requirements: REQ-15.7, REQ-15.10, REQ-19.3_
+- [x] 7. UI layer and DashboardShell wiring
+  - [x] 7.1 Add phase palettes and overlay CSS
+    - Built in `app/dashboard.css` (not `app/globals.css`): the warm palette on `.dash, .dash.phase-warm, .dash.phase-recovery, .dash.phase-beige`, the dark palette on `.dash.phase-dark, .dash.phase-glitch`, every `--d-*` registered with `@property` so it animates, and `transition-duration: var(--dt, 0s)` with `.dash.phase-dark { --dt: 4s }` and `.dash.phase-recovery { --dt: 4s }`. A `@media (prefers-reduced-motion: reduce)` block removes the glitch animations.
+    - **Not built:** a "SIGNAL LOST" frame. The `--dt` values are literals, not read from config (open task 12).
+    - _Requirements: REQ-16.1, REQ-16.2, REQ-16.3, REQ-21.2_
 
-  - [ ] 7.3 Create `components/dashboard/ScrambleText.tsx`
-    - Render the scrambled string `aria-hidden="true"` plus a visually hidden node with the real text; `scrambling = phase === "glitch" && !reducedMotion`
-    - _Requirements: REQ-18.1, REQ-18.3, REQ-18.4, REQ-18.5, REQ-18.7_
+  - [x] 7.2 Create `lib/phaseState.ts` with `usePhaseState()`
+    - **Superseded:** replaced by `useAtmosphere(state, off)` in `components/dashboard/hooks.ts`, which returns `{ phase, visual, elapsedMs }`. It uses `setTimeout` polling and `useMemo`, not `useSyncExternalStore` or `requestAnimationFrame`, and does not return `timerStatus` or `isInteractive`.
+    - _Requirements: REQ-15.7_
 
-  - [ ] 7.4 Create `components/dashboard/ScreenOverlay.tsx`
-    - Render the CSS / canvas 2D overlay from `overlayForPhase(phase, reduced)`; draw nothing on canvas when `glitch` is null or reduced
-    - Render the Signal_Lost_Frame ("SIGNAL LOST", OSD monospace) for the whole glitch window under reduced motion and remove it on `recovery`
-    - _Requirements: REQ-16.4, REQ-16.5, REQ-18.2, REQ-18.6, REQ-18.7, REQ-18.8, REQ-18.9, REQ-35.1_
+  - [x] 7.3 Create `components/dashboard/ScrambleText.tsx`
+    - Built. `<ScrambleText text active />` renders an `aria-hidden` scrambled span and an `sr-only` span with the real text while `active`, and the plain text otherwise. `Hud.tsx` wraps readout labels and values, the clock, the meter label and percentage; `DashboardShell` wraps the instruction line, all with `active={glitch}`.
+    - _Requirements: REQ-18.1, REQ-18.3, REQ-18.4, REQ-18.5_
 
-  - [ ] 7.5 Wire the sequence into `components/dashboard/DashboardShell.tsx`
-    - Apply the phase class on the Root_Element as the only DOM change per phase
-    - Subscribe to `Phase_Change_Event` and call `onPhaseChange`; pause and restore ambient gain on tab hide/show
-    - Dispatch `TAB_HIDDEN` / `TAB_VISIBLE` from `visibilitychange` (no-op if unavailable) and accept the Skip intro event via `dispatch({ type: "SKIP_INTRO", at })` without rendering a Skip control
-    - Gate interactivity: block pointer events and set `aria-disabled` on Interactive_Elements while `glitch`, keep the Exempt_Controls subtree outside the blocked wrapper with focus order and outlines intact; restore within `returnToResponsiveMs` on `recovery`
-    - Mount `ScreenOverlay`; wrap dashboard numbers and labels in `ScrambleText`
-    - Re-read `prefers-reduced-motion` / Calm mode on change and apply within 1 s
-    - Start in `beige` with the timer stopped when `resolveMountRoute` reports opening completed
-    - _Requirements: REQ-15.3, REQ-15.8, REQ-15.10, REQ-16.2, REQ-17.3, REQ-19.1, REQ-19.2, REQ-19.4, REQ-19.5, REQ-21.1, REQ-21.2, REQ-21.3, REQ-22.1, REQ-22.2, REQ-22.3, REQ-22.5, REQ-22.6, REQ-22.9, REQ-35.3_
+  - [x] 7.4 Create `components/dashboard/ScreenOverlay.tsx`
+    - **Superseded:** replaced by the conditional `.glitch-overlay` JSX inside `DashboardShell.tsx` (see 5.1). There is no component, no canvas and no Signal_Lost_Frame.
+    - _Requirements: REQ-18.2_
 
-  - [ ]* 7.6 Write unit tests for the UI layer
-    - Create `lib/__tests__/atmospherePalette.test.ts`: warm/dark/beige foreground and background pairs at 4.5:1 or above, and Signal_Lost_Frame contrast
-    - Create `lib/__tests__/resolveMountRoute.test.ts` additions or a new file: `openingCompleted` mounts `dashboard` in beige
-    - Assert a phase change touches only the root element `className`
-    - _Requirements: REQ-16.1, REQ-16.2, REQ-16.6, REQ-18.8, REQ-22.5_
+  - [x] 7.5 Wire the sequence into `components/dashboard/DashboardShell.tsx`
+    - Built: `DashboardShell` calls `useAtmosphere(state, reduced)`, sets `phase-${atm.visual}` on `.dash` (the only DOM change per phase), derives `glitch`, `dark` and `flushing`, and passes `locked={glitch}` to `Controls` and `ZoomControls` and `interactive={!glitch}` to the globe. A `.glitch-lock-capture` div catches pointer attempts while `glitch` and sets `lockedAttempt`, which swaps the instruction to "You are no longer in control." until the phase ends. Tab pause and resume is inside `useAtmosphere`. A reload goes straight to beige through `phaseMountState`.
+    - **Superseded in part:** no Skip intro event, no `Phase_Change_Event` subscription, no exempt-controls subtree, no `ScreenOverlay` and no live re-read of Calm mode (the hook re-derives `off` on the next render, which satisfies REQ-35.3 without a dedicated path).
+    - **Not built:** keyboard presses reaching the lock-capture div (tracked as `dashboard-layout/tasks.md` task 6) and pausing audio on tab hide (open task 11).
+    - _Requirements: REQ-15.3, REQ-16.2, REQ-17.3, REQ-19.1, REQ-19.2, REQ-19.4, REQ-19.5, REQ-21.1, REQ-21.2, REQ-21.3, REQ-22.1, REQ-22.2, REQ-22.5, REQ-22.6, REQ-35.3_
 
-- [ ] 8. Checkpoint - Ensure all tests pass
-  - Ensure all tests pass, ask the user if questions arise.
+  - [x] 7.6 Write unit tests for the UI layer
+    - **Superseded:** no UI-layer unit tests exist, and the repo has no component-test setup (no `@testing-library/react`, no jsdom).
 
-- [ ] 9. Follow-up: source the audio layer files
-  - [ ] 9.1 Create `public/CREDITS.md`
-    - Add a table with columns: layer, file, source, author, licence, URL, date obtained
-    - One row per layer (warm hum, dark drone, glitch bursts, recovery hum), filled in as each file is added
+- [x] 8. Checkpoint - Ensure all tests pass
+  - Historical.
+
+- [x] 9. Follow-up: source the audio layer files
+  - [x] 9.1 Create `public/CREDITS.md`
+    - Built. `public/CREDITS.md` exists and records `anomaly-audio.mp3` as "Creepy choir music" by crumblingstatue, CC0.
     - _Requirements: REQ-17.12_
 
-  - [ ] 9.2 Add the four audio layer files under `public/audio/`
-    - Source `warm-hum`, `dark-drone`, `glitch-bursts`, `recovery-hum` as original, CC0 or licensed audio; each as Opus/OGG plus AAC fallback, normalised to the same loudness
-    - Total audio at most 3 MB; paths must match `openingAssets.audio`; seamless loops (no click at the loop point)
-    - Record each file's source and licence in `public/CREDITS.md`
-    - _Requirements: REQ-17.2, REQ-17.10, REQ-17.11, REQ-17.12_
+  - [x] 9.2 Add the four audio layer files under `public/audio/`
+    - **Superseded in part:** only `anomalyAudio` ships as a real file (`public/audio/anomaly-audio.mp3`, which serves both dark and glitch). The planned `glitch-bursts` and `recovery-hum` files were never built, and `glitchBursts` and `recoveryHum` were dropped from the design. The `dark-drone` recipe and its `CREDITS.md` row were built and then removed, because `anomalyAudio` already covered the dark phase; nothing is left to generate.
+    - _Requirements: REQ-17.2, REQ-17.11, REQ-17.12_
+
+### Open work (real gaps)
+
+- [ ] 10. Add dedicated property tests for the atmosphere logic
+  - `lib/__tests__/dashboard.property.test.ts` holds the only atmosphere assertions today. Add one file per property under `lib/__tests__/`, using `fast-check` with at least 100 runs, each tagged `Feature: atmosphere-sequence, Property {n}: {title}`, matching the repo's `<name>.property.test.ts` naming. Do not change any source file.
+  - [ ]* 10.1 Write property tests for `phaseForElapsed` and `visualPhase`
+    - Create `lib/__tests__/phaseForElapsed.property.test.ts`
+    - **Property 1: Phase is monotonic in elapsed time**
+    - **Property 2: Phase boundaries match the configured start times** (include "strictly before a boundary is the previous phase")
+    - **Property 3: The visual phase equals the real phase**
+    - **Validates: Requirements 15.1, 15.4, 15.5, 16.3, 20.2, 20.3**
+  - [ ]* 10.2 Write a property test for non-finite and negative input
+    - Create `lib/__tests__/phaseForElapsedTotality.property.test.ts`
+    - **Property 4: Phase is total and safe on any numeric input** (include `NaN`, `Infinity`, `-Infinity` and negatives via `fc.double({ noNaN: false })`)
+    - **Validates: Requirements 15.4, 15.5**
+  - [ ]* 10.3 Write a property test for `scrambleText`
+    - Create `lib/__tests__/scrambleText.property.test.ts`
+    - **Property 5: Scrambling preserves length and non-alphanumeric characters** (inject a seeded `rand` so the run is reproducible, and also check the default `Math.random` path preserves length)
+    - **Validates: Requirements 18.1**
+
+- [ ] 11. Pause ambient audio while the tab is hidden
+  - The opening timer pauses on `visibilitychange`, but the active audio layer keeps playing, so the soundtrack and the phase drift apart across a pause (REQ-22.3).
+  - In `components/dashboard/DashboardShell.tsx`, add an effect that listens to `visibilitychange` and silences the active layer when the tab hides and restores its configured gain when it shows. Use the existing shared engine (`getSharedAudioEngine()`); respect the Sound-off state, so a visitor who muted does not hear audio return on resume. Do not add a new module.
+  - If `AudioEngine` has no suitable pause or ambient-gain method, add the smallest one to `lib/audioEngine.ts` rather than reaching into the Web Audio nodes from the component.
+  - Update the "Audio does not pause when the tab is hidden" entry in `design.md`.
+  - _Requirements: REQ-22.3_
+
+- [ ] 12. Read the 4 s fade lengths and the 100 ms tick from config
+  - `app/dashboard.css` hardcodes `--dt: 4s` for `.dash.phase-dark` and `.dash.phase-recovery`, and `useAtmosphere` hardcodes `100` in its `setTimeout`. Requirement 15, criterion 2 says no phase timing is hardcoded outside `config/opening.config.ts`.
+  - In `config/opening.config.ts`, add a named field for the tick interval next to `atmosphereConfig` (keep it at 100 ms). Read it in `components/dashboard/hooks.ts`.
+  - In `components/dashboard/DashboardShell.tsx`, set `--dt` from `atmosphereConfig.darkTransitionMs` (dark) and `atmosphereConfig.recoveryRestoreMs` (recovery) through an inline style on `.dash`, and remove the two literal `--dt` rules from `app/dashboard.css`. Keep the values at 4000 ms. Do not change behaviour.
+  - Update the "Known gaps" entries in `design.md`.
+  - _Requirements: REQ-15.2, REQ-16.3, REQ-21.2_
 
 ## Notes
 
+- Tasks 1 to 9 under "Completed work" are a record of what was planned and what was built instead. They have no work left and do not appear in the dependency graph. Tasks marked **Superseded** must not be implemented.
+- Only the tasks under "Open work" (10 to 12) are open.
+- A former open task to generate `darkDrone` audio files was closed without work: the `darkDrone` layer was removed and `anomalyAudio` now covers the dark and glitch phases, so there is nothing to generate.
+- Tasks 11 and 12 both edit `components/dashboard/DashboardShell.tsx`, so they are in separate waves.
+- Not tracked here because it is tracked elsewhere: making `.glitch-lock-capture` keyboard-reachable is `dashboard-layout/tasks.md` task 6.
+- Not tracked because they are not planned: Skip intro, `Phase_Change_Event`, `usePhaseState()`, a canvas overlay and "SIGNAL LOST" frame, an `openingCompleted` flag, and config validation. See "Known gaps and not built" in `design.md`.
 - Tasks marked with `*` are optional and can be skipped for a faster MVP.
-- Property tests each live in their own file under `lib/__tests__/` and run at least 100 iterations, tagged `Feature: atmosphere-sequence, Property {n}: {title}`.
-- Task 4.1 puts the phase-to-layer mapping in `lib/atmosphereAudio.ts` rather than inline in `DashboardShell`, so Property 14 can test it without React.
-- The config consistency hook was left out on purpose. The "glitch lasts 10 s" half is already enforced by `validateAtmosphereConfig` (REQ-15.9) and covered by Property 3. The "meter reaches 60% at glitch start" half belongs to the Anomaly_Meter spec (REQ-23 to REQ-28), which this spec excludes. Add the hook there.
-- Task 9 needs a human to choose and download or record the audio. A coding agent can create `CREDITS.md` and wire the paths.
+- Component tests (Properties 6 to 10 in `design.md`) need `@testing-library/react` and a jsdom environment, which the repo does not configure. That is a separate decision and is not tracked here.
 
 ## Task Dependency Graph
 
 ```json
 {
   "waves": [
-    { "id": 0, "tasks": ["1.1"] },
-    { "id": 1, "tasks": ["1.2", "2.1", "3.1", "5.5"] },
-    { "id": 2, "tasks": ["2.2", "2.3", "2.4", "3.2", "4.1", "5.1", "5.6"] },
-    { "id": 3, "tasks": ["2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "4.2", "4.3", "4.4", "5.2", "5.7"] },
-    { "id": 4, "tasks": ["2.11", "2.12", "3.3", "5.3", "5.4", "5.8"] },
-    { "id": 5, "tasks": ["6"] },
-    { "id": 6, "tasks": ["7.1", "7.2", "7.3", "7.4"] },
-    { "id": 7, "tasks": ["7.5"] },
-    { "id": 8, "tasks": ["7.6"] },
-    { "id": 9, "tasks": ["8"] },
-    { "id": 10, "tasks": ["9.1"] },
-    { "id": 11, "tasks": ["9.2"] }
+    { "id": 0, "tasks": ["10.1", "10.2", "10.3", "11"] },
+    { "id": 1, "tasks": ["12"] }
   ]
 }
 ```

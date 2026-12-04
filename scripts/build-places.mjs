@@ -8,9 +8,17 @@ import { CompileError, compilePlaces } from "./lib/compilePlaces.mjs";
 const includeDrafts = process.argv.includes("--include-drafts");
 const dir = "content/places";
 
-const sources = readdirSync(dir, { withFileTypes: true })
-  .filter((e) => e.isFile() && e.name.endsWith(".json") && !e.name.startsWith("_"))
-  .map((e) => e.name)
+// Plain names, not `{ withFileTypes: true }`: on this filesystem (OneDrive-
+// synced NTFS), the returned Dirent objects' isFile()/isDirectory() bits are
+// unreliable and can report nearly every entry as "not a file" even though
+// readdirSync's own name list is complete and correct - this silently
+// compiled 0 (or 3, whichever files happened to pass) places into
+// public/places.json instead of the real ~99 published ones. A plain name
+// list plus the ".json" suffix check (same approach already used by
+// scripts/validate-places.mjs, which never hit this bug) avoids Dirent
+// entirely.
+const sources = readdirSync(dir)
+  .filter((name) => name.endsWith(".json") && !name.startsWith("_"))
   .sort()
   .map((file) => {
     const text = readFileSync(`${dir}/${file}`, "utf8");

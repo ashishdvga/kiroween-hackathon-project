@@ -98,19 +98,31 @@ export function DashboardShell({ state }: DashboardShellProps) {
 
   const onLockedAttempt = useCallback(() => setLockedAttempt(true), []);
 
-  // REQ-17.1, REQ-17.3: the glitch phase gets its own looping audio layer,
-  // crossfaded in from the warm hum when the glitch starts and crossfaded
-  // back out when recovery begins. A gain ramp, not a hard stop, so there is
-  // no click or gap (audio.md).
-  const wasGlitch = useRef(false);
+  // REQ-16.3, REQ-17.1, REQ-17.3: each phase has its own looping audio
+  // layer, crossfaded from the previous one. warmHum carries warm; dark and
+  // glitch both use anomalyAudio ("low drone and distant thuds" through dark,
+  // continuing as the glitch layer per REQ-17.1 - one file serves both,
+  // there is no separate dark-drone asset); recovery crossfades back to
+  // warmHum. A gain ramp, not a hard stop, so there is no click or gap
+  // (audio.md). The previous layer id is tracked so a skip straight from
+  // warm to glitch (or any other non-adjacent jump) still crossfades from
+  // whatever was actually playing, not a hardcoded assumption.
+  const audioPhase = atm.visual === "beige" ? "recovery" : atm.visual;
+  const layerForPhase: Record<string, "warmHum" | "anomalyAudio"> = {
+    warm: "warmHum",
+    dark: "anomalyAudio",
+    glitch: "anomalyAudio",
+    recovery: "warmHum",
+  };
+  const prevAudioLayer = useRef<"warmHum" | "anomalyAudio">("warmHum");
   useEffect(() => {
-    if (glitch && !wasGlitch.current) {
-      getSharedAudioEngine().crossfade("warmHum", "anomalyAudio", audioConfig.crossfadeMs);
-    } else if (!glitch && wasGlitch.current) {
-      getSharedAudioEngine().crossfade("anomalyAudio", "warmHum", audioConfig.crossfadeMs);
+    const next = layerForPhase[audioPhase] ?? "warmHum";
+    const prev = prevAudioLayer.current;
+    if (next !== prev) {
+      getSharedAudioEngine().crossfade(prev, next, audioConfig.crossfadeMs);
+      prevAudioLayer.current = next;
     }
-    wasGlitch.current = glitch;
-  }, [glitch]);
+  }, [audioPhase]);
 
   // REQ-13, REQ-19: the globe and the overlay ignore input while the glitch runs.
   useEffect(() => {
