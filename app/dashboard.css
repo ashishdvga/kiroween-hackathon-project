@@ -238,7 +238,7 @@
 .d-meter-fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(180deg, var(--d-fill-a), var(--d-fill-b)); transition: width 0.35s steps(6, end); }
 .d-meter-segments { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 4px, var(--d-seg) 4px 5px); }
 
-.d-instruction { margin: 0; font-size: 11px; line-height: 13px; color: var(--d-muted); text-align: right; }
+.d-instruction { margin: 0; font-size: 16px; line-height: 19px; color: var(--d-muted); text-align: right; }
 
 /* ---------- Controls ---------- */
 .d-controls { display: flex; gap: 8px; }
@@ -268,10 +268,14 @@
 .d-btn:disabled { cursor: default; opacity: 0.4; }
 
 /* ---------- Globe zoom controls (REQ-109.3) ---------- */
+/* Raised clear of the instruction prompt and meter panel in .d-area-side,
+   which sits layered on top of the globe box in the same bottom-right
+   corner on desktop (z-index 2 vs the globe area's z-index 1) and was
+   overlapping these buttons at their original bottom: 12px. */
 .d-zoom {
   position: absolute;
   right: 12px;
-  bottom: 12px;
+  bottom: 148px;
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -422,6 +426,9 @@
   }
   .d-area-globe { grid-area: globe; transform: none; container-type: size; }
   .globe-box { width: min(100cqw, 100cqh, 72vw); height: min(100cqw, 100cqh, 72vw); }
+  /* .d-area-side moves to its own instr/meter grid areas below the globe
+     here, so the zoom buttons no longer need the desktop clearance. */
+  .d-zoom { bottom: 12px; }
   .d-area-side { display: contents; }
   .d-area-instruction { grid-area: instr; justify-self: center; text-align: center; }
   .d-area-meter { grid-area: meter; justify-self: end; align-self: end; }
