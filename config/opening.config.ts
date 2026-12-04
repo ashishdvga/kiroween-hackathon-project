@@ -178,12 +178,15 @@ export const atmosphereConfig = {
   darkStartMs: 30_000,
   glitchStartMs: 60_000,
   /**
-   * Revised: the glitch phase was shortened from 30 s to 15 s at the product
-   * owner's request, so recovery now starts 15 s earlier (75 s instead of
-   * 90 s) and the whole opening is 15 s shorter (105 s instead of 120 s).
+   * REQ-20: the glitch phase lasts 30 s (60-90 s), so recovery starts at 90 s
+   * and the whole opening is a 120 s (two-minute) timer, matching the
+   * original dev spec and the live-site walkthrough in
+   * docs/_pdf_extracted_text.txt. (An earlier revision had shortened the
+   * glitch to 15 s / totalMs 105_000; that revision did not match what the
+   * PDF walkthrough observed on the live site, so it is reverted here.)
    */
-  recoveryStartMs: 75_000,
-  totalMs: 105_000,
+  recoveryStartMs: 90_000,
+  totalMs: 120_000,
   /** REQ-21: colours restore to beige over this long when recovery begins. */
   recoveryRestoreMs: 4_000,
   /**
@@ -204,9 +207,11 @@ export const dashboardMeterConfig = {
   detectingUntilMs: 10_000,
   flushTargetPercent: 60,
   lowPercent: 18,
-  /** Revised proportionally with the shorter 15 s glitch (was 80_000 / 100_000). */
-  lowReachedAtMs: 67_500,
-  stableAtMs: 85_000,
+  /** Reached halfway through the 30 s glitch phase (60-90 s): matches the
+   * original dev spec and the PDF walkthrough, not the shortened-glitch
+   * revision this was temporarily rescaled for (was 67_500 / 85_000). */
+  lowReachedAtMs: 75_000,
+  stableAtMs: 120_000,
   /** Number of irregular steps while flushing, and of random drops while losing control. */
   flushSteps: 22,
   dropSteps: 7,
@@ -231,8 +236,8 @@ export const globeConfig = {
   promptAdvanceDeg: 45,
   /** Pointer travel (px) under which a press counts as a click, not a drag. */
   clickSlopPx: 6,
-  /** Camera distance that makes the sphere fill 96% of the stage. */
-  cameraZ: 4.02,
+  /** Camera distance at rest (Min_Zoom); the sphere fills about 85% of the stage, slightly smaller than before (was 4.02, filling 96%), per the product owner. */
+  cameraZ: 5,
   /** Longitude (degrees) facing the viewer at the start. */
   startLongitudeDeg: 12,
   /** REQ-13: jitter amplitude in radians during the glitch phase. */
@@ -252,17 +257,6 @@ export const globeConfig = {
   zoomPinchSensitivity: 0.01,
   /** Camera-distance change per Zoom_In/Zoom_Out button press (REQ-109.3). */
   zoomButtonStep: 0.35,
-  /**
-   * Radius (sphere is 1) the vertical field of view must fit at every zoom
-   * level, so the whole globe stays visible even at Max_Zoom instead of the
-   * camera frustum clipping its silhouette. Slightly over 1 to clear the dot
-   * halos drawn just above the surface (see Globe.tsx's point radius 1.004).
-   */
-  sphereFitRadius: 1.05,
-  /** Base vertical FOV (degrees) at Min_Zoom (cameraZ): the sphere fills 96% of the stage. */
-  baseFovDeg: 30,
-  /** Hard cap on vertical FOV (degrees) so Max_Zoom never turns into a fisheye distortion. */
-  maxFovDeg: 100,
 } as const;
 
 /** Live data (REQ-29 to REQ-33). */
