@@ -66,12 +66,12 @@ Read entirely from `Opening_Config`; no component or `lib` file hardcodes a numb
 ```typescript
 // config/opening.config.ts (extended)
 export const atmosphereConfig = {
-  totalDurationMs: 120_000,
-  phaseStarts: { warm: 0, dark: 30_000, glitch: 60_000, recovery: 90_000 },
+  totalDurationMs: 105_000,
+  phaseStarts: { warm: 0, dark: 30_000, glitch: 60_000, recovery: 75_000 },
   darkTransitionMs: 4_000,
   recoveryRestoreMs: 4_000,
   returnToResponsiveMs: 1_000,
-  glitchDurationMs: 30_000,
+  glitchDurationMs: 15_000,
   audioCrossfadeMs: 3_000, // within audioConfig.crossfadeMinMs/MaxMs
 } as const;
 ```
@@ -206,7 +206,7 @@ export function usePhaseState(): {
 
 ### Session storage (REQ-22.4-22.8)
 
-`lib/visitStorage.ts` gains `hasCompletedOpening()` / `markOpeningCompleted()`, following the exact `readFlag`/`writeFlag` pattern already used for `turnOnPlayed`/`ctaActivated` (in-memory `Map` fallback, try/catch around every `sessionStorage` call). `resolveMountRoute` is extended: if `openingCompleted` is set, the mount route is `dashboard` with `phaseMountState` returning `beigeEndState` regardless of `ctaActivated` (this subsumes the existing reload-after-CTA case, since completion is always recorded together with or after CTA activation). The reducer calls `markOpeningCompleted()` exactly once, at the moment `phase` becomes `beige` (whether by reaching 120 s or by `SKIP_INTRO`).
+`lib/visitStorage.ts` gains `hasCompletedOpening()` / `markOpeningCompleted()`, following the exact `readFlag`/`writeFlag` pattern already used for `turnOnPlayed`/`ctaActivated` (in-memory `Map` fallback, try/catch around every `sessionStorage` call). `resolveMountRoute` is extended: if `openingCompleted` is set, the mount route is `dashboard` with `phaseMountState` returning `beigeEndState` regardless of `ctaActivated` (this subsumes the existing reload-after-CTA case, since completion is always recorded together with or after CTA activation). The reducer calls `markOpeningCompleted()` exactly once, at the moment `phase` becomes `beige` (whether by reaching 105 s or by `SKIP_INTRO`).
 
 ### Reduced motion (REQ-35)
 

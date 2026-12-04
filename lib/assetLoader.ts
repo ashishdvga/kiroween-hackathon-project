@@ -8,7 +8,7 @@
  * REQ-6.5: late assets land in a module-level cache the dashboard can read.
  * Paths come from config/opening.config.ts.
  */
-import { audioFormatProbe, openingAssets } from "@/config/opening.config";
+import { audioFormatProbe, openingAssets, postOpeningAudioLayerIds } from "@/config/opening.config";
 
 export type AssetCategory = "font" | "texture" | "audio" | "data" | "geometry";
 
@@ -48,7 +48,10 @@ export function buildManifest(
     entries.push({ url, category: "geometry" });
   }
   for (const url of openingAssets.data) entries.push({ url, category: "data" });
-  for (const sources of Object.values(openingAssets.audio)) {
+  for (const [id, sources] of Object.entries(openingAssets.audio)) {
+    // Post-opening audio (e.g. the dashboard glitch layer) is excluded from
+    // the opening preload manifest; it loads lazily when first needed.
+    if ((postOpeningAudioLayerIds as readonly string[]).includes(id)) continue;
     entries.push({
       url: preferOgg ? sources.ogg : sources.aac,
       category: "audio",

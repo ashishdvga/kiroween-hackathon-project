@@ -80,6 +80,8 @@ export const openingAssets = {
     preloaderMusic: { ogg: "/audio/preloader-music.mp3", aac: "/audio/preloader-music.mp3" },
     /** Plays during the landing-to-preloader white noise transition. */
     whiteNoise: { ogg: "/audio/white-noise.mp3", aac: "/audio/white-noise.mp3" },
+    /** REQ-17.1: plays while the glitch phase runs. One MP3 plays in every browser, so both slots point to it. */
+    anomalyAudio: { ogg: "/audio/anomaly-audio.mp3", aac: "/audio/anomaly-audio.mp3" },
   },
 } as const;
 
@@ -114,10 +116,21 @@ export const audioConfig = {
     warmHum: { loop: true, gain: 0.3 },
     preloaderMusic: { loop: true, gain: 0.3 },
     whiteNoise: { loop: false, gain: 0.4 },
+    /** Loops for the whole glitch phase (REQ-17.1), stopped when recovery begins. */
+    anomalyAudio: { loop: true, gain: 0.35 },
   },
 } as const;
 
 export type AudioLayerId = keyof typeof audioConfig.layers;
+
+/**
+ * Audio_Layer ids that belong to the dashboard, not the opening sequence.
+ * They are excluded from the opening preload manifest (buildManifest) and
+ * from the Audio_Engine's eager preload-on-unlock, per tech.md: "Post-opening
+ * assets load after the preloader, not in it." They still decode lazily the
+ * first time playLayer/crossfade requests them.
+ */
+export const postOpeningAudioLayerIds: readonly AudioLayerId[] = ["anomalyAudio"] as const;
 
 /**
  * REQ-5.8: MIME probe used to pick the Opus/OGG file. Browsers that cannot
@@ -164,8 +177,13 @@ export const atmosphereConfig = {
   warmStartMs: 0,
   darkStartMs: 30_000,
   glitchStartMs: 60_000,
-  recoveryStartMs: 90_000,
-  totalMs: 120_000,
+  /**
+   * Revised: the glitch phase was shortened from 30 s to 15 s at the product
+   * owner's request, so recovery now starts 15 s earlier (75 s instead of
+   * 90 s) and the whole opening is 15 s shorter (105 s instead of 120 s).
+   */
+  recoveryStartMs: 75_000,
+  totalMs: 105_000,
   /** REQ-21: colours restore to beige over this long when recovery begins. */
   recoveryRestoreMs: 4_000,
   /**
@@ -186,8 +204,9 @@ export const dashboardMeterConfig = {
   detectingUntilMs: 10_000,
   flushTargetPercent: 60,
   lowPercent: 18,
-  lowReachedAtMs: 80_000,
-  stableAtMs: 100_000,
+  /** Revised proportionally with the shorter 15 s glitch (was 80_000 / 100_000). */
+  lowReachedAtMs: 67_500,
+  stableAtMs: 85_000,
   /** Number of irregular steps while flushing, and of random drops while losing control. */
   flushSteps: 22,
   dropSteps: 7,
@@ -219,6 +238,20 @@ export const globeConfig = {
   /** REQ-13: jitter amplitude in radians during the glitch phase. */
   glitchJitter: 0.035,
   texture: { width: 2048, height: 1024 },
+  /**
+   * REQ-109 (zoom, ASM-9): camera-distance zoom range. Min_Zoom is `cameraZ`
+   * itself (the default view never zooms out further); Max_Zoom is
+   * `minCameraZ`, close enough that two points 1 degree of arc apart on the
+   * sphere separate by roughly 75px on a typical globe-box size, comfortably
+   * past the point-and-click hit-radius.
+   */
+  minCameraZ: 1.3,
+  /** Camera-distance change per wheel/trackpad notch (REQ-109.1). */
+  zoomWheelStep: 0.18,
+  /** Camera-distance change per pixel of pinch-distance change (REQ-109.2). */
+  zoomPinchSensitivity: 0.01,
+  /** Camera-distance change per Zoom_In/Zoom_Out button press (REQ-109.3). */
+  zoomButtonStep: 0.35,
 } as const;
 
 /** Live data (REQ-29 to REQ-33). */

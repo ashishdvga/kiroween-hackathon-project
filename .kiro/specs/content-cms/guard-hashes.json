@@ -1,0 +1,12 @@
+﻿{
+    "content/_guard/blocklist.json":  "6f581c8cc9cad2a334b19ced5078c73c3c0e26ae4c208beaa62cdfe6247e1936",
+    "content/_guard/approved.json":  "1541a6c3216bed736adc591c8e0a51ec2575e8efc936f372f9328a9fff06e4bf",
+    "scripts/validate-places.mjs":  "1bcfa0091f9a70dddb1e71d47afc8de579daaa8b440c8be7450eb0db69d3ba6f",
+    "scripts/protect-guardrails.mjs":  "8276aade95f6d5cc14ea0cb2d53c2c064f6f6e866567e21847f11c8536ebd292",
+    ".kiro/hooks/protect-guardrails.json":  "b4e8c26147519aeaeb8f55eb524a2ac595ee7e90f99bc51ee04dbc3d7c66ad19",
+    ".kiro/hooks/validate-place.json":  "63f9c0cc639d3fd424ee1dbaed29ab0ae9061c5e879949896ce9a95eab48afaf",
+    ".kiro/steering/place-data.md":  "846e8e7b008626c77bd4d3a7b782d07c862f6d44f7de7776aed302e0dc91d5a7",
+    ".kiro/steering/research-places.md":  "ae234f3a6e41c82de28b912dfbd8bb02704fcc82c17d4cda8b12459b0d8f95a4",
+    ".github/workflows/validate-places.yml":  "910faa066cefa887980f5d6553a6f3e87591ec646fb8a50c2c4db695fd355f80",
+    ".github/CODEOWNERS":  "6523a92d68e04e25119d4e08acb875105fc09b26656eb83f4ae2c83fe53e0955"
+}

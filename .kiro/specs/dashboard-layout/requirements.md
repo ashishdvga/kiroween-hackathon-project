@@ -11,8 +11,8 @@ The layout is a frame only. The content of each area is specified elsewhere: the
 **Assumptions:**
 
 - The layout uses CSS grid on a container of 100dvh height with hidden overflow.
-- The Kalvec URL and both logo images come from `content/settings.json`, with placeholder values until final values arrive.
-- Placeholder wordmark logos (text-based) stand in until real artwork arrives.
+- The Erebos Archive logo image comes from `content/settings.json`, with a placeholder value until final artwork arrives.
+- A placeholder wordmark logo (text-based) stands in until real artwork arrives.
 - The compact-layout breakpoint (768 px) lives in `config/opening.config.ts`, never in components.
 
 ## Glossary
@@ -26,7 +26,6 @@ The layout is a frame only. The content of each area is specified elsewhere: the
 - **Place_Preview_Slot**: The empty bottom-left Corner_Area reserved for the place preview.
 - **Instruction_Prompt**: The globe instruction text shown in the bottom-right Corner_Area.
 - **Anomaly_Meter**: The meter shown under the Instruction_Prompt.
-- **Kalvec_Link**: The top-right logo link to the Kalvec site.
 - **Settings_File**: `content/settings.json`.
 - **Opening_Config**: `config/opening.config.ts`.
 - **Compact_Breakpoint**: The viewport width, read from the Opening_Config (768 px), below which the compact layout applies.
@@ -45,27 +44,24 @@ The layout is a frame only. The content of each area is specified elsewhere: the
 2. WHILE the viewport is 1280 × 720 pixels or larger, THE Dashboard_Layout SHALL fit all content within the viewport with no vertical or horizontal scrolling.
 3. THE Dashboard_Layout SHALL pin one Corner_Area to each of the four viewport corners.
 4. THE Dashboard_Layout SHALL place the top-left Corner_Area contents as the Erebos Archive logo, and the local time, day and year readout.
-5. THE Dashboard_Layout SHALL place the top-right Corner_Area contents as the Kalvec_Link, the haunted locations counter and the users live counter.
+5. THE Dashboard_Layout SHALL place the top-right Corner_Area contents as the haunted locations counter and the users live counter.
 6. THE Dashboard_Layout SHALL keep the bottom-left Corner_Area empty as the Place_Preview_Slot.
 7. THE Dashboard_Layout SHALL place the Instruction_Prompt in the bottom-right Corner_Area, with the Anomaly_Meter underneath.
 8. THE Dashboard_Layout SHALL centre the Globe_Area horizontally and vertically between the Corner_Areas.
 9. THE Dashboard_Layout SHALL place the Controls_Row directly under the Globe_Area.
 10. THE Dashboard_Layout SHALL render the Controls_Row outside the Inert_Wrapper, so that the Sound, Calm mode and Skip intro controls remain operable during the glitch phase.
 11. WHILE the Dashboard is displayed, THE Dashboard_Layout SHALL render the Place_Preview_Slot with no visible content and no interactive elements.
+12. WHERE the Settings_File provides no logo image for Erebos Archive, THE Dashboard_Layout SHALL render a text-based placeholder wordmark in its place.
 
-### Requirement 2: Kalvec link (REQ-42)
+### Requirement 2: Removed — see docs/dev-spec.md REQ-42
 
-**User Story:** As a visitor, I want the Kalvec logo to open the Kalvec site in a new tab, so that I can visit it without leaving the archive.
+**User Story:** As a spec reader, I want the removed REQ-42 marked, so that the REQ numbers stay matched to `docs/dev-spec.md`.
+
+REQ-42 was removed at the owner's request, and no third-party credit or link remains under the dashboard logo. The number is kept as a gap so that Requirement 3 stays matched to REQ-43. The text-based placeholder wordmark fallback for the Erebos Archive logo now sits in Requirement 1 (criterion 12).
 
 #### Acceptance Criteria
 
-1. THE Kalvec_Link SHALL read its URL and logo image from the Settings_File.
-2. WHEN the visitor activates the Kalvec_Link, THE Kalvec_Link SHALL open the configured URL in a new browser tab.
-3. THE Kalvec_Link SHALL set `target="_blank"` and `rel="noopener noreferrer"` on its anchor element.
-4. THE Kalvec_Link SHALL expose the accessible name "Kalvec (opens in a new tab)".
-5. WHERE the Settings_File provides no logo image for Kalvec or for Erebos Archive, THE Dashboard_Layout SHALL render a text-based placeholder wordmark in its place.
-6. IF the Settings_File provides no Kalvec URL, THEN THE Dashboard_Layout SHALL render the Kalvec logo as non-interactive text without a link.
-7. THE Kalvec_Link SHALL be reachable by keyboard and show a visible focus outline in both the warm and dark palettes.
+1. THE Dashboard_Layout SHALL render the Erebos Archive logo in the top-left Corner_Area with no credit line or link beneath it.
 
 ### Requirement 3: Compact layout (REQ-43)
 

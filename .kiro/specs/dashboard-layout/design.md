@@ -8,9 +8,9 @@ Design goals, in priority order:
 
 1. **Layout mode is a pure function of one number.** `layoutModeForWidth(viewportWidthPx, breakpointPx)` is the single place "compact vs desktop" is decided. No component re-derives this from a media query string or a different threshold.
 2. **Geometry is computed, not eyeballed.** The grid-template math (how big each corner is, where the globe sits, where the controls row sits) lives in plain functions in `lib/dashboardLayout.ts`, so "centred" and "no overlap" are properties of those functions, checkable without a browser.
-3. **The shell composes slots; it does not invent them.** `DashboardShell` takes one named prop per slot (`logo`, `kalvecLink`, `locationsReadout`, `usersReadout`, `clockReadout`, `placePreview`, `instructionPrompt`, `meter`, `globe`, `controls`), each optional and defaulting to nothing rendered. Every other spec's design document already names the component that fills a given slot; this document does not redefine those components.
+3. **The shell composes slots; it does not invent them.** `DashboardShell` takes one named prop per slot (`logo`, `locationsReadout`, `usersReadout`, `clockReadout`, `placePreview`, `instructionPrompt`, `meter`, `globe`, `controls`), each optional and defaulting to nothing rendered. Every other spec's design document already names the component that fills a given slot; this document does not redefine those components.
 4. **Controls is the one slot outside the inert wrapper.** This spec does not re-implement `isInteractive`/`inert` (owned by atmosphere-sequence and accessibility-comfort); it only fixes where in the composition order the boundary sits, so those specs' gate has one, unambiguous outside-the-wrapper slot to exempt.
-5. **Fail toward a visible, inert placeholder.** A missing Kalvec URL or logo image degrades to plain text, never to a broken `<a>` or a missing corner.
+5. **Fail toward a visible placeholder.** A missing logo image degrades to a text wordmark, never to a broken `<img>` or a missing corner.
 
 This spec covers REQ-41 to REQ-43. It does not define the globe (REQ-8 to REQ-14), the live readouts (REQ-29 to REQ-33), the anomaly meter (REQ-23 to REQ-28), the controls (REQ-36, REQ-38) or the place preview — each is a slot filled by its own spec.
 
@@ -20,14 +20,13 @@ This spec covers REQ-41 to REQ-43. It does not define the globe (REQ-8 to REQ-14
 components/dashboard/
  ├─ DashboardShell.tsx         (extended: named slot props, grid composition, inert wrapper boundary)
  ├─ CornerArea.tsx              (new: one positioned corner region; renders its children or nothing)
- ├─ KalvecLink.tsx              (new: reads settings, renders <a> or plain text per Requirement 2)
- └─ Wordmark.tsx                (new: text-based placeholder logo, used by KalvecLink and the Erebos Archive logo slot)
+ └─ Wordmark.tsx                (new: text-based placeholder logo, used as the Erebos Archive logo fallback)
 
 lib/dashboardLayout.ts          (new: layoutModeForWidth, grid geometry helpers, overlap check — all pure)
 lib/useViewportWidth.ts         (new: tiny resize-observing hook feeding layoutModeForWidth; SSR-safe default)
 
 config/opening.config.ts        (extended: dashboardLayoutConfig — breakpoint, gaps, corner sizing, controls row height)
-content/settings.json           (extended: kalvec.url, kalvec.logoSrc, erebosArchive.logoSrc)
+content/settings.json           (extended: erebosArchive.logoSrc, erebosArchive.name)
 app/globals.css                 (extended: .dashboard-grid rules, touch-action: none on the globe area)
 ```
 
@@ -35,7 +34,7 @@ app/globals.css                 (extended: .dashboard-grid rules, touch-action: 
 
 **Why `CornerArea` is its own component instead of four copies of a `<div>`.** The four corners share the same contract (a fixed grid cell, hidden overflow for its own content, renders nothing visibly when given no children — REQ-41.6/REQ-41.11). One component makes "the bottom-left corner is empty" a trivial render-with-no-children case rather than a fourth hand-written empty `<div>` that could drift from the other three.
 
-**Why `KalvecLink` and `Wordmark` are separate components.** REQ-42.5 and REQ-42.6 both degrade to plain text, but for different reasons (missing image vs. missing URL) and the Erebos Archive logo (top-left) needs the same text-wordmark fallback without needing a link at all. `Wordmark` is the one shared "render a name as a text-based placeholder" component; `KalvecLink` wraps it with the link-or-plain-text decision from Requirement 2.
+**Why `Wordmark` is its own component.** The Erebos Archive logo (top-left) needs a text-wordmark fallback when no logo image is configured (REQ-41.12). `Wordmark` renders a name as a text-based placeholder so the fallback is one small, directly testable unit.
 
 ### Config: `dashboardLayoutConfig` (new block in `config/opening.config.ts`)
 
@@ -143,8 +142,7 @@ export interface DashboardShellProps {
   /** Top-left: Erebos Archive logo + local time/day/year (lib/liveData.ts's ClockReadout, live-data spec). */
   logo?: ReactNode;
   clockReadout?: ReactNode;
-  /** Top-right: Kalvec_Link, then the two live counters (live-data spec). */
-  kalvecLink?: ReactNode;
+  /** Top-right: the two live counters (live-data spec). */
   locationsReadout?: ReactNode;
   usersReadout?: ReactNode;
   /** Bottom-left: reserved, intentionally left undefined until the place-preview spec lands. */
@@ -163,7 +161,7 @@ export interface DashboardShellProps {
 
 ```tsx
 export function DashboardShell({
-  state, logo, clockReadout, kalvecLink, locationsReadout, usersReadout,
+  state, logo, clockReadout, locationsReadout, usersReadout,
   placePreview, instructionPrompt, meter, globe, controls, screenOverlay,
 }: DashboardShellProps) {
   const viewportWidth = useViewportWidth();
@@ -181,7 +179,7 @@ export function DashboardShell({
     >
       <div aria-disabled={!interactive} inert={!interactive ? true : undefined}>
         <CornerArea name="top-left">{logo}{clockReadout}</CornerArea>
-        <CornerArea name="top-right">{kalvecLink}{locationsReadout}{usersReadout}</CornerArea>
+        <CornerArea name="top-right">{locationsReadout}{usersReadout}</CornerArea>
         <CornerArea name="bottom-left" aria-hidden="true">{placePreview}</CornerArea>
         <CornerArea name="bottom-right">{instructionPrompt}{meter}</CornerArea>
         <section aria-label="Globe" data-testid="globe-area" className="dashboard-globe-area" style={{ touchAction: "none" }}>
@@ -215,43 +213,23 @@ export interface CornerAreaProps {
 export function CornerArea(props: CornerAreaProps): JSX.Element;
 ```
 
-### `KalvecLink` and `Wordmark`
+### `Wordmark`
 
 ```typescript
-export interface KalvecSettings { url?: string; logoSrc?: string }
 export interface ErebosLogoSettings { logoSrc?: string; name: string }
 
-/** REQ-42.1-42.6: pure decision from settings to a render mode, kept outside JSX so it is
- * directly property-testable without rendering. */
-export type KalvecLinkMode =
-  | { kind: "link"; href: string; image: string | null }
-  | { kind: "text"; image: string | null };
-
-export function kalvecLinkMode(settings: KalvecSettings): KalvecLinkMode {
-  const url = settings.url?.trim();
-  const image = settings.logoSrc?.trim() || null;
-  return url ? { kind: "link", href: url, image } : { kind: "text", image };
-}
-
-export function KalvecLink({ settings }: { settings: KalvecSettings }): JSX.Element {
-  const mode = kalvecLinkMode(settings);
-  const content = mode.image ? <img src={mode.image} alt="" /> : <Wordmark name="Kalvec" />;
-  if (mode.kind === "text") return <span>{content}</span>;
-  return (
-    <a href={mode.href} target="_blank" rel="noopener noreferrer" aria-label="Kalvec (opens in a new tab)">
-      {content}
-    </a>
-  );
-}
-
-/** REQ-42.5, shared by KalvecLink and the top-left Erebos Archive logo slot. */
+/** REQ-41.12: text-based placeholder used when no Erebos Archive logo image is configured. */
 export function Wordmark({ name }: { name: string }): JSX.Element {
   return <span className="wordmark">{name}</span>;
 }
+
+/** Pure decision, kept outside JSX so it is directly property-testable without rendering. */
+export function logoImageSrc(settings: ErebosLogoSettings): string | null {
+  return settings.logoSrc?.trim() || null;
+}
 ```
 
-`kalvecLinkMode` is the one function Requirement 2's acceptance criteria are checked against: "URL present" always produces `{ kind: "link", href: url }` with the fixed `target`/`rel`/`aria-label` applied unconditionally by `KalvecLink` (REQ-42.2, REQ-42.3, REQ-42.4), and "URL absent or blank" always produces `{ kind: "text" }`, which `KalvecLink` renders as a `<span>` — no `<a>`, no `href`, not focusable (REQ-42.6). The image-vs-wordmark choice (REQ-42.5) is a second, independent axis read from the same settings object, so all four combinations (link+image, link+wordmark, text+image, text+wordmark) are covered by the same two small decisions rather than four special cases.
-
+The top-left `logo` slot renders `<img src={logoImageSrc(settings)} alt={settings.name} />` when `logoImageSrc` returns a string, and `<Wordmark name={settings.name} />` otherwise.
 ## Data Models
 
 ### `content/settings.json` (extended)
@@ -259,19 +237,17 @@ export function Wordmark({ name }: { name: string }): JSX.Element {
 ```json
 {
   "landing": { "...": "unchanged" },
-  "kalvec": { "url": "https://kalvec.example", "logoSrc": "/images/kalvec-logo.svg" },
   "erebosArchive": { "logoSrc": "/images/erebos-logo.svg", "name": "Erebos Archive" }
 }
 ```
 
-Both `logoSrc` fields are optional; absence (or an empty string) is the documented trigger for the `Wordmark` fallback (REQ-42.5), not an error.
+`logoSrc` is optional; absence (or an empty string) is the documented trigger for the `Wordmark` fallback (REQ-41.12), not an error.
 
 ## Error Handling
 
 | Condition | Behaviour |
 |---|---|
-| `kalvec.url` missing or blank in Settings_File | `kalvecLinkMode` returns `{ kind: "text" }`; `KalvecLink` renders a non-interactive `<span>`, no anchor (REQ-42.6). |
-| `kalvec.logoSrc` / `erebosArchive.logoSrc` missing or blank | `Wordmark` renders in place of the `<img>` (REQ-42.5). |
+| `erebosArchive.logoSrc` missing or blank | `Wordmark` renders in place of the `<img>` (REQ-41.12). |
 | `viewportWidth` not yet known (first paint, SSR) | `useViewportWidth()` returns `null`; `DashboardShell` treats this as `desktop` until the client measures, avoiding a compact-layout flash on wide screens and matching the no-JS/SSR fallback already used elsewhere in the project. |
 | `dashboardLayoutConfig` boundary values are non-numeric or the breakpoint is negative | Not defended against at runtime: this is caught the same way other config typos are, by `DashboardLayoutConfig`'s `as const` type and the property tests below, which would fail during development. |
 | `placePreview` slot receives content before the place-preview spec lands | Not expected in this spec's scope; `CornerArea` renders whatever it is given, so the reserved/empty behaviour (REQ-41.6) holds only while the slot is passed `undefined`, which is the current call site's contract. |
@@ -304,27 +280,15 @@ For any viewport size and layout mode, the horizontal centre of the `Globe_Area`
 
 **Validates: Requirements 1.8**
 
-### Property 5: A present Kalvec URL always produces a correctly-attributed link
+### Property 5: A missing logo image always falls back to the text wordmark
 
-For any non-empty string used as `settings.url` (including URLs with surrounding whitespace, query strings, and fragments), `kalvecLinkMode` returns `{ kind: "link", href: <the trimmed URL> }`, and the `KalvecLink` component renders an anchor with that `href`, `target="_blank"`, `rel="noopener noreferrer"`, and the accessible name "Kalvec (opens in a new tab)".
+For any Erebos Archive logo settings object where `logoSrc` is `undefined`, `null`, or an empty/whitespace string, `logoImageSrc` returns `null` and the logo slot renders the `Wordmark` text placeholder instead of an `<img>` element.
 
-**Validates: Requirements 2.1, 2.2, 2.3, 2.4**
-
-### Property 6: An absent Kalvec URL always renders plain, non-interactive text
-
-For any settings object where `url` is `undefined`, `null`, or a string that is empty or all whitespace, `kalvecLinkMode` returns `{ kind: "text" }`, and the rendered output contains no anchor element, no `href` attribute, and is not reachable by Tab.
-
-**Validates: Requirements 2.6**
-
-### Property 7: A missing logo image always falls back to the text wordmark
-
-For any settings object where `logoSrc` (Kalvec's or Erebos Archive's) is `undefined`, `null`, or an empty/whitespace string, the corresponding slot renders the `Wordmark` text placeholder instead of an `<img>` element, independent of whether the Kalvec URL is present or absent.
-
-**Validates: Requirements 2.5**
+**Validates: Requirements 1.12**
 
 ## Testing Strategy
 
-**Unit tests** cover the fixed, finite facts that do not vary with input: the grid container has `height: 100dvh` and `overflow: hidden`; each of the four `Corner_Area`s renders in its named position; the top-left slot holds `logo` + `clockReadout`; the top-right slot holds `kalvecLink` + `locationsReadout` + `usersReadout`; the bottom-right slot stacks `instructionPrompt` over `meter`; the bottom-left `Place_Preview_Slot` renders with no visible content and no interactive elements when given no children; `Controls_Row` is a sibling of, not a descendant of, the `inert`-carrying wrapper; the `Globe_Area` has `touch-action: none`; the three `Controls_Row` buttons each measure at least 44×44 CSS px under the compact layout; `dashboardLayoutConfig.compactBreakpointPx` equals 768; the accessible name "Kalvec (opens in a new tab)" is exposed when a URL is present.
+**Unit tests** cover the fixed, finite facts that do not vary with input: the grid container has `height: 100dvh` and `overflow: hidden`; each of the four `Corner_Area`s renders in its named position; the top-left slot holds `logo` + `clockReadout`; the top-right slot holds `locationsReadout` + `usersReadout`; the bottom-right slot stacks `instructionPrompt` over `meter`; the bottom-left `Place_Preview_Slot` renders with no visible content and no interactive elements when given no children; `Controls_Row` is a sibling of, not a descendant of, the `inert`-carrying wrapper; the `Globe_Area` has `touch-action: none`; the three `Controls_Row` buttons each measure at least 44×44 CSS px under the compact layout; `dashboardLayoutConfig.compactBreakpointPx` equals 768.
 
-**Property tests** (minimum 100 iterations each, tagged `Feature: dashboard-layout, Property {n}: {title}`) cover the properties above, generating random viewport widths/heights (including boundary, negative, fractional and very large values), random breakpoint values, random URL-like and blank/whitespace strings for `kalvec.url`, and random present/absent combinations of `logoSrc` fields.
+**Property tests** (minimum 100 iterations each, tagged `Feature: dashboard-layout, Property {n}: {title}`) cover the properties above, generating random viewport widths/heights (including boundary, negative, fractional and very large values), random breakpoint values, and random present/absent/blank values for `logoSrc`.
 

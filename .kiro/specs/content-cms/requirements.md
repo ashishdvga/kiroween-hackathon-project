@@ -28,7 +28,7 @@ Out of scope: the place preview pop-up, researching real places, and the Decap u
 - **Guard_Files**: The files listed under "Guard files" in the Introduction.
 - **Data_Kit**: The contents of `erebos-kiro-data-kit.zip`.
 - **Owner_Checklist**: `docs/owner-checklist.md`, the manual steps only the repository owner can do.
-- **Runtime_Place**: The compiled shape `{ slug, name, country, lat, lng }` defined in `.kiro/specs/globe/design.md`.
+- **Runtime_Place**: The compiled shape written to `public/places.json`. **Revised**: this is the full `Place` record defined in `lib/places.ts` (`slug`, `name`, `country`, `region`, `city`, `lat`, `lng`, `legend`, `images`, `chips`, `type`, `era`, `phenomena`, `openToVisitors`, `visiting`, `sources`, optional `namedFigure`), not the 5-field slim shape an earlier draft of this spec and of `.kiro/specs/globe/design.md` assumed. The place-overlay feature (built after this spec's first draft) reads `legend`, `images`, `chips` and the other editorial fields straight from `places.json` at runtime, so compiling away those fields would break it.
 
 ## Requirements
 
@@ -53,7 +53,7 @@ Out of scope: the place preview pop-up, researching real places, and the Decap u
 #### Acceptance Criteria
 
 1. WHEN the Build_Script runs, THE Build_Script SHALL write `public/places.json` containing a JSON array of Runtime_Place objects, one for each Published_Place.
-2. THE Build_Script SHALL emit for each Runtime_Place exactly the keys `slug`, `name`, `country`, `lat` and `lng`, copied from the Place_File.
+2. THE Build_Script SHALL emit for each Runtime_Place every field of the `Place` shape in `lib/places.ts` (`slug`, `name`, `country`, `region`, `city`, `lat`, `lng`, `legend`, `images`, `chips`, `type`, `era`, `phenomena`, `openToVisitors`, `visiting`, `sources`, `namedFigure` when present), copied from the Place_File. **Revised** from an earlier 5-field-only version of this criterion (see the Runtime_Place glossary entry).
 3. THE Build_Script SHALL sort the Runtime_Place objects by `slug` in ascending order.
 4. WHEN `next build` runs, THE System SHALL run the Build_Script before `next build` compiles the app.
 5. THE System SHALL make no request to Decap, GitHub or any CMS service when the Globe, the locations count or any later screen reads Places_Data at runtime.
@@ -142,10 +142,10 @@ Out of scope: the place preview pop-up, researching real places, and the Decap u
 
 #### Acceptance Criteria
 
-1. THE Build_Script SHALL replace the existing unfiltered script and emit the Runtime_Place shape defined in `.kiro/specs/globe/design.md`.
+1. THE Build_Script SHALL replace the existing unfiltered script and emit the Runtime_Place shape defined in `lib/places.ts` (see the revised Runtime_Place glossary entry above).
 2. THE Build_Script SHALL emit `lat` within -90 to 90 and `lng` within -180 to 180 for every entry.
-3. THE Build_Script SHALL omit `legend`, `images`, `sources` and every other editorial field from Places_Data.
-4. THE System SHALL provide automated tests showing that, for any set of Place_Files, the output contains only Published_Places, has only the five Runtime_Place keys, and is sorted by `slug`.
+3. **Removed (reversed by the Runtime_Place revision).** The Build_Script keeps every editorial field (`legend`, `images`, `sources`, `chips`, etc.) in Places_Data, because the place-overlay feature reads them from `places.json` at runtime. This criterion originally excluded them; it is struck out rather than silently dropped so the history is visible.
+4. THE System SHALL provide automated tests showing that, for any set of Place_Files, the output contains only Published_Places, has every Runtime_Place field (not just five keys), and is sorted by `slug`.
 5. WHEN the Build_Script runs twice on the same input, THE Build_Script SHALL produce byte-identical output.
 
 ### Requirement 204: Decap OAuth handler on Vercel (ASM-4, assumption)

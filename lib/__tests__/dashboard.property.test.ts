@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { atmosphereConfig, dashboardMeterConfig } from "@/config/opening.config";
 import { flickerIsDark, maxFlashesInWindow, phaseForElapsed, visualPhase } from "@/lib/atmosphere";
-import { latLngToVector, longitudeForSpin, spinForLongitude, vectorToLatLng } from "@/lib/globeMath";
+import { clampZoom, latLngToVector, longitudeForSpin, spinForLongitude, vectorToLatLng } from "@/lib/globeMath";
 import { fileNumber, formatClock, formatCoordinates, nextPresenceDisplay } from "@/lib/liveData";
 import { meterAt } from "@/lib/meter";
 import { parsePlaces } from "@/lib/places";
@@ -85,6 +85,26 @@ describe("globe math", () => {
       fc.property(fc.double({ min: -179, max: 179, noNaN: true }), (lng) => {
         expect(longitudeForSpin(spinForLongitude(lng))).toBeCloseTo(lng, 6);
       }),
+    );
+  });
+
+  // Feature: globe, Property 16: Zoom is clamped to the configured range
+  it("clampZoom always stays within [min, max], REQ-109.4", () => {
+    fc.assert(
+      fc.property(
+        fc.double({ min: -50, max: 50, noNaN: true }),
+        fc.double({ min: -1000, max: 1000, noNaN: true }),
+        fc.double({ min: -50, max: 50, noNaN: true }),
+        fc.double({ min: -50, max: 50, noNaN: true }),
+        (current, delta, a, b) => {
+          const min = Math.min(a, b);
+          const max = Math.max(a, b);
+          const result = clampZoom(current, delta, min, max);
+          expect(result).toBeGreaterThanOrEqual(min);
+          expect(result).toBeLessThanOrEqual(max);
+        },
+      ),
+      { numRuns: 200 },
     );
   });
 });

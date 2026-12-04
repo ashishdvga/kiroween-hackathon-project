@@ -175,8 +175,7 @@
 .d-logo { display: flex; align-items: flex-start; gap: 12px; }
 .d-logo-gate { display: block; width: 68px; height: 41px; }
 .d-logo-name { font-size: 16px; line-height: 19px; letter-spacing: 1.6px; color: var(--d-ink); white-space: nowrap; }
-.d-logo-by { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--d-muted); opacity: 0.75; }
-.d-logo-by img { display: block; height: 17px; width: auto; }
+
 
 /* ---------- Instrument panels ---------- */
 .d-panel {
@@ -277,6 +276,19 @@
   border-color: var(--d-on-stroke);
 }
 .d-btn-dot { width: 3px; height: 3px; background: var(--d-on-dot); box-shadow: 0 0 3px var(--d-on-dot); }
+.d-btn:disabled { cursor: default; opacity: 0.4; }
+
+/* ---------- Globe zoom controls (REQ-109.3) ---------- */
+.d-zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.d-zoom-btn { min-width: 0; width: 32px; height: 32px; padding: 0; font-size: 18px; line-height: 1; }
 
 /* ---------- Globe hover label ---------- */
 .globe-hover { position: absolute; left: 0; top: 0; pointer-events: none; color: var(--d-accent); transition: opacity 0.08s linear; z-index: 3; }
@@ -340,7 +352,12 @@
   display: flex;
   flex-direction: column;
   width: min(936px, 100%);
-  max-height: 100%;
+  /* Bounded against the viewport, not the backdrop's grid cell: a `display: grid;
+     place-items: center` cell sizes to its content by default, so `max-height: 100%`
+     would have had no real basis and the panel grew past the viewport instead of
+     scrolling internally (content got clipped at the window edge). `dvh` is relative
+     to the viewport itself, so it stays meaningful regardless of the parent's sizing. */
+  max-height: calc(100dvh - 48px);
   padding: 13px 21px 12px;
   color: var(--ov-ink);
   background: #e6dcc3;

@@ -2,7 +2,9 @@
 
 ## Introduction
 
-The Atmosphere Sequence is the 120-second opening on the dashboard. One timer drives four phases (Warm 0-30 s, Dark 30-60 s, Glitch 60-90 s, Recovery 90-120 s). Each phase sets the palette, the audio layer, the screen texture and whether the interface responds. After Recovery the dashboard stays beige.
+The Atmosphere Sequence is the 105-second opening on the dashboard. One timer drives four phases (Warm 0-30 s, Dark 30-60 s, Glitch 60-75 s, Recovery 75-85 s). Each phase sets the palette, the audio layer, the screen texture and whether the interface responds. After Recovery the dashboard stays beige.
+
+**Revision:** the glitch duration was shortened from 30 s to 15 s at the product owner's request. Recovery, which used to start at 90 s and last until 120 s, now starts at 75 s and lasts until 85 s (recovery restore duration unchanged at 4 s). This spec reflects the revised timing; `docs/dev-spec.md` records the change under Open questions.
 
 This spec covers REQ-15 to REQ-22 of `docs/dev-spec.md`, plus the parts of REQ-34 and REQ-35 that apply to the atmosphere visuals. Requirement numbers match the dev spec. Acceptance criteria are numbered under their requirement (for example 15.1).
 
@@ -50,7 +52,7 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 
 #### Acceptance Criteria
 
-1. THE Opening_Config SHALL define the phase start times as warm 0 s, dark 30 s, glitch 60 s and recovery 90 s, the total opening duration as 120 s, the dark transition as 4 s, the recovery restore as 4 s, the return to responsive as 1 s and the glitch duration as 30 s.
+1. THE Opening_Config SHALL define the phase start times as warm 0 s, dark 30 s, glitch 60 s and recovery 75 s, the total opening duration as 105 s, the dark transition as 4 s, the recovery restore as 4 s, the return to responsive as 1 s and the glitch duration as 15 s.
 2. THE Atmosphere_System SHALL read every phase timing from the Opening_Config and contain no hardcoded phase timing in components or in `lib/`.
 3. WHEN the Dashboard_Shell enters the warm Phase, THE Phase_Machine SHALL start the Opening_Timer at Elapsed_Time 0.
 4. WHILE the Opening_Timer is running, THE Phase_Machine SHALL set the Phase to the one whose start time is the latest start time not greater than Elapsed_Time.
@@ -128,7 +130,7 @@ Out of scope, owned by other specs: the Anomaly_Meter (REQ-23 to REQ-28) and the
 
 #### Acceptance Criteria
 
-1. THE Opening_Config SHALL define the glitch duration as 30 s.
+1. THE Opening_Config SHALL define the glitch duration as 15 s.
 2. WHEN Elapsed_Time reaches the glitch start time, THE Phase_Machine SHALL set the Phase to glitch.
 3. WHEN Elapsed_Time reaches the glitch start time plus the glitch duration, THE Phase_Machine SHALL set the Phase to recovery.
 4. WHILE the Phase is glitch, THE Phase_Machine SHALL ignore events that would change the Phase, other than the Skip intro event, the tab visibility events and the timer tick.
