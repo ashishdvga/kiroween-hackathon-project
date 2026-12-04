@@ -242,6 +242,16 @@ export const globeConfig = {
   clickSlopPx: 6,
   /** Camera distance at rest (Min_Zoom); the sphere fills about 85% of the stage, slightly smaller than before (was 4.02, filling 96%), per the product owner. */
   cameraZ: 5,
+  /**
+   * Camera distance at rest on the tablet (max-width: 959px) and mobile
+   * (max-width: 519px) breakpoints in app/dashboard.css - a bit further
+   * back than the desktop cameraZ, so the globe sits a bit smaller and
+   * clear of the surrounding panels on a narrower screen. Read by
+   * Globe.tsx via cameraZForWidth(); matches the same breakpoints CSS
+   * already uses so the two never disagree about which layout is active.
+   */
+  cameraZTablet: 5.6,
+  cameraZMobile: 6.2,
   /** Longitude (degrees) facing the viewer at the start. */
   startLongitudeDeg: 12,
   /** REQ-13: jitter amplitude in radians during the glitch phase. */

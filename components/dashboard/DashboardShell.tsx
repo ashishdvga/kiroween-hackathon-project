@@ -63,8 +63,9 @@ export function DashboardShell({ state }: DashboardShellProps) {
   useEffect(() => {
     const id = setInterval(() => {
       const zoom = globeRef.current?.getZoom();
-      if (zoom === undefined) return;
-      setZoomBounds({ atMin: zoom >= globeConfig.cameraZ, atMax: zoom <= globeConfig.minCameraZ });
+      const restCameraZ = globeRef.current?.getRestCameraZ();
+      if (zoom === undefined || restCameraZ === undefined) return;
+      setZoomBounds({ atMin: zoom >= restCameraZ, atMax: zoom <= globeConfig.minCameraZ });
     }, 150);
     return () => clearInterval(id);
   }, []);
